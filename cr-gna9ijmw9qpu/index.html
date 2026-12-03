@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>육아기 근로시간 단축 절차·서식 안내 v1.3</title>
+<title>육아기 근로시간 단축 절차·서식 안내 v1.4</title>
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#5d6878;--line:#e2e6ec;--pri:#1f5fbf;--pri2:#e8f0fc;--warn:#9a5b00;--warnbg:#fff5e0}
 *{box-sizing:border-box}
@@ -36,6 +36,9 @@ a.btn span{font-size:12.5px;color:var(--mut)}
 a.fl{display:inline-block;font-size:12px;line-height:1.4;margin:2px 4px 2px 0;padding:2px 8px;border:1px solid var(--pri);border-radius:999px;color:var(--pri);background:var(--pri2);text-decoration:none;white-space:nowrap}
 a.fl.ext{background:#fff}
 a.fl:hover{background:var(--pri);color:#fff}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+summary{cursor:pointer;font-weight:700;font-size:14px}
+details table{margin-top:8px}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:0 20px 30px}
 @media print{header{background:#fff;color:#000}a.btn{break-inside:avoid}}
 </style>
@@ -43,16 +46,17 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:0 20px 30px}
 <body>
 <header><div class="w">
 <h1>육아기 근로시간 단축 — 절차·서식 안내</h1>
-<p>v1.3 · 작성 기준일 2026-12-02 · 사업주·근로자 공용 안내 (고용노동부 1350 상담 및 알림톡 기준 반영)</p>
+<p>v1.4 · 작성 기준일 2026-12-02 · 사업주·근로자 공용 안내 (고용노동부 1350 상담 및 알림톡 기준 반영)</p>
 </div></header>
 <main>
 
 <section>
 <h2>1. 결론 요약</h2>
+<p class="note" style="margin-top:0"><a class="fl" href="#examples">✍️ 서식 작성 예시 보기</a></p>
 <p class="lead">근로자가 회사에 서면 신청 → 회사가 허용 통지 및 단축 확인서 온라인 등록 → 근로자가 고용센터(고용24)에 급여 신청 순으로 진행됩니다. 노동부(고용센터)에 대한 사전 승인·신고 절차는 없으나, 단축 시작 후 회사는 ① 고용24 확인서 등록, ② 근로복지공단 ‘근로자 휴직 등 신고’(14일 이내), ③ 건강보험 등 보수 변경 검토, ④ 지원금 신청을 처리해야 합니다.</p>
 <table>
 <tr><th>단계</th><th>주체</th><th>제출처</th><th>서식 및 제출 방식</th></tr>
-<tr><td>① 단축 신청</td><td>근로자</td><td>회사</td><td>신청서(법정서식 없음 · 회사 근태양식 또는 임의서식)<br><a class="fl" href="forms/application_v1.3.docx" download="육아기근로시간단축_신청서_v1.3.docx">📄 신청서 서식(Word)</a></td></tr>
+<tr><td>① 단축 신청</td><td>근로자</td><td>회사</td><td>신청서(법정서식 없음 · 회사 근태양식 또는 임의서식)<br><a class="fl" href="forms/application_v1.4.docx" download="육아기근로시간단축_신청서_v1.4.docx">📄 신청서 서식(Word)</a></td></tr>
 <tr><td>② 확인서 등록</td><td>회사</td><td>고용24(온라인 등록) 또는 근로자</td><td>육아휴직·육아기 근로시간 단축 확인서(별지 제102호서식)<br><a class="fl ext" href="https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systId=SI00000445" target="_blank" rel="noopener noreferrer">🔗 확인서(별지 제102호)·고용24</a></td></tr>
 <tr><td>③ 급여 신청</td><td>근로자</td><td>고용센터(고용24)</td><td>급여 신청서(고용보험법 시행규칙 별지 제100호서식)<br><a class="fl ext" href="https://www.law.go.kr/flDownload.do%3Fgubun%3D%26flSeq%3D160134093%26bylClsCd%3D110202" target="_blank" rel="noopener noreferrer">🔗 급여 신청서(별지 제100호)</a></td></tr>
 <tr><td>④ 지원금 신청</td><td>회사</td><td>고용센터(고용24)</td><td>출산육아기 고용안정장려금 지급 신청서(규정 별지 제25호 서식)<br><a class="fl ext" href="https://www.law.go.kr/LSW/flDownload.do?flSeq=168598589" target="_blank" rel="noopener noreferrer">🔗 지원금 신청서(별지 제25호)</a></td></tr>
@@ -64,13 +68,13 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:0 20px 30px}
 <table>
 <tr><th style="width:14%">주체</th><th>할 일</th><th style="width:26%">제출처·기한</th></tr>
 <tr><td><b>근로자</b></td><td>
-① 단축 개시 30일 전까지 회사에 서면 신청(신청서) <a class="fl" href="forms/application_v1.3.docx" download="육아기근로시간단축_신청서_v1.3.docx">📄 신청서 서식(Word)</a><br>
-② 회사와 근로시간·임금 변경 합의서 작성 <a class="fl" href="forms/agreement_v1.3.docx" download="근로시간변경_합의서_v1.3.docx">📄 합의서(Word)</a><br>
+① 단축 개시 30일 전까지 회사에 서면 신청(신청서) <a class="fl" href="forms/application_v1.4.docx" download="육아기근로시간단축_신청서_v1.4.docx">📄 신청서 서식(Word)</a><br>
+② 회사와 근로시간·임금 변경 합의서 작성 <a class="fl" href="forms/agreement_v1.4.docx" download="근로시간변경_합의서_v1.4.docx">📄 합의서(Word)</a><br>
 ③ 회사가 등록한 확인서 확인 후 고용24에 단축 급여 신청(별지 제100호) <a class="fl ext" href="https://www.law.go.kr/flDownload.do%3Fgubun%3D%26flSeq%3D160134093%26bylClsCd%3D110202" target="_blank" rel="noopener noreferrer">🔗 급여 신청서(별지 제100호)</a><br>
 ④ 신분증·통장 사본 등 구비서류 준비</td><td>회사 / 고용24·고용센터<br>급여 신청: 단축 1개월 후 ~ 종료 후 12개월 이내</td></tr>
 <tr><td><b>회사</b></td><td>
-① 신청 접수일 기록, 14일 이내 허용(또는 거부 사유) 서면·전자적 방식 통지 <a class="fl" href="forms/notice_v1.3.docx" download="육아기근로시간단축_허용통지서_v1.3.docx">📄 허용통지서(Word)</a><br>
-② 근로조건 변경 합의서·변경 근로계약서 작성, 급여 시스템 반영 <a class="fl" href="forms/agreement_v1.3.docx" download="근로시간변경_합의서_v1.3.docx">📄 합의서(Word)</a><br>
+① 신청 접수일 기록, 14일 이내 허용(또는 거부 사유) 서면·전자적 방식 통지 <a class="fl" href="forms/notice_v1.4.docx" download="육아기근로시간단축_허용통지서_v1.4.docx">📄 허용통지서(Word)</a><br>
+② 근로조건 변경 합의서·변경 근로계약서 작성, 급여 시스템 반영 <a class="fl" href="forms/agreement_v1.4.docx" download="근로시간변경_합의서_v1.4.docx">📄 합의서(Word)</a><br>
 ③ 고용24에 확인서(별지 제102호) 등록·발급 <a class="fl ext" href="https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systId=SI00000445" target="_blank" rel="noopener noreferrer">🔗 확인서(별지 제102호)·고용24</a><br>
 ④ 근로복지공단 ‘근로자 휴직 등 신고’ (고용·산재보험) <a class="fl ext" href="https://www.comwel.or.kr" target="_blank" rel="noopener noreferrer">🔗 근로복지공단</a><br>
 ⑤ 건강보험 보수월액 변경신청 / 국민연금 기준소득월액 변경(해당 시)<br>
@@ -79,7 +83,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:0 20px 30px}
 ⑤ 아래 4대보험 표 참조<br>
 ⑥ 고용24·고용센터</td></tr>
 <tr><td><b>세무사사무소</b></td><td>
-① 신청서·통지서·합의서 서식 제공 및 기한(30일/14일) 관리 <a class="fl" href="forms/application_v1.3.docx" download="육아기근로시간단축_신청서_v1.3.docx">📄 신청서 서식(Word)</a><a class="fl" href="forms/notice_v1.3.docx" download="육아기근로시간단축_허용통지서_v1.3.docx">📄 허용통지서(Word)</a><a class="fl" href="forms/agreement_v1.3.docx" download="근로시간변경_합의서_v1.3.docx">📄 합의서(Word)</a><br>
+① 신청서·통지서·합의서 서식 제공 및 기한(30일/14일) 관리 <a class="fl" href="forms/application_v1.4.docx" download="육아기근로시간단축_신청서_v1.4.docx">📄 신청서 서식(Word)</a><a class="fl" href="forms/notice_v1.4.docx" download="육아기근로시간단축_허용통지서_v1.4.docx">📄 허용통지서(Word)</a><a class="fl" href="forms/agreement_v1.4.docx" download="근로시간변경_합의서_v1.4.docx">📄 합의서(Word)</a><br>
 ② 단축 후 급여 계산(통상임금 시간급 기준 비례), 임금대장·변경 계약서 정합성 확인<br>
 ③ 확인서에 입력할 통상임금·소정근로시간 검토<br>
 ④ 4대보험 변경 신고 대행 및 보험료 정산(연말정산 반영)<br>
@@ -112,9 +116,9 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:0 20px 30px}
 <section>
 <h2>3. 단계별 진행 절차 및 구비서류</h2>
 <ol class="steps">
-<li><b>근로자가 회사에 단축 신청서 제출</b>단축 개시 30일 전까지 제출합니다. 법정서식이 따로 없으므로 회사 근태 서식 또는 임의서식에 대상 자녀 성명·생년월일, 단축 기간, 단축 후 주당 소정근로시간(15~35시간) 및 출퇴근 시각, 신청인 정보를 기재합니다.<div class="note"><a class="fl" href="forms/application_v1.3.docx" download="육아기근로시간단축_신청서_v1.3.docx">📄 신청서 서식(Word)</a><br>첨부: 주민등록등본 또는 가족관계증명서</div></li>
-<li><b>회사가 검토 후 허용 통지</b>신청을 받은 날부터 14일 이내에 서면 또는 전자적 방식으로 허용 사실을 통지합니다(2026.11.27. 시행). 불허 시 사유를 서면으로 통보하고 육아휴직 사용이나 출퇴근 시간 조정 등을 협의해야 합니다.<div class="note"><a class="fl" href="forms/notice_v1.3.docx" download="육아기근로시간단축_허용통지서_v1.3.docx">📄 허용통지서(Word)</a></div></li>
-<li><b>근로조건 변경 문서화</b>단축 기간, 변경된 소정근로시간, 임금 조정 방식(기존 통상임금 시간급 기준 비례 조정)을 명시한 변경 근로계약서 또는 합의서를 서면으로 작성·보관합니다.<div class="note"><a class="fl" href="forms/agreement_v1.3.docx" download="근로시간변경_합의서_v1.3.docx">📄 합의서(Word)</a></div></li>
+<li><b>근로자가 회사에 단축 신청서 제출</b>단축 개시 30일 전까지 제출합니다. 법정서식이 따로 없으므로 회사 근태 서식 또는 임의서식에 대상 자녀 성명·생년월일, 단축 기간, 단축 후 주당 소정근로시간(15~35시간) 및 출퇴근 시각, 신청인 정보를 기재합니다.<div class="note"><a class="fl" href="forms/application_v1.4.docx" download="육아기근로시간단축_신청서_v1.4.docx">📄 신청서 서식(Word)</a><br>첨부: 주민등록등본 또는 가족관계증명서</div></li>
+<li><b>회사가 검토 후 허용 통지</b>신청을 받은 날부터 14일 이내에 서면 또는 전자적 방식으로 허용 사실을 통지합니다(2026.11.27. 시행). 불허 시 사유를 서면으로 통보하고 육아휴직 사용이나 출퇴근 시간 조정 등을 협의해야 합니다.<div class="note"><a class="fl" href="forms/notice_v1.4.docx" download="육아기근로시간단축_허용통지서_v1.4.docx">📄 허용통지서(Word)</a></div></li>
+<li><b>근로조건 변경 문서화</b>단축 기간, 변경된 소정근로시간, 임금 조정 방식(기존 통상임금 시간급 기준 비례 조정)을 명시한 변경 근로계약서 또는 합의서를 서면으로 작성·보관합니다.<div class="note"><a class="fl" href="forms/agreement_v1.4.docx" download="근로시간변경_합의서_v1.4.docx">📄 합의서(Word)</a></div></li>
 <li><b>회사가 단축 확인서 온라인 등록(고용24)</b>단축 개시 다음 날부터 고용24 → [기업] 확인 및 신고 → 육아휴직·육아기 근로시간 단축 확인 메뉴에서 최초 1회 전산 등록합니다(근로자 요구 시 직접 발급). 단축 기간, 단축 전·후 소정근로시간, 단축 직전 통상임금, 단축 중 지급액을 기재하며, 단축 시작일 전 3개월분 임금대장 및 단축 전·후 근로계약서 사본을 함께 제출합니다.<div class="note"><a class="fl ext" href="https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systId=SI00000445" target="_blank" rel="noopener noreferrer">🔗 확인서(별지 제102호)·고용24</a></div></li>
 <li><b>근로자가 고용센터에 단축 급여 신청</b>회사의 확인서 등록 이후 단축 시작 1개월 뒤부터 매월(또는 단축 종료 후 12개월 이내 일괄) 고용24 → [개인] 출산휴가·육아휴직 → 육아휴직 → 육아기 근로시간 단축 급여 신청에서 신청합니다.<div class="note"><a class="fl ext" href="https://www.law.go.kr/flDownload.do%3Fgubun%3D%26flSeq%3D160134093%26bylClsCd%3D110202" target="_blank" rel="noopener noreferrer">🔗 급여 신청서(별지 제100호)</a><br>구비서류: 급여 신청서, 단축 기간 중 사업주로부터 지급받은 임금대장 등 금품 확인 자료, 주민등록등본(신청서상 행정정보 공동이용 동의 시 등본 생략 가능)</div></li>
 <li><b>회사가 사업주 지원금 신청</b>우선지원대상기업의 경우 고용24 → [기업] 기업지원금 → 출산·육아 → 출산육아기(육아휴직, 육아기근로시간단축) 메뉴에서 신청합니다. 지원금의 앞 50%는 단축 시작일이 속한 달의 다음 달부터 3개월 단위로 신청하며(종료 다음 날부터 12개월 이내 필수 신청), 나머지 50%는 단축 종료 후 6개월 계속 고용이 지난 날부터 12개월 이내에 일괄 신청합니다.<div class="note"><a class="fl ext" href="https://www.law.go.kr/LSW/flDownload.do?flSeq=168598589" target="_blank" rel="noopener noreferrer">🔗 지원금 신청서(별지 제25호)</a></div><div class="note">※ 예외 규정(2025.7.1. 이후 단축 개시 건 적용): 사업주가 근로자의 자기사정(자발적 퇴사)으로 6개월 이상 계속 고용하지 못한 경우, 해당 근로자의 퇴직일(마지막 근로일) 다음 날부터 12개월 이내에 나머지 50% 신청 가능. 사업주가 권고사직 등으로 퇴직시킨 경우에는 나머지 50%가 지급되지 않습니다.</div></li>
@@ -148,6 +152,75 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:0 20px 30px}
 </ul>
 </section>
 
+<section id="examples">
+<h2>6. 서식 작성 예시</h2>
+<p class="note" style="margin-top:0">※ 아래는 <b>가상 사례</b>(근로자 홍길동, 월급제, 주 40시간 → 주 30시간)로 만든 기재 예시입니다. 성명·금액은 모두 임의 값이며, 실제 서식은 사실관계에 맞게 작성하세요.</p>
+
+<details open><summary>① 단축 신청서 작성 예시 (근로자 작성)</summary>
+<table>
+<tr><th style="width:30%">항목</th><th>기재 예시</th></tr>
+<tr><td>신청인</td><td>성명 홍길동 / 소속·직위 생산팀 대리 / 입사일 2021-03-02 / 연락처 010-0000-0000</td></tr>
+<tr><td>대상 자녀</td><td>성명 홍하준 / 생년월일 2019-03-15 / 학년 초등 1학년 / 육아휴직 사용 안 함</td></tr>
+<tr><td>단축 기간</td><td>2027-01-04 ~ 2027-07-03 (6개월)</td></tr>
+<tr><td>현재 소정근로시간</td><td>주 40시간 (1일 8시간)</td></tr>
+<tr><td>단축 후 소정근로시간</td><td>주 30시간 (1일 6시간) — 주 15~35시간 범위</td></tr>
+<tr><td>근무 시간대</td><td>출근 09:00 ~ 퇴근 16:00 (점심 1시간 제외)</td></tr>
+<tr><td>신청 차수</td><td>최초</td></tr>
+<tr><td>신청일</td><td>2026-12-03 (개시일 2027-01-04 기준 30일 이상 전 → 요건 충족)</td></tr>
+</table>
+<div class="note">작성 포인트: ① 개시 예정일 30일 전 신청일을 반드시 기록 ② 단축 후 시간은 주 15~35시간 ③ 자녀 확인 서류(가족관계증명서·주민등록등본) 첨부 ④ 육아휴직을 쓰지 않았다면 단축 가능 기간이 늘어나므로(미사용 육아휴직 기간의 2배 가산) 사용 여부를 정확히 표시</div>
+</details>
+
+<details><summary>② 허용 통지서 작성 예시 (회사 작성)</summary>
+<table>
+<tr><th style="width:30%">항목</th><th>기재 예시</th></tr>
+<tr><td>수신(근로자)</td><td>홍길동 / 생산팀 대리</td></tr>
+<tr><td>신청 접수일</td><td>2026-12-03</td></tr>
+<tr><td>처리 결과</td><td>☑ 신청한 대로 허용</td></tr>
+<tr><td>통지 방법</td><td>☑ 전자적 방식(이메일) — 접수일부터 14일 이내인 2026-12-17까지</td></tr>
+<tr><td>허용 단축 기간</td><td>2027-01-04 ~ 2027-07-03</td></tr>
+<tr><td>단축 후 소정근로시간</td><td>주 30시간 (09:00~16:00)</td></tr>
+<tr><td>통지일 / 사업장 / 대표자</td><td>2026-12-05 / 주식회사 ○○ / 대표이사 ○○○ (서명 또는 인)</td></tr>
+</table>
+<div class="note">작성 포인트: ① 통지 기한은 <b>접수일 + 14일</b>이며 통지 사실의 입증을 위해 발송 이메일·수령 확인을 보관 ② 불허할 때는 이 서식이 아니라 사유를 적은 별도 서면으로 통보(거부 사유: 계속근로 6개월 미만 / 업무분할 곤란·중대한 지장 + 사업주 증명)</div>
+</details>
+
+<details><summary>③ 근로시간 변경 합의서 작성 예시 (회사·근로자 공동)</summary>
+<table>
+<tr><th style="width:30%">조항</th><th>기재 예시</th></tr>
+<tr><td>전문</td><td>주식회사 ○○(“회사”)와 근로자 홍길동(“근로자”)…</td></tr>
+<tr><td>제1조 단축 기간</td><td>2027년 1월 4일부터 2027년 7월 3일까지</td></tr>
+<tr><td>제2조 근로시간</td><td>주 30시간(1일 6시간), 출근 09:00 ~ 퇴근 16:00</td></tr>
+<tr><td>제3조 임금</td><td>통상임금 시간급 × 단축 후 소정근로시간 비례 지급 (예: 월 통상임금 3,000,000원 → 단축 중 월 2,250,000원 = 3,000,000 × 30/40)</td></tr>
+<tr><td>작성일·서명</td><td>2026-12-20 / 회사(대표자) 서명 · 근로자 서명, 2부 작성 각 1부 보관</td></tr>
+</table>
+<div class="note">작성 포인트: ① 임금 산정 방식을 구체 숫자로 적어 분쟁 예방 ② 수당(연장·야간 등)·상여·퇴직금 평균임금 처리는 취업규칙에 따라 별도 확인(단축 기간도 근속기간에는 포함) ③ 합의서의 임금 금액은 고용24 확인서의 ‘단축 중 지급액’과 일치해야 함</div>
+</details>
+
+<details><summary>④ 고용24 확인서 입력 예시 (회사 입력)</summary>
+<table>
+<tr><th style="width:30%">입력 항목</th><th>입력 예시</th></tr>
+<tr><td>단축 기간</td><td>2027-01-04 ~ 2027-07-03</td></tr>
+<tr><td>단축 전 소정근로시간</td><td>주 40시간 (월급제: 월 209시간)</td></tr>
+<tr><td>단축 후 소정근로시간</td><td>주 30시간</td></tr>
+<tr><td>단축 직전 통상임금</td><td>월 3,000,000원 (3개월 임금대장·근로계약서와 일치)</td></tr>
+<tr><td>단축 중 사업주 지급액</td><td>월 2,250,000원</td></tr>
+<tr><td>첨부</td><td>단축 시작일 전 3개월분 임금대장, 단축 전·후 근로계약서(합의서) 사본</td></tr>
+</table>
+<div class="note">작성 포인트: 확인서는 단축 개시 다음 날부터 등록 가능하며 최초 1회 등록합니다. 통상임금·소정근로시간이 임금대장과 다르면 급여 신청 단계에서 보정 요구가 올 수 있으므로 등록 전 사무소에서 먼저 대조합니다.</div>
+</details>
+
+<details><summary>⑤ 근로복지공단 ‘근로자 휴직 등 신고’ 입력 예시 (회사 입력)</summary>
+<table>
+<tr><th style="width:30%">항목</th><th>입력 예시</th></tr>
+<tr><td>신고 사유</td><td>육아기 근로시간 단축</td></tr>
+<tr><td>시작일</td><td>2027-01-04</td></tr>
+<tr><td>신고 기한</td><td>단축 개시 후 14일 이내 → 2027-01-18까지</td></tr>
+</table>
+<div class="warn">※ 이 항목은 2차 자료 기준이라 실제 화면의 항목명·입력란은 근로복지공단 EDI·고용산재보험토탈서비스에서 확인 후 입력하세요(구체 입력 항목은 확인하지 못했습니다).</div>
+</details>
+</section>
+
 <section>
 <h2>서식 바로가기</h2>
 <h3>노동부·고용24·법제처 공식 사이트</h3>
@@ -164,13 +237,13 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:0 20px 30px}
 
 <h3 style="margin-top:18px">사무소 제공 임의서식 (Word)</h3>
 <div class="grid">
-<a class="btn" href="forms/application_v1.3.docx" download="육아기근로시간단축_신청서_v1.3.docx"><b>① 단축 신청서 v1.3</b><span>근로자 → 회사 · 법정서식 아님</span></a>
-<a class="btn" href="forms/notice_v1.3.docx" download="육아기근로시간단축_허용통지서_v1.3.docx"><b>② 허용 통지서 v1.3</b><span>회사 → 근로자 · 14일 이내, 서면 또는 전자적 방식</span></a>
-<a class="btn" href="forms/agreement_v1.3.docx" download="근로시간변경_합의서_v1.3.docx"><b>③ 근로시간 변경 합의서 v1.3</b><span>단축 기간 중 근로조건 문서화</span></a>
+<a class="btn" href="forms/application_v1.4.docx" download="육아기근로시간단축_신청서_v1.4.docx"><b>① 단축 신청서 v1.4</b><span>근로자 → 회사 · 법정서식 아님</span></a>
+<a class="btn" href="forms/notice_v1.4.docx" download="육아기근로시간단축_허용통지서_v1.4.docx"><b>② 허용 통지서 v1.4</b><span>회사 → 근로자 · 14일 이내, 서면 또는 전자적 방식</span></a>
+<a class="btn" href="forms/agreement_v1.4.docx" download="근로시간변경_합의서_v1.4.docx"><b>③ 근로시간 변경 합의서 v1.4</b><span>단축 기간 중 근로조건 문서화</span></a>
 </div>
 </section>
 
 </main>
-<footer>v1.3 · 출처: 고용노동부 고객상담센터(1350), 고용24, 서남권직장맘지원센터, 국가법령정보센터 · 일반 정보이며 개별 사안은 현행 법령과 관할 고용센터 확인이 필요합니다.</footer>
+<footer>v1.4 · 출처: 고용노동부 고객상담센터(1350), 고용24, 서남권직장맘지원센터, 국가법령정보센터 · 일반 정보이며 개별 사안은 현행 법령과 관할 고용센터 확인이 필요합니다.</footer>
 </body>
 </html>
