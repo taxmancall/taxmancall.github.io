@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>반대말 모험 ↔️ Week 11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Jua&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#7ec8ff;--sky-deep:#4aa8f0;--sun:#ffd23f;--coral:#ff7a59;
+    --mint:#3ddc97;--grape:#9b6dff;--cream:#fff7e8;--ink:#234055;
+    --shadow:rgba(35,64,85,.18);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Baloo 2','Jua',system-ui,sans-serif;
+    background:linear-gradient(170deg,#aee2ff 0%,#7ec8ff 45%,#9b6dff 130%);
+    color:var(--ink);min-height:100dvh;display:flex;align-items:flex-start;justify-content:center;
+    padding:18px 14px 40px;overflow-x:hidden;
+  }
+  .app{width:100%;max-width:460px;position:relative;z-index:2}
+  .cloud{position:fixed;font-size:48px;opacity:.55;z-index:1;animation:drift 16s linear infinite;pointer-events:none}
+  @keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(110vw)}}
+  .card{background:var(--cream);border-radius:30px;padding:24px 20px 26px;
+    box-shadow:0 14px 0 var(--shadow),0 22px 40px rgba(35,64,85,.25);border:4px solid #fff;}
+  h1.logo{font-family:'Jua',sans-serif;text-align:center;font-size:34px;line-height:1.15;color:#fff;
+    text-shadow:0 4px 0 var(--sky-deep),0 7px 12px rgba(0,0,0,.18);margin:6px 0 18px;letter-spacing:1px;}
+  .logo .em{font-size:38px}
+  .lead{text-align:center;font-size:17px;margin-bottom:18px;font-weight:600}
+  .mode{display:flex;align-items:center;gap:14px;width:100%;border:none;cursor:pointer;border-radius:22px;
+    padding:18px 16px;margin-bottom:13px;font-family:inherit;font-size:19px;font-weight:700;color:#fff;text-align:left;
+    box-shadow:0 6px 0 rgba(0,0,0,.16);transition:transform .08s,box-shadow .08s;}
+  .mode:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.16)}
+  .mode .ico{font-size:34px;flex:0 0 auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+  .mode small{display:block;font-size:13px;font-weight:600;opacity:.92}
+  .m1{background:linear-gradient(135deg,#ff9a59,#ff6a85)}
+  .m2{background:linear-gradient(135deg,#46c9ff,#3a8dff)}
+  .m3{background:linear-gradient(135deg,#46d39a,#27b07a)}
+  .m4{background:linear-gradient(135deg,#b07bff,#7a4dff)}
+  .foot{text-align:center;margin-top:8px;font-size:13px;color:#5b7892;font-weight:600}
+
+  .hud{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
+  .back{background:#fff;border:3px solid #ffe2b0;border-radius:16px;width:46px;height:46px;font-size:20px;cursor:pointer;box-shadow:0 4px 0 var(--shadow);flex:0 0 auto}
+  .back:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+  .stars{font-size:20px;font-weight:800;color:var(--coral);background:#fff;border:3px solid #ffd9a0;border-radius:16px;padding:8px 14px;box-shadow:0 4px 0 var(--shadow);white-space:nowrap}
+  .progwrap{flex:1;height:18px;background:#e8edf2;border-radius:20px;overflow:hidden;border:2px solid #fff;box-shadow:inset 0 2px 4px rgba(0,0,0,.08)}
+  .prog{height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--sun));border-radius:20px;transition:width .35s ease}
+
+  .qcard{background:#fff;border-radius:24px;padding:22px 18px;box-shadow:0 8px 0 var(--shadow);border:3px solid #eaf3ff;margin-bottom:18px;min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .qtag{align-self:flex-start;font-size:13px;font-weight:700;color:#fff;background:var(--grape);padding:5px 13px;border-radius:30px;margin-bottom:14px}
+  .qbig{font-size:84px;text-align:center;margin:4px 0 8px;animation:pop .4s ease;line-height:1}
+  @keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+  .qword{font-family:'Jua',sans-serif;font-size:30px;color:var(--ink);text-align:center}
+  .qtext{font-size:19px;line-height:1.55;text-align:center;font-weight:600;color:var(--ink)}
+  .qtext .blank{color:var(--coral);font-weight:800;letter-spacing:2px}
+  .qhint{display:block;margin-top:10px;font-size:15px;color:#7b96ab;font-family:'Jua',sans-serif}
+  .speak{margin-top:14px;background:linear-gradient(135deg,#ffe27a,#ffc23f);border:none;border-radius:30px;padding:10px 20px;font-family:'Jua',sans-serif;font-size:16px;color:#7a4a00;cursor:pointer;box-shadow:0 4px 0 #e0a02a;display:inline-flex;align-items:center;gap:6px}
+  .speak:active{transform:translateY(3px);box-shadow:0 1px 0 #e0a02a}
+
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .opt{background:#fff;border:3px solid #d9e6f2;border-radius:20px;padding:16px 8px;font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 5px 0 #cdd9e6;transition:transform .07s,box-shadow .07s;display:flex;align-items:center;justify-content:center;min-height:62px;text-align:center;line-height:1.2}
+  .opt:active{transform:translateY(4px);box-shadow:0 1px 0 #cdd9e6}
+  .opt.right{background:#dcffe9;border-color:var(--mint);box-shadow:0 5px 0 #27b07a;animation:cheer .5s}
+  .opt.wrong{background:#ffe1e1;border-color:#ff8a8a;box-shadow:0 5px 0 #e85d5d;animation:shake .4s}
+  .opt.dim{opacity:.4}
+  @keyframes cheer{0%,100%{transform:scale(1)}40%{transform:scale(1.08)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+  .feedback{text-align:center;font-family:'Jua',sans-serif;font-size:21px;margin-top:16px;min-height:28px;font-weight:700}
+  .feedback.good{color:var(--mint)}.feedback.bad{color:var(--coral)}
+  .replay{display:none;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+  .replay button{background:#fff;border:3px solid #cfe3ff;border-radius:18px;padding:10px 16px;font-family:'Jua',sans-serif;font-size:15px;color:#2b6fb5;cursor:pointer;box-shadow:0 4px 0 #bcd6f5;display:inline-flex;align-items:center;gap:6px}
+  .replay button:active{transform:translateY(3px);box-shadow:0 1px 0 #bcd6f5}
+  .next{display:none;width:100%;margin-top:14px;background:linear-gradient(135deg,var(--sun),#ffb13f);border:none;border-radius:20px;padding:16px;font-family:'Jua',sans-serif;font-size:20px;color:#7a4a00;cursor:pointer;box-shadow:0 6px 0 #e09a2a}
+  .next:active{transform:translateY(4px);box-shadow:0 2px 0 #e09a2a}
+
+  .result{text-align:center}
+  .result .big{font-size:72px;animation:pop .5s ease;margin-bottom:6px}
+  .result h2{font-family:'Jua',sans-serif;font-size:30px;margin-bottom:8px}
+  .scoreline{font-size:20px;font-weight:700;margin-bottom:6px}
+  .starline{font-size:30px;margin-bottom:18px}
+  .wrongbox{background:#fff;border-radius:20px;padding:14px;text-align:left;box-shadow:0 6px 0 var(--shadow);margin-bottom:18px;border:3px solid #ffe2b0}
+  .wrongbox h3{font-family:'Jua',sans-serif;font-size:16px;color:var(--coral);margin-bottom:8px}
+  .wrow{display:flex;align-items:center;gap:10px;padding:9px 4px;border-top:2px dashed #eee;font-weight:600;font-size:16px;cursor:pointer}
+  .wrow:first-of-type{border-top:none}
+  .wrow .wem{font-size:24px}
+  .wrow .wko{color:#7b96ab;font-family:'Jua',sans-serif;margin-left:auto;font-size:15px}
+  .wrow .wsp{font-size:18px}
+  .again{width:100%;background:linear-gradient(135deg,var(--mint),#27b07a);border:none;border-radius:20px;padding:16px;font-family:'Jua',sans-serif;font-size:20px;color:#fff;cursor:pointer;box-shadow:0 6px 0 #1e8b60;margin-bottom:12px}
+  .again:active{transform:translateY(4px);box-shadow:0 2px 0 #1e8b60}
+  .home{width:100%;background:#fff;border:3px solid #d9e6f2;border-radius:20px;padding:14px;font-family:'Jua',sans-serif;font-size:18px;color:var(--ink);cursor:pointer;box-shadow:0 5px 0 #cdd9e6}
+  .home:active{transform:translateY(3px);box-shadow:0 1px 0 #cdd9e6}
+  .upload{background:linear-gradient(135deg,#ff8fb1,#b06dff)!important}
+  .divider{display:flex;align-items:center;gap:10px;color:#9bb0c2;font-size:13px;font-weight:700;margin:6px 0 14px}
+  .divider::before,.divider::after{content:"";flex:1;height:2px;background:#e3ebf2;border-radius:2px}
+  .loader{position:fixed;inset:0;z-index:80;background:rgba(35,64,85,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;font-family:'Jua',sans-serif;font-size:18px;text-align:center;padding:24px}
+  .spin{width:54px;height:54px;border:6px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:rot 1s linear infinite}
+  @keyframes rot{to{transform:rotate(360deg)}}
+  /* ---------- 단어 인식 화면 ---------- */
+  .wtitle{flex:1;text-align:center;font-family:'Jua',sans-serif;font-size:18px;color:#fff;text-shadow:0 3px 0 var(--sky-deep)}
+  .speedrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700;color:#7b96ab;margin-bottom:14px}
+  .chip{background:#fff;border:3px solid #d9e6f2;border-radius:30px;padding:7px 13px;font-family:'Jua',sans-serif;font-size:14px;color:#5b7892;cursor:pointer;box-shadow:0 3px 0 #cdd9e6}
+  .chip:active{transform:translateY(2px);box-shadow:0 1px 0 #cdd9e6}
+  .chip.on{background:#dff1ff;border-color:var(--sky-deep);color:#1f6fae}
+  .wlist{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+  .wcard{background:#fff;border:3px solid #eaf3ff;border-radius:20px;padding:12px 12px 10px;box-shadow:0 5px 0 #dbe7f2}
+  .wcard.playing{border-color:var(--sun);box-shadow:0 5px 0 #e0a02a;background:#fffbe9}
+  .wtop{display:flex;align-items:center;gap:6px}
+  .wtop .wem{font-size:24px;flex:0 0 auto}
+  .wnum{flex:0 0 auto;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#dff1ff;color:#1f6fae;font-family:'Jua',sans-serif;font-size:12px;line-height:22px;text-align:center;box-sizing:border-box}
+  .wmain{flex:1;min-width:0}
+  .weng{display:block;font-size:clamp(13px,4.4vw,19px);font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--ink);white-space:normal;overflow-wrap:normal;word-break:normal}
+  .wkor{display:block;font-family:'Jua',sans-serif;font-size:14px;color:#7b96ab;margin-top:2px}
+  .wplay{flex:0 0 auto;width:40px;height:40px;border:none;border-radius:14px;background:linear-gradient(135deg,#ffe27a,#ffc23f);font-size:19px;cursor:pointer;box-shadow:0 4px 0 #e0a02a}
+  .wplay:active{transform:translateY(3px);box-shadow:0 1px 0 #e0a02a}
+  .wcheck{flex:0 0 auto;width:24px;height:34px;padding:0;border:none;background:transparent;font-size:20px;line-height:1;cursor:pointer}
+  .wdel{flex:0 0 auto;width:28px;height:28px;border:none;border-radius:12px;background:#f2f6fa;color:#9bb0c2;font-size:15px;cursor:pointer}
+  .wsent{margin-top:9px;padding-top:9px;border-top:2px dashed #edf3f8;font-size:14px;line-height:1.5;color:#5b7892;font-weight:600}
+  .wsent u{color:var(--coral);text-decoration-style:dotted}
+  .wsk{display:block;margin-top:6px;font-family:'Jua',sans-serif;font-size:14px;color:#2b6fb5;background:#eef6ff;border-radius:12px;padding:6px 10px}
+  .sentbox{display:none;margin-top:14px;background:#fff;border:3px solid #dbe9ff;border-radius:20px;padding:12px 14px;box-shadow:0 5px 0 #dbe7f2;text-align:left}
+  .sentbox.show{display:block;animation:pop .35s ease}
+  .sentbox .sen{font-size:16px;font-weight:700;line-height:1.5;color:var(--ink)}
+  .sentbox .sen u{color:var(--coral);text-decoration-style:dotted}
+  .sentbox .sko{margin-top:6px;font-family:'Jua',sans-serif;font-size:15px;line-height:1.5;color:#2b6fb5}
+  .wmini{margin-left:6px;background:#fff;border:2px solid #cfe3ff;border-radius:14px;padding:4px 10px;font-family:'Jua',sans-serif;font-size:12px;color:#2b6fb5;cursor:pointer;white-space:nowrap}
+  .wtiny{display:block;text-align:center;font-size:12px;color:#9bb0c2;margin-top:12px;text-decoration:underline;cursor:pointer}
+  .wopp{margin-top:9px;padding:6px 10px;border-radius:12px;background:#fff1f6;color:#d6447f;font-size:14px;font-weight:700}
+  .wopp small{font-family:'Jua',sans-serif;color:#b98aa0;font-weight:400}
+  .qpair{font-family:'Jua',sans-serif;font-size:16px;color:#7b96ab;margin-top:6px;text-align:center}
+  .hidden{display:none!important}
+  .conf{position:fixed;top:-20px;font-size:22px;z-index:50;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(520deg)}}
+  @media (max-width:360px){.opt{font-size:15px}h1.logo{font-size:29px}}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- START -->
+  <div id="start" class="screen">
+    <h1 class="logo"><span class="em">🌈</span> 반대말 모험 <span class="em">↔️</span></h1>
+    <div class="card">
+      <p class="lead">PSA Week 11 · 반대말 단어로 놀아요! 🎒</p>
+      <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="if(this.files[0])readPhoto(this.files[0])">
+      <button class="mode upload" onclick="document.getElementById('photoInput').click()"><span class="ico">📸</span><span>사진으로 단어 만들기<small>사진을 찍거나 보관함에서 골라 올려요</small></span></button>
+      <button class="mode m2" onclick="openWords()" style="background:linear-gradient(135deg,#ffb35c,#ff8a3d)"><span class="ico">📖</span><span>단어 확인하고 듣기<small>지금 단어를 보면서 소리로 들어요</small></span></button>
+      <div class="divider">또는 놀이 고르기</div>
+      <button class="mode m0" onclick="startGame('opp')" style="background:linear-gradient(135deg,#ff6fa5,#ff9a3d)"><span class="ico">↔️</span><span>반대말 찾기<small>단어를 보고 반대말 짝꿍을 골라요</small></span></button>
+      <button class="mode m1" onclick="startGame('def')"><span class="ico">🔍</span><span>뜻 보고 단어 찾기<small>영어 설명을 읽거나 듣고 단어를 골라요</small></span></button>
+      <button class="mode m2" onclick="startGame('blank')"><span class="ico">✏️</span><span>문장 빈칸 채우기<small>문장을 듣고 빈칸에 들어갈 단어를 골라요</small></span></button>
+      <button class="mode m3" onclick="startGame('mean')"><span class="ico">🇰🇷</span><span>단어 보고 뜻 찾기<small>단어를 듣고 우리말 뜻을 골라요</small></span></button>
+      <button class="mode m4" onclick="startGame('pic')"><span class="ico">🖼️</span><span>그림 보고 단어 찾기<small>그림만 보고 알맞은 단어를 골라요</small></span></button>
+      <button class="mode m5" onclick="startGame('spell')" style="background:linear-gradient(135deg,#7bd88f,#2fb36a)"><span class="ico">🔤</span><span>스펠링 맞히기<small>"How do you spell ...?" 를 듣고 철자를 써요</small></span></button>
+      <p class="foot" id="foot"></p>
+      <p onclick="resetGeminiKey()" style="text-align:center;font-size:12px;color:#aaa;cursor:pointer;margin-top:6px;text-decoration:underline">🔑 API 키 변경</p>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="screen hidden">
+    <div class="hud">
+      <button class="back" onclick="goHome()">🏠</button>
+      <div class="progwrap"><div class="prog" id="prog"></div></div>
+      <div class="stars" id="stars">⭐ 0</div>
+    </div>
+    <div class="qcard">
+      <span class="qtag" id="qtag">문제</span>
+      <div id="qbody"></div>
+      <button class="speak" id="speakBtn" onclick="speakQuestion()">🔊 듣기</button>
+    </div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="sentbox" id="sentbox"></div>
+    <div class="replay" id="replay">
+      <button onclick="speakWord()">🔊 단어 듣기</button>
+      <button onclick="speakSentence()">🗣️ 문장 듣기</button>
+    </div>
+    <button class="next" id="next" onclick="nextQuestion()">다음 →</button>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result" class="screen hidden">
+    <div class="card result">
+      <div class="big" id="rEmoji">🎉</div>
+      <h2 id="rTitle">참 잘했어요!</h2>
+      <div class="scoreline" id="rScore"></div>
+      <div class="starline" id="rStars"></div>
+      <div class="wrongbox hidden" id="wrongbox">
+        <h3>🔁 다시 외워볼 단어 (눌러서 들어요)</h3>
+        <div id="wrongList"></div>
+      </div>
+      <button class="again" onclick="startGame(currentMode)">🔄 한 번 더!</button>
+      <button class="home" onclick="openWords()">📖 단어 다시 듣기</button>
+    </div>
+  </div>
+
+  <!-- WORDS (단어 인식 화면) -->
+  <div id="words" class="screen hidden">
+    <div class="hud">
+      <button class="back" onclick="goHome()">🏠</button>
+      <div class="wtitle" id="wTitle">단어 0개</div>
+      <button class="back" id="allBtn" onclick="toggleAll()">▶️</button>
+    </div>
+    <div class="card">
+      <p class="lead" id="wLead">단어를 눌러 소리를 들어봐요 🔊</p>
+      <div class="speedrow">
+        <span>읽는 속도</span>
+        <button class="chip" onclick="setRate(0.55,this)">🐢 느리게</button>
+        <button class="chip on" onclick="setRate(0.85,this)">🐇 보통</button>
+        <button class="chip" id="koChip" onclick="toggleKo(this)">🇰🇷 뜻도 함께</button>
+      </div>
+      <div class="wlist" id="wordList"></div>
+      <button class="again" onclick="goHome()">🎮 놀이 고르러 가기</button>
+      <button class="home" onclick="document.getElementById('photoInput').click()">📸 다른 사진으로 바꾸기</button>
+      <span class="wtiny" onclick="resetWords()">기본 단어로 되돌리기</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- LOADER -->
+<div id="loader" class="loader hidden"><div class="spin"></div><div id="loaderMsg">사진에서 단어를 읽고 있어요...</div></div>
+
+<script>
+/* =======================================================================
+   👉 매주 이 WORDS 부분만 바꾸면 똑같은 앱이 됩니다.
+      w = 영어단어 / ko = 우리말뜻 / em = 그림(이모지) / opp = 반대말(짝꿍 단어) / def = 영어설명 / sent = 예문(___에 단어자리) / sk = 예문 한글 해석
+   ======================================================================= */
+const WORDS = [
+  {w:"accurate",      ko:"정확한",             em:"🎯", opp:"inaccurate",    def:"exactly right, with no mistakes", sent:"My watch is ___, so I am never late.", sk:"내 시계는 정확해서 나는 절대 늦지 않아요."},
+  {w:"inaccurate",    ko:"정확하지 않은",       em:"❌", opp:"accurate",      def:"not right; having mistakes", sent:"The old map was ___, so we got lost.", sk:"그 오래된 지도는 정확하지 않아서 우리는 길을 잃었어요."},
+  {w:"efficient",     ko:"일을 잘 처리하는",    em:"⚡", opp:"inefficient",   def:"doing a job well without wasting time", sent:"She is ___ and finishes her homework quickly.", sk:"그녀는 일을 잘 처리해서 숙제를 빨리 끝내요."},
+  {w:"inefficient",   ko:"일을 잘 못 처리하는", em:"🐌", opp:"efficient",     def:"wasting time or energy when doing a job", sent:"Cleaning one toy at a time is slow and ___.", sk:"장난감을 한 번에 하나씩 치우는 건 느리고 일을 잘 못 처리하는 방법이에요."},
+  {w:"responsible",   ko:"책임감 있는",         em:"📋", opp:"irresponsible", def:"doing what you should do; able to be trusted", sent:"A ___ student always brings his books to class.", sk:"책임감 있는 학생은 항상 책을 수업에 가져와요."},
+  {w:"irresponsible", ko:"책임감 없는",         em:"🤷", opp:"responsible",   def:"not doing what you should do", sent:"It is ___ to leave your toys all over the floor.", sk:"장난감을 바닥에 온통 늘어놓는 건 책임감 없는 행동이에요."},
+  {w:"opaque",        ko:"안 비치는",           em:"🧱", opp:"transparent",   def:"not letting light through; you cannot see through it", sent:"We can't see inside because the window is ___.", sk:"창문이 안 비쳐서 우리는 안을 볼 수 없어요."},
+  {w:"transparent",   ko:"비치는",              em:"🪟", opp:"opaque",        def:"clear, so you can see through it", sent:"The glass is ___, so I can see the tree outside.", sk:"유리가 비쳐서 나는 밖의 나무를 볼 수 있어요."},
+  {w:"scarce",        ko:"부족한",              em:"🏜️", opp:"abundant",      def:"not enough; very hard to find", sent:"Water is ___ in the desert.", sk:"사막에서는 물이 부족해요."},
+  {w:"abundant",      ko:"아주 많은",           em:"🍎", opp:"scarce",        def:"more than enough; a lot", sent:"Fruit is ___ in the fall, and the bowl is full.", sk:"가을에는 과일이 아주 많아서 그릇이 가득 차요."},
+  {w:"required",      ko:"해야 하는",           em:"⏰", opp:"voluntary",     def:"something you must do", sent:"Homework is ___, so I must finish it tonight.", sk:"숙제는 해야 하는 것이라서 나는 오늘 밤에 끝내야 해요."},
+  {w:"voluntary",     ko:"스스로 하는",         em:"🙋", opp:"required",      def:"done because you want to, not because you must", sent:"Joining the art club is ___; you can choose.", sk:"미술 동아리 가입은 스스로 하는 것이라서 네가 고를 수 있어요."},
+  {w:"interior",      ko:"안쪽의",              em:"🛋️", opp:"exterior",      def:"on the inside of something", sent:"The ___ walls of the birdhouse keep the eggs safe.", sk:"새집의 안쪽 벽은 알을 안전하게 지켜줘요."},
+  {w:"exterior",      ko:"바깥쪽의",            em:"🏠", opp:"interior",      def:"on the outside of something", sent:"We painted flowers on the ___ wall of the house.", sk:"우리는 집의 바깥쪽 벽에 꽃을 그렸어요."},
+  {w:"superior",      ko:"더 나은",             em:"🏆", opp:"inferior",      def:"better than others", sent:"The winning team showed ___ skill in the game.", sk:"이긴 팀은 경기에서 더 나은 실력을 보여줬어요."},
+  {w:"inferior",      ko:"더 못한",             em:"👎", opp:"superior",      def:"not as good as others", sent:"This cheap pencil is ___ and breaks easily.", sk:"이 싼 연필은 더 못해서 쉽게 부러져요."},
+  {w:"historical",    ko:"역사와 관련된",       em:"☎️", opp:"current",       def:"about things from the past", sent:"We saw an old ___ telephone at the museum.", sk:"우리는 박물관에서 오래된 역사와 관련된 전화기를 봤어요."},
+  {w:"current",       ko:"지금의",              em:"📱", opp:"historical",    def:"happening or used now", sent:"My dad reads the ___ news on his phone every morning.", sk:"아빠는 매일 아침 휴대폰으로 지금의 뉴스를 읽어요."},
+  {w:"primary",       ko:"주된",                em:"🥇", opp:"secondary",     def:"first or most important", sent:"My ___ goal is to win the gold medal.", sk:"나의 주된 목표는 금메달을 따는 거예요."},
+  {w:"secondary",     ko:"두 번째의 / 덜 중요한", em:"🥈", opp:"primary",     def:"second; less important than the first", sent:"Winning is ___; having fun comes first.", sk:"이기는 건 덜 중요해요. 재미있게 하는 게 먼저예요."}
+];
+
+/* ---------- 📸 사진으로 단어 만들기 (Gemini가 사진을 읽어요) ---------- */
+const GEMINI_MODEL = "gemini-3.5-flash";
+const GEMINI_KEY_STORAGE = "wordAdventure_geminiApiKey";
+
+function getGeminiKey(){
+  let k = localStorage.getItem(GEMINI_KEY_STORAGE);
+  if(!k){
+    k = (window.prompt('처음 한 번만! Gemini API 키를 입력해주세요.\n(무료 발급: https://aistudio.google.com/apikey)\n\n한 번 입력하면 이 브라우저에 저장되어 다음부터는 안 물어봐요.')||'').trim();
+    if(k) localStorage.setItem(GEMINI_KEY_STORAGE, k);
+  }
+  return k;
+}
+function resetGeminiKey(){
+  const cur = localStorage.getItem(GEMINI_KEY_STORAGE)||'';
+  const k = (window.prompt('Gemini API 키를 새로 입력하세요.', cur)||'').trim();
+  if(k){ localStorage.setItem(GEMINI_KEY_STORAGE, k); alert('키가 저장되었어요. ✅'); }
+}
+
+const READ_PROMPT = "You are reading a child's English vocabulary worksheet (usually a table with columns: Word, part of speech, Definition, example Sentence). Extract EVERY vocabulary row. Return ONLY a JSON array and nothing else (no markdown, no ``` fences, no explanation). Each item must be: {\"w\": the English word exactly, \"ko\": the real Korean MEANING of the word in natural Korean (NEVER just the English sound written in Hangul; e.g. for Boxing Day write '크리스마스 다음 날(12/26) 쇼핑 할인 행사' and for Diwali write '인도의 빛의 축제'; for ordinary words a short meaning like '번개'; for holidays, places, names or cultural words give a short Korean explanation within 25 characters),\"em\": ONE emoji that best fits the word, \"opp\": if the sheet shows antonym (opposite) pairs, list BOTH words of each pair as separate items and set this to the paired opposite word exactly as written, otherwise an empty string, \"def\": a simple English definition under 12 words for a 7-year-old (use the sheet's definition but simplify), \"sent\": the example sentence but with the target word replaced by \"___\", \"sk\": a natural Korean translation of the complete example sentence with the target word filled in (easy words a 7-year-old understands)}. If the sheet is missing a definition or sentence for a word, create a simple kid-friendly one. Keep every field short.";
+
+function fileToB64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(file);});}
+function showLoader(msg){document.getElementById('loaderMsg').textContent=msg||'잠깐만요...';document.getElementById('loader').classList.remove('hidden');}
+function hideLoader(){document.getElementById('loader').classList.add('hidden');}
+
+async function readPhoto(file){
+  const apiKey = getGeminiKey();
+  if(!apiKey){
+    alert('Gemini API 키가 있어야 사진을 읽을 수 있어요.\nhttps://aistudio.google.com/apikey 에서 무료로 발급받을 수 있어요.');
+    document.getElementById('photoInput').value='';
+    return;
+  }
+  showLoader('사진에서 단어를 읽고 있어요... 📖');
+  try{
+    const b64=await fileToB64(file);
+    let media=file.type||'image/jpeg';
+    if(!/^image\/(jpeg|png|webp|gif)$/.test(media)) media='image/jpeg';
+    const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+GEMINI_MODEL+":generateContent?key="+apiKey,{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        contents:[{parts:[
+          {text:READ_PROMPT},
+          {inline_data:{mime_type:media,data:b64}}
+        ]}],
+        generationConfig:{temperature:0.2,maxOutputTokens:4500,responseMimeType:"application/json"}
+      })
+    });
+    const data=await res.json();
+    if(data.error) throw new Error(data.error.message||'Gemini API error');
+    let txt=((data.candidates||[])[0]||{}).content?.parts?.map(p=>p.text||'').join('\n') || '';
+    txt=txt.replace(/```json/gi,'').replace(/```/g,'').trim();
+    const start=txt.indexOf('['), end=txt.lastIndexOf(']');
+    if(start>=0&&end>start) txt=txt.slice(start,end+1);
+    txt=txt.replace(/,\s*([}\]])/g,'$1'); // trailing comma 보정
+    txt=txt.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,''); // 제어문자 제거
+    let arr;
+    try{ arr=JSON.parse(txt); }
+    catch(parseErr){
+      // 한번 더: 홑따옴표를 쌍따옴표로 바꿔 재시도
+      const fixed=txt.replace(/'([^']*)'\s*:/g,'"$1":');
+      arr=JSON.parse(fixed);
+    }
+    const clean=arr.filter(x=>x&&x.w&&x.ko).map(x=>{
+      let sent=(x.sent&&String(x.sent).includes('___'))?String(x.sent):(String(x.sent||x.w));
+      return {w:String(x.w).trim(),ko:String(x.ko).trim(),em:(x.em||'⭐').trim()||'⭐',opp:String(x.opp||'').trim(),def:String(x.def||'').trim(),sent:sent.trim(),sk:String(x.sk||'').trim()};
+    });
+    if(clean.length<2) throw new Error('too few');
+    applyWords(clean);
+    hideLoader();
+    openWords();
+    document.getElementById('wLead').textContent='사진에서 단어 '+clean.length+'개를 찾았어요! 눌러서 들어봐요 🔊';
+  }catch(e){
+    hideLoader();
+    const msg = String(e && e.message || e || '');
+    if(/API key not valid|API_KEY_INVALID|PERMISSION_DENIED/i.test(msg)){
+      localStorage.removeItem(GEMINI_KEY_STORAGE);
+      alert('API 키가 올바르지 않은 것 같아요. 😅\n다시 사진을 올리면 키를 새로 입력할 수 있어요.');
+    } else {
+      alert('앗, 사진을 잘 읽지 못했어요. 😅\n(진단용 에러 내용: '+msg+')\n\n· 글씨가 또렷하게 보이게 밝은 곳에서 다시 찍어주세요.\n· 그래도 안 되면 채팅에 사진을 올려 주시면 제가 만들어 드릴게요.');
+    }
+  }
+  document.getElementById('photoInput').value='';
+}
+
+function applyWords(arr){
+  WORDS.splice(0,WORDS.length,...arr);
+  rebuildIndex();
+  saveWords();
+  refreshFoot();
+}
+function refreshFoot(){document.getElementById('foot').textContent=WORDS.length+'개 단어 · 별을 모아보아요 ⭐';}
+
+let currentMode='def', queue=[], idx=0, score=0, locked=false, wrongWords=[];
+document.getElementById('foot').textContent = WORDS.length+'개 단어 · 별을 모아보아요 ⭐';
+
+/* ---------- 음성 (브라우저 읽어주기) ---------- */
+let enVoice=null, koVoice=null;
+function loadVoices(){
+  const vs=speechSynthesis.getVoices();
+  enVoice = vs.find(v=>/en-US/i.test(v.lang)&&/female|samantha|zira|google/i.test(v.name))
+         || vs.find(v=>/^en[-_]US/i.test(v.lang))
+         || vs.find(v=>/^en/i.test(v.lang)) || null;
+  koVoice = vs.find(v=>/^ko/i.test(v.lang)) || null;
+}
+if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+/* text=읽을 말, rate=속도, onend=다 읽은 뒤 할 일, lang='ko'면 우리말 */
+function speak(text,rate,onend,lang){
+  if(!('speechSynthesis' in window)){ if(onend) onend(); return; }
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(String(text||''));
+  if(lang==='ko'){ u.lang='ko-KR'; u.rate=(rate||0.85)+0.05; if(koVoice) u.voice=koVoice; }
+  else { u.lang='en-US'; u.rate=rate||0.85; if(enVoice) u.voice=enVoice; }
+  u.pitch=1.05;
+  if(onend){ u.onend=onend; u.onerror=onend; }
+  speechSynthesis.speak(u);
+}
+function speakWord(){ speak(queue[idx].w, 0.8); }
+function speakSentence(){ speak(queue[idx].sent.replace('___', queue[idx].w), 0.85); }
+function speakQuestion(){
+  const q=queue[idx];
+  if(currentMode==='opp') speak('What is the opposite of, '+q.w+'?',0.85);
+  else if(currentMode==='def') speak(q.def,0.85);
+  else if(currentMode==='blank') speak(q.sent.replace('___',', ... ,'),0.85); // 빈칸은 살짝 멈춤
+  else if(currentMode==='spell') speak('How do you spell, '+q.w+'?',0.85);
+  else if(currentMode==='mean') speak(q.w,0.8);
+  else speak(q.w,0.8); // pic: 정답 전엔 버튼 숨김
+}
+
+/* ---------- 📖 단어 인식 화면 + 단어 듣기 ---------- */
+let listRate=0.85, withKo=false, playAllOn=false, playPos=0;
+
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function openWords(){ stopAll(); renderWordList(); show('words'); }
+
+function renderWordList(){
+  updateCheckCount();
+  const box=document.getElementById('wordList');
+  if(!WORDS.length){ box.innerHTML='<p class="lead">아직 단어가 없어요. 사진을 올려 단어를 만들어 보세요 📸</p>'; return; }
+  box.innerHTML=WORDS.map((x,i)=>{
+    const sent=x.sent&&x.sent.includes('___')
+      ? esc(x.sent).replace('___','<u>'+esc(x.w)+'</u>')
+      : esc(x.sent||'');
+    return '<div class="wcard" id="wc'+i+'">'
+      + '<div class="wtop">'
+      +   '<span class="wnum">'+(i+1)+'</span>'
+      +   '<button class="wcheck" id="ck'+i+'" onclick="toggleCheck('+i+')" aria-label="맞음 틀림 표시">'+(CK_MARK[wordChecks[x.w]||'']||'⬜')+'</button>'
+      +   '<span class="wem">'+esc(x.em||'⭐')+'</span>'
+      +   '<span class="wmain"><b class="weng">'+esc(x.w)+'</b><span class="wkor">'+esc(x.ko)+'</span></span>'
+      +   '<button class="wplay" onclick="playOne('+i+')" aria-label="단어 듣기">🔊</button>'
+      +   '<button class="wdel" onclick="delWord('+i+')" aria-label="단어 빼기">✕</button>'
+      + '</div>'
+      + (x.opp? '<div class="wopp">↔️ 반대말: '+esc(x.opp)+(oppOf(x)? ' <small>'+esc(oppOf(x).ko)+'</small>' : '')+'<button class="wmini" onclick="playOpp('+i+')">🗣️ 짝꿍</button></div>' : '')
+      + (x.def? '<div class="wsent">📖 '+esc(x.def)+'<button class="wmini" onclick="playDef('+i+')">🗣️ 정의</button></div>' : '')
+      + (sent? '<div class="wsent">'+sent+'<button class="wmini" onclick="playSent('+i+')">🗣️ 문장</button>'
+              + (x.sk? '<span class="wsk">🇰🇷 '+esc(x.sk)+'</span>' : '') + '</div>' : '')
+      + '</div>';
+  }).join('');
+}
+
+function setRate(r,btn){
+  listRate=r;
+  [...document.querySelectorAll('.speedrow .chip')].forEach(c=>{ if(c.id!=='koChip') c.classList.remove('on'); });
+  btn.classList.add('on');
+}
+function toggleKo(btn){ withKo=!withKo; btn.classList.toggle('on',withKo); }
+
+function highlight(i){
+  document.querySelectorAll('.wcard').forEach(c=>c.classList.remove('playing'));
+  if(i>=0){
+    const el=document.getElementById('wc'+i);
+    if(el){ el.classList.add('playing'); el.scrollIntoView({block:'center',behavior:'smooth'}); }
+  }
+}
+
+function stopAll(){
+  playAllOn=false;
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+  const b=document.getElementById('allBtn'); if(b) b.textContent='▶️';
+  highlight(-1);
+}
+
+function playOne(i){
+  stopAll(); highlight(i);
+  const x=WORDS[i]; if(!x) return;
+  speak(x.w, listRate, ()=>{
+    if(withKo) setTimeout(()=>speak(x.ko, listRate, ()=>highlight(-1), 'ko'), 250);
+    else highlight(-1);
+  });
+}
+/* ---------- ⭕❌ 맞는 것 / 틀린 것 체크 (이 기기 브라우저에 저장) ---------- */
+const CK_MARK={'':'⬜','o':'⭕','x':'❌'};
+let wordChecks={};
+try{ wordChecks=JSON.parse(localStorage.getItem('oppAdventure_w11_checks')||'{}')||{}; }catch(e){ wordChecks={}; }
+function updateCheckCount(){
+  const v=Object.values(wordChecks);
+  document.getElementById('wTitle').textContent='단어 '+WORDS.length+'개 · ⭕'+v.filter(x=>x==='o').length+' ❌'+v.filter(x=>x==='x').length;
+}
+function toggleCheck(i){
+  const w=WORDS[i].w; const cur=wordChecks[w]||'';
+  const nxt=cur===''?'o':cur==='o'?'x':'';
+  if(nxt) wordChecks[w]=nxt; else delete wordChecks[w];
+  try{ localStorage.setItem('oppAdventure_w11_checks', JSON.stringify(wordChecks)); }catch(e){}
+  const b=document.getElementById('ck'+i); if(b) b.textContent=CK_MARK[nxt];
+  updateCheckCount();
+}
+
+function oppOf(x){ return x&&x.opp ? WORDS.find(y=>y.w===x.opp) : null; }
+function playOpp(i){
+  stopAll(); highlight(i);
+  const x=WORDS[i]; if(!x||!x.opp) return;
+  speak(x.w+'. The opposite is, '+x.opp+'.', listRate, ()=>highlight(-1));
+}
+function playDef(i){
+  stopAll(); highlight(i);
+  const x=WORDS[i]; if(!x||!x.def) return;
+  speak((withKo?x.w+'. ':'')+x.def, listRate, ()=>highlight(-1));
+}
+function playSent(i){
+  stopAll(); highlight(i);
+  const x=WORDS[i]; if(!x) return;
+  const s=(x.sent&&x.sent.includes('___'))? x.sent.replace('___',x.w) : (x.sent||x.w);
+  speak(s, listRate, ()=>{
+    if(withKo && x.sk) setTimeout(()=>speak(x.sk, listRate, ()=>highlight(-1), 'ko'), 250);
+    else highlight(-1);
+  });
+}
+
+function toggleAll(){ playAllOn ? stopAll() : startAll(); }
+function startAll(){
+  if(!WORDS.length) return;
+  playAllOn=true; playPos=0;
+  document.getElementById('allBtn').textContent='⏹️';
+  stepAll();
+}
+function stepAll(){
+  if(!playAllOn) return;
+  if(playPos>=WORDS.length){ stopAll(); return; }
+  const i=playPos, x=WORDS[i];
+  highlight(i);
+  speak(x.w, listRate, ()=>{
+    if(!playAllOn) return;
+    const go=()=>{ if(!playAllOn) return; playPos=i+1; setTimeout(stepAll,450); };
+    if(withKo) setTimeout(()=>speak(x.ko, listRate, go, 'ko'), 250); else go();
+  });
+}
+
+function delWord(i){
+  stopAll();
+  if(!confirm('"'+WORDS[i].w+'" 단어를 뺄까요?')) return;
+  WORDS.splice(i,1);
+  saveWords(); refreshFoot(); renderWordList();
+}
+
+/* 단어 저장/불러오기 (이 브라우저에만 저장돼요) */
+const WORDS_STORAGE='oppAdventure_w11_words';
+const DEFAULT_WORDS=JSON.parse(JSON.stringify(WORDS));
+function saveWords(){ try{ localStorage.setItem(WORDS_STORAGE, JSON.stringify(WORDS)); }catch(e){} }
+function loadSavedWords(){
+  try{
+    const raw=localStorage.getItem(WORDS_STORAGE);
+    if(!raw) return;
+    const arr=JSON.parse(raw);
+    if(Array.isArray(arr)&&arr.length>=2){
+      /* 예전에 저장된 기본 단어에는 해석이 없으므로 기본 데이터에서 채워 넣어요 */
+      arr.forEach(x=>{
+        if(x&&!x.sk){
+          const d=DEFAULT_WORDS.find(y=>y.w===x.w&&y.sent===x.sent);
+          if(d&&d.sk) x.sk=d.sk;
+        }
+      });
+      WORDS.splice(0,WORDS.length,...arr); rebuildIndex();
+    }
+  }catch(e){}
+}
+function resetWords(){
+  stopAll();
+  if(!confirm('기본 단어 '+DEFAULT_WORDS.length+'개로 되돌릴까요?')) return;
+  WORDS.splice(0,WORDS.length,...JSON.parse(JSON.stringify(DEFAULT_WORDS)));
+  rebuildIndex(); saveWords(); refreshFoot(); renderWordList();
+}
+function rebuildIndex(){ for(const k in WORDS_BY) delete WORDS_BY[k]; WORDS.forEach(x=>WORDS_BY[x.w]=x.w); }
+
+/* ---------- 효과음 ---------- */
+let actx;
+function beep(type){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const seq=type==='good'?[[660,0],[880,.12],[1180,.24]]:[[300,0],[200,.14]];
+    seq.forEach(([f,t])=>{const o=actx.createOscillator(),g=actx.createGain();
+      o.type=type==='good'?'sine':'square';o.frequency.value=f;o.connect(g);g.connect(actx.destination);
+      const s=actx.currentTime+t;g.gain.setValueAtTime(.0001,s);
+      g.gain.exponentialRampToValueAtTime(.2,s+.03);g.gain.exponentialRampToValueAtTime(.0001,s+.22);
+      o.start(s);o.stop(s+.24);});
+  }catch(e){}
+}
+
+/* ---------- 화면 ---------- */
+function show(id){['start','quiz','result','words'].forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0);}
+function goHome(){ stopAll(); show('start'); }
+
+function startGame(mode){
+  if(mode==='opp'){
+    const pairs=WORDS.filter(x=>oppOf(x));
+    if(pairs.length<4){ alert('반대말 짝꿍이 있는 단어가 부족해요. 😅\n"기본 단어로 되돌리기"를 누르면 Week 11 단어로 돌아가요.'); return; }
+    queue=shuffle(pairs);
+  } else queue=shuffle([...WORDS]);
+  currentMode=mode; idx=0; score=0; wrongWords=[];
+  show('quiz'); renderQuestion();
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- 문제 ---------- */
+function renderQuestion(){
+  locked=false;
+  const q=queue[idx];
+  const tag=document.getElementById('qtag');
+  const body=document.getElementById('qbody');
+  const speakBtn=document.getElementById('speakBtn');
+  document.getElementById('feedback').textContent='';
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('replay').style.display='none';
+  const sbx=document.getElementById('sentbox'); sbx.classList.remove('show'); sbx.innerHTML='';
+  document.getElementById('next').style.display='none';
+  document.getElementById('prog').style.width=(idx/queue.length*100)+'%';
+  document.getElementById('stars').textContent='⭐ '+score;
+
+  speakBtn.style.display='inline-flex';
+  document.getElementById('options').style.display='';
+  if(currentMode==='opp'){
+    tag.textContent='↔️ 반대말은 무엇일까요?';
+    body.innerHTML='<div class="qbig">'+esc(q.em)+'</div><div class="qword">'+esc(q.w)+'</div><div class="qpair">'+esc(q.ko)+'</div>';
+    speakBtn.textContent='🔊 문제 듣기';
+    buildOptions(q.opp,'opp',q.w);
+  }else if(currentMode==='def'){
+    tag.textContent='🔍 어떤 단어일까요?';
+    body.innerHTML='<div class="qtext">'+q.def+'<span class="qhint">힌트: '+q.ko+'</span></div>';
+    speakBtn.textContent='🔊 설명 듣기';
+    buildOptions(q.w,'word');
+  }else if(currentMode==='blank'){
+    tag.textContent='✏️ 빈칸에 들어갈 단어는?';
+    body.innerHTML='<div class="qtext">'+q.sent.replace('___','<span class="blank">______</span>')+'<span class="qhint">힌트: '+q.ko+'</span></div>';
+    speakBtn.textContent='🗣️ 문장 듣기';
+    buildOptions(q.w,'word');
+  }else if(currentMode==='mean'){
+    tag.textContent='🇰🇷 무슨 뜻일까요?';
+    body.innerHTML='<div class="qword">'+q.w+'</div>';
+    speakBtn.textContent='🔊 발음 듣기';
+    buildOptions(q.w,'mean');
+  }else if(currentMode==='spell'){
+    tag.textContent='🔤 스펠링을 써 보세요!';
+    body.innerHTML='<div class="qbig">'+q.em+'</div><div class="qtext" style="margin-top:6px">How do you spell <b>'+esc(q.w)+'</b>?<span class="qhint">뜻: '+esc(q.ko)+'</span></div>';
+    speakBtn.textContent='🔊 문제 듣기';
+    buildSpell();
+    setTimeout(()=>speakQuestion(),300);
+  }else{ // pic
+    tag.textContent='🖼️ 무엇일까요?';
+    body.innerHTML='<div class="qbig">'+q.em+'</div>';
+    speakBtn.style.display='none'; // 정답 전엔 발음 숨김(힌트 방지)
+    buildOptions(q.w,'word');
+  }
+}
+
+function buildOptions(answerWord, kind, exclude){
+  const opts=document.getElementById('options'); opts.innerHTML='';
+  const others=shuffle(WORDS.filter(x=>x.w!==answerWord&&x.w!==exclude)).slice(0,3);
+  const pool=shuffle([WORDS.find(x=>x.w===answerWord),...others]);
+  pool.forEach(item=>{
+    const b=document.createElement('button'); b.className='opt';
+    b.textContent = kind==='mean' ? item.ko : item.w;
+    b.onclick=()=>choose(b,item.w===answerWord,kind);
+    opts.appendChild(b);
+  });
+}
+
+/* ---------- 🔤 스펠링 맞히기 ("How do you spell ...?") ---------- */
+function normSpell(t){ return String(t||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
+function buildSpell(){
+  const q=queue[idx], opts=document.getElementById('options');
+  opts.style.display='block';
+  const hint=q.w.split('').map(c=>/[A-Za-z0-9]/.test(c)?'＿':(c===' '?'　':c)).join(' ');
+  opts.innerHTML='<div id="spHint" style="text-align:center;font-size:22px;letter-spacing:2px;color:#8a97a8;margin:0 0 10px;word-break:break-all">'+hint+'</div>'
+    +'<input id="spInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="여기에 영어 철자를 써요" '
+    +'style="width:100%;box-sizing:border-box;font-family:inherit;font-size:24px;font-weight:700;text-align:center;padding:14px 10px;border:3px solid #d9e6f2;border-radius:20px;outline:none" onkeydown="if(event.key===\'Enter\')checkSpell()">'
+    +'<button class="next" id="spCheck" style="display:block" onclick="checkSpell()">확인 ✅</button>';
+  setTimeout(()=>{ const i=document.getElementById('spInput'); if(i) i.focus(); },100);
+}
+function checkSpell(){
+  if(locked) return;
+  const inp=document.getElementById('spInput'); if(!inp) return;
+  const val=inp.value; if(!normSpell(val)){ inp.focus(); return; }
+  locked=true;
+  const ans=queue[idx], ok=normSpell(val)===normSpell(ans.w);
+  const fb=document.getElementById('feedback');
+  inp.disabled=true; document.getElementById('spCheck').style.display='none';
+  if(ok){
+    score++; document.getElementById('stars').textContent='⭐ '+score;
+    inp.style.borderColor='var(--mint)'; inp.style.background='#dcffe9';
+    fb.textContent=pick(['스펠링 완벽! 🎉','정답이에요! 🌟','우와 잘했어요! 👏','똑똑해요! 💡']);
+    fb.className='feedback good'; beep('good'); confetti();
+  }else{
+    if(!wrongWords.find(x=>x.w===ans.w)) wrongWords.push(ans);
+    inp.style.borderColor='#ff8a8a'; inp.style.background='#ffe1e1';
+    fb.textContent='괜찮아요! 정답은 "'+ans.w+'" 예요 💪';
+    fb.className='feedback bad'; beep('bad');
+  }
+  setTimeout(()=>speak(ans.w,0.8),350);
+  document.getElementById('replay').style.display='flex';
+  if(ans.sent){
+    const en = ans.sent.includes('___') ? esc(ans.sent).replace('___','<u>'+esc(ans.w)+'</u>') : esc(ans.sent);
+    const sb=document.getElementById('sentbox');
+    sb.innerHTML='<div class="sen">'+en+'</div>' + (ans.sk? '<div class="sko">🇰🇷 '+esc(ans.sk)+'</div>' : '');
+    sb.classList.add('show');
+  }
+  const nx=document.getElementById('next'); nx.style.display='block';
+  nx.textContent=(idx===queue.length-1)?'결과 보기 🏆':'다음 →';
+}
+
+/* ---------- 채점 ---------- */
+function choose(btn, correct, kind){
+  if(locked) return; locked=true;
+  const fb=document.getElementById('feedback');
+  const all=[...document.querySelectorAll('.opt')];
+  const ans=queue[idx];
+  if(correct){
+    btn.classList.add('right'); score++;
+    document.getElementById('stars').textContent='⭐ '+score;
+    fb.textContent=pick(['최고예요! 🎉','정답이에요! 🌟','우와 잘했어요! 👏','똑똑해요! 💡']);
+    fb.className='feedback good'; beep('good'); confetti();
+  }else{
+    btn.classList.add('wrong');
+    if(!wrongWords.find(x=>x.w===ans.w)) wrongWords.push(ans);
+    const lab=kind==='mean'?ans.ko:kind==='opp'?ans.opp:ans.w;
+    all.forEach(b=>{ if(b.textContent===lab) b.classList.add('right'); });
+    fb.textContent='괜찮아요! 정답은 "'+lab+'" 예요 💪';
+    fb.className='feedback bad'; beep('bad');
+  }
+  if(kind==='opp'){
+    all.forEach(b=>{ if(!b.classList.contains('right')&&!b.classList.contains('wrong'))b.classList.add('dim'); b.onclick=null; });
+    const o=oppOf(ans);
+    setTimeout(()=>speak(ans.w+', '+ans.opp,0.8),350);
+    const sb=document.getElementById('sentbox');
+    sb.innerHTML='<div class="sen">'+esc(ans.em)+' '+esc(ans.w)+' <u>↔</u> '+esc(o?o.em:'')+' '+esc(ans.opp)+'</div><div class="sko">🇰🇷 '+esc(ans.ko)+' ↔ '+esc(o?o.ko:'')+'</div>';
+    sb.classList.add('show');
+    const nx0=document.getElementById('next'); nx0.style.display='block';
+    nx0.textContent=(idx===queue.length-1)?'결과 보기 🏆':'다음 →';
+    return;
+  }
+  all.forEach(b=>{ if(!b.classList.contains('right')&&!b.classList.contains('wrong'))b.classList.add('dim'); b.onclick=null; });
+  // 정답 단어 발음 자동 재생 + 듣기 버튼 노출
+  setTimeout(()=>speak(ans.w,0.8), 350);
+  document.getElementById('replay').style.display='flex';
+  /* 정답을 고른 뒤에만 예문과 한글 해석을 보여줘요 (미리 보이면 힌트가 되니까요) */
+  if(ans.sent){
+    const en = ans.sent.includes('___') ? esc(ans.sent).replace('___','<u>'+esc(ans.w)+'</u>') : esc(ans.sent);
+    const sb=document.getElementById('sentbox');
+    sb.innerHTML='<div class="sen">'+en+'</div>' + (ans.sk? '<div class="sko">🇰🇷 '+esc(ans.sk)+'</div>' : '');
+    sb.classList.add('show');
+  }
+  const nx=document.getElementById('next'); nx.style.display='block';
+  nx.textContent=(idx===queue.length-1)?'결과 보기 🏆':'다음 →';
+}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function nextQuestion(){ if('speechSynthesis' in window) speechSynthesis.cancel(); idx++; (idx>=queue.length)?showResult():renderQuestion(); }
+
+/* ---------- 결과 ---------- */
+function showResult(){
+  document.getElementById('prog').style.width='100%'; show('result');
+  const total=queue.length, pct=score/total;
+  const em=document.getElementById('rEmoji'), title=document.getElementById('rTitle');
+  if(pct===1){em.textContent='🏆';title.textContent='완벽해요! 천재!';}
+  else if(pct>=.7){em.textContent='🎉';title.textContent='참 잘했어요!';}
+  else if(pct>=.4){em.textContent='💪';title.textContent='조금만 더 힘내요!';}
+  else{em.textContent='🌱';title.textContent='다시 도전해볼까요?';}
+  document.getElementById('rScore').textContent='맞힌 개수: '+score+' / '+total;
+  const full=Math.round(pct*5);
+  document.getElementById('rStars').textContent='⭐'.repeat(full)+'☆'.repeat(5-full);
+  const wb=document.getElementById('wrongbox'), wl=document.getElementById('wrongList');
+  if(wrongWords.length){
+    wb.classList.remove('hidden');
+    wl.innerHTML=wrongWords.map((x,i)=>
+      '<div class="wrow" onclick="speak(WORDS_BY[\''+x.w.replace(/'/g,"\\'")+'\'],0.8)"><span class="wnum">'+(WORDS.findIndex(y=>y.w===x.w)+1)+'</span><span class="wem">'+x.em+'</span>'+x.w+'<span class="wko">'+x.ko+'</span><span class="wsp">🔊</span></div>'
+    ).join('');
+  }else wb.classList.add('hidden');
+  if(pct>=.7){ for(let i=0;i<3;i++) setTimeout(confetti,i*250); }
+}
+const WORDS_BY={}; WORDS.forEach(x=>WORDS_BY[x.w]=x.w);
+/* 저장해 둔 단어가 있으면 불러오기 */
+loadSavedWords(); refreshFoot();
+
+/* ---------- 색종이 / 구름 ---------- */
+function confetti(){
+  const ems=['⭐','🎊','✨','🌈','💛','💙'];
+  for(let i=0;i<14;i++){const c=document.createElement('div');c.className='conf';
+    c.textContent=ems[Math.floor(Math.random()*ems.length)];c.style.left=Math.random()*100+'vw';
+    c.style.animationDuration=(1.6+Math.random()*1.4)+'s';c.style.fontSize=(16+Math.random()*16)+'px';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),3200);}
+}
+['☁️','⛅','☁️'].forEach((c,i)=>{const e=document.createElement('div');e.className='cloud';e.textContent=c;
+  e.style.top=(8+i*26)+'%';e.style.animationDuration=(14+i*5)+'s';e.style.animationDelay=(-i*4)+'s';
+  document.body.appendChild(e);});
+</script>
+</body>
+</html>
