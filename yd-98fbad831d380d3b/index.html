@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>양도 시점 판정표</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="claude:search" content="주택을 2027년부터 2032년 사이 어느 해에 파는 것이 유리한지 비교하는 양도소득세 계산 도구. 주택 유형, 양도가액, 보유·거주기간을 넣으면 해마다 장기거주 소득공제율과 세금, 세후 수령액을 막대와 표로 보여 준다. 초록 톤의 세무사 사무소용 판정표. 장기보유특별공제 개편, 양도세 계산기, 매도 시기 비교.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 배치: 머리말 → [입력 | 결론·연도별 막대] → 상세표 → 근거와 가정. 색은 사무소 그린 톤 */
+:root{--bg:#f3f7f3;--card:#ffffff;--ink:#15251c;--mute:#5a6b61;--brand:#1c6a43;--soft:#dcebe1;--line:#cddbd1;--warn:#a84e14;--f:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1713;--card:#17231c;--ink:#e7f0ea;--mute:#9db2a5;--brand:#62c28d;--soft:#1f3529;--line:#2c3d33;--warn:#eb9d60}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1713;--card:#17231c;--ink:#e7f0ea;--mute:#9db2a5;--brand:#62c28d;--soft:#1f3529;--line:#2c3d33;--warn:#eb9d60}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance}
+h2{font-size:20px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.head{background:var(--brand);color:var(--card);padding:26px 0 22px}
+.head .office{font-size:14px;font-weight:600;opacity:.9;margin:0 0 6px}
+.head h1{font-size:clamp(26px,4vw,38px);font-weight:700}
+.head p{margin:8px 0 0;max-width:68ch;opacity:.92}
+.head .ver{display:inline-block;margin-top:12px;font-size:13px;border:1px solid currentColor;border-radius:999px;padding:2px 12px;opacity:.9}
+</style>
+<header class="head"><div class="wrap">
+<p class="office">원제우세무사사무소</p>
+<h1>양도 시점 판정표</h1>
+<p>주택을 2027년부터 2032년 사이 어느 해에 팔 때 세금이 가장 적고 손에 남는 돈이 가장 많은지 비교합니다. 2026. 12. 2. 국회 본회의 의결 내용을 기준으로 하며, 공포문과 시행령이 나오면 다시 맞춥니다.</p>
+<span class="ver">v1.1 · 2026. 12. 8. 기준</span>
+</div></header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;padding-top:20px;padding-bottom:20px;align-items:start}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600;align-content:start}
+label small{font-weight:400;color:var(--mute);font-size:12.5px;line-height:1.4}
+input[type=number],select{font:inherit;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500;min-height:40px}
+.chk input{width:20px;height:20px;flex:none;accent-color:var(--brand)}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;display:grid;gap:12px}
+legend{font-size:13px;font-weight:700;color:var(--brand);padding:0 6px}
+.hint{font-size:13px;color:var(--mute);margin:0}
+.hide{display:none!important}
+</style>
+<div class="wrap main">
+<section class="card" aria-label="조건 입력">
+<h2 style="margin-bottom:14px">조건</h2>
+<form id="f" autocomplete="off">
+<label for="type">주택 유형
+<select id="type">
+<option value="one">1세대 1주택 (12억 원 초과 고가주택 포함)</option>
+<option value="gen">일반과세 주택 (중과 아님)</option>
+<option value="heavy">조정대상지역 중과대상 주택</option>
+<option value="rapt">조정대상지역 매입임대 아파트 (8년 장기, 자동말소)</option>
+</select></label>
+<label for="houses" id="wHouses" class="hide">세대 보유 주택 수
+<select id="houses"><option value="2">2주택</option><option value="3">3주택 이상</option></select></label>
+<div class="two">
+<label for="sale">양도가액 <small>억 원</small><input id="sale" type="number" min="0" step="0.1" value="30"></label>
+<label for="cost">취득가액·필요경비 <small>억 원</small><input id="cost" type="number" min="0" step="0.1" value="10"></label>
+<label for="hold">보유기간 <small>2027년에 팔 때, 년</small><input id="hold" type="number" min="0" max="60" step="0.5" value="10"></label>
+<label for="live">실제 거주기간 <small>2027년에 팔 때, 년</small><input id="live" type="number" min="0" max="60" step="0.5" value="2"></label>
+</div>
+<label class="chk" for="keep"><input type="checkbox" id="keep"> 팔 때까지 계속 거주 (해마다 거주 1년 추가)</label>
+<label class="chk" for="joint"><input type="checkbox" id="joint"> 부부 공동명의 (지분 1/2씩)</label>
+<label for="grow">예상 시세 상승률 <small>연 %, 0이면 세금만 비교</small><input id="grow" type="number" min="-20" max="30" step="0.5" value="0"></label>
+<fieldset><legend>거주로 인정되는 기간 (2028년 양도분부터)</legend>
+<div class="two">
+<label for="unav">부득이한 비거주 <small>취학·근무·질병 등, 최장 4년</small><input id="unav" type="number" min="0" max="4" step="0.5" value="0"></label>
+<label for="cons">정비사업·리모델링 공사기간 <small>절반을 거주로 인정</small><input id="cons" type="number" min="0" max="20" step="0.5" value="0"></label>
+</div>
+<label for="ext" id="wExt" class="hide"><span id="extLab">등록임대·어린이집 사용기간</span> <small id="extSm">년. 거주기간으로 보아 연 2%, 최대 30%</small><input id="ext" type="number" min="0" max="40" step="0.5" value="0"></label>
+<label for="share" id="wShare" class="hide">임대기간분 양도차익 비율 <small>%. 비우면 임대기간 ÷ 보유기간. 실제 신고는 기준시가로 안분</small><input id="share" type="number" min="0" max="100" placeholder="자동"></label>
+<label class="chk hide" for="pub" id="wPub"><input type="checkbox" id="pub"> 공공부문에 양도 (2027년 25%, 2028년 15% 세액감면)</label>
+</fieldset>
+<p class="hint" id="typeHint"></p>
+</form>
+</section>
+
+<style>
+.right{display:grid;gap:20px}
+.verdict{border-left:6px solid var(--brand)}
+.verdict .lab{font-size:14px;color:var(--mute);margin:0}
+.verdict .big{font-size:clamp(24px,3.4vw,34px);font-weight:700;margin:4px 0 6px;line-height:1.25}
+.verdict .big b{color:var(--brand)}
+.verdict p{margin:0}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.flag{font-size:13px;font-weight:600;color:var(--warn);border:1px solid var(--warn);border-radius:999px;padding:2px 10px}
+.rows{display:grid;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:54px minmax(0,1fr) minmax(128px,auto);gap:12px;align-items:center}
+.row .y{font-weight:700}
+.row .track{height:30px;background:var(--soft);border-radius:4px;overflow:hidden}
+.row .track i{display:block;height:100%;background:var(--mute);opacity:.55}
+.row.best .track i{background:var(--brand);opacity:1}
+.row .v{text-align:right;line-height:1.3}
+.row .v b{display:block}
+.row .v small{color:var(--mute);font-size:12.5px}
+.pill{display:inline-block;font-size:12px;font-weight:700;background:var(--brand);color:var(--card);border-radius:999px;padding:0 8px;margin-left:4px}
+@media(max-width:480px){.row{grid-template-columns:44px minmax(0,1fr) minmax(104px,auto);gap:8px}.row .v{font-size:14px}}
+</style>
+<div class="right">
+<section class="card verdict" aria-live="polite">
+<p class="lab" id="vLab"></p>
+<p class="big" id="vBig"></p>
+<p id="vSub"></p>
+<div class="flags" id="vFlags"></div>
+</section>
+<section class="card">
+<h2>연도별 세금 <small style="font-weight:400;color:var(--mute);font-size:14px">양도소득세 + 지방소득세</small></h2>
+<div class="rows" id="rows"></div>
+</section>
+</div>
+</div>
+
+<style>
+.detail{padding-bottom:20px}
+.scroll{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-variant-numeric:tabular-nums;font-size:14.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+thead th{border-bottom:2px solid var(--ink);font-weight:700}
+tr.k td{font-weight:700}
+tr.sum td{font-weight:700;color:var(--brand);border-top:2px solid var(--ink)}
+td.b,th.b{background:var(--soft)}
+</style>
+<div class="wrap detail"><section class="card">
+<h2>연도별 상세 계산</h2>
+<div class="scroll"><table id="tbl"></table></div>
+<p class="hint" style="margin-top:10px" id="jointNote"></p>
+</section></div>
+
+<style>
+.basis{padding-bottom:36px}
+.basis .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.basis h3{font-size:16px;margin-bottom:8px}
+.basis ul{margin:0;padding-left:18px;font-size:14.5px}
+.basis li{margin:5px 0}
+.basis .chkd h3{color:var(--brand)}
+.basis .todo h3{color:var(--warn)}
+.foot{font-size:13.5px;color:var(--mute);margin:18px 0 0}
+.foot a{color:var(--brand)}
+</style>
+<div class="wrap basis">
+<div class="grid">
+<section class="card chkd">
+<h3>반영한 개정 내용</h3>
+<ul>
+<li>1세대 1주택(보유 3년·실거주 2년 이상): 2027년 보유 연 4% + 거주 연 4%, 2028년 보유 연 2%(최대 20%) + 거주 연 6%(최대 60%), 2029년부터 거주 연 8%(최대 80%).</li>
+<li>그 밖의 주택(중과 제외): 2027년 보유 연 2%(최대 30%), 2028년 보유 연 1%(3~15%)와 거주 연 2%(4~30%, 2년부터) 중 큰 쪽, 2029년부터 거주 연 2%(4~30%).</li>
+<li>공제금액 한도: 2028년 20억 원, 2029년부터 10억 원.</li>
+<li>다주택 중과 가산세율(2년 이상 보유): 2027년 2주택 5%p·3주택 이상 10%p, 2028년 10%p·15%p, 2029년부터 20%p·30%p. 중과대상은 공제 없음.</li>
+<li>조정대상지역 매입임대 아파트(자동말소): 2027년까지 중과 배제와 임대기간분 50%, 2028년 중과 절반(10%p·15%p)과 30%, 2029년부터 전부 중과·우대 없음. 공공부문에 양도하면 2027년 25%(2억 원 한도), 2028년 15%(1억 원 한도) 세액감면.</li>
+<li>거주 인정: 부득이한 비거주 최장 4년, 재개발·재건축·공동주택 리모델링 공사기간의 절반, 등록임대(조정대상지역 아파트 제외)·어린이집 사용기간 연 2%. 2028년 양도분부터.</li>
+<li>10년 이상 거주한 1세대 1주택(양도가액 30억 원 이하)의 기본공제 2,500만 원. 2027년 양도분부터.</li>
+<li>조문(브리핑 표기 기준): 소득세법 제95조(공제율·한도, 거주 인정은 ⑥~⑧), 제103조(기본공제), 제104조 ⑧(중과), 조세특례제한법 제97조의11(매입임대 아파트).</li>
+</ul>
+</section>
+<section class="card todo">
+<h3>가정으로 둔 부분 (공포문·시행령 확인 필요)</h3>
+<ul>
+<li>부득이한 비거주와 공사기간 절반은 실제 거주기간에 더한 뒤 1년 미만을 버리고 그해 공제율표를 적용했습니다. 1세대 1주택 우대 요건(실거주 2년)에는 넣지 않았습니다.</li>
+<li>등록임대·어린이집 사용기간(제95조 ⑦)은 1세대 1주택 유형에는 반영하지 않았습니다. 공공부문 양도 감면 한도는 1인당으로 보았습니다.</li>
+<li>공동명의는 1인당 한도를 물건별 한도의 지분만큼으로 보고, 기본공제는 각자 적용했습니다.</li>
+<li>공제금액 한도는 소득세법상 공제분에만 걸고, 임대기간분 특례 공제(조특법 제97조의3)에는 걸지 않았습니다.</li>
+<li>매입임대 아파트의 그 밖의 양도차익은 2028년에 임대기간을 거주기간으로 보아 연 2%를 적용했습니다. 임대기간분 비율은 실제 신고 때 기준시가로 다시 계산합니다.</li>
+<li>세율은 현행 기본세율표, 단기 양도는 1년 미만 70%·2년 미만 60%와 비교했습니다. 같은 해 다른 양도, 감면, 비과세 거주요건은 따로 확인합니다.</li>
+<li>시세 상승률을 넣으면 양도가액만 해마다 올리고 취득가액은 그대로 둡니다.</li>
+</ul>
+</section>
+</div>
+<p class="foot">근거: 한국세무사회 「세무사 브리핑 제6호 — 2026 핵심 개정 세법」(2026. 12. 3.), 재정경제부 「2026년 세제개편안」(2026. 8. 3.), 국회 재정경제기획위원회 의결 수정사항(2026. 11. 30.), 국회 본회의 의결(2026. 12. 2.). 개정 법률 공포 후 국가법령정보센터 조문으로 대조할 예정입니다. 이 표는 상담용 참고 자료이며 실제 신고 세액은 사실관계에 따라 달라집니다.<br>원제우세무사사무소 · 부천시 소향로 135, 3층 · 032-321-4521 · <a href="https://taxmancall.com">taxmancall.com</a></p>
+</div>
+
+<script>
+/*CALC*/
+const YEARS=[2027,2028,2029,2030,2031,2032];
+const BR=[[1400,.06,0],[5000,.15,126],[8800,.24,576],[15000,.35,1544],[30000,.38,1994],[50000,.40,2594],[100000,.42,3594],[Infinity,.45,6594]];
+function prog(b){for(const [l,r,d] of BR)if(b<=l)return Math.max(0,b*r-d);return 0}
+/* 그 밖의 주택 공제율: res = 인정 거주기간 합계 */
+function genRate(y,H,res){
+  const fH=Math.floor(H),fr=Math.floor(res),P=[];
+  if(fH<3)return{P,tot:0};
+  const rr=fr>=2?Math.min(2*fr,30):0;
+  if(y<=2027)P.push(['보유 '+fH+'년 × 2%',Math.min(2*fH,30)]);
+  else if(y===2028){const hr=Math.min(fH,15);if(hr>=rr)P.push(['보유 '+fH+'년 × 1%',hr]);else P.push(['거주 '+fr+'년 × 2%',rr])}
+  else if(rr)P.push(['거주 '+fr+'년 × 2%',rr]);
+  return{P,tot:P.reduce((a,p)=>a+p[1],0)};
+}
+/* 1세대 1주택 공제율: L 실제 거주, Le 인정 거주 포함. 요건 미달이면 null */
+function oneRate(y,H,L,Le){
+  const fH=Math.floor(H),fL=Math.floor(L),fe=Math.floor(Le),P=[];
+  if(fH<3||L<2)return null;
+  if(y<=2027){P.push(['보유 '+fH+'년 × 4%',Math.min(4*fH,40)]);P.push(['거주 '+fL+'년 × 4%',Math.min(4*fL,40)])}
+  else if(y===2028){P.push(['보유 '+fH+'년 × 2%',Math.min(2*fH,20)]);P.push(['거주 '+fe+'년 × 6%',Math.min(6*fe,60)])}
+  else P.push(['거주 '+fe+'년 × 8%',Math.min(8*fe,80)]);
+  return{P,tot:P.reduce((a,p)=>a+p[1],0)};
+}
+function evalYear(v,y){
+  const k=y-2027,H=v.hold+k,L=v.live+(v.keep?k:0);
+  const imp=y>=2028?Math.min(v.unav,4)+v.cons/2:0,Le=L+imp,ext=y>=2028?v.ext:0;
+  const sale=v.sale*Math.pow(1+v.grow/100,k),gain=Math.max(0,sale-v.cost),n=v.joint?2:1;
+  const i3=v.houses===3?1:0,full=[20,30][i3],st=({2027:[5,10],2028:[10,15]}[y]||[20,30])[i3];
+  let segs=[],sur=0,tg=gain,nontax=false,notes=[];
+  if(v.type==='one'){
+    if(H>=2){if(sale<=120000){nontax=true;tg=0}else tg=gain*(sale-120000)/sale}
+    else notes.push('보유 2년 미만이라 비과세를 적용하지 않았습니다.');
+    let r=oneRate(y,H,L,Le);
+    if(!r){r=genRate(y,H,Le);if(H>=3)notes.push('실거주 2년 미만이라 1주택 우대율 대신 일반 공제율을 적용했습니다.')}
+    segs=[{share:1,label:'',P:r.P,tot:r.tot,lim:true}];
+  }else if(v.type==='gen'){
+    const r=genRate(y,H,Le+ext);segs=[{share:1,label:'',P:r.P,tot:r.tot,lim:true}];
+  }else if(v.type==='heavy'){
+    sur=H>=2?st:full;segs=[{share:1,label:'',P:[],tot:0,lim:true}];
+  }else{
+    if(y<=2028){
+      const sp=y===2027?50:30,s=v.share===''?Math.min(1,v.ext/Math.max(v.hold,1)):Math.min(1,Math.max(0,+v.share/100));
+      const r=genRate(y,H,Le+ext);
+      segs=[{share:s,label:'임대기간분',P:[['임대기간분 특례',sp]],tot:sp,lim:false},{share:1-s,label:'그 밖의 차익',P:r.P,tot:r.tot,lim:true}];
+      sur=y===2028?[10,15][i3]:0;
+    }else{sur=full;segs=[{share:1,label:'',P:[],tot:0,lim:true}]}
+  }
+  const lim=(y===2028?200000:y>=2029?100000:Infinity)/n,tgp=tg/n;
+  let dl=0,dn=0;for(const g of segs){const d=tgp*g.share*g.tot/100;if(g.lim)dl+=d;else dn+=d}
+  const cut=Math.max(0,dl-lim),ded=Math.min(dl,lim)+dn;
+  const inc=tgp-ded,basic=(v.type==='one'&&L>=10&&sale<=300000)?2500:250,base=Math.max(0,inc-basic);
+  const short=H<1?.7:H<2?.6:0,norm=prog(base)+base*sur/100,tax=short?Math.max(base*short,norm):norm;
+  const red=(v.type==='rapt'&&v.pub&&y<=2028)?Math.min(tax*(y===2027?.25:.15),y===2027?20000:10000):0,fin=tax-red;
+  const total=fin*1.1*n,eff=segs.reduce((a,g)=>a+g.share*g.tot,0);
+  return{y,H,L,Le,sale,gain,tg,segs,eff,sur,cut:cut*n,ded:ded*n,inc:inc*n,basic:basic*n,base:base*n,tax:fin*n,red:red*n,local:fin*.1*n,total,net:sale-total,nontax,notes,short};
+}
+/*END*/
+const $=id=>document.getElementById(id);
+const won=m=>{m=Math.round(m);const s=m<0?'-':'';m=Math.abs(m);const e=Math.floor(m/10000),r=m%10000;return s+(e?e+'억'+(r?' '+r.toLocaleString()+'만':''):r.toLocaleString()+'만')+' 원'};
+const r1=x=>Math.round(x*10)/10;
+const num=id=>{const x=parseFloat($(id).value);return isNaN(x)?0:x};
+const HINT={
+ one:'양도가액 12억 원 초과분만 과세합니다. 조정대상지역에서 취득한 주택의 비과세 거주요건은 따로 확인하세요.',
+ gen:'비조정대상지역 다주택, 중과에서 빠지는 주택 등 기본세율을 적용받는 주택입니다.',
+ heavy:'중과대상 주택은 공제가 없고 가산세율만 해마다 달라집니다. 완화된 가산세율은 2년 이상 보유한 주택에만 적용됩니다.',
+ rapt:'의무임대기간이 끝나 자동말소된 8년 장기 매입임대 아파트 기준입니다. 2027. 1. 1. 현재 의무기간이 남아 있으면 말소일부터 1년·2년 기준으로 기한이 따로 계산되니 개별 확인이 필요합니다.'};
+function read(){return{type:$('type').value,houses:+$('houses').value,sale:Math.max(0,num('sale'))*10000,cost:Math.max(0,num('cost'))*10000,hold:Math.max(0,num('hold')),live:Math.max(0,num('live')),keep:$('keep').checked,joint:$('joint').checked,grow:num('grow'),unav:Math.max(0,num('unav')),cons:Math.max(0,num('cons')),ext:Math.max(0,num('ext')),share:$('share').value.trim(),pub:$('pub').checked}}
+function render(){
+  const v=read(),t=v.type;
+  $('wHouses').classList.toggle('hide',!(t==='heavy'||t==='rapt'));
+  $('wExt').classList.toggle('hide',!(t==='gen'||t==='rapt'));
+  $('wShare').classList.toggle('hide',t!=='rapt');
+  $('wPub').classList.toggle('hide',t!=='rapt');
+  $('extLab').textContent=t==='rapt'?'임대기간':'등록임대·어린이집 사용기간';
+  $('extSm').textContent=t==='rapt'?'년. 등록부터 말소까지':'년. 거주기간으로 보아 연 2%, 최대 30%';
+  $('typeHint').textContent=HINT[t];
+  const R=YEARS.map(y=>evalYear(v,y));
+  const byNet=v.grow!==0;
+  const score=x=>byNet?x.net:-x.total;
+  const top=Math.max(...R.map(score)),best=R.find(x=>top-score(x)<1),worst=R.reduce((a,x)=>score(x)<score(a)?x:a);
+  const same=score(best)-score(worst)<1,mx=Math.max(...R.map(x=>x.total),1);
+  $('vLab').textContent=byNet?'세금을 낸 뒤 손에 남는 돈 기준 (시세 연 '+v.grow+'% 가정)':'세금 기준 (양도가액이 해마다 같다고 가정)';
+  if(R.every(x=>x.total<1)){$('vBig').innerHTML='어느 해에 팔아도 <b>낼 세금이 없습니다</b>';$('vSub').textContent=''}
+  else if(same){$('vBig').innerHTML='어느 해에 팔아도 <b>결과가 같습니다</b>';$('vSub').textContent='세금 '+won(best.total)}
+  else{
+    $('vBig').innerHTML='<b>'+best.y+'년</b>에 파는 것이 가장 유리합니다';
+    $('vSub').textContent=byNet?best.y+'년 세후 수령액 '+won(best.net)+'. 가장 불리한 '+worst.y+'년보다 '+won(best.net-worst.net)+' 많습니다.':best.y+'년 세금 '+won(best.total)+'. 가장 불리한 '+worst.y+'년보다 '+won(worst.total-best.total)+' 적습니다.';
+  }
+  const fl=[];
+  if(R.some(x=>x.cut>0))fl.push('공제금액 한도에 걸리는 해가 있습니다');
+  if(R.some(x=>x.short))fl.push('보유 2년 미만 단기세율이 적용되는 해가 있습니다');
+  if(t==='rapt')fl.push('2028년 이후 혜택이 줄고 2029년부터 중과됩니다');
+  if(t==='one'&&!v.keep&&v.live<10)fl.push('더 거주하지 않으면 2029년부터 공제율이 '+r1(R[2].eff)+'%에 머뭅니다');
+  best.notes.forEach(n=>fl.push(n));
+  $('vFlags').innerHTML=fl.map(x=>'<span class="flag">'+x+'</span>').join('');
+  $('rows').innerHTML=R.map(x=>'<div class="row'+(x===best&&!same?' best':'')+'"><span class="y num">'+x.y+'</span><div class="track" role="img" aria-label="'+x.y+'년 세금 '+won(x.total)+'"><i style="width:'+(x.total/mx*100)+'%"></i></div><div class="v num"><b>'+won(x.total)+(x===best&&!same?'<span class="pill">유리</span>':'')+'</b><small>공제율 '+r1(x.eff)+'%'+(x.sur?' · 중과 +'+x.sur+'%p':'')+(byNet?' · 수령 '+won(x.net):'')+'</small></div></div>').join('');
+  const c=x=>x===best&&!same?' class="b"':'';
+  const line=(l,f,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+'</td>'+R.map(x=>'<td'+c(x)+'>'+f(x)+'</td>').join('')+'</tr>';
+  $('tbl').innerHTML='<thead><tr><th>구분</th>'+R.map(x=>'<th'+c(x)+'>'+x.y+'년</th>').join('')+'</tr></thead><tbody>'+
+    line('보유 · 인정 거주',x=>r1(x.H)+'년 · '+r1(x.Le)+'년')+
+    line('양도가액',x=>won(x.sale))+
+    line('양도차익',x=>won(x.gain))+
+    line('과세대상 양도차익',x=>x.nontax?'비과세':won(x.tg))+
+    line('공제율',x=>x.segs.length>1?x.segs.map(g=>g.label+' '+g.tot+'%').join(' / '):(x.segs[0].P.map(p=>p[0]).join(' + ')||'없음')+' = '+r1(x.eff)+'%')+
+    line('공제액',x=>won(x.ded)+(x.cut?' (한도 초과 '+won(x.cut)+' 제외)':''))+
+    line('양도소득금액',x=>won(x.inc))+
+    line('기본공제',x=>won(x.basic))+
+    line('과세표준',x=>won(x.base))+
+    line('중과 가산세율',x=>x.sur?'+'+x.sur+'%p':'없음')+
+    line('감면세액',x=>x.red?won(x.red):'없음')+
+    line('양도소득세',x=>won(x.tax),'k')+
+    line('지방소득세',x=>won(x.local))+
+    line('세금 합계',x=>won(x.total),'sum')+
+    line('세후 수령액 (양도가액 − 세금)',x=>won(x.net),'k')+'</tbody>';
+  $('jointNote').textContent=v.joint?'공동명의는 두 사람 몫을 합친 금액입니다. 세율은 각자 지분의 과세표준에 적용했습니다.':'';
+}
+$('f').addEventListener('input',render);
+$('f').addEventListener('change',render);
+$('f').addEventListener('submit',e=>e.preventDefault());
+render();
+</script>
+</body>
+</html>
