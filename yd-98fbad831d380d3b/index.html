@@ -36,7 +36,7 @@ h2{font-size:20px;font-weight:700}
 <p class="office">원제우세무사사무소</p>
 <h1>양도 시점 판정표</h1>
 <p>주택을 2027년부터 2032년 사이 어느 해에 팔 때 세금이 가장 적고 손에 남는 돈이 가장 많은지 비교합니다. 2026. 12. 2. 국회 본회의 의결 내용을 기준으로 하며, 공포문과 시행령이 나오면 다시 맞춥니다.</p>
-<span class="ver">v1.2 · 2026. 12. 8. 기준</span>
+<span class="ver">v1.3 · 2026. 12. 8. 기준</span>
 </div></header>
 
 <style>
@@ -46,7 +46,7 @@ form{display:grid;gap:14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 label{display:grid;gap:4px;font-size:14px;font-weight:600;align-content:start}
 label small{font-weight:400;color:var(--mute);font-size:12.5px;line-height:1.4}
-input[type=number],select{font:inherit;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+input[type=number],input[type=text],select{font:inherit;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
 .chk{display:flex;gap:10px;align-items:center;font-weight:500;min-height:40px}
 .chk input{width:20px;height:20px;flex:none;accent-color:var(--brand)}
 fieldset{border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;display:grid;gap:12px}
@@ -84,7 +84,9 @@ legend{font-size:13px;font-weight:700;color:var(--brand);padding:0 6px}
 <label for="pl" id="wPl">함께 거주한 기간 <small>상속 전 피상속인과 동일세대로 이 집에 거주, 년</small><input id="pl" type="number" min="0" max="80" step="0.5" value="0"></label>
 </div>
 <label class="chk" for="keep"><input type="checkbox" id="keep"> 팔 때까지 계속 거주 (해마다 거주 1년 추가)</label>
-<label class="chk" for="joint"><input type="checkbox" id="joint"> 부부 공동명의 (지분 1/2씩)</label>
+<label for="own">소유 형태
+<select id="own"><option value="solo">단독 명의</option><option value="joint">공동명의</option></select></label>
+<label for="shares" id="wShares" class="hide">각자 지분 <small>%, 쉼표로 구분. 예: 60, 20, 20</small><input id="shares" type="text" inputmode="decimal" value="50, 50"><span class="hint" id="sharesMsg"></span></label>
 <label for="grow">예상 시세 상승률 <small>연 %, 0이면 세금만 비교</small><input id="grow" type="number" min="-20" max="30" step="0.5" value="0"></label>
 <fieldset><legend>거주로 인정되는 기간 (2028년 양도분부터)</legend>
 <div class="two">
@@ -126,6 +128,10 @@ legend{font-size:13px;font-weight:700;color:var(--brand);padding:0 6px}
 <p class="big" id="vBig"></p>
 <p id="vSub"></p>
 <div class="flags" id="vFlags"></div>
+</section>
+<section class="card hide" id="cmpCard">
+<h2>단독 명의와 비교 <small style="font-weight:400;color:var(--mute);font-size:14px">같은 조건, 양도소득세 + 지방소득세</small></h2>
+<div class="scroll"><table id="cmp" style="min-width:560px"></table></div>
 </section>
 <section class="card">
 <h2>연도별 세금 <small style="font-weight:400;color:var(--mute);font-size:14px">양도소득세 + 지방소득세</small></h2>
@@ -186,7 +192,7 @@ td.b,th.b{background:var(--soft)}
 <li>공동명의는 1인당 한도를 물건별 한도의 지분만큼으로 보고, 기본공제는 각자 적용했습니다.</li>
 <li>공제금액 한도는 소득세법상 공제분에만 걸고, 임대기간분 특례 공제(조특법 제97조의3)에는 걸지 않았습니다.</li>
 <li>매입임대 아파트의 그 밖의 양도차익은 2028년에 임대기간을 거주기간으로 보아 연 2%를 적용했습니다. 임대기간분 비율은 실제 신고 때 기준시가로 다시 계산합니다.</li>
-<li>상속은 단기세율과 중과 완화 요건(2년 보유)을 피상속인 취득일부터 센 기간으로 판정했습니다. 개정법에서 상속 전 거주기간을 달리 보는지는 확인되지 않았습니다. 상속 지분이 3인 이상이면 인별로 따로 계산해야 합니다.</li>
+<li>상속은 단기세율과 중과 완화 요건(2년 보유)을 피상속인 취득일부터 센 기간으로 판정했습니다. 개정법에서 상속 전 거주기간을 달리 보는지는 확인되지 않았습니다.</li>
 <li>세율은 현행 기본세율표, 단기 양도는 1년 미만 70%·2년 미만 60%와 비교했습니다. 같은 해 다른 양도, 감면, 비과세 거주요건은 따로 확인합니다.</li>
 <li>시세 상승률을 넣으면 양도가액만 해마다 올리고 취득가액은 그대로 둡니다.</li>
 </ul>
@@ -222,7 +228,7 @@ function oneRate(y,H,L,Le,Lq){
 function evalYear(v,y){
   const k=y-2027,H=v.hold+k,L=v.live+(v.keep?k:0);
   const imp=y>=2028?Math.min(v.unav,4)+v.cons/2:0,Le=L+imp,ext=y>=2028?v.ext:0;
-  const sale=v.sale*Math.pow(1+v.grow/100,k),gain=Math.max(0,sale-v.cost),n=v.joint?2:1;
+  const sale=v.sale*Math.pow(1+v.grow/100,k),gain=Math.max(0,sale-v.cost);
   const i3=v.houses===3?1:0,full=[20,30][i3],st=({2027:[5,10],2028:[10,15]}[y]||[20,30])[i3];
   let segs=[],sur=0,tg=gain,nontax=false,notes=[];
   const inh=v.acq!=='buy',same=v.acq==='inhSame',Hs=H+(inh?v.ph:0),Hx=H+(same?v.ph:0),Lq=L+(same?v.pl:0);
@@ -245,14 +251,20 @@ function evalYear(v,y){
       sur=y===2028?[10,15][i3]:0;
     }else{sur=full;segs=[{share:1,label:'',P:[],tot:0,lim:true}]}
   }
-  const lim=(y===2028?200000:y>=2029?100000:Infinity)/n,tgp=tg/n;
-  let dl=0,dn=0;for(const g of segs){const d=tgp*g.share*g.tot/100;if(g.lim)dl+=d;else dn+=d}
-  const cut=Math.max(0,dl-lim),ded=Math.min(dl,lim)+dn;
-  const inc=tgp-ded,basic=(v.type==='one'&&L>=10&&sale<=300000)?2500:250,base=Math.max(0,inc-basic);
-  const short=Hs<1?.7:Hs<2?.6:0,norm=prog(base)+base*sur/100,tax=short?Math.max(base*short,norm):norm;
-  const red=(v.type==='rapt'&&v.pub&&y<=2028)?Math.min(tax*(y===2027?.25:.15),y===2027?20000:10000):0,fin=tax-red;
-  const total=fin*1.1*n,eff=segs.reduce((a,g)=>a+g.share*g.tot,0);
-  return{y,H,L,Le,sale,gain,tg,segs,eff,sur,cut:cut*n,ded:ded*n,inc:inc*n,basic:basic*n,base:base*n,tax:fin*n,red:red*n,local:fin*.1*n,total,net:sale-total,nontax,notes,short};
+  const shares=v.shares&&v.shares.length?v.shares:[1];
+  const limT=y===2028?200000:y>=2029?100000:Infinity;
+  const basic=(v.type==='one'&&L>=10&&sale<=300000)?2500:250,short=Hs<1?.7:Hs<2?.6:0;
+  let ded=0,cut=0,inc=0,base=0,tax=0,red=0;const per=[];
+  for(const sh of shares){
+    const tgp=tg*sh,lim=limT*sh;let dl=0,dn=0;
+    for(const g of segs){const d=tgp*g.share*g.tot/100;if(g.lim)dl+=d;else dn+=d}
+    const c=Math.max(0,dl-lim),d=Math.min(dl,lim)+dn,ic=tgp-d,b=Math.max(0,ic-basic);
+    const norm=prog(b)+b*sur/100,t=short?Math.max(b*short,norm):norm;
+    const rd=(v.type==='rapt'&&v.pub&&y<=2028)?Math.min(t*(y===2027?.25:.15),y===2027?20000:10000):0,fin=t-rd;
+    ded+=d;cut+=c;inc+=ic;base+=b;tax+=fin;red+=rd;per.push(fin*1.1);
+  }
+  const total=tax*1.1,eff=segs.reduce((a,g)=>a+g.share*g.tot,0);
+  return{y,H,L,Le,sale,gain,tg,segs,eff,sur,cut,ded,inc,basic:basic*shares.length,base,tax,red,local:tax*.1,total,per,net:sale-total,nontax,notes,short};
 }
 /*END*/
 const $=id=>document.getElementById(id);
@@ -264,12 +276,19 @@ const HINT={
  gen:'비조정대상지역 다주택, 중과에서 빠지는 주택 등 기본세율을 적용받는 주택입니다.',
  heavy:'중과대상 주택은 공제가 없고 가산세율만 해마다 달라집니다. 완화된 가산세율은 2년 이상 보유한 주택에만 적용됩니다.',
  rapt:'의무임대기간이 끝나 자동말소된 8년 장기 매입임대 아파트 기준입니다. 2027. 1. 1. 현재 의무기간이 남아 있으면 말소일부터 1년·2년 기준으로 기한이 따로 계산되니 개별 확인이 필요합니다.'};
-function read(){return{acq:$('acq').value,ph:Math.max(0,num('ph')),pl:Math.max(0,num('pl')),type:$('type').value,houses:+$('houses').value,sale:Math.max(0,num('sale'))*10000,cost:Math.max(0,num('cost'))*10000,hold:Math.max(0,num('hold')),live:Math.max(0,num('live')),keep:$('keep').checked,joint:$('joint').checked,grow:num('grow'),unav:Math.max(0,num('unav')),cons:Math.max(0,num('cons')),ext:Math.max(0,num('ext')),share:$('share').value.trim(),pub:$('pub').checked}}
+function parseShares(){
+  if($('own').value!=='joint')return[1];
+  const a=$('shares').value.split(/[,\s\/:]+/).map(parseFloat).filter(x=>x>0),t=a.reduce((x,y)=>x+y,0);
+  $('sharesMsg').textContent=a.length<2?'지분을 두 개 이상 넣으세요.':Math.abs(t-100)>0.01?'지분 합계가 '+r1(t)+'%입니다. 100%로 환산해 계산했습니다.':'';
+  return a.length<2?[1]:a.map(x=>x/t);
+}
+function read(){return{acq:$('acq').value,ph:Math.max(0,num('ph')),pl:Math.max(0,num('pl')),type:$('type').value,houses:+$('houses').value,sale:Math.max(0,num('sale'))*10000,cost:Math.max(0,num('cost'))*10000,hold:Math.max(0,num('hold')),live:Math.max(0,num('live')),keep:$('keep').checked,shares:parseShares(),grow:num('grow'),unav:Math.max(0,num('unav')),cons:Math.max(0,num('cons')),ext:Math.max(0,num('ext')),share:$('share').value.trim(),pub:$('pub').checked}}
 function render(){
   const v=read(),t=v.type;
   $('wHouses').classList.toggle('hide',!(t==='heavy'||t==='rapt'));
   $('wExt').classList.toggle('hide',!(t==='gen'||t==='rapt'));
   $('wShare').classList.toggle('hide',t!=='rapt');
+  $('wShares').classList.toggle('hide',$('own').value!=='joint');
   $('wPub').classList.toggle('hide',t!=='rapt');
   $('extLab').textContent=t==='rapt'?'임대기간':'등록임대·어린이집 사용기간';
   $('extSm').textContent=t==='rapt'?'년. 등록부터 말소까지':'년. 거주기간으로 보아 연 2%, 최대 30%';
@@ -299,6 +318,9 @@ function render(){
   best.notes.forEach(n=>fl.push(n));
   $('vFlags').innerHTML=fl.map(x=>'<span class="flag">'+x+'</span>').join('');
   $('rows').innerHTML=R.map(x=>'<div class="row'+(x===best&&!same?' best':'')+'"><span class="y num">'+x.y+'</span><div class="track" role="img" aria-label="'+x.y+'년 세금 '+won(x.total)+'"><i style="width:'+(x.total/mx*100)+'%"></i></div><div class="v num"><b>'+won(x.total)+(x===best&&!same?'<span class="pill">유리</span>':'')+'</b><small>공제율 '+r1(x.eff)+'%'+(x.sur?' · 중과 +'+x.sur+'%p':'')+(byNet?' · 수령 '+won(x.net):'')+'</small></div></div>').join('');
+  const jt=v.shares.length>1;$('cmpCard').classList.toggle('hide',!jt);
+  if(jt){const S=YEARS.map(y=>evalYear({...v,shares:[1]},y));
+    $('cmp').innerHTML='<thead><tr><th>양도 연도</th><th>단독 명의</th><th>공동명의 합계</th><th>차이</th><th>인별 세금 ('+v.shares.map(x=>r1(x*100)+'%').join(' · ')+')</th></tr></thead><tbody>'+R.map((x,i)=>'<tr><td>'+x.y+'년</td><td>'+won(S[i].total)+'</td><td>'+won(x.total)+'</td><td class="k">'+(S[i].total-x.total>=1?won(S[i].total-x.total)+' 적음':x.total-S[i].total>=1?won(x.total-S[i].total)+' 많음':'같음')+'</td><td>'+x.per.map(won).join(' · ')+'</td></tr>').join('')+'</tbody>'}
   const c=x=>x===best&&!same?' class="b"':'';
   const line=(l,f,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+'</td>'+R.map(x=>'<td'+c(x)+'>'+f(x)+'</td>').join('')+'</tr>';
   $('tbl').innerHTML='<thead><tr><th>구분</th>'+R.map(x=>'<th'+c(x)+'>'+x.y+'년</th>').join('')+'</tr></thead><tbody>'+
@@ -317,7 +339,7 @@ function render(){
     line('지방소득세',x=>won(x.local))+
     line('세금 합계',x=>won(x.total),'sum')+
     line('세후 수령액 (양도가액 − 세금)',x=>won(x.net),'k')+'</tbody>';
-  $('jointNote').textContent=v.joint?'공동명의는 두 사람 몫을 합친 금액입니다. 세율은 각자 지분의 과세표준에 적용했습니다.':'';
+  $('jointNote').textContent=v.shares.length>1?'공동명의는 소유자 전원의 몫을 합친 금액입니다. 세율은 각자 지분의 과세표준에 적용했습니다.':'';
 }
 $('f').addEventListener('input',render);
 $('f').addEventListener('change',render);
