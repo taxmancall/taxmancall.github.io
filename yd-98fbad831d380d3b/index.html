@@ -36,7 +36,7 @@ h2{font-size:20px;font-weight:700}
 <p class="office">원제우세무사사무소</p>
 <h1>양도 시점 판정표</h1>
 <p>주택을 2027년부터 2032년 사이 어느 해에 팔 때 세금이 가장 적고 손에 남는 돈이 가장 많은지 비교합니다. 2026. 12. 2. 국회 본회의 의결 내용을 기준으로 하며, 공포문과 시행령이 나오면 다시 맞춥니다.</p>
-<span class="ver">v1.3 · 2026. 12. 8. 기준</span>
+<span class="ver">v1.4 · 2026. 12. 8. 기준</span>
 </div></header>
 
 <style>
@@ -44,6 +44,7 @@ h2{font-size:20px;font-weight:700}
 @media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
 form{display:grid;gap:14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two label{grid-template-rows:auto 1fr auto}
 label{display:grid;gap:4px;font-size:14px;font-weight:600;align-content:start}
 label small{font-weight:400;color:var(--mute);font-size:12.5px;line-height:1.4}
 input[type=number],input[type=text],select{font:inherit;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
@@ -295,8 +296,8 @@ function render(){
   const inh=v.acq!=='buy';
   $('wInh').classList.toggle('hide',!inh);
   $('wPl').classList.toggle('hide',v.acq!=='inhSame');
-  $('holdSm').textContent=inh?'상속개시일부터, 2027년에 팔 때, 년':'2027년에 팔 때, 년';
-  $('liveSm').textContent=inh?'상속 후 상속인 본인 거주, 년':'2027년에 팔 때, 년';
+  $('holdSm').textContent=inh?'상속개시일~2027년 양도일, 년':'2027년에 팔 때, 년';
+  $('liveSm').textContent=inh?'상속 후 본인 거주, 년':'2027년에 팔 때, 년';
   $('typeHint').textContent=HINT[t]+(inh?' 상속은 공제율을 상속개시일 이후 보유·거주기간으로만 계산합니다. 취득가액에는 상속세 신고 평가액을 넣으세요.':'');
   const R=YEARS.map(y=>evalYear(v,y));
   const byNet=v.grow!==0;
