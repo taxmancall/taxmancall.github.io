@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비상장주식 이전 안내</title>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="claude:search" content="비상장주식을 가족 간에 양수도하거나 증여할 때 시가를 정하는 방법, 세금, 준비 서류를 안내하는 세무사 사무소용 도구. 1주당 평가액 계산기, 거래가액 판정, 미성년 자녀 서류 체크리스트, 양수도 자료 PDF를 읽어 외부 제출용 주주명부를 만드는 기능이 있다. 초록색 톤의 탭형 안내 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 상단 고정 탭 + 한 화면에 한 주제. 왼쪽에 설명, 오른쪽(넓은 화면)에 계산·체크 도구 */
+:root{--bg:#f4f8f4;--card:#ffffff;--ink:#17301f;--sub:#56705e;--line:#cfe0d2;--green:#1f6b3a;--green2:#2e8b4e;--soft:#e3f1e6;--warn:#9a5b00;--warnbg:#fff4dc;--bad:#a3271f;--badbg:#fde9e6;--ok:#1f6b3a;--okbg:#e3f1e6;--disp:"Noto Serif KR",serif;--body:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1a13;--card:#16251b;--ink:#e4f0e6;--sub:#9db5a3;--line:#2b4332;--green:#6fcf8e;--green2:#4fb873;--soft:#1d3325;--warn:#f0c26a;--warnbg:#3a2e12;--bad:#ff9d94;--badbg:#3d1b18;--ok:#6fcf8e;--okbg:#1d3325}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1a13;--card:#16251b;--ink:#e4f0e6;--sub:#9db5a3;--line:#2b4332;--green:#6fcf8e;--green2:#4fb873;--soft:#1d3325;--warn:#f0c26a;--warnbg:#3a2e12;--bad:#ff9d94;--badbg:#3d1b18;--ok:#6fcf8e;--okbg:#1d3325}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.7}
+h1,h2,h3{text-wrap:balance;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--green);color:#fff;padding:18px 20px 0}
+:root[data-theme="dark"] .top{background:#14402a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top{background:#14402a}}
+.top .in{max-width:1080px;margin:0 auto}
+.top small{opacity:.85;font-size:12.5px;letter-spacing:.04em}
+.top h1{font-family:var(--disp);font-size:26px;margin:2px 0 4px}
+.top p{margin:0 0 14px;opacity:.92;font-size:14px;max-width:62ch}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;padding:9px 14px;border-radius:8px 8px 0 0;color:#fff;text-decoration:none;font-weight:500;font-size:14px;opacity:.8}
+.tabs a[aria-current="true"]{background:var(--bg);color:var(--ink);opacity:1;font-weight:700}
+</style>
+<header class="top"><div class="in">
+  <small>원제우세무사사무소 · 가족 간 주식 이전</small>
+  <h1>비상장주식 이전 안내</h1>
+  <p>비상장주식은 세법상 시가로 거래하는 것이 원칙입니다. 시가를 정하는 순서, 양수도와 증여의 차이, 미성년 자녀가 있을 때 달라지는 서류를 정리했습니다.</p>
+  <nav class="tabs" id="tabs">
+    <a href="#siga">① 시가 정하기</a>
+    <a href="#yangsudo">② 양수도</a>
+    <a href="#jeungyeo">③ 증여</a>
+    <a href="#seoryu">④ 서류·미성년 자녀</a>
+    <a href="#jujumyeongbu">⑤ 주주명부 만들기</a>
+  </nav>
+</div></header>
+
+<style>
+main{max-width:1080px;margin:0 auto;padding:22px 20px 60px}
+.view{display:none}.view.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card+.card{margin-top:16px}
+.card h2{font-family:var(--disp);font-size:19px;margin-bottom:8px;color:var(--green)}
+.card h3{font-size:15px;margin:14px 0 4px}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:20px}
+.card li{margin:3px 0}
+.law{display:inline-block;font-size:12px;color:var(--sub);background:var(--soft);border-radius:4px;padding:0 6px;margin-left:2px;white-space:nowrap}
+.note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:9px 12px;font-size:13.5px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps>li{counter-increment:s;position:relative;padding:10px 0 10px 44px;border-top:1px solid var(--line)}
+.steps>li:first-child{border-top:0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:11px;width:30px;height:30px;border-radius:50%;background:var(--green);color:var(--card);font-weight:700;display:grid;place-items:center}
+.steps b{display:block}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.t th{color:var(--sub);font-weight:500;font-size:13px}
+table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.f{display:grid;grid-template-columns:1fr 150px;gap:8px 10px;align-items:center;margin-top:8px}
+.f label{font-size:14px}
+.f input,.f select,.inp{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);text-align:right;font-variant-numeric:tabular-nums}
+.f select{text-align:left}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:6px 0}
+.chk input{margin-top:6px}
+.out{margin-top:14px;border-top:2px solid var(--green);padding-top:10px}
+.out .big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--green)}
+.out dl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:6px 0;font-size:14px}
+.out dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:block;border-radius:8px;padding:8px 12px;margin-top:8px;font-size:14px}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}
+.btn{background:var(--green);color:var(--card);border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ex{font-size:12px;background:var(--warnbg);color:var(--warn);border-radius:4px;padding:1px 7px;margin-left:6px;font-weight:500}
+.cmp th:first-child{width:22%}
+footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-size:12.5px}
+</style>
+<main>
+
+<!-- ① 시가 -->
+<section class="view" id="v-siga"><div class="grid">
+<div>
+  <div class="card">
+    <h2>액면가가 아니라 세법상 시가입니다</h2>
+    <p>액면가는 설립할 때 정한 1주의 금액일 뿐 현재 가치가 아닙니다. 주식을 넘길 때 기준이 되는 가격은 거래 상대방이 가족인지 제3자인지에 따라 이렇게 달라집니다.</p>
+    <div class="scroll"><table class="t cmp">
+      <tr><th></th><th>가족 등 특수관계인</th><th>제3자</th></tr>
+      <tr><td>기준 가격</td><td>상속세 및 증여세법에 따른 평가액. 가족끼리 정한 가격은 시가로 인정받기 어렵습니다.</td><td>이해관계가 대립하는 당사자가 협상해 정한 실제 거래가격이 원칙적으로 시가입니다.</td></tr>
+      <tr><td>액면가 거래</td><td>평가액이 액면가와 같을 때만 문제가 없습니다. 이익이 쌓인 회사를 액면가로 넘기면 저가 거래입니다.</td><td>가능하지만 평가액과 30% 이상 차이 나면 그 가격으로 거래한 정당한 사유를 설명할 수 있어야 합니다.</td></tr>
+      <tr><td>가격이 어긋나면</td><td>양도인: 차액이 시가의 5% 또는 3억원 이상이면 시가로 양도세 계산<br>이익 본 쪽: 차액이 시가의 30%와 3억원 중 적은 금액 이상이면 증여세</td><td>정당한 사유 없이 차액이 시가의 30% 이상이면, 차액에서 3억원을 뺀 금액에 증여세</td></tr>
+      <tr><td>근거</td><td>상증법 §35①, §60 · 소득세법 §101</td><td>상증법 §35②, §60②</td></tr>
+    </table></div>
+    <div class="note">증여는 상대방이 누구든 대가가 없으므로 항상 상증법상 평가액으로 증여세를 계산합니다. 설립한 지 3년이 안 된 법인은 순자산가치로 평가하므로, 이익이나 결손이 거의 없다면 평가액이 액면가에 가깝게 나올 수 있습니다.</div>
+  </div>
+  <div class="card">
+    <h2>시가는 이 순서로 정합니다</h2>
+    <ol class="steps">
+      <li><b>실제 거래가액이 있는지 먼저 봅니다</b>
+        시가는 불특정 다수인 사이에 자유롭게 거래될 때 통상 성립하는 가액입니다. 평가기간 안에 그 주식의 매매가액이 있으면 그 가액이 시가입니다. <span class="law">상증법 §60①②</span>
+        <ul>
+          <li>평가기간: 증여는 증여일 전 6개월부터 후 3개월까지, 양도는 양도일 전후 각 3개월 <span class="law">상증령 §49① · 소득령 §167⑤</span></li>
+          <li>특수관계인과의 거래 등으로 객관적으로 부당한 가액은 시가로 보지 않습니다. <span class="law">상증령 §49①1호 가목</span></li>
+          <li>거래한 주식의 액면가 합계가 발행주식 액면총액의 1%와 3억원 중 적은 금액에 못 미치는 소액 거래도 제외합니다. <span class="law">상증령 §49①1호 나목</span></li>
+        </ul>
+      </li>
+      <li><b>거래가액이 없으면 보충적 평가방법으로 계산합니다</b>
+        가족회사 주식은 대부분 여기에 해당합니다. 회사의 순손익가치와 순자산가치를 3 대 2로 가중평균합니다. <span class="law">상증법 §60③ · §63①1호 나목 · 상증령 §54①</span>
+      </li>
+      <li><b>회사 사정에 따라 계산식이 바뀝니다</b>
+        <ul>
+          <li>부동산이 자산의 50% 이상인 법인은 2 대 3으로 가중평균</li>
+          <li>가중평균액이 순자산가치의 80%보다 낮으면 순자산가치의 80%</li>
+          <li>사업개시 후 3년 미만, 청산 중, 휴·폐업 법인은 순자산가치만으로 평가 <span class="law">상증령 §54④</span></li>
+        </ul>
+      </li>
+      <li><b>최대주주 주식은 20%를 더할 수 있습니다</b>
+        최대주주와 그 특수관계인의 주식은 평가액에 20%를 가산합니다. 대통령령으로 정하는 중소기업·중견기업 주식과 3년 계속 결손 법인 주식은 제외됩니다. <span class="law">상증법 §63③</span>
+      </li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>계산식</h2>
+    <div class="scroll"><table class="t">
+      <tr><th>항목</th><th>계산</th><th>근거</th></tr>
+      <tr><td>1주당 순손익가치</td><td>최근 3년 1주당 순손익액 가중평균 ÷ 10%<br>가중평균 = (직전 1년×3 + 2년 전×2 + 3년 전×1) ÷ 6, 음수면 0</td><td>상증령 §54①, §56①<br>상증규칙 §17</td></tr>
+      <tr><td>1주당 순자산가치</td><td>평가기준일 현재 순자산가액 ÷ 발행주식총수</td><td>상증령 §54②, §55</td></tr>
+      <tr><td>1주당 평가액</td><td>(순손익가치×3 + 순자산가치×2) ÷ 5</td><td>상증령 §54①</td></tr>
+    </table></div>
+    <div class="note">순손익액은 장부상 당기순이익이 아니라 각 사업연도 소득에서 법인세 등을 가감한 금액입니다. 순자산가액도 자산을 세법상 평가액으로 다시 계산하고, 영업권 평가액을 더하는 경우가 있습니다. 오른쪽 계산기는 방향을 잡는 용도이고, 신고에는 정식 평가명세서가 필요합니다. <span class="law">상증령 §55, §56④</span></div>
+  </div>
+</div>
+<div>
+  <div class="card">
+    <h2>1주당 평가액 계산기 <span class="ex">예시 숫자</span></h2>
+    <div class="f">
+      <label for="p1">직전 1년 순손익액 (원)</label><input id="p1" inputmode="numeric" value="120,000,000">
+      <label for="p2">2년 전 순손익액</label><input id="p2" inputmode="numeric" value="90,000,000">
+      <label for="p3">3년 전 순손익액</label><input id="p3" inputmode="numeric" value="60,000,000">
+      <label for="na">순자산가액</label><input id="na" inputmode="numeric" value="500,000,000">
+      <label for="sh">발행주식총수 (주)</label><input id="sh" inputmode="numeric" value="40,000">
+    </div>
+    <label class="chk"><input type="checkbox" id="o3y"><span>사업개시 후 3년 미만이거나 청산·휴폐업 중 (순자산가치만 적용)</span></label>
+    <label class="chk"><input type="checkbox" id="ore"><span>부동산이 자산총액의 50% 이상 (2 대 3 가중)</span></label>
+    <label class="chk"><input type="checkbox" id="omx"><span>최대주주 할증 20% 적용 (중소·중견기업이면 체크하지 않음)</span></label>
+    <div class="out">
+      <div>1주당 평가액</div>
+      <div class="big" id="oV">–</div>
+      <dl>
+        <dt>1주당 순손익가치</dt><dd id="oE">–</dd>
+        <dt>1주당 순자산가치</dt><dd id="oN">–</dd>
+        <dt>적용된 방법</dt><dd id="oM">–</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="card">
+    <h2>거래가액 판정</h2>
+    <p>위 평가액을 시가로 보고, 실제로 주고받을 가격이 문제 되는지 확인합니다.</p>
+    <div class="f">
+      <label for="px">1주당 거래가액 (원)</label><input id="px" inputmode="numeric" value="10,000">
+      <label for="qty">거래 주식수 (주)</label><input id="qty" inputmode="numeric" value="10,000">
+      <label for="rel">당사자 관계</label><select id="rel"><option value="1">특수관계인 (가족 등)</option><option value="0">특수관계 없음</option></select>
+    </div>
+    <div class="out" id="judge"></div>
+    <p style="font-size:13px;color:var(--sub)">증권거래세는 양도인이 내며 증여에는 부과되지 않습니다. 특수관계인에게 시가보다 낮게 양도해 시가로 과세되는 경우에는 증권거래세 과세표준도 달라질 수 있어 신고 때 따로 확인합니다.</p>
+  </div>
+</div>
+</div></section>
+
+<!-- ② 양수도 -->
+<section class="view" id="v-yangsudo"><div class="grid">
+<div>
+  <div class="card">
+    <h2>양수도: 돈을 받고 넘기는 경우</h2>
+    <p>양도인과 양수인에게 각각 다른 세금 문제가 생깁니다. 가족 간이면 가격이 시가에서 벗어난 만큼을 따로 과세합니다.</p>
+    <h3>양도인 (파는 사람)</h3>
+    <ul>
+      <li><b>양도소득세</b>: 중소기업 주식을 대주주가 아닌 사람이 팔면 10%, 대주주가 팔면 20%(과세표준 3억원 초과분 25%)입니다. <span class="law">소득세법 §104①11호</span></li>
+      <li><b>증권거래세</b>: 양도가액의 0.35%. 장외 거래는 양도인이 직접 신고합니다. <span class="law">증권거래세법 §8①, §10①</span></li>
+      <li><b>신고기한</b>: 양도일이 속하는 반기의 말일부터 2개월 이내. 양도소득세 예정신고와 증권거래세 신고 기한이 같습니다. <span class="law">소득세법 §105 · 증권거래세법 §10①2호</span></li>
+      <li><b>시가보다 싸게 팔면</b>: 특수관계인에게 시가보다 낮게 양도하고 그 차액이 3억원 이상이거나 시가의 5% 이상이면, 실제 받은 돈이 아니라 시가로 양도소득세를 계산합니다. <span class="law">소득세법 §101 · 소득령 §167③④</span></li>
+    </ul>
+    <h3>양수인 (사는 사람)</h3>
+    <ul>
+      <li><b>시가보다 싸게 사면 증여세</b>: 특수관계인 간 거래에서 시가와 대가의 차액이 시가의 30%와 3억원 중 적은 금액 이상이면, 차액에서 그 기준금액을 뺀 금액을 증여받은 것으로 봅니다. <span class="law">상증법 §35① · 상증령 §26②</span></li>
+      <li><b>특수관계가 없어도</b>: 정당한 사유 없이 차액이 시가의 30% 이상이면 차액에서 3억원을 뺀 금액이 증여재산가액입니다. <span class="law">상증법 §35② · 상증령 §26③④</span></li>
+      <li><b>자금출처</b>: 매수대금을 어떻게 마련했는지 소명할 수 있어야 합니다.</li>
+    </ul>
+    <h3>배우자·직계존비속 사이의 양도</h3>
+    <p>배우자나 직계존비속에게 양도한 재산은 증여한 것으로 추정합니다. 신고한 소득, 상속·증여받은 재산, 재산 처분대금으로 대가를 실제 지급한 사실을 입증하면 양도로 인정됩니다. <span class="law">상증법 §44①③ · 상증령 §33③</span></p>
+    <div class="note">대금은 반드시 계좌이체로 주고받고, 계약서 날짜·금액과 이체 내역이 맞아야 합니다. 대금을 받은 뒤 다시 돌려주면 증여로 봅니다.</div>
+  </div>
+</div>
+<div>
+  <div class="card">
+    <h2>가족 간 가격 기준 요약</h2>
+    <div class="scroll"><table class="t">
+      <tr><th>누구에게</th><th>문제 되는 차액</th><th>결과</th></tr>
+      <tr><td>양도인<br>(저가 양도)</td><td>3억원 이상 또는 시가의 5% 이상</td><td>시가로 양도세 재계산</td></tr>
+      <tr><td>양수인<br>(저가 양수)</td><td>시가의 30%와 3억원 중 적은 금액 이상</td><td>초과분 증여세</td></tr>
+      <tr><td>양도인<br>(고가 양도)</td><td>시가의 30%와 3억원 중 적은 금액 이상</td><td>초과분 증여세</td></tr>
+    </table></div>
+    <p>두 기준을 모두 피하려면 가족 간 거래가액은 시가와의 차이를 5% 미만(총액 3억원 미만)으로 맞춥니다. 금액은 ① 시가 정하기의 판정 도구에서 확인하세요.</p>
+  </div>
+  <div class="card">
+    <h2>양수도 진행 순서</h2>
+    <ol class="steps">
+      <li><b>주식 평가</b>양도 예정일 기준으로 1주당 시가를 계산하고 거래가액을 정합니다.</li>
+      <li><b>정관 확인</b>주식 양도에 이사회 승인이 필요하면 승인을 받고 의사록을 남깁니다.</li>
+      <li><b>양수도계약 체결</b>당사자가 미성년자이면 법정대리인이, 부모와 자녀 사이 거래이면 특별대리인이 서명합니다.</li>
+      <li><b>대금 지급</b>양수인 본인 계좌에서 양도인 계좌로 이체합니다.</li>
+      <li><b>명의개서</b>회사에 양도 사실을 통지하고 명의개서를 청구합니다. 회사는 주주명부를 고칩니다.</li>
+      <li><b>세금 신고 (양도인)</b>양도일이 속하는 반기 말일부터 2개월 안에 증권거래세와 양도소득세를 신고·납부합니다. 상반기 양도는 8월 말, 하반기 양도는 다음 해 2월 말입니다.</li>
+      <li><b>주식등변동상황명세서</b>회사가 다음 해 법인세 신고 때 변동 내용을 제출합니다.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>그 밖에 확인할 것</h2>
+    <ul>
+      <li>정관에 주식 양도 시 이사회 승인을 받도록 정했는지</li>
+      <li>주권을 발행하지 않은 회사는 양도 통지 또는 회사 승낙, 명의개서 절차</li>
+      <li>양수 후 본인과 특수관계인 지분 합계가 50%를 넘으면 과점주주 간주취득세 (법인에 부동산·차량 등이 있는 경우)</li>
+      <li>다음 해 법인세 신고 때 주식등변동상황명세서에 반영</li>
+    </ul>
+    <div class="note">과점주주 간주취득세와 대주주 범위는 이 페이지에서 조문을 확인하지 않았습니다. 해당되면 담당 세무사가 별도로 검토합니다.</div>
+  </div>
+</div>
+</div></section>
+
+<!-- ③ 증여 -->
+<section class="view" id="v-jeungyeo"><div class="grid">
+<div>
+  <div class="card">
+    <h2>증여: 대가 없이 넘기는 경우</h2>
+    <p>받는 사람(수증자)이 증여세를 냅니다. 주는 사람에게는 양도소득세와 증권거래세가 없습니다.</p>
+    <ul>
+      <li><b>증여재산가액</b>: 증여일 현재의 시가. 거래가액이 없으면 보충적 평가액입니다. <span class="law">상증법 §60</span></li>
+      <li><b>증여재산 공제</b> (10년간 합산) <span class="law">상증법 §53</span>
+        <div class="scroll"><table class="t">
+          <tr><th>증여자</th><th class="n">공제액</th></tr>
+          <tr><td>배우자</td><td class="n">6억원</td></tr>
+          <tr><td>직계존속 (부모·조부모)</td><td class="n">5,000만원</td></tr>
+          <tr><td>직계존속 → 미성년자</td><td class="n">2,000만원</td></tr>
+          <tr><td>직계비속 (자녀)</td><td class="n">5,000만원</td></tr>
+          <tr><td>그 밖의 친족 (4촌 이내 혈족, 3촌 이내 인척)</td><td class="n">1,000만원</td></tr>
+        </table></div>
+      </li>
+      <li><b>10년 합산</b>: 같은 사람에게서 10년 안에 받은 증여재산은 합쳐서 과세합니다. 증여자가 직계존속이면 그 배우자가 준 것도 같은 사람이 준 것으로 봅니다. <span class="law">상증법 §47②</span></li>
+      <li><b>신고·납부</b>: 증여받은 날이 속하는 달의 말일부터 3개월 이내. 기한 내 신고하면 산출세액의 3%를 공제합니다. <span class="law">상증법 §68①, §69②</span></li>
+      <li><b>조부모가 손자녀에게</b> 주면 세대생략 할증이 붙습니다. <span class="law">상증법 §57</span></li>
+    </ul>
+    <div class="note">증여세를 부모가 대신 내주면 그 세금도 다시 증여입니다. 자녀가 낼 돈까지 함께 증여하고 합산해서 신고하는 방법을 검토하세요.</div>
+  </div>
+  <div class="card">
+    <h2>증여 진행 순서</h2>
+    <ol class="steps">
+      <li><b>주식 평가</b>증여 예정일 기준으로 1주당 평가액을 계산하고, 최근 10년 내 같은 증여자에게 받은 재산을 확인합니다.</li>
+      <li><b>증여계약서 작성</b>수증자가 미성년자이면 친권자가 법정대리인으로 서명합니다.</li>
+      <li><b>명의개서</b>회사에 명의개서를 청구하고 주주명부를 고칩니다. 이 날짜를 증여일로 관리합니다.</li>
+      <li><b>증여세 신고 (수증자)</b>증여받은 날이 속하는 달의 말일부터 3개월 안에 주소지 관할 세무서에 신고·납부합니다. 평가명세서와 가족관계증명서를 첨부합니다.</li>
+      <li><b>주식등변동상황명세서</b>회사가 다음 해 법인세 신고 때 변동 내용을 제출합니다.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>양수도와 증여 비교</h2>
+    <div class="scroll"><table class="t cmp">
+      <tr><th></th><th>양수도</th><th>증여</th></tr>
+      <tr><td>대가</td><td>시가대로 실제 지급</td><td>없음</td></tr>
+      <tr><td>세금 내는 사람</td><td>양도인: 양도소득세·증권거래세</td><td>수증자: 증여세</td></tr>
+      <tr><td>증권거래세</td><td>양도가액의 0.35%</td><td>없음</td></tr>
+      <tr><td>기준 가격</td><td>가족: 상증법상 평가액<br>제3자: 실제 협상가격</td><td>항상 상증법상 평가액</td></tr>
+      <tr><td>과세 기준</td><td>양도차익 (판 값 − 산 값)</td><td>주식 평가액 전체</td></tr>
+      <tr><td>신고기한</td><td>반기 말일부터 2개월</td><td>증여월 말일부터 3개월</td></tr>
+      <tr><td>가족 간 주의</td><td>증여 추정, 저가·고가 거래, 자금출처</td><td>10년 합산, 납부 재원</td></tr>
+      <tr><td>유리한 경우</td><td>취득가액 대비 평가액이 크게 오르지 않았고 양수인에게 자금이 있을 때</td><td>평가액이 낮은 시점이고 공제 한도가 남아 있을 때</td></tr>
+    </table></div>
+  </div>
+</div>
+<div>
+  <div class="card">
+    <h2>증여세 간이 계산 <span class="ex">예시 숫자</span></h2>
+    <div class="f">
+      <label for="gv">증여할 주식 평가액 (원)</label><input id="gv" inputmode="numeric" value="100,000,000">
+      <label for="gr">증여자</label><select id="gr">
+        <option value="50000000">직계존속 → 성년</option>
+        <option value="20000000">직계존속 → 미성년자</option>
+        <option value="600000000">배우자</option>
+        <option value="50000000">직계비속</option>
+        <option value="10000000">그 밖의 친족</option>
+        <option value="0">친족 아님</option></select>
+      <label for="gp">10년 내 같은 사람에게 받은 금액</label><input id="gp" inputmode="numeric" value="0">
+    </div>
+    <div class="out">
+      <div>납부할 증여세 (신고세액공제 후)</div>
+      <div class="big" id="gT">–</div>
+      <dl>
+        <dt>과세표준</dt><dd id="gB">–</dd>
+        <dt>산출세액</dt><dd id="gS">–</dd>
+        <dt>신고세액공제 3%</dt><dd id="gC">–</dd>
+      </dl>
+    </div>
+    <p style="font-size:13px;color:var(--sub)">세율: 1억원 이하 10%, 5억원 이하 20%, 10억원 이하 30%, 30억원 이하 40%, 초과 50% (상증법 §26, §56). 이전 증여분에서 이미 낸 세액, 세대생략 할증은 반영하지 않은 간이 계산입니다.</p>
+  </div>
+</div>
+</div></section>
+
+<!-- ④ 서류 -->
+<section class="view" id="v-seoryu"><div class="grid">
+<div>
+  <div class="card">
+    <h2>자녀가 미성년자이면 달라지는 점</h2>
+    <ol class="steps">
+      <li><b>계약은 법정대리인이 대신합니다</b>
+        미성년자가 법률행위를 하려면 법정대리인의 동의가 필요합니다. 부모가 공동 친권자이면 계약서에 부모가 함께 법정대리인으로 서명합니다. <span class="law">민법 §5①</span></li>
+      <li><b>증여받는 것만이면 절차가 가볍습니다</b>
+        권리만 얻는 행위는 동의 없이도 할 수 있습니다. 부모가 자녀에게 주식을 증여할 때는 부모가 증여자이면서 자녀의 법정대리인으로 계약서를 작성합니다. <span class="law">민법 §5① 단서</span></li>
+      <li><b>부모와 자녀가 사고파는 경우에는 특별대리인이 필요합니다</b>
+        친권자와 자녀 사이에 이해가 상반되는 행위를 하려면 가정법원에 자녀의 특별대리인 선임을 청구해야 합니다. 부모가 자녀에게 주식을 파는 계약, 자녀 주식을 부모가 사는 계약이 여기에 해당합니다. 미성년 자녀 여러 명 사이의 거래도 같습니다. <span class="law">민법 §921</span></li>
+      <li><b>증여재산 공제가 줄어듭니다</b>
+        직계존속에게서 받을 때 성년은 5,000만원, 미성년자는 2,000만원입니다. <span class="law">상증법 §53 2호</span></li>
+      <li><b>자금출처를 더 엄격하게 봅니다</b>
+        소득이 없는 미성년자가 주식을 사면 매수대금부터 증여로 봅니다. 대금으로 쓸 돈을 먼저 증여·신고한 뒤 그 계좌에서 지급해야 양도로 인정받을 수 있습니다. <span class="law">상증법 §44 · 상증령 §33③</span></li>
+    </ol>
+    <div class="note">특별대리인 선임은 가정법원 심판이라 시간이 걸립니다. 부모와 미성년 자녀 사이라면 양수도보다 증여가 절차상 간단합니다.</div>
+  </div>
+</div>
+<div>
+  <div class="card">
+    <h2>준비 서류 체크리스트</h2>
+    <div class="f">
+      <label for="ct">거래 유형</label><select id="ct"><option value="s">양수도</option><option value="g">증여</option></select>
+      <label for="cr">당사자 관계</label><select id="cr"><option value="pc">부모 ↔ 자녀</option><option value="sp">배우자</option><option value="gp">조부모 ↔ 손자녀</option><option value="et">그 밖의 친족·타인</option></select>
+      <label for="cm">받는 사람(양수인·수증자)</label><select id="cm"><option value="0">성년</option><option value="1">미성년자</option></select>
+    </div>
+    <div class="out" id="docs"></div>
+    <div class="row" style="margin-top:12px"><button class="btn ghost" id="copyDocs" type="button">목록 복사</button><span id="copyMsg" style="font-size:13px;color:var(--sub)"></span></div>
+    <p style="font-size:13px;color:var(--sub)">사무소 실무 체크리스트입니다. 법정 서식 목록이 아니며 사안에 따라 추가 서류를 요청드릴 수 있습니다.</p>
+  </div>
+</div>
+</div></section>
+
+<!-- ⑤ 주주명부 -->
+<style>
+.drop{border:2px dashed var(--green2);border-radius:12px;padding:18px;text-align:center;background:var(--soft)}
+.drop.over{background:var(--okbg)}
+.sm th,.sm td{padding:4px!important}
+.sm input{width:100%;padding:5px 6px;border:1px solid var(--line);border-radius:5px;background:var(--bg);font-size:13.5px}
+.sm input.r{text-align:right}
+.sm button{border:0;background:none;color:var(--bad);cursor:pointer;font-size:16px}
+#paper{width:100%;height:auto;border:1px solid var(--line);background:#fff;border-radius:4px}
+</style>
+<section class="view" id="v-jujumyeongbu"><div class="grid">
+<div>
+  <div class="card">
+    <h2>양수도 자료로 주주명부 만들기</h2>
+    <div class="drop" id="drop">
+      <p style="margin:0 0 8px"><b>주식양수도계약서, 주식등변동상황명세서 등 PDF를 올리세요</b></p>
+      <input type="file" id="pdf" accept="application/pdf,image/*" multiple>
+      <p id="pdfMsg" style="font-size:13px;color:var(--sub);margin:8px 0 0">올린 파일은 내용을 읽기 위해 Claude로 전송됩니다. 읽은 결과는 아래 표에 채워지고, 직접 고칠 수 있습니다.</p>
+    </div>
+    <h3>회사 정보</h3>
+    <div class="f" style="grid-template-columns:130px 1fr">
+      <label for="mCo">회사명</label><input id="mCo" class="l" style="text-align:left" value="주식회사 예시상사">
+      <label for="mNo">법인등록번호</label><input id="mNo" style="text-align:left" value="">
+      <label for="mDt">기준일</label><input id="mDt" type="date" style="text-align:left">
+      <label for="mPar">1주의 금액 (원)</label><input id="mPar" inputmode="numeric" value="100">
+      <label for="mCeo">대표이사</label><input id="mCeo" style="text-align:left" value="홍길동">
+    </div>
+    <h3>주주 <span class="ex" id="exTag">예시 데이터</span></h3>
+    <div class="scroll"><table class="t sm" id="shTbl">
+      <thead><tr><th style="min-width:90px">주주명</th><th style="min-width:130px">주민(법인)등록번호</th><th style="min-width:170px">주소</th><th style="min-width:70px">종류</th><th style="min-width:80px" class="n">주식수</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn ghost" id="addRow" type="button">주주 추가</button>
+      <label class="chk" style="margin:0"><input type="checkbox" id="mask" checked><span>주민등록번호 뒷자리 가리기</span></label>
+    </div>
+  </div>
+</div>
+<div>
+  <div class="card">
+    <h2>외부 제출용 미리보기</h2>
+    <canvas id="paper" width="1240" height="1754" aria-label="주주명부 미리보기"></canvas>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="savePdf" type="button">PDF로 저장</button>
+      <span id="saveMsg" style="font-size:13px;color:var(--sub)"></span>
+    </div>
+    <p style="font-size:13px;color:var(--sub)">주주명부는 회사가 작성·비치하는 서류입니다. 출력 후 대표이사 직인(법인인감)을 날인해 제출하세요. 실제 명의개서가 끝난 내용과 일치해야 합니다.</p>
+  </div>
+</div>
+</div></section>
+
+</main>
+<footer>
+  법령 기준(국가법령정보센터 2026.12.9. 조회): 상속세 및 증여세법 [시행 2026.1.2.], 같은 법 시행령 [시행 2026.10.1.], 같은 법 시행규칙 §17, 소득세법 [시행 2026.7.1.] §104, 소득세법 시행령 §167, 증권거래세법 §8·§10, 민법 §5·§921. 증여세율표(§26), 소득세법 §105, 증권거래세 과세표준(§7), 주식 양도·명의개서 절차(상법 §335·§337)는 이번에 조문 원문을 조회하지 못했으니 신고 전에 현행 조문을 다시 확인하세요. 이 페이지는 일반 안내이며 개별 사안은 세무사 검토가 필요합니다. v1.0
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const EOK=100000000;
+
+/* 탭 */
+const names=['siga','yangsudo','jeungyeo','seoryu','jujumyeongbu'];
+function route(){let h=(location.hash||'').slice(1);if(!names.includes(h))h='siga';
+  names.forEach(n=>$('v-'+n).classList.toggle('on',n===h));
+  document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+h?'true':'false'));
+  if(h==='jujumyeongbu')draw();}
+addEventListener('hashchange',route);route();
+
+/* 숫자 입력 콤마 */
+document.querySelectorAll('input[inputmode="numeric"]').forEach(i=>i.addEventListener('blur',()=>{if(i.value.trim()!=='')i.value=num(i.value).toLocaleString('ko-KR')}));
+
+/* ① 평가 */
+let V=0;
+function valuation(p1,p2,p3,na,sh,o3y,ore,omx){
+  if(sh<=0)return null;
+  const eps=Math.max(0,(p1*3+p2*2+p3)/6)/sh, ev=eps/0.1, nv=Math.max(0,na)/sh;
+  let v,m;
+  if(o3y){v=nv;m='순자산가치만';}
+  else{const w=ore?(ev*2+nv*3)/5:(ev*3+nv*2)/5; if(w<nv*0.8){v=nv*0.8;m='순자산가치의 80% (하한)';}else{v=w;m=ore?'2 : 3 가중평균':'3 : 2 가중평균';}}
+  if(omx){v*=1.2;m+=' + 할증 20%';}
+  return{ev,nv,v,m};
+}
+function judgeCalc(v,px,qty,rel){
+  const T=v*qty,diff=Math.abs(v-px)*qty,low=px<v,res=[];
+  if(diff===0)return{T,diff,res:[['ok','거래가액이 시가와 같습니다.']]};
+  if(rel){
+    const cg=diff>=3*EOK||diff>=T*0.05;
+    if(low)res.push(cg?['bad','양도인: 차액이 3억원 이상이거나 시가의 5% 이상입니다. 시가 '+won(T)+'을 양도가액으로 보아 양도소득세를 계산합니다.']:['ok','양도인: 차액이 시가의 5% 미만이고 3억원 미만이라 실제 거래가액으로 양도소득세를 계산합니다.']);
+    else res.push(cg?['bad','양수인: 시가보다 높게 산 차액이 3억원 이상이거나 시가의 5% 이상입니다. 나중에 팔 때 취득가액을 시가로 계산할 수 있습니다.']:['ok','양수인: 고가 매입에 따른 부당행위계산 기준에 미달합니다.']);
+    const base=Math.min(T*0.3,3*EOK);
+    const who=low?'양수인':'양도인';
+    res.push(diff>=base?['bad',who+': 증여재산가액 '+won(diff-base)+' (차액 '+won(diff)+' − 기준금액 '+won(base)+'). 증여세 신고 대상입니다.']:['ok',who+': 차액이 기준금액 '+won(base)+'에 못 미쳐 저가·고가 거래에 따른 증여세는 없습니다.']);
+  }else{
+    const who=low?'양수인':'양도인';
+    res.push(diff>=T*0.3?['warn',who+': 차액이 시가의 30% 이상입니다. 거래 관행상 정당한 사유가 없으면 증여재산가액 '+won(Math.max(0,diff-3*EOK))+' (차액 − 3억원).']:['ok','특수관계가 없고 차액이 시가의 30% 미만입니다.']);
+  }
+  return{T,diff,res};
+}
+function calc1(){
+  const r=valuation(num($('p1').value),num($('p2').value),num($('p3').value),num($('na').value),num($('sh').value),$('o3y').checked,$('ore').checked,$('omx').checked);
+  if(!r){$('oV').textContent='발행주식총수를 입력하세요';V=0;return;}
+  V=r.v;$('oV').textContent=won(r.v);$('oE').textContent=won(r.ev);$('oN').textContent=won(r.nv);$('oM').textContent=r.m;
+  const px=num($('px').value),qty=num($('qty').value),j=judgeCalc(r.v,px,qty,$('rel').value==='1'),box=$('judge');
+  box.textContent='';
+  const dl=document.createElement('dl');
+  [['시가 총액 (평가액 × 주식수)',won(j.T)],['실제 거래총액',won(px*qty)],['차액',won(j.diff)],['증권거래세 (거래총액 × 0.35%)',won(px*qty*0.0035)]].forEach(([a,b])=>{const dt=document.createElement('dt');dt.textContent=a;const dd=document.createElement('dd');dd.textContent=b;dl.append(dt,dd)});
+  box.append(dl);
+  j.res.forEach(([c,t])=>{const d=document.createElement('span');d.className='pill '+c;d.textContent=t;box.append(d)});
+}
+['p1','p2','p3','na','sh','px','qty'].forEach(i=>$(i).addEventListener('input',calc1));
+['o3y','ore','omx','rel'].forEach(i=>$(i).addEventListener('change',calc1));
+calc1();
+
+/* ③ 증여세 */
+function giftTax(base){const b=[[1*EOK,.1,0],[5*EOK,.2,1e7],[10*EOK,.3,6e7],[30*EOK,.4,16e7],[Infinity,.5,46e7]];for(const [lim,r,d] of b)if(base<=lim)return Math.max(0,base*r-d);}
+function calc3(){
+  const v=num($('gv').value),ded=num($('gr').value),prev=num($('gp').value);
+  const base=Math.max(0,v+prev-ded),tax=giftTax(base),cr=tax*0.03;
+  $('gB').textContent=won(base);$('gS').textContent=won(tax);$('gC').textContent='−'+won(cr);$('gT').textContent=won(tax-cr);
+}
+['gv','gp'].forEach(i=>$(i).addEventListener('input',calc3));$('gr').addEventListener('change',calc3);calc3();
+
+/* ④ 서류 */
+function docList(t,r,m){
+  const L=[];
+  if(t==='s'){
+    L.push(['계약·대금',['주식양수도계약서 (양도인·양수인 기명날인)','대금 지급 내역 (계좌이체 확인증)','양수인 자금출처 자료 (소득·증여신고·재산 처분 내역)']]);
+    L.push(['회사 서류',['변경 전·후 주주명부','명의개서 청구서, 양도 통지서 또는 회사 승낙서','정관 사본 (양도 제한이 있으면 이사회 의사록)','최근 3개 사업연도 재무제표·세무조정계산서','비상장주식 평가명세서']]);
+    L.push(['신고',['양도소득세 신고서 (양도인) · 취득가액 증빙','증권거래세 신고서 (양도인)','다음 해 주식등변동상황명세서 반영']]);
+    if(r!=='et'||m)L.push(['가족 간 추가',['가족관계증명서','대가를 실제 지급했음을 보여주는 자료 (증여 추정 대비)']]);
+  }else{
+    L.push(['계약',['주식 증여계약서','가족관계증명서']]);
+    L.push(['회사 서류',['변경 전·후 주주명부','명의개서 청구서','최근 3개 사업연도 재무제표·세무조정계산서','비상장주식 평가명세서']]);
+    L.push(['신고',['증여세 과세표준신고서 (수증자) · 증여재산 평가명세','최근 10년 내 같은 증여자에게 받은 재산 내역','증여세 납부 재원 자료','다음 해 주식등변동상황명세서 반영']]);
+    if(r==='gp')L[2][1].push('세대생략 할증 검토 자료');
+  }
+  if(m){
+    const a=['자녀 기본증명서(상세) · 가족관계증명서(상세)','법정대리인(친권자) 신분증·인감증명서, 부모 공동 서명','자녀 명의 계좌 (대금 지급·세금 납부용)'];
+    if(t==='s'&&r==='pc')a.push('가정법원 특별대리인 선임 심판서 (부모 ↔ 미성년 자녀 매매는 이해상반행위)');
+    if(t==='s')a.push('매수대금을 먼저 증여받았다면 그 증여세 신고서');
+    L.push(['미성년자 추가',a]);
+  }
+  return L;
+}
+function renderDocs(){
+  const L=docList($('ct').value,$('cr').value,$('cm').value==='1'),box=$('docs');box.textContent='';
+  L.forEach(([h,items])=>{const hh=document.createElement('h3');hh.textContent=h;box.append(hh);const ul=document.createElement('ul');items.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.append(li)});box.append(ul)});
+}
+['ct','cr','cm'].forEach(i=>$(i).addEventListener('change',renderDocs));renderDocs();
+$('copyDocs').addEventListener('click',async()=>{
+  const txt=docList($('ct').value,$('cr').value,$('cm').value==='1').map(([h,i])=>'['+h+']\n'+i.map(x=>'- '+x).join('\n')).join('\n\n');
+  try{await navigator.clipboard.writeText(txt);$('copyMsg').textContent='복사했습니다.';}catch(e){$('copyMsg').textContent='복사하지 못했습니다. 목록을 직접 선택해 복사하세요.';}
+});
+
+/* ⑤ 주주명부 */
+let rows=[{name:'홍길동',id:'700101-1234567',addr:'서울특별시 양천구 목동로 000',kind:'보통주',qty:20000},{name:'홍예시',id:'950505-2345678',addr:'경기도 부천시 소향로 000',kind:'보통주',qty:10000},{name:'김예시',id:'720202-2345678',addr:'서울특별시 양천구 목동로 000',kind:'보통주',qty:10000}];
+const today=new Date();$('mDt').value=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+function renderRows(){
+  const tb=$('shTbl').tBodies[0];tb.textContent='';
+  rows.forEach((r,i)=>{const tr=document.createElement('tr');
+    [['name',''],['id',''],['addr',''],['kind',''],['qty','r']].forEach(([k,c])=>{const td=document.createElement('td');const inp=document.createElement('input');inp.id='r'+i+k;inp.className=c;inp.value=k==='qty'?Number(r.qty||0).toLocaleString('ko-KR'):(r[k]||'');inp.setAttribute('aria-label',k);
+      inp.addEventListener('input',()=>{r[k]=k==='qty'?num(inp.value):inp.value;draw()});td.append(inp);tr.append(td)});
+    const td=document.createElement('td');const b=document.createElement('button');b.type='button';b.textContent='×';b.title='삭제';b.addEventListener('click',()=>{rows.splice(i,1);renderRows();draw()});td.append(b);tr.append(td);tb.append(tr)});
+}
+$('addRow').addEventListener('click',()=>{rows.push({name:'',id:'',addr:'',kind:'보통주',qty:0});renderRows();draw()});
+['mCo','mNo','mDt','mPar','mCeo'].forEach(i=>$(i).addEventListener('input',draw));$('mask').addEventListener('change',draw);
+function maskId(s){s=String(s||'');if(!$('mask').checked)return s;const m=s.match(/^(\d{6})-?(\d)\d{6}$/);return m?m[1]+'-'+m[2]+'******':s;}
+function wrap(ctx,t,w){const out=[];let line='';for(const ch of String(t||'')){if(ctx.measureText(line+ch).width>w&&line){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out.slice(0,2)}
+function draw(){
+  const c=$('paper'),x=c.getContext('2d'),W=c.width,H=c.height,FF='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#111';x.strokeStyle='#111';x.textBaseline='middle';
+  x.font='bold 54px '+FF;x.textAlign='center';x.fillText('주  주  명  부',W/2,150);
+  const d=$('mDt').value?new Date($('mDt').value+'T00:00:00'):today,ds=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';
+  x.font='26px '+FF;x.fillText('( '+ds+' 현재 )',W/2,215);
+  const total=rows.reduce((s,r)=>s+(+r.qty||0),0),par=num($('mPar').value);
+  x.textAlign='left';x.font='25px '+FF;let y=300;
+  [['회 사 명',$('mCo').value],['법인등록번호',$('mNo').value],['발행주식총수',total.toLocaleString('ko-KR')+' 주'],['1주의 금액','금 '+par.toLocaleString('ko-KR')+' 원'],['자 본 금','금 '+(total*par).toLocaleString('ko-KR')+' 원']].forEach(([a,b])=>{if(b==='')return;x.fillText(a,90,y);x.fillText(':  '+b,270,y);y+=42});
+  const cols=[['번호',70],['주 주 명',170],['주민(법인)등록번호',230],['주      소',330],['주식의 종류',120],['주식수',130],['지분율',110]],X0=40;y+=20;
+  const rh=rows.length>14?52:64,hh=60;
+  x.fillStyle='#e9f3ec';x.fillRect(X0,y,1160,hh);x.fillStyle='#111';x.lineWidth=2;x.strokeRect(X0,y,1160,hh);
+  x.font='bold 23px '+FF;x.textAlign='center';let cx=X0;cols.forEach(([t,w])=>{x.fillText(t,cx+w/2,y+hh/2);cx+=w;x.lineWidth=1;x.beginPath();x.moveTo(cx,y);x.lineTo(cx,y+hh);x.stroke()});
+  y+=hh;x.font='22px '+FF;
+  rows.forEach((r,i)=>{cx=X0;const vals=[String(i+1),r.name,maskId(r.id),r.addr,r.kind,(+r.qty||0).toLocaleString('ko-KR'),total?((+r.qty||0)/total*100).toFixed(2)+'%':''];
+    cols.forEach(([t,w],k)=>{if(k===3){x.textAlign='left';const ls=wrap(x,vals[k],w-16);ls.forEach((l,j)=>x.fillText(l,cx+8,y+rh/2+(j-(ls.length-1)/2)*26))}
+      else if(k>=5){x.textAlign='right';x.fillText(vals[k]||'',cx+w-12,y+rh/2)}else{x.textAlign='center';x.fillText(vals[k]||'',cx+w/2,y+rh/2,w-10)}
+      cx+=w;x.beginPath();x.moveTo(cx,y);x.lineTo(cx,y+rh);x.stroke()});
+    x.beginPath();x.moveTo(X0,y);x.lineTo(X0,y+rh);x.lineTo(X0+1160,y+rh);x.stroke();y+=rh});
+  x.fillStyle='#e9f3ec';x.fillRect(X0,y,1160,hh);x.fillStyle='#111';x.lineWidth=2;x.strokeRect(X0,y,1160,hh);x.font='bold 23px '+FF;
+  x.textAlign='center';x.fillText('합      계',X0+400,y+hh/2);x.textAlign='right';x.fillText(total.toLocaleString('ko-KR'),X0+1050-12,y+hh/2);x.fillText(total?'100.00%':'',X0+1160-12,y+hh/2);
+  y=Math.max(y+hh+110,1280);x.textAlign='center';x.font='26px '+FF;
+  x.fillText('위 주주명부는 본점에 비치된 주주명부와 대조하여 틀림없음을 확인합니다.',W/2,y);
+  const n=new Date();x.fillText(n.getFullYear()+'년  '+(n.getMonth()+1)+'월  '+n.getDate()+'일',W/2,y+110);
+  x.font='bold 34px '+FF;x.fillText($('mCo').value,W/2,y+220);
+  x.font='28px '+FF;x.fillText('대표이사   '+$('mCeo').value+'   (인)',W/2,y+285);
+}
+renderRows();draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+
+/* PDF 읽기 */
+let sample=null,downloads=null;
+if(window.claude&&claude.use){claude.use('sample').then(s=>{sample=s;if(!s)$('pdfMsg').textContent='지금은 자동 읽기를 쓸 수 없습니다. 아래 표에 직접 입력해 주주명부를 만들 수 있습니다.'});claude.use('downloads').then(d=>{downloads=d})}
+else{$('pdfMsg').textContent='이 주소에서는 PDF 자동 읽기를 쓸 수 없습니다. 아래 표에 주주를 직접 입력하면 주주명부가 만들어집니다.';$('pdf').hidden=true;}
+const drop=$('drop');
+['dragover','dragenter'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',ev=>handle([...ev.dataTransfer.files]));
+$('pdf').addEventListener('change',ev=>handle([...ev.target.files]));
+async function pdfToParts(file){
+  const buf=await file.arrayBuffer();pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const doc=await pdfjsLib.getDocument({data:buf}).promise;let text='';const imgs=[];
+  for(let p=1;p<=Math.min(doc.numPages,6);p++){const pg=await doc.getPage(p);
+    const tc=await pg.getTextContent();text+='\n[p'+p+'] '+tc.items.map(i=>i.str).join(' ');
+    const vp=pg.getViewport({scale:1.6}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+    await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+    imgs.push(await new Promise(r=>cv.toBlob(r,'image/jpeg',0.85)));}
+  return{text,imgs};
+}
+async function handle(files){
+  if(!files.length)return;const msg=$('pdfMsg');
+  if(!sample){msg.textContent='자동 읽기를 쓸 수 없습니다. 아래 표에 직접 입력하세요.';return;}
+  msg.textContent='파일을 읽는 중입니다…';
+  try{
+    let text='',imgs=[];
+    for(const f of files){if(f.type==='application/pdf'){const r=await pdfToParts(f);text+=r.text;imgs.push(...r.imgs)}else if(f.type.startsWith('image/'))imgs.push(f)}
+    let canImg=false;try{const lim=await sample.limits();canImg=!!(lim&&lim.images)}catch(e){}
+    if(!canImg&&text.replace(/\s|\[p\d+\]/g,'').length<30){msg.textContent='스캔본이라 글자를 읽지 못했습니다. 표에 직접 입력해 주세요.';return;}
+    const prompt='다음은 한국 비상장법인의 주식 양수도 관련 자료(주식양수도계약서, 주식등변동상황명세서, 기존 주주명부 등)입니다. 자료에 적힌 내용만으로, 모든 양수도·증여가 반영된 "최종" 주주 구성을 정리하세요. 자료에 없는 값은 빈 문자열로 두고 추측하지 마세요. 주식수가 0이 된 주주는 제외합니다. 문서에서 가려진 글자는 가려진 그대로(예: 구○○) 적으세요.\n'+
+      'JSON 하나만 출력: {"company":"회사명","corpNo":"법인등록번호","parValue":1주의금액(숫자),"ceo":"대표이사 성명","asOf":"YYYY-MM-DD 또는 빈 문자열","shareholders":[{"name":"","id":"주민등록번호 또는 법인등록번호","addr":"주소","kind":"보통주","qty":주식수(숫자)}],"notes":"확인이 필요한 점 한두 문장"}\n\n[추출된 텍스트]\n'+text.slice(0,24000);
+    const opts={modelTier:'default',cache:false};if(canImg&&imgs.length)opts.images=imgs.slice(0,8);
+    const r=await sample.json(prompt,opts);const v=r&&r.value!==undefined?r.value:r;
+    if(!v||!Array.isArray(v.shareholders)||!v.shareholders.length){msg.textContent='주주 정보를 찾지 못했습니다. 표에 직접 입력해 주세요.';return;}
+    rows=v.shareholders.map(s=>({name:String(s.name||''),id:String(s.id||''),addr:String(s.addr||''),kind:String(s.kind||'보통주'),qty:num(s.qty)}));
+    if(v.company)$('mCo').value=String(v.company);if(v.corpNo)$('mNo').value=String(v.corpNo);if(v.parValue)$('mPar').value=num(v.parValue).toLocaleString('ko-KR');
+    if(v.ceo)$('mCeo').value=String(v.ceo);if(/^\d{4}-\d{2}-\d{2}$/.test(v.asOf||''))$('mDt').value=v.asOf;
+    $('exTag').textContent='자료에서 읽은 값 · 원본과 대조하세요';renderRows();draw();
+    msg.textContent='읽기를 마쳤습니다. '+(v.notes?String(v.notes):'')+' 원본과 반드시 대조하세요.';
+  }catch(e){msg.textContent=e&&e.code==='rate_limited'?'요청이 많습니다. 잠시 후 다시 올려 주세요.':'파일을 읽지 못했습니다. 표에 직접 입력해 주세요.';}
+}
+$('savePdf').addEventListener('click',async()=>{
+  const m=$('saveMsg');draw();
+  try{const pdf=new jspdf.jsPDF({unit:'mm',format:'a4'});pdf.addImage($('paper').toDataURL('image/jpeg',0.95),'JPEG',0,0,210,297);
+    const blob=pdf.output('blob'),fn='주주명부_'+($('mCo').value||'회사').replace(/[^\w가-힣 ]/g,'')+'_'+$('mDt').value+'.pdf';
+    if(!downloads){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);m.textContent='저장했습니다.';return;}
+    await downloads.save({filename:fn,data:blob});m.textContent='저장했습니다.';
+  }catch(e){m.textContent='저장하지 못했습니다. 다시 시도해 주세요.';}
+});
+window.__t={valuation,judgeCalc,giftTax};
+})();
+</script>
+</body>
+</html>
