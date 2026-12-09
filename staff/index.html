@@ -57,6 +57,13 @@ section h2 span{font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight
 .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:7px}
 .tag.in{background:var(--g1);color:var(--lime)}
 .tag.cu{background:#fff4e5;color:#b45309;border:1px solid #f5c98b}
+/* v1.2 — 자주 쓰는 기관 바로가기 */
+.quick{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 22px}
+.quick .qg b{display:block;font-size:12px;color:var(--text2);margin-bottom:7px}
+.quick .qg div{display:flex;flex-wrap:wrap;gap:6px}
+@media(min-width:900px){.quick{grid-template-columns:1fr 2.4fr 1fr}}
+.quick a{font-size:13.5px;font-weight:500;text-decoration:none;padding:6px 12px;border-radius:8px;background:var(--qs);color:var(--qc);border:1px solid color-mix(in srgb,var(--qc) 25%,transparent)}
+.quick a:hover{background:var(--qc);color:#fff}
 .legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--text2);margin:0 2px 16px}
 .legend .tag{margin:0 5px 0 0}
 .none{padding:40px 0;text-align:center;color:var(--text2)}
@@ -87,7 +94,28 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;font-size:12px;color:v
     </div>
     <nav class="tabs" id="tabs"></nav>
   </header>
-  <main id="main"></main>
+  <main>
+    <nav class="quick" aria-label="기관 바로가기">
+      <div class="qg" style="--qc:#1f7a45;--qs:#eef7f0"><b>국세</b><div>
+        <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a>
+        <a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청</a>
+      </div></div>
+      <div class="qg" style="--qc:#2563a8;--qs:#edf3fb"><b>4대보험</b><div>
+        <a href="https://edi.nps.or.kr" target="_blank" rel="noopener">국민연금 EDI</a>
+        <a href="https://edi.nhis.or.kr" target="_blank" rel="noopener">건강보험 EDI</a>
+        <a href="https://total.comwel.or.kr" target="_blank" rel="noopener">고용·산재 토탈</a>
+        <a href="https://www.4insure.or.kr" target="_blank" rel="noopener">4대보험 정보연계센터</a>
+        <a href="https://www.nhis.or.kr" target="_blank" rel="noopener">건강보험공단</a>
+        <a href="https://www.nps.or.kr" target="_blank" rel="noopener">국민연금공단</a>
+        <a href="https://www.comwel.or.kr" target="_blank" rel="noopener">근로복지공단</a>
+      </div></div>
+      <div class="qg" style="--qc:#c2580c;--qs:#fdf3ea"><b>지방세</b><div>
+        <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>
+        <a href="https://etax.seoul.go.kr" target="_blank" rel="noopener">이택스(서울)</a>
+      </div></div>
+    </nav>
+    <div id="main"></div>
+  </main>
   <footer>내부 = 직원 로그인 후에만 열리는 도구 · 고객 = 고객에게 링크로 보내는 공개 페이지. 한 번 로그인하면 이 브라우저에서 30일 동안 유지됩니다.</footer>
 </div>
 
