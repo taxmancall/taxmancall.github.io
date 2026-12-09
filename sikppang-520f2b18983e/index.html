@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>식빵 말씀 암송</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --crust:#cf9a66; --crumb:#f1dbbf; --crumb-hi:#f8e8d2; --paper:#fbf4e9;
+  --ink:#2a1c1a; --ink-soft:#6f5a4f; --m:#d05a3a;
+  --display:"Jua","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.5;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+main{max-width:520px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h1{font-family:var(--display);font-weight:400;font-size:26px;margin:0}
+#count{font-size:14px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.months button{position:relative;border:2px solid var(--c);background:#fff;color:var(--c);border-radius:14px;padding:8px 0;font-family:var(--display);font-size:17px;min-height:44px}
+.months button[aria-pressed="true"]{background:var(--c);color:#fff}
+.months button.done::after{content:"✓";position:absolute;top:-7px;right:-5px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font:700 12px/20px var(--body)}
+</style>
+<header>
+  <h1>식빵 말씀 암송</h1>
+  <span id="count">외운 말씀 0 / 12</span>
+</header>
+<nav class="months" id="months" aria-label="달 고르기"></nav>
+
+<style>
+.bread{background:var(--crumb);border:12px solid var(--crust);box-shadow:inset 0 0 0 6px var(--crumb-hi);
+  border-radius:46% 46% 34px 34px / 110px 110px 34px 34px;padding:44px 22px 28px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.bread h2{font-family:var(--display);font-weight:400;font-size:52px;line-height:1;margin:0;color:var(--m);
+  text-shadow:-3px 0 #fff,3px 0 #fff,0 -3px #fff,0 3px #fff,-2px -2px #fff,2px 2px #fff,-2px 2px #fff,2px -2px #fff}
+#verse{font-family:var(--display);font-size:clamp(20px,5.6vw,26px);line-height:1.75;min-height:9.5em;display:flex;flex-direction:column;justify-content:center;word-break:keep-all}
+#verse .ln{display:block}
+.ref{background:var(--m);color:#fff;font-family:var(--display);font-size:19px;padding:8px 24px;border-radius:999px}
+.blank{display:inline-block;min-width:2.2em;border:0;border-bottom:3px solid var(--m);background:rgba(255,255,255,.55);border-radius:8px 8px 0 0;color:transparent;font-family:var(--display);font-size:inherit;line-height:1.3;padding:0 6px;margin:0 2px}
+.blank.open{color:var(--m);background:transparent}
+.pool{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pool button{border:2px solid var(--m);background:#fff;border-radius:14px;padding:8px 12px;font-family:var(--display);font-size:18px;word-break:keep-all}
+.pool button.no{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.hint{font-family:var(--body);font-size:14px;color:var(--ink-soft);margin:0}
+.cheer{font-family:var(--display);font-size:20px;color:var(--m);margin:0}
+</style>
+<section class="bread" id="bread" aria-live="polite">
+  <h2 id="mtitle"></h2>
+  <div id="verse"></div>
+  <div class="pool" id="pool" hidden></div>
+  <p class="hint" id="hint" hidden></p>
+  <div class="ref" id="ref"></div>
+</section>
+
+<style>
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tabs button{border:2px solid var(--crust);background:#fff;border-radius:14px;padding:10px 4px;font-weight:700;font-size:15px;min-height:46px}
+.tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row>*{flex:1 1 30%;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:14px;padding:10px 8px;font-weight:700;font-size:15px;text-decoration:none}
+.sub{border:2px solid var(--crust);background:#fff;color:var(--ink)}
+.sub[aria-pressed="true"]{background:var(--crumb);border-color:var(--m)}
+#doneBtn{flex-basis:100%;border:2px solid var(--m);background:#fff;color:var(--m);font-family:var(--display);font-weight:400;font-size:19px}
+#doneBtn[aria-pressed="true"]{background:var(--m);color:#fff}
+footer{font-size:13px;color:var(--ink-soft);text-align:center}
+</style>
+<div class="row">
+  <button type="button" id="speakBtn" style="flex-basis:100%;border:0;background:var(--m);color:#fff;font-family:var(--display);font-weight:400;font-size:20px;min-height:54px">🔊 음성으로 듣기</button>
+  <p id="note" hidden style="flex-basis:100%;margin:0;background:#fff;border:2px solid var(--crust);font-weight:500;font-size:14px"></p>
+</div>
+<div class="tabs" id="tabs" role="group" aria-label="연습 방법">
+  <button type="button" data-mode="read">읽기</button>
+  <button type="button" data-mode="blank">빈칸 채우기</button>
+  <button type="button" data-mode="order">순서 맞추기</button>
+</div>
+<div class="row" id="tools"></div>
+<div class="row">
+  <button type="button" id="doneBtn" aria-pressed="false">다 외웠어요</button>
+</div>
+<footer>외운 표시는 이 기기에만 저장돼요.</footer>
+
+</main>
+<script>
+const V=[
+ {c:"#d05a3a",r:"마태복음 16장 24절",s:"https://m.site.naver.com/1Whcp",t:["이에 예수께서","제자들에게 이르시되","누구든지 나를 따라오려거든","자기를 부인하고","자기 십자가를 지고","나를 따를 것이니라"]},
+ {c:"#c94e88",r:"신명기 6장 4-5절",s:"https://m.site.naver.com/1WhcF",t:["이스라엘아 들으라","우리 하나님 여호와는","오직 유일한 여호와이시니","너는 마음을 다하고","뜻을 다하고 힘을 다하여","네 하나님 여호와를 사랑하라"]},
+ {c:"#6f9f3a",r:"로마서 1장 17절",s:"https://m.site.naver.com/1WhcV",t:["복음에는","하나님의 의가 나타나서","믿음으로 믿음에 이르게 하나니","기록된 바 오직 의인은","믿음으로 말미암아 살리라","함과 같으니라"]},
+ {c:"#2b5e38",r:"고린도전서 6장 14절",s:"https://m.site.naver.com/1Whd7",t:["하나님이 주를","다시 살리셨고","또한 그의 권능으로","우리를 다시 살리시리라"]},
+ {c:"#7d5f94",r:"골로새서 3장 20절",s:"https://m.site.naver.com/1Whdo",t:["자녀들아","모든 일에 부모에게 순종하라","이는 주 안에서","기쁘게 하는 것이니라"]},
+ {c:"#3f7fb3",r:"에베소서 2장 8절",s:"https://m.site.naver.com/1WhdH",t:["너희는 그 은혜에 의하여","믿음으로 말미암아","구원을 받았으니","이것은 너희에게서","난 것이 아니요","하나님의 선물이라"]},
+ {c:"#4b8367",r:"갈라디아서 2장 20절(상)",s:"https://m.site.naver.com/1WhdZ",t:["내가 그리스도와 함께","십자가에 못 박혔나니","그런즉 이제는","내가 사는 것이 아니요","오직 내 안에 그리스도께서","사시는 것이라"]},
+ {c:"#0a68a0",r:"마가복음 16장 15절",s:"https://m.site.naver.com/1Whea",t:["또 이르시되","너희는 온 천하에 다니며","만민에게","복음을 전파하라"]},
+ {c:"#8a543d",r:"요한일서 4장 10절",s:"https://m.site.naver.com/1WheK",t:["사랑은 여기 있으니","우리가 하나님을","사랑한 것이 아니요","하나님이 우리를 사랑하사","우리 죄를 속하기 위하여","화목제물로 그 아들을","보내셨음이라"]},
+ {c:"#c97a22",r:"데살로니가전서 5장 18절",s:"https://m.site.naver.com/1WheU",t:["범사에 감사하라","이것이 그리스도 예수 안에서","너희를 향하신","하나님의 뜻이니라"]},
+ {c:"#532d73",r:"마태복음 5장 16절",s:"https://m.site.naver.com/1Wkdf",t:["이같이 너희 빛이","사람 앞에 비치게 하여","그들로 너희 착한 행실을 보고","하늘에 계신 너희 아버지께","영광을 돌리게 하라"]},
+ {c:"#9e2f35",r:"이사야 7장 14절(하)",s:"https://m.site.naver.com/1WkdC",t:["보라 처녀가 잉태하여","아들을 낳을 것이요","그의 이름을","임마누엘이라 하리라"]}
+];
+const $=id=>document.getElementById(id);
+const KEY="bread-verses-done-v1";
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+let m=new Date().getMonth(), mode="read", level=1, seed=1, next=0, order=[];
+const canSpeak="speechSynthesis" in window;
+
+function rnd(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+function renderMonths(){
+  const nav=$("months");nav.textContent="";
+  V.forEach((v,i)=>{
+    const b=el("button",done[i]?"done":"",(i+1)+"월");
+    b.type="button";b.style.setProperty("--c",v.c);
+    b.setAttribute("aria-pressed",i===m);
+    b.setAttribute("aria-label",(i+1)+"월 "+v.r+(done[i]?" (외움)":""));
+    b.onclick=()=>{m=i;seed=Date.now()%100000;render()};
+    nav.appendChild(b);
+  });
+  $("count").textContent="외운 말씀 "+V.filter((_,i)=>done[i]).length+" / 12";
+}
+
+function renderVerse(){
+  const v=V[m], box=$("verse"), pool=$("pool"), hint=$("hint");
+  box.textContent="";pool.textContent="";pool.hidden=true;hint.hidden=true;
+  if(mode==="read"){
+    v.t.forEach(l=>box.appendChild(el("span","ln",l)));
+  }else if(mode==="blank"){
+    const words=v.t.flatMap((l,li)=>l.split(" ").map(w=>({w,li})));
+    const n=level===2?words.length:Math.max(2,Math.round(words.length*(level?0.6:0.3)));
+    const hide=new Set(shuffle(words.map((_,i)=>i)).slice(0,n));
+    let k=0;
+    v.t.forEach(l=>{
+      const ln=el("span","ln");
+      l.split(" ").forEach(w=>{
+        if(hide.has(k)){
+          const b=el("button","blank",w);b.type="button";b.setAttribute("aria-label","빈칸");
+          b.onclick=()=>{b.classList.add("open");b.setAttribute("aria-label",w)};
+          ln.appendChild(b);
+        }else ln.appendChild(document.createTextNode(w));
+        ln.appendChild(document.createTextNode(" "));k++;
+      });
+      box.appendChild(ln);
+    });
+    hint.textContent="먼저 소리 내어 말해 보고, 빈칸을 눌러 확인하세요.";hint.hidden=false;
+  }else{
+    next=0;pool.hidden=false;
+    order=shuffle(v.t.map((_,i)=>i));
+    if(order.every((x,i)=>x===i))order.reverse();
+    order.forEach(i=>{
+      const b=el("button","",v.t[i]);b.type="button";
+      b.onclick=()=>{
+        if(i===next){box.appendChild(el("span","ln",v.t[i]));b.remove();next++;
+          if(next===v.t.length){pool.hidden=true;hint.textContent="";hint.hidden=true;box.appendChild(el("span","ln cheer","참 잘했어요!"))}
+        }else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no")}
+      };
+      pool.appendChild(b);
+    });
+    hint.textContent="말씀 순서대로 조각을 눌러 주세요.";hint.hidden=false;
+  }
+}
+
+let talking=false;
+function setTalk(on){talking=on;$("speakBtn").textContent=on?"■ 멈추기":"🔊 음성으로 듣기"}
+function note(t){const n=$("note");n.textContent=t;n.hidden=!t}
+function speak(){
+  if(!canSpeak){note("이 화면에서는 음성이 지원되지 않아요. 크롬이나 사파리에서 열어 주세요.");return}
+  note("");
+  try{
+    if(talking){speechSynthesis.cancel();setTalk(false);return}
+    speechSynthesis.cancel();setTalk(true);
+    let started=false;
+    setTimeout(()=>{if(talking&&!started&&!speechSynthesis.speaking){setTalk(false);note("소리가 나지 않으면 크롬이나 사파리에서 열어 주세요. 기기에 한국어 음성이 있어야 해요.")}},2500);
+    const v=V[m];
+    [v.r.replace("(상)"," 상반절").replace("(하)"," 하반절").replace("4-5절","4절에서 5절"),v.t.join(", ")].forEach((txt,i)=>{
+      const u=new SpeechSynthesisUtterance(txt);u.lang="ko-KR";u.rate=0.85;u.onstart=()=>{started=true};
+      if(txt!==v.r&&i===1){u.onend=()=>setTalk(false);u.onerror=()=>setTalk(false)}
+      speechSynthesis.speak(u);
+    });
+  }catch(e){setTalk(false)}
+}
+
+function renderTools(){
+  const row=$("tools");row.textContent="";
+  const add=(label,fn,pressed)=>{const b=el("button","sub",label);b.type="button";if(pressed!=null)b.setAttribute("aria-pressed",pressed);b.onclick=fn;row.appendChild(b);return b};
+  if(mode==="read"){
+    const a=el("a","sub","말씀송 듣기");a.href=V[m].s;a.target="_blank";a.rel="noopener";row.appendChild(a);
+  }else if(mode==="blank"){
+    ["쉬움","보통","전부 가리기"].forEach((t,i)=>add(t,()=>{level=i;seed=Date.now()%100000;renderTools();renderVerse()},level===i));
+    add("다른 빈칸",()=>{seed=Date.now()%100000;renderVerse()});
+  }else{
+    add("다시 섞기",()=>{seed=Date.now()%100000;renderVerse()});
+  }
+}
+
+function render(){
+  const v=V[m];
+  try{if(canSpeak)speechSynthesis.cancel()}catch(e){}
+  setTalk(false);
+  document.documentElement.style.setProperty("--m",v.c);
+  $("mtitle").textContent=(m+1)+"월";
+  $("ref").textContent=v.r;
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+  const d=$("doneBtn");d.setAttribute("aria-pressed",!!done[m]);
+  d.textContent=done[m]?(m+1)+"월 말씀 외웠어요 ✓":"다 외웠어요";
+  renderMonths();renderTools();renderVerse();
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;seed=Date.now()%100000;render()});
+$("speakBtn").onclick=speak;
+$("doneBtn").onclick=()=>{if(done[m])delete done[m];else done[m]=1;save();render()};
+render();
+</script>
+</body>
+</html>
