@@ -39,20 +39,26 @@ header{background:var(--g1);color:#fff;position:sticky;top:0;z-index:5}
 .out{font:inherit;font-size:13px;background:transparent;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:7px 12px;cursor:pointer}
 .out:hover{background:rgba(255,255,255,.1)}
 .tabs{max-width:1180px;margin:0 auto;padding:0 20px 12px;display:flex;gap:6px;overflow-x:auto}
-.tab{flex:none;font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.85);cursor:pointer;text-decoration:none}
-.tab:hover{background:var(--lime);color:var(--g1);border-color:var(--lime)}
-main{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
-section{margin-bottom:30px;scroll-margin-top:120px}
-section h2{font-family:'Noto Serif KR',serif;font-size:18px;margin:0 0 12px;padding-left:10px;border-left:4px solid var(--g3)}
-section h2 span{font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:400;color:var(--text2);margin-left:6px}
+/* v1.1 — 분류(그룹)마다 색을 달리해 한눈에 구분 */
+.tab{flex:none;display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:500;padding:6px 13px 6px 10px;border-radius:999px;border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;text-decoration:none}
+.tab::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.tab:hover{background:#fff;color:var(--c)}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+section{margin-bottom:22px;scroll-margin-top:120px;background:var(--s);border:1px solid color-mix(in srgb,var(--c) 22%,transparent);border-radius:14px;padding:16px 16px 18px}
+section h2{display:flex;align-items:center;gap:10px;font-family:'Noto Serif KR',serif;font-size:19px;color:var(--c);margin:0 0 14px}
+section h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--c)}
+section h2 span{font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:1px 9px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.app{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;transition:transform .12s,box-shadow .12s,border-color .12s}
-.app:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(26,74,42,.12);border-color:var(--g3)}
-.app b{display:block;font-size:15px;font-weight:700;margin-bottom:3px}
-.app i{display:block;font-style:normal;font-size:12.5px;color:var(--text2)}
-.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:4px;margin-bottom:6px}
+.app{display:block;background:var(--card);border:1px solid color-mix(in srgb,var(--c) 18%,#fff);border-left:5px solid var(--c);border-radius:10px;padding:13px 15px;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.app:hover{transform:translateY(-2px);box-shadow:0 8px 20px color-mix(in srgb,var(--c) 25%,transparent)}
+.app b{display:block;font-size:15.5px;font-weight:700;color:#111;margin-bottom:4px}
+.app:hover b{color:var(--c)}
+.app i{display:block;font-style:normal;font-size:12.5px;color:#5b6660;line-height:1.45}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:7px}
 .tag.in{background:var(--g1);color:var(--lime)}
-.tag.cu{background:#e4efdb;color:var(--text2)}
+.tag.cu{background:#fff4e5;color:#b45309;border:1px solid #f5c98b}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--text2);margin:0 2px 16px}
+.legend .tag{margin:0 5px 0 0}
 .none{padding:40px 0;text-align:center;color:var(--text2)}
 footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;font-size:12px;color:var(--text2)}
 </style>
@@ -121,11 +127,19 @@ function saved() {
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
+/* 분류별 색 [진한 색, 옅은 바탕] — 순서대로 돌아가며 씀 */
+const COLORS = [
+  ['#1f7a45', '#eef7f0'], ['#2563a8', '#edf3fb'], ['#c2580c', '#fdf3ea'], ['#7444b0', '#f4effa'],
+  ['#0f7a72', '#eaf6f4'], ['#b3303b', '#fcefef'], ['#8a6d00', '#faf5e3'], ['#3a4aa0', '#eef0f9']
+];
+const pal = i => `--c:${COLORS[i % COLORS.length][0]};--s:${COLORS[i % COLORS.length][1]}`;
+
 function render(data) {
   $('ver').textContent = data.version + ' · ' + data.updated;
-  $('tabs').innerHTML = data.groups.map((g, i) => `<a class="tab" href="#g${i}">${esc(g.name)}</a>`).join('');
-  $('main').innerHTML = data.groups.map((g, i) => `
-    <section id="g${i}"><h2>${esc(g.name)}<span>${g.apps.length}개</span></h2><div class="grid">
+  $('tabs').innerHTML = data.groups.map((g, i) => `<a class="tab" style="${pal(i)}" href="#g${i}">${esc(g.name)}</a>`).join('');
+  $('main').innerHTML = '<div class="legend"><span><span class="tag in">내부</span>직원 전용 도구</span><span><span class="tag cu">고객</span>고객에게 링크로 보내는 페이지</span></div>' +
+    data.groups.map((g, i) => `
+    <section id="g${i}" style="${pal(i)}"><h2>${esc(g.name)}<span>${g.apps.length}개</span></h2><div class="grid">
     ${g.apps.map(a => `<a class="app" href="${esc(a[1])}" target="_blank" rel="noopener" data-k="${esc((a[0] + ' ' + a[2]).toLowerCase())}">
       <span class="tag ${a[3] === '내부' ? 'in' : 'cu'}">${esc(a[3])}</span><b>${esc(a[0])}</b><i>${esc(a[2])}</i></a>`).join('')}
     </div></section>`).join('') + '<div class="none" id="none" hidden>찾는 도구가 없습니다.</div>';
