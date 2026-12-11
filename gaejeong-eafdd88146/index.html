@@ -74,7 +74,7 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 </style>
 <header class="top">
  <div class="wrap">
-  <p class="from">원제우세무사사무소 세무소식 · 2026년 12월 · v2.8</p>
+  <p class="from">원제우세무사사무소 세무소식 · 2026년 12월 · v2.9</p>
   <h1>2027년부터 이런 세금이 바뀝니다</h1>
   <p class="lead"><b>2026년 12월 2일 국회 본회의에서 의결된 확정 개정세법</b>입니다. 대표님께 해당될 만한 것만 골랐고, 아래 항목을 누르면 자세한 설명으로 이동합니다.</p>
   <div class="tl" aria-label="시행 시점">
@@ -153,6 +153,8 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 :root[data-theme=dark] .area{background:#2a1513;border-color:#5a2a25}
 :root[data-theme=dark] .area.non{background:var(--mint);border-color:var(--line)}
 .flat{font-size:22px;font-weight:800;color:var(--g);margin:8px 0}
+.nochg{background:var(--bg);border:2px solid var(--g);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:15.5px}
+.nochg b{color:var(--g)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .yc{background:var(--bg);border:2px solid var(--g);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .yc:nth-child(2){border-color:#e8a33d}
@@ -223,27 +225,47 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
   <article class="c" id="house" style="grid-column:1/-1">
    <h2>집·땅을 가진 분</h2>
 
-   <h3 class="sub">⓪ 1주택자라면 — 비과세와 거주</h3>
-   <div class="two">
-    <section class="box non">
-     <h3>비과세 요건: 바뀌지 않습니다</h3>
-     <p class="cap">조정지역이든 아니든 1주택은 중과 없음</p>
-     <table class="yr"><thead><tr><th>살 때(취득 당시)</th><th>비과세 요건</th></tr></thead><tbody>
-      <tr><td>조정지역</td><td><b>2년 보유 + 2년 거주</b><br><small>2017.8.3. 이후 취득분</small></td></tr>
-      <tr><td>조정지역 아님</td><td><b>2년 보유</b>만 (거주 불필요)</td></tr>
-     </tbody></table>
-     <p class="ex"><span>· 12억원까지는 비과세, 12억원 넘는 부분만 과세됩니다(변동 없음).</span><span>· 2028년부터 생기는 '거주한 것으로 쳐 주는 기간'(재건축 공사기간, 임대기간, 근무·학업으로 떠난 기간)은 <b>비과세 2년 거주에는 쓸 수 없습니다.</b></span></p>
+   <h3 class="sub">⓪ 1주택자라면 — 해마다 이렇게 바뀝니다</h3>
+   <div class="nochg"><b>비과세 요건은 그대로</b> · 2년 보유 (살 때 조정지역이었으면 2년 거주 추가, 2017.8.3. 이후 취득분) · 12억원까지 비과세 · 1주택은 조정지역이어도 중과 없음</div>
+   <div class="three">
+    <section class="yc">
+     <div class="yh">2027년</div>
+     <dl>
+      <dt>양도세 기본공제 (10년 거주·30억 이하)</dt><dd><b>2,500만원</b><small>지금 250만원</small></dd>
+      <dt>장기공제 — 산 집 (10년)</dt><dd><b>80%</b><small>지금과 같음</small></dd>
+      <dt>장기공제 — 살지 않은 집 (10년)</dt><dd><b>20%</b><small>지금과 같음</small></dd>
+      <dt>종부세 기본공제</dt><dd><b>14억원</b><small>직접 살 때 · 안 살면 12억원</small></dd>
+      <dt>종부세 1주택 세액공제</dt><dd><b>보유·거주 중 선택</b><small>보유공제는 절반 · 한도 800만원</small></dd>
+      <dt>고령자 지방 이주 감면 (수도권 집)</dt><dd><b>50%</b><small>60세 이상 · 한도 5억원</small></dd>
+     </dl>
+     <p class="foot2"><span class="tag">2027년 1월 1일부터</span></p>
     </section>
-    <section class="box adj">
-     <h3>바뀌는 것: 12억 넘는 부분의 장기공제</h3>
-     <p class="cap">예: 10년 보유한 1주택</p>
-     <p class="lbl"><b>10년 살았던 집</b></p>
-<div class="yb" style="--n:3"><div class="y old"><div class="yt">2027년까지</div><div class="yv"><b>80%</b><small>보유40+거주40</small></div></div><div class="y old"><div class="yt">2028년</div><div class="yv"><b>80%</b><small>거주60+보유20</small></div></div><div class="y new"><div class="yt">2029년~</div><div class="yv"><b>80%</b><small>거주만 인정</small></div></div></div>
-     <p class="lbl"><b>살지 않은 집</b></p>
-<div class="yb" style="--n:3"><div class="y old"><div class="yt">2027년까지</div><div class="yv"><b>20%</b><small>보유 연 2%</small></div></div><div class="y mid"><div class="yt">2028년</div><div class="yv"><b>10%</b><small>보유 연 1%</small></div></div><div class="y new"><div class="yt">2029년~</div><div class="yv"><b>0%</b><small>공제 없음</small></div></div></div>
-     <p class="ex"><span>· 10년 넘게 살았고 30억 이하면 기본공제도 <b>250만 → 2,500만원</b>(2027년부터).</span><span>· 결국 1주택자는 <b>지역보다 실제로 살았는지</b>가 세금을 가릅니다.</span></p>
+    <section class="yc">
+     <div class="yh">2028년</div>
+     <dl>
+      <dt>양도세 기본공제 (10년 거주·30억 이하)</dt><dd><b>2,500만원</b><small>2027년과 같음</small></dd>
+      <dt>장기공제 — 산 집 (10년)</dt><dd><b>80%</b><small>거주 60 + 보유 20</small></dd>
+      <dt>장기공제 — 살지 않은 집 (10년)</dt><dd class="dn"><b>10%</b><small>보유 연 1%로 줄어듦</small></dd>
+      <dt>종부세 기본공제</dt><dd><b>14억원</b><small>안 살면 12억원</small></dd>
+      <dt>종부세 1주택 세액공제</dt><dd class="dn"><b>거주공제만</b><small>한도 600만원</small></dd>
+      <dt>고령자 지방 이주 감면 (수도권 집)</dt><dd class="dn"><b>30%</b><small>60세 이상 · 한도 3억원 · 마지막 해</small></dd>
+     </dl>
+     <p class="foot2"><span class="tag">2028년 1월 1일부터</span></p>
+    </section>
+    <section class="yc">
+     <div class="yh">2029년 이후</div>
+     <dl>
+      <dt>양도세 기본공제 (10년 거주·30억 이하)</dt><dd><b>2,500만원</b><small>계속 유지</small></dd>
+      <dt>장기공제 — 산 집 (10년)</dt><dd><b>80%</b><small>거주 연 8%만 인정</small></dd>
+      <dt>장기공제 — 살지 않은 집 (10년)</dt><dd class="z"><b>0%</b><small>살지 않으면 공제 없음</small></dd>
+      <dt>종부세 기본공제</dt><dd><b>14억원</b><small>안 살면 12억원</small></dd>
+      <dt>종부세 1주택 세액공제</dt><dd><b>거주공제만</b><small>한도 600만원</small></dd>
+      <dt>고령자 지방 이주 감면</dt><dd class="z"><b>종료</b><small>2028년까지만</small></dd>
+     </dl>
+     <p class="foot2"><span class="tag">2029년 1월 1일부터</span></p>
     </section>
    </div>
+   <p class="ex"><span>· 장기공제는 12억원 넘는 부분에만 적용됩니다. '산 집'은 장기공제 우대 요건(3년 보유 + 2년 거주, 지역 무관)을 갖춘 경우입니다.</span><span>· 재건축 공사기간·임대기간 등을 거주로 쳐 주는 특례(2028년~)는 공제율에만 쓰이고, 비과세 2년 거주에는 쓸 수 없습니다.</span><span>· 1주택자는 <b>지역보다 실제로 살았는지</b>가 세금을 가릅니다.</span></p>
 
    <h3 class="sub">① 다주택 양도세 중과 — 조정지역 여부에 따라 <span class="cap2">2주택 이상만 해당</span></h3>
    <div class="two">
