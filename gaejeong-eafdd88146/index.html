@@ -24,8 +24,24 @@ b{font-weight:700}
 </style>
 </head>
 <body>
-<div class="okban"><div class="wrap"><strong>국회 통과 확정</strong><span>2026년 12월 2일 국회 본회의 의결 · 2027년 1월 1일부터 차례로 시행</span></div></div>
-<style>.okban{background:#d92d20;color:#fff;padding:14px 0}.okban .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}.okban strong{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.02em;line-height:1.1}.okban span{font-size:17px;font-weight:600;opacity:.95}@media print{.okban{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
+<div class="okban"><div class="wrap">
+ <strong>국회 통과 확정</strong>
+ <ol class="steps" aria-label="개정세법 진행 단계">
+  <li class="done"><span class="n">1</span><span class="t">국회 통과</span><span class="d">2026.12.2. 완료</span></li>
+  <li class="next"><span class="n">2</span><span class="t">법률 공포</span><span class="d">12월 중 예정</span></li>
+  <li class="next"><span class="n">3</span><span class="t">시행</span><span class="d">2027.1.1.부터</span></li>
+ </ol>
+</div></div>
+<style>.okban{background:#d92d20;color:#fff;padding:14px 0}.okban .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}.okban strong{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.steps li{display:grid;grid-template-columns:auto auto;column-gap:8px;align-items:center;border:2px solid #fff;border-radius:10px;padding:6px 12px;position:relative}
+.steps li+li{margin-left:18px}.steps li+li::before{content:"→";position:absolute;left:-20px;top:50%;transform:translateY(-50%);font-weight:800}
+.steps .n{grid-row:1/3;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;border:2px solid #fff}
+.steps .t{font-weight:800;font-size:17px;line-height:1.2}.steps .d{font-size:13px;font-weight:600;opacity:.95}
+.steps .done{background:#fff;color:#d92d20}.steps .done .n{background:#d92d20;color:#fff;border-color:#d92d20}
+.steps .next{border-style:dashed}
+@media(max-width:600px){.steps li+li{margin-left:0}.steps li+li::before{display:none}}
+@media print{.okban{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
 
 
 <style>
@@ -49,7 +65,7 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 </style>
 <header class="top">
  <div class="wrap">
-  <p class="from">원제우세무사사무소 세무소식 · 2026년 12월 · v2.2</p>
+  <p class="from">원제우세무사사무소 세무소식 · 2026년 12월 · v2.3</p>
   <h1>2027년부터 이런 세금이 바뀝니다</h1>
   <p class="lead"><b>2026년 12월 2일 국회 본회의에서 의결된 확정 개정세법</b>입니다. 대표님께 해당될 만한 것만 골랐고, 아래 항목을 누르면 자세한 설명으로 이동합니다.</p>
   <div class="tl" aria-label="시행 시점">
