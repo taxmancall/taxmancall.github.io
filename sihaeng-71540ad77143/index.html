@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>원제우세무사 | 시행령 개정 예정 사항 (직원용)</title>
+<meta name="claude:search" content="세무사 사무소 직원용 시행령 개정 예정 사항 정리 페이지입니다. 2026 세제개편 중 시행령에서 확정될 항목을 세목별로 정부안 내용, 확정 전 실무 대응과 함께 보여줍니다. 초록 머리띠와 단계 표시 배너가 있는 업무 참고 자료입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+/* VOICE internal work reference: calm, scannable, every item says what is still open
+   IDEA the office's 시행령 watch-list binder page
+   PICTURE the three-step decree timeline banner + status-tagged item cards
+   COLOUR office green header, mint cards, white ground, red for status/dates
+   TYPE Pretendard 800 headings + 400 body
+   LAYOUT banner, header, sticky tabs, cards (what/정부안/until-confirmed action) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1712);--ink:light-dark(#14201a,#e6efe9);--muted:light-dark(#4d5f55,#a9bdb1);--g:light-dark(#136f47,#3fbf86);--gd:light-dark(#0e5536,#0f3d27);--mint:light-dark(#eef8f2,#15251c);--line:light-dark(#cfe6d8,#2a4335);--red:#d92d20;--redbg:light-dark(#fff1ef,#2a1513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body id="top">
+
+<style>
+.okban{background:var(--red);color:#fff;padding:14px 0}.okban .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}.okban strong{font-size:clamp(24px,3.6vw,34px);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.steps li{display:grid;grid-template-columns:auto auto;column-gap:8px;align-items:center;border:2px solid #fff;border-radius:10px;padding:6px 12px;position:relative}
+.steps li+li{margin-left:18px}.steps li+li::before{content:"→";position:absolute;left:-20px;top:50%;transform:translateY(-50%);font-weight:800}
+.steps .n{grid-row:1/3;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;border:2px solid #fff}
+.steps .t{font-weight:800;font-size:17px;line-height:1.2}.steps .d{font-size:13px;font-weight:600}
+.steps .done{background:#fff;color:var(--red)}.steps .done .n{background:var(--red);color:#fff;border-color:var(--red)}
+.steps .next{border-style:dashed}
+@media(max-width:600px){.steps li+li{margin-left:0}.steps li+li::before{display:none}}
+</style>
+<div class="okban"><div class="wrap">
+ <strong>시행령 미확정</strong>
+ <ol class="steps" aria-label="시행령 진행 단계">
+  <li class="done"><span class="n">1</span><span class="t">정부안 발표</span><span class="d">2026.8.3. 완료</span></li>
+  <li class="next"><span class="n">2</span><span class="t">입법예고</span><span class="d">2027년 1월 예상</span></li>
+  <li class="next"><span class="n">3</span><span class="t">공포·시행</span><span class="d">2027년 2월 말 예상</span></li>
+ </ol>
+</div></div>
+
+<style>
+.top{background:var(--gd);color:#fff;padding:clamp(22px,4vw,40px) 0 22px}
+.top h1{font-size:clamp(28px,4.4vw,40px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+.top p{margin:0;max-width:56em;opacity:.95}
+.top .meta{font-size:14px;opacity:.85;margin-top:12px}
+.rule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.rule div{border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:10px 12px;font-size:15px}
+.rule b{display:block;font-size:16px;margin-bottom:2px}
+@media(max-width:720px){.rule{grid-template-columns:1fr}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <h1>시행령 개정 예정 사항 <span style="font-weight:500;font-size:.55em;opacity:.8">직원용 v1.0</span></h1>
+  <p>2026 세제개편 중 <b>국회 의결이 아니라 시행령(대통령령)에서 정해지는 것</b>만 모았습니다. 확정 전까지는 아래 '확정 전 대응'대로 처리하세요.</p>
+  <div class="rule">
+   <div><b>시행령만 바꾸는 항목</b>국회 통과와 무관. 시행령 공포 전까지 현행 기준</div>
+   <div><b>법률은 통과, 세부는 시행령</b>큰 틀은 확정. 요건·금액·범위는 시행령에서</div>
+   <div><b>적용시기는 부칙으로</b>공포일 이후분인지, 과세연도분인지 부칙 확인</div>
+  </div>
+  <p class="meta">근거: 2026.8.3. 세제개편안, 한국세무사회 「2026 핵심 개정세법」 Part 3(2026.12.9.) · 작성 2026.12.11. · 시행령 입법예고·공포 시 v1.1로 갱신</p>
+ </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
+.bar a{flex:none;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--mint);color:var(--ink);border-radius:99px;padding:8px 14px;text-decoration:none}
+.bar a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media(max-width:900px){.bar{position:static}}
+.sec{padding:26px 0 6px}
+.sec>h2{font-size:25px;margin:0 0 4px;color:var(--g)}
+.sec>p{margin:0 0 12px;color:var(--muted)}
+.it{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px 24px;border-top:1px solid var(--line);padding:16px 0}
+.it h3{font-size:18px;line-height:1.35;margin:0 0 6px}
+.law{display:inline-block;font-size:13px;color:var(--g);border:1px solid var(--line);background:var(--mint);border-radius:6px;padding:1px 7px;margin:0 4px 4px 0}
+.st{display:inline-block;font-size:13px;font-weight:800;color:#fff;background:var(--red);border-radius:6px;padding:2px 8px;margin-top:4px}
+.st.part{background:#c27c14}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cmp div{padding:10px 12px}
+.cmp .o{background:var(--bg)}
+.cmp .n{background:var(--mint)}
+.cmp b.h{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.cmp .n b.h{color:var(--g)}
+.do{margin:8px 0 0;padding:9px 12px;border-radius:8px;background:var(--redbg);border-left:3px solid var(--red);font-size:15px}
+.do::before{content:"확정 전 대응 ";font-weight:800;color:var(--red)}
+@media(max-width:720px){.it{grid-template-columns:1fr}.cmp{grid-template-columns:1fr}}
+@media print{.bar{display:none}.it{break-inside:avoid}.okban,.top,.cmp .n,.do{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.foot{background:var(--mint);border-top:3px solid var(--g);margin-top:30px;padding:22px 0 30px;font-size:14px;color:var(--muted)}
+.foot strong{color:var(--g);font-size:16px}
+</style>
+<nav class="bar" aria-label="세목"><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="secs"></main>
+<footer class="foot"><div class="wrap"><strong>원제우세무사사무소</strong> 내부 업무자료 · 정부안 수치는 시행령 입법예고·공포 때 바뀔 수 있습니다. 확정되면 이 페이지와 개정세법 직원용 정리를 함께 갱신합니다.</div></footer>
+
+<a href="#top" id="totop" aria-label="맨 위로">▲<span>맨 위로</span></a>
+<style>#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#136f47;color:#fff;text-decoration:none;font-size:16px;line-height:1;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}#totop span{font-size:12px;margin-top:4px;font-weight:700}#totop.on{opacity:1;pointer-events:auto}#totop:focus-visible{outline:3px solid #d92d20;outline-offset:3px}@media print{#totop{display:none}}</style>
+
+<script>
+{
+const S=[
+{id:"only",name:"시행령만 개정",d:"국회 의결 대상이 아닌 항목 — 시행령 공포 전까지 현행 기준",items:[
+{t:"적격증빙 없는 기업업무추진비 기준금액",l:"법인령 §41, 소득령 §83",s:"only",o:"경조금 건당 20만원, 그 외 건당 3만원 이하",n:"정부안: 경조금 <b>30만원</b>, 그 외 <b>5만원</b> 이하<br>적용시기는 자료마다 다름: '시행령 시행일이 속하는 과세연도분'(광장·Lexology 정리) / '시행령 개정일 이후 지출분'(일부 기사)",x:"1~2월에도 3만원(경조사 20만원) 넘으면 적격증빙 받아 두기. 부칙이 과세연도분이면 소급 인정되므로 손해 없음. 거래처에 '30만원 확정'으로 안내 금지"}
+]},
+{id:"so",name:"소득세",d:"법률은 통과, 요건·범위는 소득세법 시행령",items:[
+{t:"퇴직자 할인금액 비과세 금액",l:"소득법 §12, 소득령",s:"part",o:"규정 없음(근로소득·기타소득 과세)",n:"법률: 퇴직자 할인 이익을 기타소득으로 규정, 일정액 비과세<br>정부안: Max[시가의 20%, 연 240만원], 세부 기간은 시행령",x:"2027년 할인 구매분부터 적용. 퇴직자 할인 제도 있는 법인은 시행령 확정 후 원천징수 기준 반영"},
+{t:"장기주택저당차입금 이자공제 실거주 예외 사유",l:"소득법 §52⑤, 소득령 §112",s:"part",o:"실거주 요건 없음",n:"법률: 차입자가 실제 거주해야 공제<br>시행령: 취학·질병 요양 등 예외 사유와 실거주 확인 방법",x:"2026년 이전 설정 저당은 2027~2029 종전 규정이라 당장 영향 적음. 2027년 신규 저당 거래처만 확인"},
+{t:"주택임차차입금 공제: 세대주와 따로 사는 배우자",l:"소득법 §52⑦, 소득령 §112",s:"part",o:"세대주 등",n:"시행령: 배우자 공제 요건 세부",x:"2028년 2월 연말정산(2027 귀속) 전까지 확인"},
+{t:"연금계좌 추가한도: 생산적금융 ISA 전환금",l:"소득법 §59의3, 소득령 §118의2",s:"part",o:"일반 ISA 전환금 추가한도",n:"전환금 10% 추가한도(기존 ISA와 합산 300만원), 계좌 요건은 시행령",x:"상품 출시와 함께 확인"},
+{t:"취학 전 아동 교육비 범위",l:"소득법 §59의4③, 소득령 §118의6①",s:"part",o:"학원비 공제",n:"예체능(음악·미술·무용·체육) 외 학원비 제외, 대상 학원 범위는 시행령",x:"2027년 지급분부터. 연말정산 안내문에 반영"},
+{t:"장기거주 소득공제: 거주기간 인정 세부요건",l:"소득법 §95⑥~⑧, 소득령 §159의4 신설",s:"part",o:"실제 거주기간",n:"시행령 신설: ① 부득이 사유(취학·근무·요양·학교폭력·국외·60세 이상 봉양 합가 등) 최장 4년 ② 인구감소지역 등 특례주택 보유기간 ③ 등록임대·어린이집 요건 ④ 재건축 공사기간 50%",x:"2028년 양도분부터라 시간 여유 있음. 해당 거래처는 주민등록 이력·전근 증빙 미리 보관 안내"},
+{t:"자기주식 의제배당 계산",l:"소득령 §27, 법인령 §12·§17의2⑤",s:"part",o:"—",n:"취득가액 산정, 이익소각 외 의제배당 Gross-up 제외 등 계산 세부",x:"2027년 자기주식 취득분부터. 자사주 매입 계획 법인은 2026년 내 취득 여부 결정이 우선"}
+]},
+{id:"bub",name:"법인·부가",d:"법인세법·부가가치세법 시행령",items:[
+{t:"국립소방병원 특례기부금",l:"법인법 §24②, 법인령 §39①",s:"part",o:"대상 아님",n:"특례기부금 단체 추가, 세부 시행령",x:"2027년 신고분부터"},
+{t:"세금계산서 '공급 연월일' 기재",l:"부가법 §32, 부가령 §67, 소득령 §211·§212의4",s:"part",o:"작성 연월일",n:"공급 연월일 기재, 계산서·합계표 서식은 시행령·시행규칙",x:"2027.7.1. 발급분부터. 6월 중 발행 프로그램 서식 확인"}
+]},
+{id:"sang",name:"상속·증여",d:"상속세 및 증여세법 시행령 — 가업상속이 핵심",items:[
+{t:"가업상속공제 세부요건",l:"상증법 §18의2, 상증령 §15",s:"part",o:"경영 10년, 사후관리 5년",n:"법률: 업종 별표(737개), 경영 20년, 사후관리 10년, 한도 경영연수×20억원<br>시행령: 피상속인·상속인 요건, 공제대상 토지 범위 축소, 업종변경·겸업 시 안분 방식, 병의원 필수의료 요건, 심사위원회 운영",x:"2027.7.1. 이후 상속개시분. 승계 준비 거래처는 업종·겸업 비율·토지 사용 현황 미리 정리"},
+{t:"가업상속 사후의무 공시 대상·내용",l:"상증법 §18의2⑭~⑯, §87",s:"part",o:"없음",n:"일정 규모 이상 가업이 상호·정규직 근로자 수 등 공시. 대상 규모와 공시 항목은 시행령",x:"공시 미이행 시 과태료 5천만원 이하. 시행령 공포 후 대상 여부 확인"},
+{t:"주가 누르기 주식 평가·재신고·물납",l:"상증법 §63④~⑥ §35③ §73, 상증령 §52의2 등",s:"part",o:"상장주식 시가",n:"PBR 0.8 미만 등 판정 기준, 제외 요건, 재신고 절차, 물납 범위는 시행령",x:"2028.1.1. 이후 상속·증여분. 상장사 최대주주 증여 계획 거래처만 해당"},
+{t:"해외 상장 추진 비상장주식 평가",l:"상증법 §63②, 상증령 §57",s:"part",o:"일반 비상장 평가",n:"국내 상장추진 주식 평가방법 준용, 대상 범위는 시행령",x:"2027년 상속·증여분부터"},
+{t:"공익법인 직원 가산세 예외",l:"상증법 §48⑧",s:"part",o:"출연자 등 직원 취임 시 가산세",n:"상근·급여 일정액 이하 직원 미부과. 업무 범위·급여 상한은 시행령",x:"해당 공익법인 거래처만"},
+{t:"가업승계 증여특례·납부유예",l:"조특법 §30의6·§30의7, 조특령 §27의6·§27의7",s:"part",o:"부모 10년 경영, 사후관리 5년",n:"부모 20년 경영 등으로 한정, 사후관리 10년. 세부 요건은 시행령",x:"2027.7.1. 이후 증여분. 상반기 증여를 검토하는 거래처는 종전 요건으로 진행 가능 여부 판단"}
+]},
+{id:"jong",name:"종부세",d:"종합부동산세법 시행령",items:[
+{t:"공정시장가액비율 실제 적용 비율",l:"종부법 §8①·§13, 종부령 §2의4",s:"part",o:"법률 60~100% 범위, 시행령 60%",n:"법률 하한 70%로 상향 → <b>2027년 실제 비율(70% 이상)은 시행령</b>에서 정함. 정부안 발표 때 단계 인상 언급",x:"2027년 종부세 시뮬레이션은 70%로 계산하고, 시행령 확정 후 다시 계산"},
+{t:"주택신축용 토지 합산배제 범위",l:"조특법 §104의19, 종부령 §7④",s:"part",o:"종합합산토지만",n:"별도합산토지까지 확대, 세부 시행령",x:"주택건설사업자 거래처만"}
+]},
+{id:"jo",name:"조특법",d:"조세특례제한법 시행령 — 권역·품목·범위",items:[
+{t:"지방우대 권역(1~4권역) 구분",l:"조특법 §6 §10 §24 §30 §58 등",s:"part",o:"수도권/비수도권",n:"창업감면, R&D·투자 공제, 중소기업 취업자 감면, 고향사랑기부금 등에 쓰는 권역 구분·지역 목록은 시행령",x:"수도권(부천 포함)은 1권역으로 종전과 같을 가능성이 높으나, 지방 사업장 거래처는 확정 후 감면율 재확인"},
+{t:"창업중소기업 감면: 점프업·신산업 청년 범위",l:"조특법 §6",s:"part",o:"—",n:"점프업 중소기업, 신산업 청년창업 대상 범위는 시행령",x:"2027년 창업분부터. 신규 창업 상담 시 확정 전이라고 안내"},
+{t:"국내생산세액공제 적격품목·기준공제액",l:"조특법 §29",s:"part",o:"없음",n:"7대 분야 적격품목, 기준공제액, 핵심공정·국내지출 비중 요건은 2027.2월 정기 시행령에서",x:"제조업 거래처(반도체·이차전지·로봇부품 등)는 시행령 확정 후 대상 품목 확인"},
+{t:"게임콘텐츠 제작비 공제 대상",l:"조특법 §7의3",s:"part",o:"없음",n:"공제 대상 게임콘텐츠 범위는 시행령",x:"2027년 발생 비용분부터"},
+{t:"국가전략기술 미래형 에너지 분야",l:"조특법 §10",s:"part",o:"수소 분야",n:"미래형 에너지로 확대, 세부 기술은 시행령",x:"연구소 보유 거래처는 기술 해당 여부 확정 후 확인"},
+{t:"금융상품 세부",l:"조특법 §87의7 §91의29~31",s:"part",o:"—",n:"생산적금융 ISA 투자대상, 공모부동산 전용계좌, 우리아이자립펀드 정부기여금 등은 시행령",x:"상품 출시 시점에 확인"}
+]},
+{id:"kibon",name:"국기·국징",d:"국세기본법·국세징수법 시행령",items:[
+{t:"체납자 감치 신청 제외 요건",l:"국징법 §115②, 국징령 §106",s:"part",o:"없음",n:"체납액 일정 비율 이상 납부 등 요건은 시행령(정부안: 국세정보위 개최 전까지 50% 이상 납부 언급 보도)",x:"고액 체납 거래처 상담 시 확정 전이라고 안내"},
+{t:"금지금·외화 직접 매각",l:"국징법 §66②, 국징령 §53의3 신설",s:"part",o:"공매",n:"직접 매각 절차는 시행령",x:"해당 시만"},
+{t:"탈세제보·해외신탁 포상금",l:"국기법 §84의2①, 국기령 §65의4",s:"part",o:"포상금 상한",n:"상한 폐지·지급 기준은 시행령",x:"해당 시만"}
+]}
+];
+const card=i=>'<article class="it"><div><h3>'+i.t+'</h3>'+i.l.split(', ').map(x=>'<span class="law">'+x+'</span>').join('')+'<br><span class="st'+(i.s==='part'?' part':'')+'">'+(i.s==='part'?'법률 통과 · 세부 시행령':'시행령만 개정')+'</span></div><div><div class="cmp"><div class="o"><b class="h">현행</b>'+i.o+'</div><div class="n"><b class="h">개정 예정 (시행령에서 정할 것)</b>'+i.n+'</div></div><p class="do">'+i.x+'</p></div></article>';
+document.getElementById('secs').innerHTML=S.map(s=>'<section class="sec" id="'+s.id+'"><h2>'+s.name+'</h2><p>'+s.d+' · '+s.items.length+'개 항목</p>'+s.items.map(card).join('')+'</section>').join('');
+document.getElementById('nav').innerHTML=S.map(s=>'<a href="#'+s.id+'">'+s.name+' '+s.items.length+'</a>').join('');
+const b=document.getElementById('totop');const f=()=>b.classList.toggle('on',scrollY>500);addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
+}
+</script>
+</body>
+</html>
