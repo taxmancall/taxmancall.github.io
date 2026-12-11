@@ -74,7 +74,7 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 </style>
 <header class="top">
  <div class="wrap">
-  <p class="from">원제우세무사사무소 세무소식 · 2026년 12월 · v2.4</p>
+  <p class="from">원제우세무사사무소 세무소식 · 2026년 12월 · v2.5</p>
   <h1>2027년부터 이런 세금이 바뀝니다</h1>
   <p class="lead"><b>2026년 12월 2일 국회 본회의에서 의결된 확정 개정세법</b>입니다. 대표님께 해당될 만한 것만 골랐고, 아래 항목을 누르면 자세한 설명으로 이동합니다.</p>
   <div class="tl" aria-label="시행 시점">
@@ -143,6 +143,14 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 .sub{font-size:18px;font-weight:800;margin:18px 0 10px;color:var(--ink)}
 .sub:first-of-type{margin-top:4px}
 .cap2{font-size:14px;font-weight:500;color:var(--muted);margin-left:6px}
+.area{background:#fff5f4;border:1px solid #f3c2bd;border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:15px}
+.area p{margin:2px 0}
+.area .ah{font-weight:800;color:#d92d20;font-size:15px;margin-bottom:4px}
+.area .asrc{font-size:12.5px;color:var(--muted);margin-top:6px}
+.area.non{background:var(--mint);border-color:var(--line)}
+.area.non .ah{color:var(--g)}
+:root[data-theme=dark] .area{background:#2a1513;border-color:#5a2a25}
+:root[data-theme=dark] .area.non{background:var(--mint);border-color:var(--line)}
 .flat{font-size:22px;font-weight:800;color:var(--g);margin:8px 0}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .yc{background:var(--bg);border:2px solid var(--g);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
@@ -219,6 +227,12 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
     <section class="box adj">
      <h3>조정지역 집</h3>
      <p class="cap">다주택이면 양도세가 중과되는 지역 · 2주택 / 3주택 이상</p>
+     <div class="area">
+      <p class="ah">2026.12.11. 기준 조정대상지역</p>
+      <p><b>서울</b> 25개 구 전체</p>
+      <p><b>경기</b> 과천시, 광명시, 하남시, 의왕시, 구리시, 성남시(분당·수정·중원구), 수원시(장안·팔달·영통구), 안양시 동안구, 용인시(수지·기흥구), 화성시 동탄구</p>
+      <p class="asrc">국토교통부공고 제2026-882호(2026.7.1.) 기준 · 이후 추가 지정·해제 발표 없음 · 거래 전 다시 확인</p>
+     </div>
 <div class="yb" style="--n:4"><div class="y old"><div class="yt">2026년</div><div class="yv"><b>+20%p / +30%p</b></div></div><div class="y new"><div class="yt">2027년</div><div class="yv"><b>+5%p / +10%p</b><small>가장 낮음</small></div></div><div class="y mid"><div class="yt">2028년</div><div class="yv"><b>+10%p / +15%p</b></div></div><div class="y old"><div class="yt">2029년~</div><div class="yv"><b>+20%p / +30%p</b><small>원래대로</small></div></div></div>
      <p class="ex"><span>· <b>2년 이상 보유한 집</b>만 완화됩니다.</span><span>· 중과되는 집은 장기공제를 받지 못합니다(완화 기간에도 같음).</span></p>
      <div class="pick">매도 적기: <b>2027년</b></div>
@@ -226,6 +240,10 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
     <section class="box non">
      <h3>조정지역이 아닌 집</h3>
      <p class="cap">원래 중과가 없는 지역</p>
+     <div class="area non">
+      <p class="ah">위 목록에 없는 모든 지역</p>
+      <p>인천 전체, 부천·고양·김포·남양주·파주·평택 등 경기 나머지 지역, 부산·대구 등 지방 전체(세종 포함)</p>
+     </div>
      <p class="flat">세율 변화 없음</p>
      <p class="ex"><span>· 대신 아래 ② <b>장기공제 개편</b>을 가장 크게 받습니다.</span><span>· 지금은 살지 않아도 오래 보유하면 최대 30% 공제되지만, 2029년부터는 0원이 됩니다.</span></p>
      <div class="pick">매도 적기(살지 않은 집): <b>2027년 12월 31일까지</b></div>
