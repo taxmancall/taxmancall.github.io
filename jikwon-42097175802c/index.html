@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>원제우세무사 | 2026 개정세법 직원용 정리</title>
+<meta name="claude:search" content="세무사 사무소 직원용 2026 개정세법 상세 정리 페이지입니다. 세목별 탭과 검색으로 각 개정 항목의 조문, 종전과 개정 내용, 적용시기, 경과조치, 실무 체크 포인트를 확인하고 1월 업무 체크리스트를 표시할 수 있습니다. 초록 머리띠와 연한 초록 카드로 된 업무 참고 자료 형태입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+/* VOICE work reference for tax staff: dense but calm, every fact findable
+   IDEA the office's own 개정세법 해설 binder, tabbed by 세목
+   PICTURE the 1월 checklist and the item cards themselves (working reference)
+   COLOUR deep office green header, mint panels, white ground, coral for 경과·주의
+   TYPE Pretendard 800 headings + Pretendard 400 body
+   LAYOUT header + sticky tab row + search; checklist; per-item cards: title/조문/적용 left, 종전→개정 right */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1712);--ink:light-dark(#14201a,#e6efe9);--muted:light-dark(#4d5f55,#a9bdb1);--g:light-dark(#136f47,#3fbf86);--gd:light-dark(#0e5536,#0f3d27);--mint:light-dark(#eef8f2,#15251c);--line:light-dark(#cfe6d8,#2a4335);--warn:light-dark(#b93a0a,#ff9a6b);--warnbg:light-dark(#fff1ea,#2a1a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body id="top">
+<div class="okban"><div class="wrap">
+ <strong>국회 통과 확정</strong>
+ <ol class="steps" aria-label="개정세법 진행 단계">
+  <li class="done"><span class="n">1</span><span class="t">국회 통과</span><span class="d">2026.12.2. 완료</span></li>
+  <li class="next"><span class="n">2</span><span class="t">법률 공포</span><span class="d">12월 중 예정</span></li>
+  <li class="next"><span class="n">3</span><span class="t">시행</span><span class="d">2027.1.1.부터</span></li>
+ </ol>
+</div></div>
+<style>.okban{background:#d92d20;color:#fff;padding:14px 0}.okban .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}.okban strong{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.steps li{display:grid;grid-template-columns:auto auto;column-gap:8px;align-items:center;border:2px solid #fff;border-radius:10px;padding:6px 12px;position:relative}
+.steps li+li{margin-left:18px}.steps li+li::before{content:"→";position:absolute;left:-20px;top:50%;transform:translateY(-50%);font-weight:800}
+.steps .n{grid-row:1/3;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;border:2px solid #fff}
+.steps .t{font-weight:800;font-size:17px;line-height:1.2}.steps .d{font-size:13px;font-weight:600;opacity:.95}
+.steps .done{background:#fff;color:#d92d20}.steps .done .n{background:#d92d20;color:#fff;border-color:#d92d20}
+.steps .next{border-style:dashed}
+@media(max-width:600px){.steps li+li{margin-left:0}.steps li+li::before{display:none}}
+@media print{.okban{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
+
+
+<style>
+.top{background:var(--gd);color:#fff;padding:clamp(24px,4vw,44px) 0 22px}
+.top h1{font-size:clamp(28px,4.4vw,42px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+.top p{margin:0;max-width:52em;opacity:.95}
+.meta{font-size:14px;opacity:.85;margin-top:18px!important}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:3px;background:rgba(255,255,255,.35)}
+.st{position:relative;padding-right:14px}
+.dot{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--gd);display:grid;place-items:center;font-weight:800;font-size:14px;position:relative}
+.tw2{display:inline-block;font-size:19px;font-weight:800;margin:10px 0 6px;white-space:nowrap;background:#d92d20;color:#fff;border-radius:6px;padding:1px 10px}
+.st ul{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.45}
+.st li{margin:0 0 5px}
+.st a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:3px}
+.st a:hover,.st a:focus-visible{text-decoration-color:#fff;outline:none}
+.st a::after{content:" ›";opacity:.7}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(max-width:760px){.tl{grid-template-columns:1fr;gap:16px}.tl::before{left:15px;right:auto;top:0;bottom:0;width:3px;height:auto}.st{display:grid;grid-template-columns:32px 1fr;column-gap:14px}.st .tw2{margin:2px 0 4px;justify-self:start}.st ul{grid-column:2}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <h1>2026 개정세법 상세 정리 <span style="font-weight:500;font-size:.55em;opacity:.8">직원용 v1.9</span></h1>
+  <p>12월 국회 통과 개정법률 기준입니다. 아래 시점별 항목을 누르면 상세 설명과 챙길 일로 이동합니다. 전체는 세목 탭과 검색으로 찾으세요.</p>
+  <div class="tl" id="tl" aria-label="시행 시점별 항목"></div>
+  <p class="meta">근거: 한국세무사회 「2026 핵심 개정세법」 Part 1~3 (2026.12.9.) · 작성 2026.12.11. · 공포 후 law.go.kr 조문, 2027년 초 시행령으로 재확인 필요</p>
+ </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-block:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;flex:1 1 520px;padding-bottom:2px}
+.tabs button{flex:none;font:inherit;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--mint);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.tabs button:focus-visible,#q:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+#q{font:inherit;font-size:16px;flex:0 1 260px;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
+@media(max-width:900px){.bar{position:static}}
+</style>
+<nav class="bar" aria-label="세목">
+ <div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <input id="q" type="search" placeholder="검색: 2.2%, 장특, 자기주식…" aria-label="항목 검색">
+ </div>
+</nav>
+
+<style>
+.ck{background:var(--mint);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0 8px}
+.ck h2{margin:0 0 4px;font-size:22px;color:var(--g)}
+.ck p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.ck label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.ck label:first-of-type{border-top:0}
+.ck input{width:20px;height:20px;margin-top:3px;accent-color:var(--g);flex:none}
+.ck input:checked+span{color:var(--muted);text-decoration:line-through}
+</style>
+<main class="wrap">
+ <section class="ck" id="check">
+  <h2>2027년 1월 업무 체크리스트</h2>
+  <p>체크 표시는 이 브라우저에만 저장됩니다.</p>
+  <div id="cklist"></div>
+ </section>
+
+<style>
+.sec{padding:28px 0 8px}
+.sec>h2{font-size:26px;letter-spacing:-.01em;margin:0 0 4px;color:var(--g)}
+.sec>p{margin:0 0 14px;color:var(--muted)}
+.it{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px 24px;border-top:1px solid var(--line);padding:16px 0}
+.it h3{font-size:18px;line-height:1.35;margin:0 0 6px}
+.law{display:inline-block;font-size:13px;color:var(--g);border:1px solid var(--line);background:var(--mint);border-radius:6px;padding:1px 7px;margin:0 4px 4px 0}
+.when{display:inline-block;font-size:14px;font-weight:800;color:#fff;background:#d92d20;border-radius:6px;padding:2px 9px;margin-top:6px}
+.when::before{content:"적용 ";font-weight:600}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cmp div{padding:10px 12px}
+.cmp .o{background:var(--bg);color:var(--muted)}
+.cmp .n{background:var(--mint)}
+.cmp b.h{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.cmp .n b.h{color:var(--g)}
+.x,.m{margin:8px 0 0;font-size:15px;padding:8px 12px;border-radius:8px}
+.x{background:var(--warnbg);color:var(--ink);border-left:3px solid var(--warn)}
+.x::before{content:"경과·특례 ";font-weight:700;color:var(--warn)}
+.m{background:var(--mint);border-left:3px solid var(--g)}
+.m::before{content:"실무 ";font-weight:700;color:var(--g)}
+.tw{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--mint);font-weight:700}
+td.r,th.r{text-align:right;white-space:nowrap}
+.empty{padding:30px 0;color:var(--muted)}
+.it:target,.it.hl{background:var(--mint);outline:3px solid #d92d20;outline-offset:4px;border-radius:8px}
+.who{margin:8px 0 0;font-size:15px}
+.who b{color:var(--g)}
+.todo{margin:8px 0 0;padding:10px 12px 8px;border:1px solid var(--g);border-radius:8px;background:var(--bg)}
+.todo b.h{display:block;font-size:14px;color:var(--g);margin-bottom:4px}
+.todo ul{margin:0;padding-left:20px;font-size:15px}
+.todo li{margin:2px 0}
+@media(max-width:720px){.it{grid-template-columns:1fr}.cmp{grid-template-columns:1fr}}
+@media print{.bar,.ck p{display:none}.sec{display:block!important}.it{break-inside:avoid}.top,.cmp .n,.x,.m,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+ <div id="secs"></div>
+ <p class="empty" id="none" hidden>검색 결과가 없습니다.</p>
+</main>
+
+<style>
+.foot{background:var(--mint);border-top:3px solid var(--g);margin-top:32px;padding:22px 0 30px;font-size:14px;color:var(--muted)}
+.foot strong{color:var(--g);font-size:16px}
+</style>
+<footer class="foot"><div class="wrap"><strong>원제우세무사사무소</strong> 내부 업무자료 · 거래처 배포용은 별도 안내장을 사용하세요.</div></footer>
+
+<script>
+{
+const CK=[
+"3.3% 지급 거래처 분류: 기타 인적용역(→2.2%) / 연말정산 대상 사업소득(보험모집인·방문판매원·음료품배달원, 3.3% 유지) / 의료보건용역(3.3% 유지)",
+"위하고·자체 3.3% 변환 앱 세율을 2027.1.1. 이후 지급분부터 2%(+지방 0.2%)로 변경",
+"지급일 기준 주의: 2026년 12월 귀속분도 2027년 1월에 지급하면 2.2%. 2027.2.10. 신고분부터 반영",
+"상용근로자 간이지급명세서 월별 제출 일정 등록(2027.1월분부터, 제출기한은 공포 조문으로 확인)",
+"2027년 신규 취득·리스 업무용승용차: 감가상각 한도 일반 700만원, 전기·수소 1,000만원으로 등록",
+"자기주식 취득 예정 법인: 2026년 내 취득분은 종전 규정, 2027년 취득분은 의제배당 과세. 대표 상담 연결",
+"2026년 조정지역 다주택 중과 양도 건(보유 2년 이상): 2027년 이후 신고 시 완화세율(+5%p/+10%p) 적용 검토",
+"가산세 계산기 갱신: 1주일 내 기한후신고 감면 75%, 납부지연가산세 실제 납부일까지",
+"주택 보유 거래처 양도 시점 상담: 조정지역 다주택은 2027~2028 중과 완화(장특 배제 유지), 비조정지역 비거주 주택은 2027년까지 양도 시 보유공제 최대 30%"
+];
+const T=(h,r)=>'<div class="tw"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const S=[
+{id:"kibon",name:"국기·국징",d:"가산세·제척기간·징수 절차",items:[
+{t:"1주일 내 기한후신고 무신고가산세 감면 확대",l:"국기법 §48②",o:"법정신고기한 후 1개월 내 기한후신고 시 50% 감면",n:"1주일 내 기한후신고 시 <b>75%</b> 감면",w:"2027.1.1. 이후 기한후신고분",m:"가산세 계산기·수정신고 샘플에 1주일 구간 추가"},
+{t:"납부지연가산세 산정기간 합리화",l:"국기법 §21② §47의4① §47의5①",o:"납부기한 다음 날부터 납부일까지(성립시기 불명확)",n:"산정기간을 실제 납부일까지로 정하고 납세의무 성립시기 명확화",w:"2027.1.1. 이후 납부기한 도래분"},
+{t:"무신고 법인 소득처분 소득세 제척기간",l:"국기법 §26의2②",o:"소득처분 소득세는 일반 제척기간 적용",n:"무신고 법인세와 같이 <b>7년</b>(역외거래 10년)",w:"2027.1.1. 이후 소득처분분",m:"무신고 법인의 대표자 인정상여 노출기간이 길어짐. 휴·폐업 법인 신고 누락 점검"},
+{t:"외국납부세액 이월공제 시 제척기간",l:"국기법 §26의2③",o:"규정 없음",n:"제척기간 만료 후 이월공제하는 경우, 발생연도 세액의 제척기간은 공제한 과세기간 신고기한부터 1년",w:"2027.1.1. 이후 개시 과세기간 발생분"},
+{t:"과세전적부심사 결정지연 시 가산세 감면",l:"국기법 §48②",o:"지연기간 납부지연가산세 50% 감면",n:"<b>75%</b> 감면",w:"2027.1.1. 이후 청구분"},
+{t:"공시송달 국세정보통신망 의무 병행",l:"국기법 §11",o:"공시 방법 선택",n:"국세정보통신망 공시송달을 다른 방법과 함께 의무화",w:"2027.4.1. 이후 공시송달분"},
+{t:"해외금융계좌 명단공개 기준 강화",l:"국기법 §85의5",o:"미·과소신고 50억원 초과",n:"<b>30억원</b> 초과",w:"2027.1.1. 이후 신고분",m:"해외계좌 보유 거래처(해외보험 포함) 6월 신고 안내 강화"},
+{t:"포상금 한도 폐지·해외신탁 포상금 신설",l:"국기법 §84의2①",o:"탈세제보 등 포상금 상한 있음",n:"상한 폐지, 해외신탁명세 제출의무 위반 제보도 포상",w:"2027.1.1. 이후 제보분"},
+{t:"세무지원용역 사업자 행정지도 근거",l:"국기법 §83의2",o:"근거 없음",n:"정보통신망으로 신고를 지원하는 사업자(세무 플랫폼 등)에 행정지도 가능",w:"공포 후 시행"},
+{t:"압류해제 요건 강화·금지금 직접매각",l:"국징법 §57① §66②",o:"재산 추산가액이 강제징수비보다 적으면 압류 해제",n:"우선채권을 회피 목적으로 유지하면 압류 유지. 금지금·외화는 공매 대신 직접 매각 가능",w:"2027.1.1. 이후 해제·매각분"},
+{t:"체납자 감치 신청 제외 기준",l:"국징법 §115②, 국징령 §106",o:"규정 없음",n:"체납액 일정 비율 이상 납부 등 요건 충족 시 감치 불가",w:"2027.1.1. 이후 신청분",x:"요건은 시행령에서 확정"}
+]},
+{id:"so",name:"소득세",d:"종합소득·원천징수·연말정산",items:[
+{t:"인적용역 사업소득 원천징수세율 인하",l:"소득법 §129①",o:"인적용역·의료보건용역 3%(지방 포함 3.3%)",n:"기타 인적용역 <b>2%</b>(지방 포함 2.2%)"+T(["구분","2027 지급분"],[["기타 인적용역(저술·강연·배달·프리랜서 등)","2%"],["연말정산 대상(보험모집인·방문판매원·음료품배달원)","3% 유지"],["의료보건용역(부가세 면세 의료보건용역: 병원이 사업소득으로 지급하는 의사·간호사 등 진료 대가)","3% 유지"],["외국인 직업운동가","20% 유지"]]),w:"2027.1.1. 이후 지급분",x:"보험판매업자·방문판매업자·음료품배달원은 간편장부대상 여부와 무관하게 3% 유지(세무사회 자료 Part 3 비교표)",m:"귀속시기가 아니라 지급일 기준. 보험FC 거래처는 대상 아님. 산후관리사·간병인 등은 의료보건용역 해당 여부 개별 확인. 일용(6.6%)·기타소득(8.8%) 변동 없음"},
+{t:"상용근로자 간이지급명세서 월별 제출",l:"소득법 §81의11·부칙(기개정)",o:"반기 제출",n:"매월 제출. 고용·산재 월 보수 신고로 갈음(고용산재보험료징수법 §16의10)",w:"2027.1.1.부터",x:"소규모사업자(상시 20인 이하)·세무대리인 세액공제 1인당 200원, 연 300만원(세무회계법인 600만원) 한도, 2027~2028 제출분(조특법 §104의5)"},
+{t:"기본공제 대상자 소득요건 완화",l:"소득법 §50①",o:"소득금액 100만원 이하(근로소득만 총급여 500만원 이하)",n:"소득금액 <b>300만원</b> 이하(총급여 <b>750만원</b> 이하)",w:"2027년 과세기간(2028.2 연말정산·2028.5 종소세)",m:"근로자 연말정산과 사업자 종합소득세 인적공제 공통. 거래처 설명은 소득금액=수입(매출)−필요경비(남는 돈), 근로소득만이면 세전 총급여로 안내"},
+{t:"업무용승용차 감가상각비 한도",l:"소득법 §33의2, 법인법 §27의2",o:"연 800만원",n:"전기·수소차 <b>1,000만원</b>, 그 밖의 차 <b>700만원</b>",w:"2027.1.1. 이후 신규 취득·임차분",x:"2026.12.31. 이전 취득·임차 차량은 800만원 유지",m:"일반 차는 2026.12.31.까지 출고·등록(리스 개시)하면 800만원 유지. 계약일이 아니라 취득일(인도·등록) 기준 확인. 전기·수소차는 2027년 취득이 한도상 유리하나 개소세 감면 축소(300→200만원)와 비교"},
+{t:"자기주식 취득 시 의제배당",l:"소득법 §17·§94, 법인법 §16",o:"주주는 양도소득으로 과세 가능",n:"취득 대가 중 주식 취득가액 초과분을 <b>배당소득</b>으로 과세. 소각 목적 취득은 제외",w:"2027.1.1. 이후 자기주식 취득분",x:"2026.12.31. 이전 취득분은 종전 규정. 이익소각 외 목적 의제배당은 Gross-up·수입배당금 익금불산입 적용 제외(소득법 §17③)"},
+{t:"배당가산율 조정",l:"소득법 §17(기개정)",o:"10%",n:"11%",w:"2027.1.1. 이후 지급분"},
+{t:"가업상속공제 주식 의제배당 취득가액",l:"소득법 §17⑤, 상증법 §18의2",o:"규정 없음",n:"피상속인 취득가액과 상속재산가액을 공제 적용률로 안분. 추징 시 기납부 의제배당 소득세도 공제",w:"2027.1.1. 이후 소각·감자·해산 등"},
+{t:"출산지원금·보육수당 비과세 확대",l:"소득법 §12",o:"출생 후 2년 내 2회 / 6세 이하 자녀 월 20만원",n:"임신기간 지급분도 비과세 / 6세 이하 <b>위탁아동</b>도 1명당 월 20만원",w:"2027.1.1. 이후 지급분"},
+{t:"퇴직자 할인금액 기타소득",l:"소득법 §12 §14③ §21①",o:"규정 없음",n:"퇴직 임직원 할인 이익을 기타소득으로 규정, 재판매 불가·본인 소비분 일정액 비과세",w:"2027.1.1. 이후 할인 구매분",x:"2026.12.31. 이전 계약분 종전. 비과세 금액은 시행령"},
+{t:"1주택 임대소득 비과세에서 비거주자 제외",l:"소득법 §12",o:"1주택 소유자 주택임대소득 비과세",n:"거주자만 적용",w:"2027년 과세기간"},
+{t:"비주거용 임대업 결손금 공제범위 명확화",l:"소득법 §45③",o:"해석상 다툼",n:"비주거용 임대 결손금은 주거용 임대소득에서 공제 불가",w:"공포 후 시행"},
+{t:"장기주택저당차입금 이자 실거주 요건",l:"소득법 §52⑤",o:"요건 충족 시 공제",n:"차입자가 실제 거주해야 공제(취학·요양 등 부득이 사유 제외)",w:"2027.1.1. 이후 지급 이자",x:"2026.12.31. 이전 설정 저당은 2027~2029 과세기간 종전 규정"},
+{t:"주택임차차입금 원리금 공제 대상 확대",l:"소득법 §52⑦",o:"세대주 등",n:"세대주와 주거를 달리하는 배우자도 요건 충족 시 공제",w:"2027.1.1. 이후 지급분"},
+{t:"청년 IRP·연금계좌 세액공제",l:"소득법 §59의3",o:"소득수준별 12% 또는 15%",n:"청년의 퇴직연금계좌 납입분 소득 무관 <b>15%</b>. 생산적금융 ISA 전환금 10% 추가한도(기존 ISA 전환금과 합산 300만원)",w:"2027.1.1. 이후 납입분"},
+{t:"취학 전 아동 교육비 범위",l:"소득법 §59의4③, 소득령 §118의6①",o:"학원비 공제",n:"예체능(음악·미술·무용·체육) 외 학원비 제외",w:"2027.1.1. 이후 지급분"},
+{t:"가상자산 소득 과세 유예",l:"소득법 §46의3 신설, 법률 17757호 부칙",o:"2027.1.1. 시행 예정",n:"<b>2029.1.1.</b>로 2년 유예. 결손금 3년 이월공제 도입",w:"가명처리 자료 제출은 2027.1.1.부터"},
+{t:"국외전출세 확대·재전입 특례",l:"소득법 §118의9~18, §118의17",o:"국내 주식 등",n:"국외 주식 추가(기개정, 2027.1.1. 출국분). 출국 후 5년 지나 재입국해 실제 양도 시 출국 당시 가액을 취득가액으로 인정",w:"2027.1.1. 이후 출국·재전입분"}
+]},
+{id:"yang",name:"양도소득세",d:"주택 장기공제 개편과 중과 한시 완화",items:[
+{t:"다주택자 조정대상지역 중과 한시 완화",l:"소득법 §104⑧",o:"2주택 +20%p, 3주택 이상 +30%p",n:T(["구분","2027 양도","2028 양도","2029~"],[["2주택","+5%p","+10%p","+20%p"],["3주택 이상","+10%p","+15%p","+30%p"]]),w:"2027.1.1. 이후 양도분",x:"완화는 보유 2년 이상 주택만. 2026.5.10.~2026.12.31. 중과 양도분(보유 2년 이상)도 2027.1.1. 이후 예정·확정신고 시 완화세율 적용. 중과 주택의 장기보유공제 배제는 유지(Part 3 비교표 19번 배제자산 '좌동'). 조정대상지역(2026.12.11. 기준, 국토교통부공고 제2026-882호): 서울 25개 구, 경기 과천·광명·하남·의왕·구리, 성남 분당·수정·중원, 수원 장안·팔달·영통, 안양 동안, 용인 수지·기흥, 화성 동탄구. 거래 전 전자관보 재확인",m:"2026 양도 중과 건 재검토 대상 리스트업"},
+{t:"장기보유특별공제 이원화·명칭 변경",l:"소득법 §95②·③",o:"장기보유특별공제(토지·건물·조합원입주권)",n:"주택·주택분 조합원입주권 → <b>장기거주 소득공제</b>(거주기간)<br>토지·주택 외 건물 → <b>장기보유 소득공제</b>(보유기간)",w:"2028.1.1. 이후 양도분"},
+{t:"주택 공제율 단계 조정",l:"소득법 §95②",o:"1주택: 보유 연 4%+거주 연 4%(각 최대 40%) / 다주택: 보유 연 2%(최대 30%)",n:T(["구분","~2027","2028","2029~"],[["1세대 1주택 거주","연 4%(40%)","연 6%(60%)","연 8%(80%)"],["1세대 1주택 보유","연 4%(40%)","연 2%(20%)","없음"],["다주택","보유 연 2%(30%)","거주 연 2%(30%)와 보유 연 1%(15%) 중 큰 것","거주 연 2%(30%), 2년 이상 거주 시"]]),w:"2028.1.1. 이후 양도분",m:"<b>거주하지 않은 주택: 2028년 보유분 공제 축소(1주택 최대 20%, 다주택 최대 15%), 2029년부터 장기공제 0원.</b> 다주택은 2년 이상 거주해야 거주공제 적용. 비조정지역 다주택(중과 없음)은 현재 보유공제 최대 30% → 2029년 비거주 시 0원으로 타격이 가장 큼. 2027년까지 양도 시 종전 보유공제 전액. 조정지역 중과 주택은 중과 완화 기간에도 장기공제 배제"},
+{t:"장기거주 소득공제 한도",l:"소득법 §95⑤",o:"한도 없음",n:"인별 연간·주택별 각각 2028년 20억원, 2029년부터 10억원",w:"2028.1.1. 이후 양도분"},
+{t:"거주기간 인정 특례",l:"소득법 §95⑥~⑧",o:"실제 거주기간만",n:"부득이 사유(취학·요양·근무) 다른 시·군 이전 최장 4년 / 인구감소지역 등 특례주택 보유기간 / 등록임대 임대기간·어린이집 사용기간 / 재건축·재개발·리모델링 공사기간의 50%",w:"2028.1.1. 이후 양도분",x:"등록임대·어린이집·공사기간은 공제율에만 반영. 1세대 1주택 비과세·우대공제 실거주 요건에는 미포함"},
+{t:"주택 외 용도 전환 시 보유기간",l:"소득법 §95⑪·⑫ 신설",o:"규정 없음",n:"사실상 주거 외 사용·공부상 용도 변경 시 장기보유 소득공제 보유기간 기준 명확화",w:"2028.1.1. 이후 용도변경 후 양도분"},
+{t:"장기거주 1주택 기본공제 확대",l:"소득법 §103",o:"연 250만원",n:"거주 10년 이상·양도가액 30억원 이하 1세대 1주택 <b>연 2,500만원</b>",w:"2027.1.1. 이후 양도분"},
+{t:"비사업용 토지 중과 강화·장기공제 배제",l:"소득법 §104① §95④",o:"+10%p(16~55%), 장기보유공제 적용",n:"+20%p(26~65%), 장기보유 소득공제 배제",w:"2028.1.1. 이후 양도분",m:"비사업용 토지 보유 거래처는 2027년 내 양도 여부 검토"},
+{t:"고령 1주택자 지방 이주 감면",l:"조특법 §71의3 신설",o:"없음",n:"수도권 1세대 1주택 2027~2028 양도 후 비수도권 이주 시 감면. 60세 이상 2027년 50%(5억)·2028년 30%(3억), 60세 미만(비수도권 주택 취득·이주) 25%(2억)·15%(1억)",w:"2027.1.1. 이후 양도분"},
+{t:"조정지역 매입임대아파트 특례",l:"조특법 §97의11 신설",o:"없음",n:"2028년 양도 시 중과 경감(2주택 10%p, 3주택 15%p, 법인 10%) + 장기거주 소득공제율 30%. 공공부문 양도 시 2027년 25%(2억)·2028년 15%(1억) 감면",w:"2027.1.1. / 2028.1.1. 이후 양도분"},
+{t:"임대주택 감면 기한·대상",l:"조특법 §97 §97의2 §97의4 §97의10",o:"기한·대상 기존",n:"장기·신축임대 감면 2031년까지(수도권 아파트 2029년) / 장기임대 과세특례 거주자 한정(2029.1.1. 양도분) / 공공매입임대 토지 감면 10→15%, 연 2억·5년 3억 한도",w:"항목별 상이"},
+{t:"인구감소지역 등 주택 1세대 1주택 특례",l:"조특법 §71의2",o:"인구감소지역, 2026년까지",n:"수도권 밖 지역으로 확대, 2029.12.31.까지 연장",w:"2027.1.1. 이후 취득분"},
+{t:"공공주택 현물보상분양권 특례",l:"조특법 §97의12 신설",o:"없음",n:"2027~2029 양도 시 조합원입주권으로 보아 1세대 1주택 비과세·장기공제",w:"2027.1.1. 이후 양도분"}
+]},
+{id:"bub",name:"법인세",d:"자기주식, 승용차, 비사업용 토지",items:[
+{t:"자기주식 처분손익 익금·손금 불산입",l:"법인법 §17 §20",o:"처분이익 익금, 처분손실 손금",n:"자본거래로 보아 익금·손금 불산입",w:"2027.1.1. 이후 처분분",x:"2026.12.31.까지 개정 상법에 따라 시가 처분한 자기주식은 2027년 이후 최초 신고 시 개정규정 선택 가능(전부 동일 적용)"},
+{t:"자기주식 취득 의제배당(법인주주)",l:"법인법 §16",o:"규정 없음",n:"법인주주가 받은 대가 중 취득가액 초과분 의제배당. 소각 시 제외",w:"2027.1.1. 이후 취득분",x:"2026.12.31. 이전 취득분 종전"},
+{t:"비사업용 토지 추가과세 세율",l:"법인법 §55의2①",o:"10%",n:"<b>20%</b>",w:"2028.1.1. 이후 양도분"},
+{t:"업무용승용차 한도",l:"법인법 §27의2",o:"800만원",n:"전기·수소 1,000만원, 그 밖 700만원",w:"2027.1.1. 이후 신규 취득·임차분"},
+{t:"국외 구조조정 현물배당 익금불산입",l:"법인법 §18의4",o:"95%",n:"완전지배 외국자회사 간 재편 시 현물배당 100%",w:"2027.1.1. 이후 배당분"},
+{t:"국립소방병원 특례기부금",l:"법인법 §24②",o:"대상 아님",n:"특례기부금 단체 추가",w:"2027.1.1. 이후 신고분"},
+{t:"가상자산 과세 유예",l:"법률 17652호 부칙",o:"2027.1.1. 시행",n:"2029.1.1.로 유예",w:"—"}
+]},
+{id:"bu",name:"부가가치세",d:"기재사항·면세 정비",items:[
+{t:"세금계산서 기재사항 명칭 변경",l:"부가법 §32 §34 §54",o:"작성 연월일",n:"<b>공급 연월일</b>(작성일 아닌 공급일 기재)",w:"2027.7.1. 이후 발급분",m:"하반기 발행 프로그램·거래처 안내 필요"},
+{t:"문학관 입장 면세",l:"부가법 §26",o:"과세",n:"면세",w:"2027.1.1. 이후 입장분"},
+{t:"소액·특수용 담배 면세 삭제",l:"부가법 §26 §27",o:"면세",n:"규정 삭제(공급 없음)",w:"공포 후 시행"},
+{t:"일반택시 경감률 축소",l:"조특법 §106의7",o:"99%, 2026년까지",n:"94%, 2029.12.31.까지",w:"2027년 과세기간"},
+{t:"중고 휴대폰 매입세액공제 특례",l:"조특법 §108",o:"없음",n:"인증 사업자 취득가액의 3/103 공제",w:"2028.1.1. 이후 취득분"},
+{t:"기타",l:"조특법 §105 §106",o:"—",n:"대학생 공공형 기숙사 면세 상시화(한국장학재단 기숙사 추가) / 도시철도 영세율 경과조치 확대",w:"2027.1.1."}
+]},
+{id:"sang",name:"상속·증여",d:"가업상속공제 개편, 주가 누르기",items:[
+{t:"가업상속공제 개편",l:"상증법 §18의2 §87",o:"경영 10년, 사후관리 5년, 한도 300~600억원",n:"공제업종 세세분류 737개로 정비·가업 정의 신설·심사위원회 / 경영 <b>20년</b> / 사후관리 <b>10년</b> / 한도 경영연수×20억원(최대 1,000억원) / 사후의무 국세청 홈페이지 공시, 미이행 과태료 5천만원 이하",w:"2027.7.1. 이후 상속개시분",x:"음식점은 직접 제조·조리, 병의원은 필수의료 요건 충족 시만 허용",m:"가업 승계 준비 거래처 요건 사전 점검"},
+{t:"가업상속 납부유예 개편",l:"상증법 §72의2",o:"현행",n:"공제 개편에 맞춰 대상·방식 개편",w:"2027.7.1. 이후 상속개시분"},
+{t:"가업승계 증여세 과세특례",l:"조특법 §30의6 §30의7",o:"부모 10년 경영, 사후관리 5년",n:"부모 20년 이상 경영 등으로 한정, 사후관리 10년",w:"2027.7.1. 이후 증여분"},
+{t:"중소·중견 기업승계 과세특례 신설",l:"조특법 §30의8",o:"없음",n:"피승계기업 주식·사업용자산 양도세 20% 감면(경영연수×연 5천만원 한도), 승계기업 5년간 소득세·법인세 10% 감면(연 5억원 한도)",w:"2028.1.1. 이후"},
+{t:"주가 누르기 주식 평가",l:"상증법 §63④~⑥ §35③ §67~69 §73",o:"상장주식 시가",n:"PBR 0.8 미만·제외요건 미해당·미입증 시 보충적 평가 / 특수관계인 저가양수·고가양도도 그 평가액 기준 / 확정 후 재신고(상속 6개월, 증여 3개월) / 물납 허용",w:"2028.1.1. 이후 상속·증여·양수도분"},
+{t:"자기주식 거래 증여예시 정비",l:"상증법 §39 §39의2",o:"—",n:"자기주식 처분은 증자, 취득은 감자 이익 증여 규정 준용",w:"2027.1.1. 이후 취득·처분분"},
+{t:"장애인신탁 불산입 한도",l:"상증법 §52의2③",o:"5억원",n:"<b>10억원</b>",w:"2027.1.1. 이후 증여분"},
+{t:"해외상장 추진 비상장주식 평가",l:"상증법 §63②",o:"일반 비상장 평가",n:"국내 상장추진 주식 평가방법 준용",w:"2027.1.1. 이후 상속·증여분"},
+{t:"공익법인 가산세 예외",l:"상증법 §48⑧",o:"출연자 등 직원 취임 시 가산세",n:"상근·일정 급여 이하 직원은 미부과",w:"2027.1.1. 이후 취임분"},
+{t:"가상자산 과세자료 일괄조회",l:"상증법 §83 §84",o:"없음",n:"가상자산사업자 일괄조회·질문조사권",w:"2027.1.1. 이후"},
+{t:"투자조합 지급명세서 의무자",l:"상증법 §78 §82",o:"투자조합",n:"업무집행자로 변경, 가산세 대상 추가",w:"2028.1.1. 이후 제출기한분"}
+]},
+{id:"jong",name:"종부세",d:"거주 중심 공제, 세율 일원화",items:[
+{t:"과세대상·기본공제",l:"종부법 §7① §8①",o:"1주택 12억, 부부공동 각 9억, 그 외 9억",n:T(["구분","2027~ 공제"],[["1세대 1주택 거주","14억원"],["1세대 1주택 비거주","12억원"],["부부공동 1주택 거주","각 9억원"],["부부공동 1주택 비거주","각 6억원"],["그 외","4억원 + 5억원×(거주주택 공시가격÷전체 공시가격)"],["법인","0원"]]),w:"2027.1.1. 이후 납세의무 성립분"},
+{t:"공정시장가액비율 하한",l:"종부법 §8① §13",o:"60%",n:"70%(주택·토지)",w:"2027년분"},
+{t:"주택분 세율 일원화",l:"종부법 §9①②",o:"2주택 이하 0.5~2.7%, 3주택 이상 0.5~5.0%",n:"2027년: 12억 초과 구간 1·2주택 세율 인상(1.5~3.5%) / 2028년~: 주택 수 무관 0.5~5.0% 단일 세율",w:"2027·2028년분"},
+{t:"1세대 1주택 세액공제",l:"종부법 §9⑤⑧⑨",o:"연령 20~40% + 보유 20~50%, 한도 80%",n:"2027년: 보유공제 1/2과 거주공제(5년 20%·10년 40%·15년 50%) 중 높은 것, 공제액 한도 800만원 / 2028년~: 거주공제만, 한도 600만원",w:"2027년분",x:"인구감소지역·비수도권 준공후 미분양 주택분은 세액공제 산출세액에서 제외(§9⑦)"},
+{t:"공동명의 1주택 특례 방식",l:"종부법 §10의2",o:"신청 시 1인 납세의무",n:"신청 시 부부 각각 과세 합계와 1인 과세 중 적은 금액으로 고지",w:"2027년분"},
+{t:"거주기간 인정·지방 저가주택",l:"종부법 §8② §8⑤ §9⑩",o:"—",n:"부득이 주거이전 최장 4년 거주 인정 / 지방 저가주택 1주택 특례 신청 없이 자동 적용",w:"2027년분"},
+{t:"종합합산 토지 세율",l:"종부법 §14①",o:"45억 초과 3%",n:"4%",w:"2028년분"},
+{t:"납부유예 요건 완화",l:"종부법 §20의2",o:"총급여 7천·종합소득 6천만원 이하",n:"8천·7천만원 이하. 65세·10년 거주 시 재산세+종부세가 소득의 10% 이상이면 신청 가능. 납세보증보험 담보 시 이자상당액 일부 감면",w:"2027.1.1. 이후 신청분"}
+]},
+{id:"jo",name:"조특법",d:"기업 감면·공제, 개인 금융·주택",items:[
+{t:"창업중소기업 세액감면 재설계",l:"조특법 §6",o:"수도권 과밀/일반/비수도권 3구분",n:"비수도권 2~4권역 세분, 감면율 상향(중소 50~70%, 벤처 등 50~80%). 신산업청년 우대. 추계신고 시 감면 배제",w:"감면율 2027.1.1. 이후 창업분, 추계배제 2027 과세연도분",m:"수도권(1권역) 감면율은 종전과 같음"},
+{t:"중소기업특별세액감면 점감·장수성실 폐지",l:"조특법 §7",o:"졸업 시 유예 후 종료, 장수성실 10% 우대",n:"유예 후 3년 점감구간(감면율 50%) 신설, 장수성실(10년·소득 1억 이하) 우대 폐지",w:"2027 과세연도분"},
+{t:"통합고용세액공제 대기업 제외",l:"조특법 §29의8",o:"대기업 포함",n:"중소·중견기업만",w:"2027 개시 과세연도를 최초 공제연도로 하는 분"},
+{t:"R&D·투자 세액공제 지방 우대",l:"조특법 §10 §24",o:"단일 공제율",n:"지역계수 1권역 1.0, 2권역 1.1, 3권역 1.3, 4권역 1.5",w:"2027.1.1. 이후 발생·투자분"},
+{t:"국내생산세액공제 신설",l:"조특법 §29 §29의2",o:"없음",n:"7대 분야(태양광·풍력·이차전지·반도체·핵심소재·AI로봇부품·전기차) 국내 생산·판매 시 생산량×기준공제액×지역계수. 통합투자세액공제 취소 후 전환 가능",w:"2027 개시 과세연도분, 2036년까지"},
+{t:"기타 기업 공제·감면",l:"조특법 §7의3 §25의6 §28의5 §29의6 §19 §18의2",o:"—",n:"게임콘텐츠 제작비 10% 공제 신설 / 영상·웹툰 졸업 후 3년 12.5% / 중소기업 안전시설 가속상각 / 핵심인력 성과보상기금 중견 제외 / 성과공유 성과급 감면 총급여 8천만원 미만 / 외국인근로자 단일세율 19→21%",w:"2027.1.1. 이후"},
+{t:"중소기업 취업자 감면 지방 우대",l:"조특법 §30",o:"청년 5년 90%",n:"청년 1권역 5년·2권역 6년·3권역 7년·4권역 10년(90%), 2029년까지 연장",w:"2027.1.1. 이후 취업분",x:"2026년 감면 적용자도 개정 규정 적용"},
+{t:"지방이전·특구 감면 남용 방지",l:"조특법 §60 §61 등",o:"—",n:"추계 시 배제, 사후관리·감면한도·최저한세 확대, 감면세액 30% 지역 환류 미달 시 추징",w:"2027.1.1. 이후"},
+{t:"성실신고확인비용 세액공제 추징 확대",l:"조특법 §126의6",o:"과소신고 10% 이상 시 추징",n:"부정행위 과다신고(경비 과다 등) 경정액 10% 이상도 전액 추징",w:"2027.1.1. 이후 신고분",m:"성실신고 거래처 경비 증빙 관리 안내"},
+{t:"월세 세액공제",l:"조특법 §95의2 §122의3",o:"한도 1,000만원",n:"한도 <b>1,400만원</b>, 청년 근로자·청년 성실사업자 2027~2029 공제율 17%. 성실사업자 의료비 등 공제 2029년까지 연장",w:"2027.1.1. 이후 지급분"},
+{t:"소형주택 임대사업자 감면 통일",l:"조특법 §96",o:"1호 75%·30%, 2호 이상 50%·20%",n:"호수 무관 장기일반·공공지원 <b>50%</b>, 그 외 <b>20%</b>",w:"2027.1.1. 이후 발생 소득",m:"1호 임대 거래처는 감면 축소"},
+{t:"신용카드 소득공제",l:"조특법 §126의2",o:"대중교통 별도 공제",n:"대중교통 별도 공제 폐지, 문화체육 사용분 총급여 제한 없음",w:"2027 과세기간"},
+{t:"근로장려금",l:"조특법 §100의3 §100의5",o:"총소득 2,200/3,200/4,400만원, 최대 165/285/330만원",n:"총소득 2,600/3,700/5,200만원, 최대 180/310/360만원(단독/홑벌이/맞벌이)",w:"2027 과세기간"},
+{t:"금융상품",l:"조특법 §91의25 §91의29~31 §87의7",o:"—",n:"생산적금융 ISA 신설(이자·배당 비과세, 청년 납입금 10% 소득공제, 연 200만원 한도) / BDC 배당 9% 분리과세 / 우리아이자립펀드(18세 미만) 비과세 / 공모부동산 5천만원 전용계좌 / 청년미래적금 소득요건 폐지",w:"2027.1.1. 이후 가입분"},
+{t:"고향사랑기부금 지방 우대",l:"조특법 §58",o:"10만원 이하 100/110, 초과 15%",n:"10~20만원 구간 40%, 20만원 초과 권역별 15~25%",w:"2027.1.1. 이후 기부분"},
+{t:"영세 개인사업자 체납 특례",l:"조특법 §99의10",o:"2025년 이전 폐업자",n:"2026년 이후 폐업자도 재기 시 납부지연가산세 면제·5년 분납",w:"—"},
+{t:"전기·수소차 개별소비세 감면",l:"조특법 §109",o:"전기 300만원·수소 400만원, 2026년 종료",n:"2027년 200·300만원, 2028년 100·150만원, 2029년 종료",w:"2027.1.1. 이후 반출분"}
+]},
+{id:"gihan",name:"적용기한·확인사항",d:"종료·연장 일정과 시행령 위임 사항",items:[
+{t:"재정전환(조세지원 종료 후 재정사업 전환)",l:"자료 p.77",o:"—",n:"자녀세액공제(출산·입양) §59의2, 혼인세액공제 조특 §92, 신용카드 대중교통분 §126의2, 도시철도 영세율, 전기 시내버스 면세 등",w:"—",x:"혼인세액공제·출산입양공제의 종료 시점과 경과규정은 공포 조문으로 반드시 확인"},
+{t:"2026.12.31. 종료",l:"",o:"—",n:"고용유지 중소기업 과세특례 §30의3, 전자고지 세액공제 §104의8, 하이브리드차 개소세 감면 §109, 벤처기업 출자자 제2차 납세의무 면제 §15, 주식매각 후 벤처 재투자 특례 §46의8 등",w:"—"},
+{t:"2027.12.31. 종료",l:"",o:"—",n:"신용카드 매출세액공제 한시 우대(부가법 §46), 자경농지 감면 §69, 육아휴직 복귀자 추가공제, 기술이전·대여 과세특례 §12, 비수도권 준공후 미분양 특례 §98의9 등",w:"—"},
+{t:"2028.12.31. 종료",l:"",o:"—",n:"음식점 의제매입 우대공제(부가법 §42), 근로소득증대 세액공제 §29의4, 공익사업용 토지 감면 §77, 대토보상 §77의2 등",w:"—"},
+{t:"2029.12.31.까지",l:"",o:"—",n:"소규모주택 간주임대료 특례(소득법 §25), 중소기업 취업자 감면 §30, 외국인근로자 특례 §18의2, 성실사업자 의료비 등 §122의3, 인구감소지역 주택 특례 §71의2",w:"—"},
+{t:"상시화(기한 삭제)",l:"",o:"—",n:"벤처투자 주식양도차익 비과세 §13·§14, 영농·영어조합 특례 §66~68, 축사용지·어업용토지 감면, 주택청약종합저축 소득공제 §87, PFV 소득공제 등",w:"—"},
+{t:"시행령으로 확정될 사항",l:"",o:"—",n:"감치 제외 요건 / 퇴직자 할인 비과세 금액 / 장기주택저당 부득이 사유 / 가업 업종·심사위원회 / 주가 누르기 제외 사유 / 국내생산 적격품목·기준공제액 / 거주기간 인정 세부요건 / 생산적금융 ISA 세부",w:"2027년 2월 전후 시행령 개정",m:"시행령 공포 시 이 페이지 v1.1로 갱신"}
+]}
+];
+const TL={"2027.1.1":[],"2027.7.1":[],"2028.1.1":[],"2029.1.1":[]};
+const AUG={
+"인적용역 사업소득 원천징수세율 인하":{tl:["2027.1.1","프리랜서 원천징수 2.2%"],who:"학원·배달대행·디자인 외주 등 3.3% 지급 거래처",c:["지급 대상별 소득 구분: 기타 인적용역(2.2%) / 보험·방판·음료배달(3.3%) / 의료보건(3.3%)","위하고·자체 변환 앱 세율 변경, 1월 지급분 2.10. 신고부터 반영","거래처 안내장 발송, 소득자에게 5월 종소세 추가납부 가능성 안내"]},
+"상용근로자 간이지급명세서 월별 제출":{tl:["2027.1.1","간이지급명세서 매월 제출"],who:"직원이 있는 전 거래처",c:["매월 제출 일정을 업무 캘린더에 등록","근로복지공단 월 보수 신고와 중복 신고 여부 확인","소규모사업자·대리인 세액공제(1인당 200원) 신청 누락 방지"]},
+"업무용승용차 감가상각비 한도":{tl:["2027.1.1","업무용승용차 한도 700/1,000만원"],who:"차량 구매·리스 예정 개인사업자·법인",c:["일반 차는 12월 31일까지 출고·등록(리스 개시) 가능 여부 확인","고정자산 등록 시 취득일 기준으로 한도 구분","전기·수소차는 한도 증가와 개소세 감면 축소 비교"]},
+"자기주식 취득 시 의제배당":{tl:["2027.1.1","자기주식 취득 의제배당"],who:"자사주 매입·이익소각 검토 중인 비상장 법인",c:["2026년 내 취득할지 대표와 결정","소각 목적이면 이사회 결의 등 목적 입증 서류 확보","특수관계 주주 간 이익 이전 시 증여예시(상증법 §39·§39의2) 검토"]},
+"기본공제 대상자 소득요건 완화":{tl:["2027.1.1","부양가족 소득요건 300만원"],who:"근로자 연말정산·사업자 종합소득세 전체",c:["2027.1~2월 연말정산(2026 귀속)은 종전 100만원 기준 그대로","2027 귀속분(2028.2 정산·2028.5 종소세)부터 300만원·750만원 적용","거래처 설명: 소득금액 = 매출 − 경비(남는 돈)"]},
+"다주택자 조정대상지역 중과 한시 완화":{tl:["2027.1.1","다주택 중과 +5%p/+10%p"],who:"조정지역 다주택 보유 거래처",c:["2026년 중과 양도 건(보유 2년 이상) 리스트업 → 2027년 신고 시 완화세율 적용 검토","보유 2년 이상 여부 확인","2027년 매도 일정 상담: 2028년 +10%p/+15%p, 2029년 원상복귀","중과 주택은 완화 기간에도 장기보유공제 배제 → 세액 시뮬레이션 시 장특 0으로 계산"]},
+"장기거주 1주택 기본공제 확대":{tl:["2027.1.1","10년 거주 1주택 기본공제 2,500만원"],c:["거주 10년 증빙(주민등록 초본) 확보","양도가액 30억원 이하 여부 확인"]},
+"1주일 내 기한후신고 무신고가산세 감면 확대":{tl:["2027.1.1","1주일 내 기한후신고 감면 75%"],c:["가산세 계산기에 1주일 구간 추가"]},
+"과세대상·기본공제":{tl:["2027.1.1","종부세 1주택 거주 14억원"],who:"1주택 비거주·부부공동명의·다주택 거래처",c:["1주택자 실거주 여부 확인(비거주면 12억원, 공동명의 비거주는 각 6억원)","9월 공동명의 특례 신청 시 적은 세액 고지 방식 안내"]},
+"소형주택 임대사업자 감면 통일":{tl:["2027.1.1","소형주택 임대 감면 50%/20%"],who:"1호 임대 소형주택 임대사업자",c:["1호 임대 거래처 감면 축소(75→50%, 30→20%) 사전 안내, 2028.5 신고분부터 반영"]},
+"창업중소기업 세액감면 재설계":{c:["2027년 창업 거래처는 추계신고 시 감면 배제 → 장부 작성 안내"]},
+"성실신고확인비용 세액공제 추징 확대":{c:["성실신고 거래처 경비 증빙 점검, 부정 과다계상 시 공제 전액 추징 안내"]},
+"무신고 법인 소득처분 소득세 제척기간":{c:["휴·폐업 법인 법인세 신고 누락 여부 점검"]},
+"가업상속공제 개편":{tl:["2027.7.1","가업상속공제 요건 강화"],who:"가업 승계 준비 중인 법인·개인사업자",c:["2027.6.30. 이전 상속개시는 종전 요건 적용","경영기간 20년·공제업종(737개)·사후관리 10년 충족 여부 사전 점검","가업승계 증여특례도 2027.7.1. 이후 증여분부터 강화"]},
+"세금계산서 기재사항 명칭 변경":{tl:["2027.7.1","세금계산서 ‘공급 연월일’"],who:"세금계산서 발행 거래처 전체",c:["6월 중 거래처 안내: 발행일이 아니라 실제 공급일 기재","발행 프로그램 항목명 변경 확인"]},
+"장기보유특별공제 이원화·명칭 변경":{tl:["2028.1.1","주택 장특 → 장기거주 소득공제"]},
+"주택 공제율 단계 조정":{tl:["2029.1.1","비거주 주택 장기공제 0원"],who:"비거주 주택·임대주택·재건축 조합원 보유 거래처",c:["보유 주택별 거주기간 정리(주민등록 이력)","2027·2028·2029 양도 시 공제율 비교표 산출(비조정지역 다주택 우선)","재건축·재개발 공사기간 자료 확보(50% 거주 인정)"]},
+"비사업용 토지 중과 강화·장기공제 배제":{tl:["2028.1.1","비사업용 토지 +20%p, 장기공제 배제"],who:"농지·임야·나대지 보유 거래처",c:["보유 토지 사업용 여부 판정","2027년 내 양도 여부 검토"]},
+"장기거주 소득공제 한도":{tl:["2028.1.1","장기거주 공제 한도 20억→10억"]},
+"주택분 세율 일원화":{tl:["2028.1.1","종부세 주택 수 무관 단일세율"]}
+};
+S.forEach(sec=>sec.items.forEach((it,i)=>{it.id='i-'+sec.id+'-'+i;const a=AUG[it.t];if(a){Object.assign(it,a);if(a.tl)TL[a.tl[0]].push([a.tl[1],it.id])}}));
+TL["2029.1.1"].push(["다주택 중과 원래대로(+20%p/+30%p)",S.find(s=>s.id==='yang').items[0].id]);
+document.getElementById('tl').innerHTML=Object.keys(TL).map((k,n)=>'<div class="st"><div class="dot">'+(n+1)+'</div><div class="tw2">'+k+'</div><ul>'+TL[k].map(x=>'<li><a href="#'+x[1]+'" data-go="'+x[1]+'">'+x[0]+'</a></li>').join('')+'</ul></div>').join('');
+
+const esc=s=>String(s);
+const card=i=>'<article class="it" id="'+i.id+'" data-k="'+(i.t+' '+i.l+' '+i.o+' '+i.n.replace(/<[^>]+>/g,' ')+' '+(i.x||'')+' '+(i.m||'')).toLowerCase().replace(/"/g,'')+'"><div><h3>'+i.t+'</h3>'+(i.l?i.l.split(', ').map(x=>'<span class="law">'+x+'</span>').join(''):'')+(i.w&&i.w!=='—'?'<span class="when">'+i.w+'</span>':'')+'</div><div><div class="cmp"><div class="o"><b class="h">종전</b>'+i.o+'</div><div class="n"><b class="h">개정</b>'+i.n+'</div></div>'+(i.x?'<p class="x">'+i.x+'</p>':'')+(i.m?'<p class="m">'+i.m+'</p>':'')+(i.who?'<p class="who"><b>대상 거래처</b> '+i.who+'</p>':'')+(i.c?'<div class="todo"><b class="h">챙길 것</b><ul>'+i.c.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':'')+'</div></article>';
+const secs=document.getElementById('secs'),tabs=document.getElementById('tabs'),q=document.getElementById('q'),none=document.getElementById('none');
+secs.innerHTML=S.map(s=>'<section class="sec" id="'+s.id+'"><h2>'+s.name+'</h2><p>'+s.d+' · '+s.items.length+'개 항목</p>'+s.items.map(card).join('')+'</section>').join('');
+tabs.innerHTML='<button type="button" data-t="all" aria-pressed="true">전체</button>'+S.map(s=>'<button type="button" data-t="'+s.id+'" aria-pressed="false">'+s.name+'</button>').join('');
+let cur='all';
+const apply=()=>{const v=q.value.trim().toLowerCase();let shown=0;
+ document.querySelectorAll('.sec').forEach(sec=>{let n=0;sec.querySelectorAll('.it').forEach(it=>{const ok=!v||it.dataset.k.includes(v);it.hidden=!ok;if(ok)n++});const vis=(cur==='all'||cur===sec.id)&&n>0;sec.hidden=!vis;if(vis)shown+=n});
+ none.hidden=shown>0;document.getElementById('check').hidden=!!v||cur!=='all';};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.t;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));try{history.replaceState(null,'',cur==='all'?location.pathname:'#'+cur)}catch(_){}apply();window.scrollTo({top:document.querySelector('.bar').offsetTop,behavior:'smooth'})});
+q.addEventListener('input',apply);
+document.getElementById('tl').addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();q.value='';cur='all';tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='all'));apply();const el=document.getElementById(a.dataset.go);if(!el)return;document.querySelectorAll('.it.hl').forEach(x=>x.classList.remove('hl'));el.classList.add('hl');el.scrollIntoView({behavior:'smooth',block:'start'});try{history.replaceState(null,'','#'+a.dataset.go)}catch(_){}});
+let st={};try{st=JSON.parse(localStorage.getItem('rev2026ck')||'{}')}catch(_){}
+document.getElementById('cklist').innerHTML=CK.map((c,i)=>'<label><input type="checkbox" id="ck'+i+'"'+(st[i]?' checked':'')+'><span>'+c+'</span></label>').join('');
+document.getElementById('cklist').addEventListener('change',e=>{const i=e.target.id.slice(2);st[i]=e.target.checked;try{localStorage.setItem('rev2026ck',JSON.stringify(st))}catch(_){}});
+const h=location.hash.slice(1);if(S.some(s=>s.id===h)){const b=tabs.querySelector('[data-t="'+h+'"]');if(b)b.click()}else if(h&&document.getElementById(h)){document.getElementById(h).classList.add('hl')}
+}
+</script>
+<a href="#top" id="totop" aria-label="맨 위로">▲<span>맨 위로</span></a>
+<style>#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#136f47;color:#fff;text-decoration:none;font-size:16px;line-height:1;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop span{font-size:12px;margin-top:4px;font-weight:700}
+#totop.on{opacity:1;pointer-events:auto}
+#totop:focus-visible{outline:3px solid #d92d20;outline-offset:3px}
+@media print{#totop{display:none}}</style>
+<script>{const b=document.getElementById('totop');const f=()=>b.classList.toggle('on',scrollY>500);addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'});try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}})}</script>
+</body>
+</html>
