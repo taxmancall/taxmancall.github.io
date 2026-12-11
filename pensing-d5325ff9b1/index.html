@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>펜싱 기초 동작</title>
+<meta name="claude:search" content="펜싱 기초 동작을 애니메이션 선수 그림과 음성 설명으로 배우는 연습 앱. 경례, 앙가르드, 전진, 후퇴, 찌르기(런지), 복귀, 막기, 반격을 누르면 선수가 동작하고 프랑스어 용어와 한국어 설명을 읽어 준다. 심판 구령 듣기와 무작위 구령 훈련 모드가 있다. 피스트 위 흰 유니폼 선수가 그려진 초록 톤 화면.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 코치가 옆에서 구령해 주는 듯 짧고 또렷하게
+   IDEA: 경기장 피스트와 득점 표시등 — 동작마다 불이 켜진다
+   PICTURE: 피스트 위 흰 유니폼 선수가 실제로 움직이는 큰 무대
+   COLOUR and TYPE: 깊은 초록 피스트, 흰 유니폼, 득점등 라임 / Oswald(프랑스어 구령) + Gothic A1
+   LAYOUT: 무대가 맨 위, 아래에 동작 카드와 동작 버튼, 그다음 심판 구령과 훈련 */
+:root{color-scheme:light dark;--bg:light-dark(#eef4ef,#0b1a14);--ink:light-dark(#0f2a1e,#e4efe8);--mute:light-dark(#4d6a5b,#93ad9f);--card:light-dark(#ffffff,#132a20);--line:light-dark(#cfe0d5,#244335);--pis:#0e3b2a;--pis2:#155238;--lit:#7dff6a;--acc:light-dark(#1f8a4c,#5ad68a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gothic A1",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{margin:0;line-height:1.1;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fr{font-family:Oswald,"Gothic A1",sans-serif;letter-spacing:.01em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;padding-bottom:0}
+.top h1{font-size:clamp(30px,5vw,44px);font-weight:800}
+.top p{margin:4px 0 0;color:var(--mute)}
+.set{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.set label{display:flex;gap:6px;align-items:center}
+.set input[type=range]{width:110px;accent-color:var(--acc)}
+.set input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+</style>
+<header class="band top">
+  <div><h1>펜싱 기초 동작</h1><p>누르면 선수가 동작하고, 코치가 말로 설명해 줘요.</p></div>
+  <div class="set">
+    <label><input type="checkbox" id="snd" checked> 소리</label>
+    <label>말 속도 <input type="range" id="rate" min="0.6" max="1.3" step="0.1" value="0.9"></label>
+  </div>
+</header>
+
+<style>
+.stage{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(#173f2f,#0a2a1d 70%);box-shadow:0 18px 40px -24px #00000080}
+.stage svg{display:block;width:100%;height:auto}
+.lamp{position:absolute;top:14px;right:16px;display:flex;gap:8px;align-items:center;color:#cfe8d8;font-size:13px}
+.lamp i{width:16px;height:16px;border-radius:50%;background:#2d4d3e;box-shadow:inset 0 -2px 3px #0006;transition:background .2s,box-shadow .2s}
+.lamp i.on{background:var(--lit);box-shadow:0 0 16px var(--lit)}
+.say{position:absolute;left:16px;top:12px;right:120px;color:#fff;font-size:clamp(18px,3vw,26px);font-weight:800;text-shadow:0 2px 8px #0008;min-height:1.3em}
+.say small{display:block;font-size:14px;font-weight:600;color:#b9dcc6}
+</style>
+<section class="band" style="padding-top:18px">
+  <div class="stage">
+    <div class="say" id="say">앙 가르드<small>준비 자세</small></div>
+    <div class="lamp"><span>동작 중</span><i id="lamp"></i></div>
+    <svg id="svg" viewBox="0 -70 640 380" role="img" aria-label="펜싱 선수 동작 애니메이션">
+      <defs>
+        <linearGradient id="pst" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2c6b4e"/><stop offset="1" stop-color="#1b4a35"/></linearGradient>
+        <pattern id="mesh" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0L4 4M4 0L0 4" stroke="#3a3f44" stroke-width=".8"/></pattern>
+      </defs>
+      <path d="M-20 286H660L640 310H0Z" fill="url(#pst)"/>
+      <path d="M-20 286H660" stroke="#8fd3ad" stroke-width="2"/>
+      <g stroke="#e8f5ee" stroke-width="3" opacity=".7"><path d="M320 288V308"/><path d="M180 288V308"/><path d="M460 288V308"/></g>
+      <text x="320" y="326" fill="#a6cbb6" font-size="12" text-anchor="middle">중앙선</text>
+      <ellipse id="shadow" cx="230" cy="290" rx="70" ry="6" fill="#00000055"/>
+      <g id="fig"></g>
+    </svg>
+  </div>
+</section>
+
+<style>
+.cur{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start;padding-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.cur .fr{font-size:clamp(32px,5vw,48px);line-height:1.05;color:var(--acc)}
+.cur h2{font-size:22px;margin-top:6px}
+.pron{color:var(--mute);font-size:14px;margin-top:2px}
+.cur ol{margin:14px 0 0;padding-left:1.2em}.cur li{margin:6px 0}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.act .main{background:var(--acc);color:#fff;border-color:transparent;font-weight:700}
+.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.moves button{text-align:left;display:flex;flex-direction:column;padding:12px 14px;line-height:1.25}
+.moves button b{font-size:17px}.moves button span{font-size:13px;color:var(--mute)}
+.moves button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+@media(max-width:700px){.cur{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cur">
+  <div class="card" id="info"></div>
+  <div class="moves" id="moves"></div>
+</section>
+
+<style>
+.ref h2,.dr h2{font-size:24px}
+.ref p,.dr p{color:var(--mute);margin:6px 0 14px}
+.calls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.calls button{display:flex;flex-direction:column;align-items:flex-start;padding:14px;line-height:1.2}
+.calls .fr{font-size:24px;color:var(--acc)}.calls span{font-size:14px;color:var(--mute);margin-top:4px}
+@media(max-width:700px){.calls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dr .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.dr .main{background:var(--acc);color:#fff;border-color:transparent;font-weight:700;padding:10px 22px}
+.dr #cnt{font-weight:700}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+<section class="band ref">
+  <h2>심판 구령</h2>
+  <p>경기는 이 순서로 시작하고 멈춰요. 눌러서 발음을 들어 보세요.</p>
+  <div class="calls" id="calls"></div>
+</section>
+<section class="band dr" style="padding-top:0">
+  <h2>구령 훈련</h2>
+  <p>코치가 무작위로 동작을 외치면 선수와 함께 따라 해 보세요. 8번 구령 후 "알트"로 끝나요.</p>
+  <div class="row"><button class="main" id="drill">훈련 시작</button><span id="cnt"></span>
+    <label style="display:flex;gap:6px;align-items:center;color:var(--mute);font-size:14px">간격 <select id="gap" style="font:inherit;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="4500">느리게</option><option value="3500" selected>보통</option><option value="2600">빠르게</option></select></label></div>
+  <p class="note" id="vnote">오른손잡이 기준 그림이에요. 음성은 기기에 설치된 한국어·프랑스어 음성을 사용해요.</p>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const K=['hd','nk','hp','fk','ff','bk','bf','fe','fw','be','bw','tp'];
+const UP=['hd','nk','hp','fe','fw','be','bw','tp'];
+const garde={hd:[-4,80],nk:[-3,102],hp:[0,180],fk:[38,232],ff:[52,286],bk:[-34,234],bf:[-48,286],fe:[30,140],fw:[62,136],be:[-30,104],bw:[-22,74],tp:[168,110]};
+const mod=(b,o)=>{const r={};K.forEach(k=>r[k]=(o[k]||b[k]).slice());return r};
+const shift=(b,keys,dx)=>{const r=mod(b,{});keys.forEach(k=>r[k][0]+=dx);return r};
+const P={
+ stand:{hd:[0,58],nk:[0,82],hp:[0,165],fk:[3,225],ff:[6,286],bk:[-3,225],bf:[-6,286],fe:[8,122],fw:[14,160],be:[-8,122],bw:[-12,160],tp:[60,255]},
+ garde,
+ ext:mod(garde,{fe:[62,122],fw:[98,118],tp:[206,112]}),
+ lunge:{hd:[28,100],nk:[30,122],hp:[18,198],fk:[112,218],ff:[128,286],bk:[-30,246],bf:[-78,286],fe:[76,124],fw:[112,120],be:[-14,140],bw:[-50,168],tp:[220,114]},
+ parry:mod(garde,{fe:[28,138],fw:[54,126],tp:[100,20]})
+};
+P.salute=mod(P.stand,{fe:[16,96],fw:[22,62],tp:[30,-46]});
+P.stepF=shift(shift(garde,['fk','ff'],40),UP,20);P.stepF.ff[1]=282;
+P.stepB=shift(shift(garde,['bk','bf'],-40),UP,-20);
+
+const MOVES=[
+ {id:'salut',ko:'경례',fr:'Salut',pr:'살뤼',
+  pts:['마스크를 벗고 차렷 자세로 서요.','칼을 얼굴 앞으로 세워 올렸다가 내려요.','상대, 심판, 관중에게 경기 전과 후에 해요.'],
+  seq:[['stand',300],['salute',600],['salute',500],['stand',500]]},
+ {id:'garde',ko:'준비 자세',fr:'En garde',pr:'앙 가르드',
+  pts:['앞발은 상대를 향하고 뒷발은 직각으로 놓아요.','두 발 사이는 어깨너비보다 조금 넓게, 무릎은 살짝 굽혀요.','칼 팔은 팔꿈치를 굽혀 앞으로, 뒷손은 위로 들어 균형을 잡아요.'],
+  seq:[['stand',300],['garde',700]]},
+ {id:'marche',ko:'전진',fr:'Marche',pr:'마르셰',
+  pts:['앞발 끝을 들고 뒤꿈치부터 내디뎌요.','뒷발이 같은 거리만큼 따라와요.','머리 높이가 오르내리지 않게 무릎을 굽힌 채 움직여요.'],
+  seq:[['garde',250],['stepF',320,0],['garde',300,40]]},
+ {id:'rompre',ko:'후퇴',fr:'Rompre',pr:'롱프르',
+  pts:['뒷발을 먼저 뒤로 빼요.','앞발이 같은 거리만큼 따라가요.','발 간격과 자세는 앙 가르드 그대로 유지해요.'],
+  seq:[['garde',250],['stepB',320,0],['garde',300,-40]]},
+ {id:'fente',ko:'찌르기(런지)',fr:'Fente',pr:'팡트',
+  pts:['팔을 먼저 쭉 뻗어 칼끝으로 상대를 겨눠요.','앞발을 차고 나가면서 뒷다리를 곧게 펴요.','앞무릎은 발목 위에서 멈추고, 뒷발은 바닥에 붙여요.'],
+  seq:[['garde',200],['ext',260],['lunge',280],['lunge',600],['garde',500]]},
+ {id:'remise',ko:'복귀',fr:'Remise en garde',pr:'르미즈 앙 가르드',
+  pts:['런지 뒤에 뒷다리를 굽혀 몸을 뒤로 당겨요.','앞발로 바닥을 밀어 준비 자세로 돌아와요.','돌아오는 동안에도 칼은 상대를 향하게 해요.'],
+  seq:[['garde',200],['ext',200],['lunge',250],['lunge',400],['ext',450],['garde',350]]},
+ {id:'parade',ko:'막기(4번 막기)',fr:'Parade',pr:'파라드',
+  pts:['상대 칼이 몸 안쪽으로 오면 칼을 세워 옆으로 쳐내요.','손목과 팔뚝으로 짧게 움직이고 팔을 크게 휘두르지 않아요.','막은 뒤 곧바로 반격할 준비를 해요.'],
+  seq:[['garde',200],['parry',220],['parry',450],['garde',300]]},
+ {id:'riposte',ko:'반격',fr:'Riposte',pr:'리포스트',
+  pts:['막기에 성공하면 바로 팔을 뻗어 찔러요.','막기와 반격이 한 박자로 이어지게 해요.','상대가 다시 공격하기 전에 끝내야 우선권을 살려요.'],
+  seq:[['garde',200],['parry',220],['parry',150],['ext',220],['ext',500],['garde',400]]}
+];
+const CALLS=[
+ {fr:'En garde !',pr:'앙 가르드',ko:'준비 자세를 잡으세요'},
+ {fr:'Prêts ?',pr:'프레',ko:'준비됐나요?'},
+ {fr:'Allez !',pr:'알레',ko:'시작!'},
+ {fr:'Halte !',pr:'알트',ko:'그만! 멈추세요'}
+];
+
+/* 그림 */
+let cur={p:mod(P.garde,{}),x:230},busy=Promise.resolve(),token=0;
+const L=(a,b,w,c)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+function draw(){
+ const x=cur.x,q={};K.forEach(k=>q[k]=[cur.p[k][0]+x,cur.p[k][1]]);
+ const limbs=[['hp','bk',17],['bk','bf',14],['nk','be',12],['be','bw',10],['nk','hp',30],['hp','fk',17],['fk','ff',14],['nk','fe',12],['fe','fw',10]];
+ let s=L(q.fw,q.tp,2.6,'#d7dde3')+L(q.fw,q.tp,1,'#ffffff');
+ s+=limbs.map(([a,b,w])=>L(q[a],q[b],w+5,'#0b2017')).join('')+limbs.map(([a,b,w])=>L(q[a],q[b],w,'#f6f8f7')).join('');
+ [q.ff,q.bf].forEach(f=>s+=`<ellipse cx="${f[0]+6}" cy="${f[1]-3}" rx="13" ry="5" fill="#f6f8f7" stroke="#0b2017" stroke-width="2.5"/>`);
+ s+=`<circle cx="${q.hd[0]}" cy="${q.hd[1]}" r="17" fill="#f6f8f7" stroke="#0b2017" stroke-width="3"/><path d="M${q.hd[0]+2} ${q.hd[1]-15}a15 16 0 0 1 0 30z" fill="url(#mesh)" stroke="#0b2017" stroke-width="2"/>`;
+ s+=`<ellipse cx="${q.fw[0]+4}" cy="${q.fw[1]}" rx="4" ry="11" fill="#c4ccd3" stroke="#0b2017" stroke-width="2"/><circle cx="${q.fw[0]}" cy="${q.fw[1]}" r="6" fill="#f6f8f7" stroke="#0b2017" stroke-width="2.5"/>`;
+ $('fig').innerHTML=s;
+ $('shadow').setAttribute('cx',x+(cur.p.ff[0]+cur.p.bf[0])/2);
+ $('shadow').setAttribute('rx',Math.max(40,(cur.p.ff[0]-cur.p.bf[0])/2+30));
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tween(to,x,ms,tk){
+ return new Promise(res=>{
+  const from=mod(cur.p,{}),x0=cur.x,t0=performance.now(),d=reduce?1:ms;
+  const step=t=>{
+   if(tk!==token)return res();
+   let u=Math.min(1,(t-t0)/d);u=u<.5?2*u*u:1-(-2*u+2)**2/2;
+   K.forEach(k=>cur.p[k]=[from[k][0]+(to[k][0]-from[k][0])*u,from[k][1]+(to[k][1]-from[k][1])*u]);
+   cur.x=x0+(x-x0)*u;draw();u<1?requestAnimationFrame(step):res();
+  };requestAnimationFrame(step);
+ });
+}
+async function play(m){
+ const tk=++token;$('lamp').classList.add('on');
+ let gx=cur.x;
+ const dist=m.seq.reduce((a,f)=>a+(f[2]||0),0);
+ if(gx+dist>470||gx+dist<110){gx=230-dist/2;await tween(P.garde,gx,500,tk)}
+ for(const [p,ms,d] of m.seq){if(tk!==token)return;gx+=d||0;await tween(P[p],gx,ms,tk)}
+ if(tk===token)$('lamp').classList.remove('on');
+}
+
+/* 음성 */
+const sy=window.speechSynthesis;let voices=[];
+const loadV=()=>{voices=sy?sy.getVoices():[]};if(sy){loadV();sy.onvoiceschanged=loadV}
+if(!sy)$('vnote').textContent='이 기기에서는 음성 읽기를 지원하지 않아요. 글 설명과 동작은 그대로 볼 수 있어요.';
+function say(parts){
+ if(!sy||!$('snd').checked)return;
+ try{sy.cancel();parts.forEach(([t,lang])=>{
+  const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=+$('rate').value;
+  const v=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang.slice(0,2)));
+  if(v)u.voice=v;else if(lang==='fr-FR')return;
+  sy.speak(u)})}catch(e){}
+}
+const hasFr=()=>voices.some(v=>v.lang&&v.lang.toLowerCase().startsWith('fr'));
+const frPart=(fr,pr)=>hasFr()?[fr,'fr-FR']:[pr,'ko-KR'];
+
+/* 화면 */
+let sel=MOVES[1];
+function show(m,speak){
+ sel=m;
+ $('info').innerHTML=`<div class="fr">${m.fr}</div><h2>${m.ko}</h2><div class="pron">발음: ${m.pr}</div><ol>${m.pts.map(p=>`<li>${p}</li>`).join('')}</ol>
+ <div class="act"><button class="main" id="again">동작 다시 보기</button><button id="listen">설명 듣기</button></div>`;
+ $('again').onclick=()=>play(m);$('listen').onclick=()=>speakMove(m);
+ document.querySelectorAll('#moves button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===m.id));
+ $('say').innerHTML=`${m.pr}<small>${m.ko}</small>`;
+ if(speak){play(m);speakMove(m)}
+}
+const speakMove=m=>say([frPart(m.fr,m.pr),[`${m.pr}. ${m.ko}. ${m.pts.join(' ')}`,'ko-KR']]);
+$('moves').innerHTML=MOVES.map(m=>`<button data-id="${m.id}" aria-pressed="false"><b>${m.ko}</b><span class="fr">${m.fr}</span></button>`).join('');
+$('moves').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopDrill();show(MOVES.find(m=>m.id===b.dataset.id),true)};
+$('calls').innerHTML=CALLS.map((c,i)=>`<button data-i="${i}"><span class="fr">${c.fr}</span><span>${c.pr} · ${c.ko}</span></button>`).join('');
+$('calls').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=CALLS[b.dataset.i];
+ $('say').innerHTML=`${c.pr}<small>${c.ko}</small>`;say([frPart(c.fr,c.pr),[c.ko,'ko-KR']]);
+ if(b.dataset.i==='0')play(MOVES[1]);if(b.dataset.i==='3'){token++;tween(P.garde,cur.x,400,token)}};
+
+/* 구령 훈련 */
+let timer=null,n=0;
+const POOL=['marche','marche','rompre','rompre','fente','parade','riposte'].map(id=>MOVES.find(m=>m.id===id));
+function stopDrill(){clearTimeout(timer);timer=null;$('drill').textContent='훈련 시작';$('cnt').textContent=''}
+function call(m){$('say').innerHTML=`${m.pr}!<small>${m.ko}</small>`;say([[`${m.ko}! ${m.pr}!`,'ko-KR']]);play(m)}
+$('drill').onclick=()=>{
+ if(timer){stopDrill();return}
+ n=0;$('drill').textContent='훈련 멈추기';
+ $('say').innerHTML='앙 가르드 · 프레 · 알레<small>준비 · 준비됐나 · 시작</small>';
+ say([[hasFr()?'En garde. Prêts? Allez!':'앙 가르드. 프레? 알레!',hasFr()?'fr-FR':'ko-KR']]);play(MOVES[1]);
+ const next=()=>{
+  if(n>=8){$('say').innerHTML='알트!<small>그만, 잘했어요</small>';say([[hasFr()?'Halte!':'알트!',hasFr()?'fr-FR':'ko-KR'],['그만! 잘했어요.','ko-KR']]);token++;tween(P.garde,cur.x,400,token);stopDrill();return}
+  n++;$('cnt').textContent=`${n} / 8`;call(POOL[Math.floor(Math.random()*POOL.length)]);timer=setTimeout(next,+$('gap').value);
+ };
+ timer=setTimeout(next,3000);
+};
+
+draw();show(MOVES[1],false);
+}
+</script>
+</body>
+</html>
