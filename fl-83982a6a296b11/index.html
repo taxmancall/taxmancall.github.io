@@ -38,7 +38,7 @@ header p{margin:0;max-width:760px;opacity:.92}
 <div class="brand">원제우세무사</div>
 <h1>2026년 소득이 달라지면,<br>세금과 보험료는 얼마나 달라질까</h1>
 <p>2025년 종합소득세 신고서(프리랜서) 또는 연말정산 원천징수영수증(근로자)을 올리고 2026년 예상 마진이나 추가 상여를 넣으면, 소득세·지방소득세가 얼마나 달라지는지 계산합니다. 근로자는 4대보험 본인 부담도 함께 봅니다.</p>
-<span class="ver">v1.26 · 2026.12.14. 기준</span>
+<span class="ver">v1.27 · 2026.12.14. 기준</span>
 </div></header>
 
 <style>
@@ -119,7 +119,8 @@ header p{margin:0;max-width:760px;opacity:.92}
 <div class="f"><label for="ed">결정세액 (소득세)</label><input id="ed" inputmode="numeric" value="1,826,640"></div>
 <div class="f"><label for="ep">기납부세액<small>주(현)근무지 소득세</small></label><input id="ep" inputmode="numeric" value="2,100,000"></div>
 <div class="f"><label for="enp">국민연금 (2025년 납부액)<small>㉛ 공제금액 · 비우면 요율로 계산</small></label><input id="enp" inputmode="numeric" value="" placeholder="요율로 계산"></div>
-<div class="f"><label for="eh">건강보험 (장기요양 포함)<small>㉝ 공제금액 · 비우면 요율로 계산</small></label><input id="eh" inputmode="numeric" value="" placeholder="요율로 계산"></div>
+<div class="f"><label for="eh">건강보험<small>국민건강보험료 · 비우면 요율로 계산</small></label><input id="eh" inputmode="numeric" value="" placeholder="요율로 계산"></div>
+<div class="f"><label for="el">장기요양보험<small>비우면 요율로 계산</small></label><input id="el" inputmode="numeric" value="" placeholder="요율로 계산"></div>
 <div class="f"><label for="ee">고용보험<small>대표자·임원 등 미가입은 0</small></label><input id="ee" inputmode="numeric" value="" placeholder="요율로 계산"></div>
 <p class="note">입력된 금액은 예시입니다. 실제 영수증 값으로 바꿔 주세요.</p>
 </div>
@@ -268,8 +269,8 @@ const f10=n=>Math.floor(n/10)*10;
 const BR=[[14e6,.06,0],[50e6,.15,126e4],[88e6,.24,576e4],[150e6,.35,1544e4],[300e6,.38,1994e4],[500e6,.40,2594e4],[1e9,.42,3594e4],[Infinity,.45,6594e4]];
 const itax=b=>{if(b<=0)return 0;for(const [lim,r,d] of BR)if(b<=lim)return Math.floor(b*r-d);return 0};
 const mrate=b=>{for(const [lim,r] of BR)if(b<=lim)return r;return .45};
-const ids=['rev','inc','ded','cred','pre','act','ninc','nrev','nded','ncred','step','prop','oth','hr','lr','hmin','hmax','pr','pmin','pmax','lt','er','eg','eb','eo','ed','ep','eg26','ebo','ebo2','enp','eh','ee'];
-const moneyIds=['rev','inc','ded','cred','pre','act','ninc','nrev','nded','ncred','prop','oth','hmin','hmax','pmin','pmax','eg','eb','eo','ed','ep','eg26','ebo','ebo2','enp','eh','ee'];
+const ids=['rev','inc','ded','cred','pre','act','ninc','nrev','nded','ncred','step','prop','oth','hr','lr','hmin','hmax','pr','pmin','pmax','lt','er','eg','eb','eo','ed','ep','eg26','ebo','ebo2','enp','eh','el','ee'];
+const moneyIds=['rev','inc','ded','cred','pre','act','ninc','nrev','nded','ncred','prop','oth','hmin','hmax','pmin','pmax','eg','eb','eo','ed','ep','eg26','ebo','ebo2','enp','eh','el','ee'];
 let mode='fl';
 const DEF={};ids.forEach(i=>DEF[i]=$(i).value);
 const KEY='wjw-freelancer-change-v1';
@@ -301,16 +302,16 @@ function empBase(){
   const g=num('eg'),base=num('eb'),out=num('eo')||itax(num('eb')),dec=num('ed'),pre=num('ep');
   const inc=g-ewd(g),ded=Math.max(0,inc-base),wc=ecr(out,g),oth=Math.max(0,out-dec-wc);
   const hv=id=>$(id).value.trim()!==''?num(id):null;
-  return {g,inc,ded,base,out,dec,pre,wc,oth,aN:hv('enp'),aH:hv('eh'),aE:hv('ee')};
+  return {g,inc,ded,base,out,dec,pre,wc,oth,aN:hv('enp'),aH:hv('eh'),aL:hv('el'),aE:hv('ee')};
 }
 function calcE(g,E,P){
   const w=ewd(g),inc=g-w,base=Math.max(0,inc-E.ded),out=itax(base),wc=ecr(out,g),dec=Math.max(0,out-wc-E.oth),loc=Math.floor(dec*P.lt/100);
-  const comp=x=>{const hh=Math.min(f10(x/12*P.hr/2/100),Math.floor(P.hmax))*12;const pb=Math.min(P.pmax,Math.max(P.pmin,Math.floor(x/12/1000)*1000));return {hl:hh+f10(hh/12*P.lr/100)*12,pen:f10(pb*P.pr/2/100)*12,emp:Math.floor(x*P.er/100),pb}};
+  const comp=x=>{const hh=Math.min(f10(x/12*P.hr/2/100),Math.floor(P.hmax))*12;const pb=Math.min(P.pmax,Math.max(P.pmin,Math.floor(x/12/1000)*1000));return {hh,ll:f10(hh/12*P.lr/100)*12,pen:f10(pb*P.pr/2/100)*12,emp:Math.floor(x*P.er/100),pb}};
   const c=comp(g),c0=comp(E.g);
-  const h=E.aH!=null?Math.max(0,E.aH+c.hl-c0.hl):c.hl,ltc=0;
+  const h=E.aH!=null?Math.max(0,E.aH+c.hh-c0.hh):c.hh,ltc=E.aL!=null?Math.max(0,E.aL+c.ll-c0.ll):(E.aH!=null?f10(h*P.lr/100):c.ll);
   const pen=E.aN!=null?Math.max(0,E.aN+c.pen-c0.pen):c.pen,pb=c.pb;
   const emp=E.aE!=null?(E.aE===0?0:Math.max(0,E.aE+c.emp-c0.emp)):c.emp;
-  const taxY=dec+loc,insY=h,penY=pen+emp;
+  const taxY=dec+loc,insY=h+ltc,penY=pen+emp;
   return {g,w,inc,base,out,wc,dec,loc,h,ltc,pen,emp,taxY,insY,penY,tot:taxY+h+ltc+pen+emp,pb};
 }
 function pickEmp(lines,fuzzy){
@@ -343,23 +344,26 @@ function pickEmp(lines,fuzzy){
     const P1=D.filter(v=>v>=g*.015&&v<=Math.min(g*.046,3.7e6)),H1=D.filter(v=>v>=g*.025&&v<=g*.065),E1=[0].concat(D.filter(v=>v>=g*.004&&v<=g*.011));
     const ver=(np,hl)=>{for(const ei of E1)for(let k=1;k<=10;k++)if(S.has(inc-np-hl-ei-15e5*k)&&(ei===0||S.has(hl+ei)))return ei;return null};
     const expN=Math.min(g,7524e4)*.045,expH=g*.03545*1.1295,dev=(v,e)=>Math.abs(v-e)/e,sc=(v,e)=>cnt(v)-(dev(v,e)>.25?2:0)-dev(v,e);
-    const np=P1.filter(v=>cnt(v)>=2||dev(v,expN)<.05).sort((x,y)=>sc(y,expN)-sc(x,expN))[0];
-    const hc=H1.filter(v=>v!==np);
-    const hl=hc.filter(v=>cnt(v)>=2||dev(v,expH)<.15).sort((x,y)=>sc(y,expH)-sc(x,expH))[0]??(np!=null?hc.find(v=>ver(np,v)!=null):undefined);
-    if(np!=null){r.np=np;if(cnt(np)>=3)r._ok.np=1}
-    if(hl!=null){r.hl=hl;
-      const e=np!=null?ver(np,hl):null;if(e!=null){r.ei=e;r._ok.np=r._ok.hl=r._ok.ei=1}
-      if(r.ei==null){const e2=E1.find(v=>v>0&&S.has(hl+v));r.ei=e2??0;if(e2!=null||cnt(hl)>=3)r._ok.ei=1}
-      if(cnt(hl)>=3)r._ok.hl=1}
-    if(r.hl==null){const hh=lab(['건강보험료']);if(hh!=null&&hh<=g*.065&&hh>=1e4)r.hl=hh}
+    // 건강 + 장기요양 = 합계(㉝)  ·  장기요양 ÷ 건강 ≈ 12.95%
+    let tri=null;
+    for(const h of D){if(h<g*.02||h>g*.055)continue;for(const l of D){const q=l/h;if(q<.125||q>.135)continue;const T=h+l;if(!S.has(T))continue;const t={h,l,T,s:cnt(T)+cnt(h)+cnt(l)-Math.abs(q-.1295)*50};if(!tri||t.s>tri.s)tri=t}}
+    if(tri){r.h1=tri.h;r.l1=tri.l;r.hl=tri.T;r._ok.h1=r._ok.l1=1;if(S.has(tri.T))r._ok.hl=1}
+    const used=tri?[tri.h,tri.l,tri.T]:[];
+    const pc=P1.filter(v=>!used.includes(v));
+    const np=pc.filter(v=>dev(v,expN)<.01).sort((x,y)=>dev(x,expN)-dev(y,expN))[0]??(r.hl!=null?pc.find(v=>ver(v,r.hl)!=null):undefined)??pc.filter(v=>cnt(v)>=2).sort((x,y)=>sc(y,expN)-sc(x,expN))[0];
+    if(np!=null){r.np=np;if(cnt(np)>=3||dev(np,expN)<.01||(r.hl!=null&&ver(np,r.hl)!=null))r._ok.np=1}
+    if(r.hl==null){const hc=H1.filter(v=>v!==np);const hl=hc.filter(v=>cnt(v)>=2||dev(v,expH)<.15).sort((x,y)=>sc(y,expH)-sc(x,expH))[0];
+      if(hl!=null){r.hl=hl;r.h1=Math.round(hl/1.1295/10)*10;r.l1=hl-r.h1;if(cnt(hl)>=3)r._ok.hl=1}}
+    if(r.hl!=null){const e2=E1.find(v=>v>0&&!used.includes(v)&&v!==np&&S.has(r.hl+v));r.ei=e2??0;if(e2!=null||tri)r._ok.ei=1}
+    if(r.hl==null){const hh=lab(['건강보험료']);if(hh!=null&&hh<=g*.065&&hh>=1e4){r.hl=hh;r.h1=Math.round(hh/1.1295/10)*10;r.l1=hh-r.h1}}
     if(r.np==null){const n2=lab(['국민연금보험료']);if(n2!=null&&n2<=g*.046&&n2>=1e4)r.np=n2}}
   return r;
 }
 function applyEmp(r){
   const set=(id,v)=>{if(v!=null)$(id).value=won(v)};
-  [['eg',r.g],['eb',r.base],['eo',r.out],['ed',r.dec],['ep',r.pre],['enp',r.np],['eh',r.hl],['ee',r.ei]].forEach(([id,v])=>$(id).value=v!=null?won(v):'');
+  [['eg',r.g],['eb',r.base],['eo',r.out],['ed',r.dec],['ep',r.pre],['enp',r.np],['eh',r.h1],['el',r.l1],['ee',r.ei]].forEach(([id,v])=>$(id).value=v!=null?won(v):'');
   const ok=Object.assign({},r._ok||{});if(ok.g)ok.inc=1;
-  const rows=[['g','총급여',r.g],['inc','근로소득금액',r.inc!=null?r.inc:(r.g!=null?r.g-ewd(r.g):null)],['base','과세표준',r.base],['out','산출세액',r.out],['dec','결정세액',r.dec],['pre','기납부세액(주현)',r.pre],['np','국민연금 (연)',r.np],['hl','건강보험 (장기요양 포함, 연)',r.hl],['ei','고용보험 (연)',r.ei]];
+  const rows=[['g','총급여',r.g],['inc','근로소득금액',r.inc!=null?r.inc:(r.g!=null?r.g-ewd(r.g):null)],['base','과세표준',r.base],['out','산출세액',r.out],['dec','결정세액',r.dec],['pre','기납부세액(주현)',r.pre],['np','국민연금',r.np],['h1','건강보험',r.h1],['l1','장기요양보험',r.l1],['ei','고용보험',r.ei]];
   const hit=rows.filter(x=>x[2]!=null).length;
   $('foundE').innerHTML='<table><thead><tr><th>항목</th><th>읽은 값</th><th>검증</th></tr></thead><tbody>'+rows.map(([k,n,v])=>`<tr><td>${n}</td><td class="${v==null?'miss':''}">${v==null?'못 찾음':won(v)}</td><td>${v==null?'':ok[k]?'✓':'<span class="miss">확인</span>'}</td></tr>`).join('')+'</tbody></table>';
   msgDirty=false;render();return hit;
@@ -376,7 +380,7 @@ function renderEmp(){
   $('sublead').textContent=`2026년 기본 총급여 ${man(g26)} · `+O.map(x=>`${x.n} 부담률 ${x.r.toFixed(1)}% (소득세 한계세율 ${Math.round(mrate(x.C.base)*100)}%)`).join(' · ');
   const k=x=>`<div class="kpi"><div class="t">${x.n} · 상여 ${man(x.v)} 실수령</div><div class="v">${won(x.net)}원</div><div class="d up">세금·4대보험 ${sgn(x.d)}</div></div>`;
   $('kpis').innerHTML=O.map(k).join('')+(O.length>1?`<div class="kpi tot"><div class="t">2안 − 1안 실수령 차이</div><div class="v">${sgn(O[1].net-O[0].net)}원</div><div class="d">상여 ${sgn(O[1].v-O[0].v)} · 부담 ${sgn(O[1].d-O[0].d)}</div></div>`:'');
-  const F=[['총급여','g'],['근로소득공제','w'],['근로소득금액','inc'],['과세표준','base'],['산출세액','out'],['근로소득세액공제','wc'],['결정세액 (소득세)','dec'],['지방소득세','loc'],['건강보험료 (장기요양 포함, 연)','h'],['국민연금 (연, 본인)','pen'],['고용보험 (연, 본인)','emp']];
+  const F=[['총급여','g'],['근로소득공제','w'],['근로소득금액','inc'],['과세표준','base'],['산출세액','out'],['근로소득세액공제','wc'],['결정세액 (소득세)','dec'],['지방소득세','loc'],['건강보험료 (연, 본인)','h'],['장기요양보험료 (연, 본인)','ltc'],['국민연금 (연, 본인)','pen'],['고용보험 (연, 본인)','emp']];
   $('cmp').innerHTML='<thead><tr><th>항목</th><th>2025년</th>'+O.map(x=>`<th>${x.n}</th>`).join('')+'</tr></thead><tbody>'+`<tr><td>추가 상여</td><td>-</td>${O.map(x=>`<td>${won(x.v)}</td>`).join('')}</tr>`+F.map(([n,f])=>`<tr><td>${n}</td><td>${won(Y[f])}</td>${O.map(x=>`<td>${won(x.C[f])}</td>`).join('')}</tr>`).join('')+`<tr class="sum"><td>세금+4대보험 합계</td><td>${won(Y.tot)}</td>${O.map(x=>`<td>${won(x.C.tot)}</td>`).join('')}</tr><tr><td>상여로 늘어나는 부담</td><td>-</td>${O.map(x=>`<td class="up">${sgn(x.d)}</td>`).join('')}</tr><tr class="sum"><td>상여 실수령</td><td>-</td>${O.map(x=>`<td>${won(x.net)}</td>`).join('')}</tr><tr><td>부담률</td><td>-</td>${O.map(x=>`<td>${x.r.toFixed(1)}%</td>`).join('')}</tr></tbody>`;
   const mx=Math.max(...O.map(x=>x.C.tot),Y.tot,1);
   const bar=(t,X)=>`<div class="bar"><span>${t}</span><div class="tr"><i style="width:${X.taxY/mx*100}%;background:#1f7a4a"></i><i style="width:${X.insY/mx*100}%;background:#62b587"></i><i style="width:${X.penY/mx*100}%;background:#d9822b"></i></div><b>${man(X.tot)}</b></div>`;
@@ -487,7 +491,7 @@ const PDFJS=ONSITE?V+'pdf.min.js':V+'pdf.min.js', PDFW=V+'pdf.worker.min.js', CM
 const FL=[['rev','총수입금액',['총수입금액']],['inc','종합소득금액',['종합소득금액']],['ded','소득공제',['소득공제']],['base','과세표준',['과세표준']],['out','산출세액',['산출세액']],['red','세액감면',['세액감면']],['cr','세액공제',['세액공제']],['dec','결정세액',['종합과세','결정세액']],['pre','기납부세액',['기납부세액']]].map(([k,n,a])=>[k,n,null,a]);
 const NUM=/-?\d{1,3}(?:,\d{3})+|-?\d{4,}|(?<![\d,%])0(?![\d,%])/g;
 function amts(ln){
-  const out=[];const tk=ln.replace(/[，]/g,',').split(/\s+/);
+  const out=[];const tk=ln.replace(/[，]/g,',').replace(/(\d)\s*([.,])\s+(?=\d{3}(?!\d))/g,'$1$2').replace(/(\d)\s+([.,])(?=\d{3}(?!\d))/g,'$1$2').split(/\s+/);
   for(let i=0;i<tk.length;i++){
     let t=tk[i].replace(/^[-−–△▲]/,'');if(!/^[(\[]?\d[\d.,]*[)\]]?$/.test(t))continue;
     t=t.replace(/[()\[\]]/g,'');let s=t;let j=i;
@@ -560,24 +564,25 @@ let C=null;
 let lastFile=null;
 async function pdfLib(){await load(PDFJS);pdfjsLib.GlobalWorkerOptions.workerSrc=PDFW}
 async function readFile(file,ctx){
-  C=ctx;lastFile=file;pdfDoc=null;$(C.f).innerHTML='';$(C.o).hidden=true;$(C.m).className='note';
+  C=ctx;lastFile=file;pdfDoc=null;C.textLines=null;$(C.f).innerHTML='';$(C.o).hidden=true;$(C.m).className='note';
   const isImg=/^image\//.test(file.type)||/\.(png|jpe?g|webp|bmp)$/i.test(file.name);
   if(isImg){return ocr()}
   $(C.m).textContent='PDF 읽는 중…';
   try{
     await pdfLib();
     pdfDoc=await pdfjsLib.getDocument({data:await file.arrayBuffer(),cMapUrl:CMAP,cMapPacked:true}).promise;
-    const lines=[];
+    const lines=[],lines2=[];
     for(let p=1;p<=pdfDoc.numPages;p++){
       const tc=await (await pdfDoc.getPage(p)).getTextContent();
       const rows=[];
-      for(const it of tc.items){if(!it.str.trim())continue;const y=it.transform[5],x=it.transform[4];let row=rows.find(r=>Math.abs(r.y-y)<4);if(!row){row={y,c:[]};rows.push(row)}row.c.push([x,it.str])}
-      rows.sort((a,b)=>b.y-a.y).forEach(r=>lines.push(r.c.sort((a,b)=>a[0]-b[0]).map(c=>c[1]).join(' ')));
+      for(const it of tc.items){if(!it.str.trim())continue;const y=it.transform[5],x=it.transform[4],h=it.height||Math.abs(it.transform[3])||10;let row=rows.find(r=>Math.abs(r.y-y)<Math.max(2,h*.45));if(!row){row={y,c:[]};rows.push(row)}row.c.push([x,it.str,it.width||0,h])}
+      rows.sort((a,b)=>b.y-a.y).forEach(r=>{r.c.sort((a,b)=>a[0]-b[0]);let o='',end=null;for(const [x,t,w,h] of r.c){if(o&&(end==null||x-end>h*.3))o+=' ';o+=t;end=x+w}lines.push(o);lines2.push(r.c.map(c=>c[1]).join(' '))});
     }
-    const r=C.pick(lines,false);
+    let r=C.pick(lines,false);if(!C.ok(r))r=C.pick(lines2,false);if(!C.ok(r))r=C.pick(lines.concat(lines2),false);
+    C.textLines=lines;
     if(!C.ok(r)){$(C.m).textContent='PDF 글자 정보가 깨져 있어 글자 인식(OCR)으로 읽습니다…';return ocr()}
     const hit=C.apply(r);$(C.o).hidden=false;
-    $(C.m).textContent=`${pdfDoc.numPages}쪽에서 ${hit}개 항목을 읽었습니다. 결정세액 일치 여부를 확인하세요.`;
+    $(C.m).textContent=`PDF 글자 정보에서 ${hit}개 항목을 그대로 읽었습니다 (글자 인식 아님).`;
   }catch(e){
     if(!ONSITE){$(C.m).innerHTML='이 화면에서는 PDF 읽기 모듈을 받을 수 없습니다. <a href="https://taxmancall.com/fl-83982a6a296b11/">사무소 사이트 주소</a>에서 올려 주세요.';$(C.m).className='warn';return}
     $(C.m).textContent='PDF를 읽지 못했습니다: '+e.message+' — 직접 입력 탭을 써 주세요.';$(C.m).className='warn'}
@@ -609,8 +614,8 @@ async function ocr(){
       const bm=await createImageBitmap(lastFile),s=bm.width<1600?3:1,cv=document.createElement('canvas');cv.width=bm.width*s;cv.height=bm.height*s;const c=cv.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(bm,0,0,cv.width,cv.height);imgs.push(cv);
     }
     const cleaned=imgs.map(clean);
-    const recog=async(psm,label)=>{
-      await ocrW.setParameters({tessedit_pageseg_mode:psm});const lines=[];
+    const recog=async(psm,label,wl)=>{
+      await ocrW.setParameters({tessedit_pageseg_mode:psm,tessedit_char_whitelist:wl||''});const lines=[];
       for(let i=0;i<cleaned.length;i++){
         $(C.m).textContent=`글자 인식 중${label}… ${i+1}/${cleaned.length}쪽 (한 쪽에 10~30초쯤 걸립니다)`;
         const {data}=await ocrW.recognize(cleaned[i],{},{blocks:true,text:true});
@@ -623,11 +628,11 @@ async function ocr(){
     };
     const full=r=>C.ok(r)&&Object.keys(r._ok||{}).length>=3;
     let lines=await recog('11',''),res=C.pick(lines,true);
-    if(!full(res)){const l2=await recog('6',' (2차)');const r2=C.pick(l2.concat(lines),true),r3=C.pick(l2,true);const cnt=r=>Object.keys(r).filter(k=>k!=='_ok'&&r[k]!=null).length+Object.keys(r._ok||{}).length;lines=lines.concat(['────── 2차 ──────'],l2);const all=[res,r2,r3].sort((x,y)=>cnt(y)-cnt(x)),m={_ok:{}};for(const r of all)for(const k of Object.keys(r)){if(k==='_ok'||r[k]==null)continue;const v=(r._ok||{})[k]?1:0;if(m[k]==null||(v&&!m._ok[k])){m[k]=r[k];if(v)m._ok[k]=1}}res=m}
+    {const ld=await recog('11',' (숫자 확인)','0123456789,.-');const l2=full(C.pick(lines.concat(ld),true))?[]:await recog('6',' (2차)');const r2=C.pick(l2.concat(lines,ld),true),r3=C.pick(ld,true);lines=lines.concat(['────── 숫자 ──────'],ld);const cnt=r=>Object.keys(r).filter(k=>k!=='_ok'&&r[k]!=null).length+Object.keys(r._ok||{}).length;lines=lines.concat(['────── 2차 ──────'],l2);const all=[res,r2,r3].sort((x,y)=>cnt(y)-cnt(x)),m={_ok:{}};for(const r of all)for(const k of Object.keys(r)){if(k==='_ok'||r[k]==null)continue;const v=(r._ok||{})[k]?1:0;if(m[k]==null||(v&&!m._ok[k])){m[k]=r[k];if(v)m._ok[k]=1}}res=m}
     window._lines=lines;const hit=C.apply(res);$(C.o).hidden=false;
     $(C.f).insertAdjacentHTML('beforeend','<details><summary style="cursor:pointer;font-size:13px;min-height:36px">읽은 글자 보기 (안 맞을 때 확인용)</summary><pre style="font-size:11px;max-height:240px;overflow:auto;white-space:pre-wrap"></pre></details>');
-    $(C.f).querySelector('pre').textContent=lines.join('\n');
-    $(C.m).textContent=`글자 인식으로 ${hit}개 항목을 읽었습니다. 숫자는 꼭 신고서와 대조해 주세요.`;
+    $(C.f).querySelector('pre').textContent=lines.join('\n')+(C.textLines&&C.textLines.length?'\n────── PDF 글자 정보 ──────\n'+C.textLines.slice(0,200).join('\n'):'');
+    $(C.m).textContent=`이 파일은 글자 정보를 쓸 수 없어 글자 인식(OCR)으로 ${hit}개 항목을 읽었습니다. 글자 인식은 숫자를 틀리게 읽을 수 있으니 아래 값을 꼭 원본과 대조해 주세요.`;
     $(C.m).className=hit>=4?'note':'warn';
     if(hit<4)$(C.m).textContent+=' 잘 안 읽히면 직접 입력 탭을 써 주세요.';
   }catch(e){$(C.m).textContent='글자 인식을 하지 못했습니다: '+e.message+' — 직접 입력 탭을 써 주세요.';$(C.m).className='warn'}
