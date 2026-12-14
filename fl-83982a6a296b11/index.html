@@ -38,7 +38,7 @@ header p{margin:0;max-width:760px;opacity:.92}
 <div class="brand">원제우세무사</div>
 <h1>2026년 소득이 달라지면,<br>세금과 보험료는 얼마나 달라질까</h1>
 <p>2025년 종합소득세 신고서(프리랜서) 또는 연말정산 원천징수영수증(근로자)을 올리고 2026년 예상 마진이나 추가 상여를 넣으면, 소득세·지방소득세와 건강보험·국민연금이 얼마나 달라지는지 5가지 경우로 계산합니다.</p>
-<span class="ver">v1.5 · 2026.12.14. 기준</span>
+<span class="ver">v1.6 · 2026.12.14. 기준</span>
 </div></header>
 
 <style>
@@ -320,7 +320,7 @@ function pickEmp(lines,fuzzy){
 }
 function applyEmp(r){
   const set=(id,v)=>{if(v!=null)$(id).value=won(v)};
-  set('eg',r.g);set('eb',r.base);set('eo',r.out);set('ed',r.dec);set('ep',r.pre);
+  [['eg',r.g],['eb',r.base],['eo',r.out],['ed',r.dec],['ep',r.pre]].forEach(([id,v])=>$(id).value=v!=null?won(v):'');
   const ok=r._ok||{};
   const rows=[['g','총급여',r.g],['inc','근로소득금액',r.inc!=null?r.inc:(r.g!=null?r.g-ewd(r.g):null)],['base','과세표준',r.base],['out','산출세액',r.out],['dec','결정세액',r.dec],['pre','기납부세액(주현)',r.pre]];
   const hit=rows.filter(x=>x[2]!=null).length;
@@ -330,26 +330,26 @@ function applyEmp(r){
 function renderEmp(){
   const P=params(),E=empBase(),g26=num('eg26')||E.g,bo=num('ebo');
   $('pnote').textContent='';
-  $('chkE').textContent=`근로소득공제 ${won(ewd(E.g))}원 · 근로소득금액 ${won(E.inc)}원 · 소득공제 합계 ${won(E.ded)}원 · 근로소득세액공제 ${won(E.wc)}원 · 그 밖의 세액공제·감면 ${won(E.oth)}원`+(Math.abs(itax(E.base)-E.out)>10?' — 산출세액이 과세표준과 맞지 않습니다. 확인해 주세요.':'');
-  $('chkE').className=Math.abs(itax(E.base)-E.out)>10?'warn':'note';
-  const A=calcE(g26,E,P),bo2=num('ebo2');
-  const O=[['1안',bo],['2안',bo2]].filter(x=>x[1]>0).map(([n,v])=>{const X=calcE(g26+v,E,P),d=X.tot-A.tot;return {n,v,C:X,d,net:v-d,r:v?d/v*100:0}});
-  if(!O.length)O.push({n:'1안',v:0,C:A,d:0,net:0,r:0});
-  $('headline').textContent=O.map(x=>`상여 ${x.n} ${man(x.v)} → 실수령 ${man(x.net)}`).join(', ');
+  $('chkE').textContent=`근로소득공제 ${won(ewd(E.g))}원 · 근로소득금액 ${won(E.inc)}원 · 소득공제 합계 ${won(E.ded)}원 · 근로소득세액공제 ${won(E.wc)}원 · 그 밖의 세액공제·감면 ${won(E.oth)}원`+(!num('eb')||!num('ed')?' — 과세표준·결정세액을 읽지 못했습니다. 직접 입력 탭에서 넣어 주세요.':Math.abs(itax(E.base)-E.out)>10?' — 산출세액이 과세표준과 맞지 않습니다. 확인해 주세요.':'');
+  $('chkE').className=!num('eb')||!num('ed')||Math.abs(itax(E.base)-E.out)>10?'warn':'note';
+  const A=calcE(g26,E,P),Y=calcE(E.g,E,P),bo2=num('ebo2');
+  const O=[['2026년 1안',bo],['2026년 2안',bo2]].filter(x=>x[1]>0).map(([n,v])=>{const X=calcE(g26+v,E,P),d=X.tot-A.tot;return {n,v,C:X,d,net:v-d,r:v?d/v*100:0}});
+  if(!O.length)O.push({n:'2026년 1안',v:0,C:A,d:0,net:0,r:0});
+  $('headline').textContent=O.map(x=>`${x.n} 상여 ${man(x.v)} → 실수령 ${man(x.net)}`).join(', ');
   $('sublead').textContent=`2026년 기본 총급여 ${man(g26)} · `+O.map(x=>`${x.n} 부담률 ${x.r.toFixed(1)}% (소득세 한계세율 ${Math.round(mrate(x.C.base)*100)}%)`).join(' · ');
-  const k=x=>`<div class="kpi"><div class="t">${x.n} · 상여 ${man(x.v)}</div><div class="v">${won(x.net)}원</div><div class="d up">세금·4대보험 ${sgn(x.d)}</div></div>`;
-  $('kpis').innerHTML=O.map(k).join('')+(O.length>1?`<div class="kpi tot"><div class="t">2안 − 1안</div><div class="v">${sgn(O[1].net-O[0].net)}원</div><div class="d">상여 ${sgn(O[1].v-O[0].v)} · 부담 ${sgn(O[1].d-O[0].d)}</div></div>`:'');
+  const k=x=>`<div class="kpi"><div class="t">${x.n} · 상여 ${man(x.v)} 실수령</div><div class="v">${won(x.net)}원</div><div class="d up">세금·4대보험 ${sgn(x.d)}</div></div>`;
+  $('kpis').innerHTML=O.map(k).join('')+(O.length>1?`<div class="kpi tot"><div class="t">2안 − 1안 실수령 차이</div><div class="v">${sgn(O[1].net-O[0].net)}원</div><div class="d">상여 ${sgn(O[1].v-O[0].v)} · 부담 ${sgn(O[1].d-O[0].d)}</div></div>`:'');
   const F=[['총급여','g'],['근로소득공제','w'],['근로소득금액','inc'],['과세표준','base'],['산출세액','out'],['근로소득세액공제','wc'],['결정세액 (소득세)','dec'],['지방소득세','loc'],['건강보험료 (연, 본인)','h'],['장기요양보험료 (연, 본인)','ltc'],['국민연금 (연, 본인)','pen'],['고용보험 (연, 본인)','emp']];
-  $('cmp').innerHTML='<thead><tr><th>항목</th><th>상여 없음</th>'+O.map(x=>`<th>${x.n}</th>`).join('')+'</tr></thead><tbody>'+`<tr><td>추가 상여</td><td>0</td>${O.map(x=>`<td>${won(x.v)}</td>`).join('')}</tr>`+F.map(([n,f])=>`<tr><td>${n}</td><td>${won(A[f])}</td>${O.map(x=>`<td>${won(x.C[f])}</td>`).join('')}</tr>`).join('')+`<tr class="sum"><td>세금+4대보험 합계</td><td>${won(A.tot)}</td>${O.map(x=>`<td>${won(x.C.tot)}</td>`).join('')}</tr><tr><td>늘어나는 부담</td><td>-</td>${O.map(x=>`<td class="up">${sgn(x.d)}</td>`).join('')}</tr><tr class="sum"><td>상여 실수령</td><td>-</td>${O.map(x=>`<td>${won(x.net)}</td>`).join('')}</tr><tr><td>부담률</td><td>-</td>${O.map(x=>`<td>${x.r.toFixed(1)}%</td>`).join('')}</tr></tbody>`;
-  const mx=Math.max(...O.map(x=>x.C.tot),A.tot,1);
+  $('cmp').innerHTML='<thead><tr><th>항목</th><th>2025년</th>'+O.map(x=>`<th>${x.n}</th>`).join('')+'</tr></thead><tbody>'+`<tr><td>추가 상여</td><td>-</td>${O.map(x=>`<td>${won(x.v)}</td>`).join('')}</tr>`+F.map(([n,f])=>`<tr><td>${n}</td><td>${won(Y[f])}</td>${O.map(x=>`<td>${won(x.C[f])}</td>`).join('')}</tr>`).join('')+`<tr class="sum"><td>세금+4대보험 합계</td><td>${won(Y.tot)}</td>${O.map(x=>`<td>${won(x.C.tot)}</td>`).join('')}</tr><tr><td>상여로 늘어나는 부담</td><td>-</td>${O.map(x=>`<td class="up">${sgn(x.d)}</td>`).join('')}</tr><tr class="sum"><td>상여 실수령</td><td>-</td>${O.map(x=>`<td>${won(x.net)}</td>`).join('')}</tr><tr><td>부담률</td><td>-</td>${O.map(x=>`<td>${x.r.toFixed(1)}%</td>`).join('')}</tr></tbody>`;
+  const mx=Math.max(...O.map(x=>x.C.tot),Y.tot,1);
   const bar=(t,X)=>`<div class="bar"><span>${t}</span><div class="tr"><i style="width:${X.taxY/mx*100}%;background:#1f7a4a"></i><i style="width:${X.insY/mx*100}%;background:#62b587"></i><i style="width:${X.penY/mx*100}%;background:#d9822b"></i></div><b>${man(X.tot)}</b></div>`;
-  $('bars').innerHTML=bar('상여 없음',A)+O.map(x=>bar(x.n,x.C)).join('');
-  $('scenT').textContent='2026년 추가 상여 1안 · 2안 비교';
-  $('scenL').textContent='늘어나는 세금·4대보험(본인 부담)과 실수령은 상여가 없을 때와 비교한 금액입니다.';
+  $('bars').innerHTML=bar('2025년',Y)+O.map(x=>bar(x.n,x.C)).join('');
+  $('scenT').textContent='2025년 · 2026년 1안 · 2026년 2안 비교';
+  $('scenL').textContent='늘어나는 세금·4대보험(본인 부담)과 실수령은 2026년에 상여가 없을 때와 비교한 금액입니다.';
   $('scen').classList.add('duo');
   $('scen').innerHTML=O.map(x=>`<div class="sc mid"><div class="n">${x.n}</div><div class="m">상여 ${man(x.v)}</div><div class="t">실수령 ${man(x.net)}</div><div class="s">늘어나는 소득세+지방세 ${won(x.C.taxY-A.taxY)}원<br>늘어나는 건강·장기요양 ${won(x.C.insY-A.insY)}원<br>늘어나는 연금·고용 ${won(x.C.penY-A.penY)}원<br>부담률 ${x.r.toFixed(1)}%</div></div>`).join('');
   const row=(lab,X,v,d)=>`<tr><td>${lab}</td><td>${won(v)}</td><td>${won(X.taxY)}</td><td>${won(X.insY)}</td><td>${won(X.penY)}</td><td>${won(d)}</td><td>${won(v-d)}</td><td>${v?(d/v*100).toFixed(1)+'%':'-'}</td></tr>`;
-  $('sens').innerHTML='<thead><tr><th>경우</th><th>상여</th><th>소득세+지방세</th><th>건보+장기</th><th>연금+고용</th><th>늘어나는 부담</th><th>상여 실수령</th><th>부담률</th></tr></thead><tbody>'+row('상여 없음',A,0,0)+O.map(x=>row(x.n,x.C,x.v,x.d)).join('')+'</tbody>';
+  $('sens').innerHTML='<thead><tr><th>경우</th><th>상여</th><th>소득세+지방세</th><th>건보+장기</th><th>연금+고용</th><th>늘어나는 부담</th><th>상여 실수령</th><th>부담률</th></tr></thead><tbody>'+row('2025년',Y,0,0)+O.map(x=>row(x.n,x.C,x.v,x.d)).join('')+'</tbody>';
   if(!msgDirty)$('msg').value=
 `[원제우세무사] 2026년 상여 지급 시 예상 세금·4대보험 안내
 
@@ -359,7 +359,7 @@ ${O.map(x=>`■ ${x.n} — 상여 ${man(x.v)}
    · 늘어나는 소득세+지방소득세 ${won(x.C.taxY-A.taxY)}원
    · 늘어나는 4대보험 ${won(x.C.insY+x.C.penY-A.insY-A.penY)}원 (건강·장기요양 ${won(x.C.insY-A.insY)}원, 연금·고용 ${won(x.C.penY-A.penY)}원)
    · 상여 실수령 약 ${won(x.net)}원 (부담률 ${x.r.toFixed(1)}%)`).join('\n\n')}
-${O.length>1?`\n→ 2안은 1안보다 상여가 ${man(O[1].v-O[0].v)} 많고, 실수령은 ${man(O[1].net-O[0].net)} 많습니다.\n`:''}
+${O.length>1?`\n→ 2026년 2안은 1안보다 상여가 ${man(O[1].v-O[0].v)} 많고, 실수령은 ${man(O[1].net-O[0].net)} 많습니다.\n`:''}
 ■ 반영 시기
 - 소득세: 상여 지급 때 원천징수, 2026년 연말정산(2027년 2월)에 최종 정산
 - 건강보험: 상여분은 2027년 4월 보수총액 정산 때 추가 정산
