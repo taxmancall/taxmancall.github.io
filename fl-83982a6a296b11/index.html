@@ -14,6 +14,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f3f7f4,#0f1a14);--panel:light-dark(#fff,#16241b);--ink:light-dark(#13241a,#e6f0e9);--mute:light-dark(#5b6f62,#9db3a5);--line:light-dark(#d6e3da,#2a3d31);--g:#1f7a4a;--gd:light-dark(#145c36,#7fd3a3);--gl:light-dark(#e3f2e8,#1c3326);--acc:#d9822b;--up:light-dark(#b3261e,#ff8a80);--dn:light-dark(#1f6fb3,#8cc4ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 .w{max-width:1240px;margin:0 auto;padding:0 18px}
 h2{font-size:22px;margin:0 0 12px;line-height:1.25}
@@ -38,7 +39,7 @@ header p{margin:0;max-width:760px;opacity:.92}
 <div class="brand">원제우세무사</div>
 <h1>2026년 소득이 달라지면,<br>세금과 보험료는 얼마나 달라질까</h1>
 <p>2025년 종합소득세 신고서(프리랜서) 또는 연말정산 원천징수영수증(근로자)을 올리고 2026년 예상 마진이나 추가 상여를 넣으면, 소득세·지방소득세가 얼마나 달라지는지 계산합니다. 근로자는 2025년과 같은 조건에서 상여에 따른 세금 증감을 봅니다.</p>
-<span class="ver">v1.34 · 2026.12.14. 기준</span>
+<span class="ver">v1.35 · 2026.12.14. 기준</span>
 </div></header>
 
 <style>
@@ -236,10 +237,10 @@ footer{background:var(--g);color:#e5f6ec;padding:18px 0;font-size:14px}
 :root{color-scheme:light}
 @page{size:A4;margin:12mm}
 body{background:#fff;font-size:12px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.np,section[aria-label="입력"],.btns,#top,textarea,footer{display:none!important}
+.np,.ver,section[aria-label="입력"],.btns,#top,textarea,footer{display:none!important}
 .ponly{display:block}
-header{padding:10px 0}header h1{font-size:22px}header p{font-size:12px}
-.main,.two{display:block;margin-top:8px}.card{border:0;padding:8px 0;break-inside:avoid}
+header{padding:8px 0 10px}header h1{font-size:20px;margin:2px 0 4px}header h1 br{display:none}header p{font-size:11.5px}
+.main,.two{display:block;margin-top:8px}.card{border:0;padding:8px 0;break-inside:auto}tr,.topnote,.kpi,.sc,.when div,.basis li{break-inside:avoid}h2{break-after:avoid}
 .band{margin-top:6px}.scen{grid-template-columns:repeat(5,minmax(0,1fr))}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
 th,td{padding:4px 6px;font-size:11px}.kpi .v{font-size:18px}h2{font-size:16px}.basis li{font-size:11px}.when{grid-template-columns:repeat(3,minmax(0,1fr))}.when div{font-size:11px}
 .msgcard h2,.msgcard .lead{display:none}
