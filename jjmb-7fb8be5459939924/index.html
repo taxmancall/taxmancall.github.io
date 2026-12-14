@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/staff/gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>주주명부 통일 양식 변환기 v1.3</title>
+<title>주주명부 통일 양식 변환기 v1.4</title>
 <meta name="claude:search" content="예전 주주명부와 주식등변동상황명세서(엑셀, 워드, 한글 hwpx, PDF, 스캔 사진)를 읽어 주주별 성명·등록번호·주소·주식수를 뽑아내고, 지정한 기준일 현재의 통일 양식 주주명부를 Word(.docx) 파일로 만들어 주는 도구입니다. 회사 정보와 주주 표를 고칠 수 있고, 오른쪽에 A4 미리보기가 나옵니다. 초록색 사무용 화면입니다.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +38,7 @@ input,textarea,select{width:100%;min-height:44px;padding:8px 10px;border:1px sol
 .org{font-size:14px;color:#a9d8bf;margin-bottom:6px}
 </style>
 <header class="top"><div>
-<div class="org">원제우세무사사무소 · 내부 업무용 v1.3</div>
+<div class="org">원제우세무사사무소 · 내부 업무용 v1.4</div>
 <h1>주주명부 통일 양식 변환기</h1>
 <p>예전 주주명부 파일을 넣고 기준일을 정하면, 같은 양식의 Word 주주명부가 나옵니다. 파일은 이 브라우저 안에서만 읽고 어디에도 보내지 않습니다.</p>
 <div class="steps"><span>① 옛 명부·변동명세서 넣기</span><span>② 회사 정보·기준일 확인</span><span>③ 주주 표 확인</span><span>④ Word·작업 파일 저장</span></div>
@@ -80,13 +80,13 @@ pre.raw{white-space:pre-wrap;font-size:13px;max-height:240px;overflow:auto;backg
 <h3>B. 주식등변동상황명세서</h3>
 <label class="drop" data-for="chg" for="file2">
 <b>파일을 끌어 놓거나 눌러서 선택</b>
-<small>별지 제54호 — 주주별 기초·증가·감소·기말 주식수 </small>
+<small>위하고에서 내려받은 PDF (별지 제54호)</small>
 </label>
-<input type="file" id="file2" accept=".xlsx,.xls,.xlsm,.csv,.doc,.docx,.hwp,.hwpx,.pdf,.txt,.png,.jpg,.jpeg,.webp" hidden>
+<input type="file" id="file2" accept=".pdf,.xlsx,.xls,.xlsm,.csv,.doc,.docx,.hwp,.hwpx,.txt" hidden>
 <p class="msg" id="msg2" role="status"></p>
 </div>
 </div>
-<p class="hint">엑셀(xlsx·xls·csv) · 워드(doc·docx) · 한글(hwp·hwpx) · PDF를 읽습니다. 명세서는 홈택스·위하고에서 받은 PDF나 엑셀이 가장 정확합니다. 스캔본·사진은 글자 인식으로 시도하지만, 흐리거나 기울면 못 읽을 수 있습니다(사무소 사이트 버전에서만). 명세서만 넣어도 주주명부가 만들어지고, 옛 명부를 같이 넣으면 주소를 채웁니다.</p>
+<p class="hint">엑셀(xlsx·xls·csv) · 워드(doc·docx) · 한글(hwp·hwpx) · PDF를 읽습니다. 명세서는 <b>위하고에서 내려받은 PDF</b>(또는 엑셀)를 넣어 주세요. 출력해서 도장 찍고 다시 스캔한 PDF는 글자 정보가 없어 읽지 못합니다. 명세서만 넣어도 주주명부가 만들어지고, 옛 명부를 같이 넣으면 주소를 채웁니다.</p>
 <details><summary>표를 직접 붙여넣기</summary>
 <textarea id="paste" placeholder="엑셀이나 문서의 표를 복사해서 붙여넣으세요 (첫 줄에 주주명·주식수 같은 제목이 있으면 더 잘 읽습니다)"></textarea>
 <div class="row"><button id="pasteGo">주주명부로 읽기</button><button id="pasteGo2">변동명세서로 읽기</button></div>
@@ -195,7 +195,7 @@ const maskId=s=>String(s).replace(/^(\d{6})-?(\d)[\d*]{6}$/,'$1-$2******');
 const blank=()=>({name:'',id:'',addr:'',kind:'보통주',shares:'',note:''});
 const clone=o=>JSON.parse(JSON.stringify(o));
 const KEY='jumin-register-v1';
-const VER='1.3';
+const VER='1.4';
 
 const fresh=()=>({form:'std',co:{name:'',bizno:'',corpno:'',addr:'',ceo:'',par:'',total:''},base:today(),made:'',mask:false,note:true,cnote:true,rows:[blank()],reg:null,chg:null});
 let S=fresh();
@@ -377,7 +377,7 @@ function parse54a(items){
     const idt=n.idt.sort((a,b)=>a.y-b.y||a.x-b.x).map(i=>i.s).join(' ').replace(/\s+/g,' ').trim();
     const idm=idt.match(/\d{6}\s*-?\s*[\d*]{7}|\d{3}-\d{2}-\d{5}/);
     let name=idt.replace(idm?idm[0]:'',' ').replace(/[^가-힣A-Za-z()㈜&\s]/g,' ').replace(/\b(성명|법인명|주주)\b/g,'').replace(/\s+/g,' ').trim();
-    const nameToks=name.split(' ').filter(w=>/[가-힣A-Za-z]{2,}/.test(w));
+    const nameToks=name.split(' ').filter(w=>/[가-힣A-Za-z]{2,}/.test(w)&&!/^(개인|법인|합계|소계|KR|성명|구분|외국인?|기타)$/.test(w)&&!/제출|의무|면제/.test(w));
     name=nameToks.find(w=>/주식회사|㈜|\(주\)/.test(w))?nameToks.join(' '):(nameToks.find(w=>/^[가-힣]{2,5}$/.test(w))||nameToks[0]||'');
     const rec={name,id:idm?normId(idm[0].replace(/\s/g,'')):'',before:num(v.before),beforeR:parseFloat(String(v.beforeR).replace(/,/g,''))||0,inc,dec,afterTxt:v.after,afterR:parseFloat(String(v.afterR).replace(/,/g,''))||0,code:String(v.code).replace(/[^\d]/g,'')};
     rec.incSum=inc.reduce((a,b)=>a+b.q,0);rec.decSum=dec.reduce((a,b)=>a+b.q,0);
@@ -426,7 +426,8 @@ function paintCmp(){
     else{
       if(!c.name)warn.push('이름 확인');
       if(!c.id)warn.push('주민번호 확인');
-      if(!m||!m.addr)warn.push(S.reg?'옛 명부에 없음 — 주소 입력':'주소 입력');
+      if(S.form==='detail'&&(!m||!m.addr))warn.push(S.reg?'옛 명부에 없음 — 주소 입력':'주소 입력');
+      else if(S.reg&&!m)warn.push('옛 명부에 없는 주주');
       if(m&&num(m.shares)&&c.before&&num(m.shares)!==c.before)warn.push(`옛 명부 ${fmt(num(m.shares))}주 ≠ 기초`);
       if(c.afterTxt===''&&(c.incSum||c.decSum))warn.push('기말 칸이 비어 계산함');
     }
@@ -612,7 +613,7 @@ async function ocrCanvas(cv,say,label){
   if(!words.length)(data.words||[]).forEach(x=>{if(x.text&&x.text.trim())words.push({s:x.text.trim(),x:x.bbox.x0,y:(x.bbox.y0+x.bbox.y1)/2,w:x.bbox.x1-x.bbox.x0,h:x.bbox.y1-x.bbox.y0})});
   return words;
 }
-async function pdfOcr(pdf,say){
+async function pdfOcr(pdf,say,form){
   const pages=[];
   for(let n=1;n<=pdf.numPages;n++){
     const page=await pdf.getPage(n);const v1=page.getViewport({scale:1});const vp=page.getViewport({scale:Math.min(4,2600/v1.width)});
@@ -622,16 +623,16 @@ async function pdfOcr(pdf,say){
   }
   return pages;
 }
-async function imgOcr(f,say){
+async function imgCanvas(f){
   const bm=await createImageBitmap(f);const sc=bm.width<2800?2800/bm.width:1;
   const cv=document.createElement('canvas');cv.width=bm.width*sc;cv.height=bm.height*sc;const cx2=cv.getContext('2d');cx2.imageSmoothingQuality='high';cx2.drawImage(bm,0,0,cv.width,cv.height);
-  return [await ocrCanvas(cv,say,'사진')];
+  return cv;
 }
 const splitText=t=>t.split(/\r?\n/).map(l=>l.includes('\t')?l.split('\t'):l.trim().split(/\s{2,}/));
 // 파일 → {rows, pages(위치 있는 글자 조각, 쪽별)}
 async function readAny(f,say,wantForm){
   const ext=(f.name.split('.').pop()||'').toLowerCase();
-  let rows=null,pages=null;
+  let rows=null,pages=null,form=null;
   if(['xlsx','xls','xlsm','csv'].includes(ext)){await load(XLSX_URL);const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});rows=[];pages=[];for(const n of wb.SheetNames){const r=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:''});rows.push(...r,[]);pages.push(itemsFromRows(r))}}
   else if(ext==='docx'){const z=await unzip(await f.arrayBuffer());rows=xmlRows([await z.get('word/document.xml')])}
   else if(ext==='hwpx'){const z=await unzip(await f.arrayBuffer());const sec=z.names.filter(n=>/^Contents\/section\d+\.xml$/i.test(n)).sort((a,b)=>num(a)-num(b));rows=xmlRows(await Promise.all(sec.map(z.get)))}
@@ -640,18 +641,19 @@ async function readAny(f,say,wantForm){
     pages=await pdfText(pdf);
     const txt=pages.flat().map(i=>i.s).join('');
     const weak=txt.replace(/\s/g,'').length<40||(wantForm&&!pages.some(p=>parse54(p)));
-    if(weak&&SITE){pages=await pdfOcr(pdf,say)}
+    if(weak&&wantForm&&txt.replace(/\s/g,'').length<40)throw new Error('스캔한 PDF(출력 후 도장 찍고 다시 스캔한 것)라 글자 정보가 없습니다. 위하고에서 내려받은 명세서 PDF를 넣어 주세요');
+    if(weak&&SITE&&!wantForm){pages=await pdfOcr(pdf,say)}
     else if(weak&&txt.replace(/\s/g,'').length<40)throw new Error('PDF에서 글자를 읽지 못했습니다(스캔본). 사무소 사이트 버전에서 넣으면 글자 인식으로 읽습니다');
     rows=pages.flatMap(p=>[...rowsFromItems(p),[]]);
   }
-  else if(['png','jpg','jpeg','webp'].includes(ext)){pages=await imgOcr(f,say);rows=rowsFromItems(pages[0])}
+  else if(['png','jpg','jpeg','webp'].includes(ext)){if(wantForm)throw new Error('명세서는 사진·스캔본을 읽지 못합니다. 위하고에서 내려받은 명세서 PDF를 넣어 주세요');if(!SITE)throw new Error('사진 글자 인식은 사무소 사이트 버전에서만 됩니다');const cv=await imgCanvas(f);pages=[await ocrCanvas(cv,say,'사진')];rows=rowsFromItems(pages[0])}
   else if(ext==='txt'){rows=splitText(await f.text())}
   else if(ext==='hwp'){rows=await readHwp(await f.arrayBuffer())}
   else if(ext==='doc'){rows=readDoc(await f.arrayBuffer())}
   else throw new Error('엑셀·워드(doc·docx)·한글(hwp·hwpx)·PDF·사진 파일을 넣어 주세요');
   rows=rows.map(r=>r.map(c=>String(c??'').replace(/\s+/g,' ').trim()));
   if(!pages)pages=[itemsFromRows(rows)];
-  return {rows,pages};
+  return {rows,pages,form};
 }
 function showRaw(rows){$('#raw').textContent=rows.map(r=>r.filter(Boolean).join(' | ')).filter(Boolean).join('\n').slice(0,20000);$('#rawBox').hidden=false}
 const sayA=(t,bad)=>{const m=$('#msg');m.textContent=t;m.className='msg'+(bad?' bad':'')};
@@ -668,11 +670,11 @@ function useReg(rows,from){
   build();paintAll();keep();
   sayA(`${from}: 주주 ${list.length}명, ${fmt(list.reduce((a,r)=>a+num(r.shares),0))}주를 읽었습니다.${S.chg?' 명세서에 맞춰 주소를 채웠습니다.':''}`);
 }
-function useChg(rows,pages,from){
+function useChg(rows,pages,from,form){
   showRaw(rows);
-  let got=null;
-  for(const p of pages){const r=parse54(p);if(r){if(!got)got={recs:[],total:r.total};got.recs.push(...r.recs);if(!got.total)got.total=r.total}}
-  if(!got){sayB(`${from}에서 주식 변동 상황 표(양수·양도·기말 칸)를 찾지 못했습니다. 글자 보기를 확인하거나 엑셀로 넣어 주세요.`,true);return}
+  let got=form||null;
+  if(!got)for(const p of pages){const r=parse54(p);if(r){if(!got)got={recs:[],total:r.total};got.recs.push(...r.recs);if(!got.total)got.total=r.total}}
+  if(!got){sayB(`${from}에서 '3. 자본금(출자금) 세부 변동 내역' 표를 찾지 못했습니다. 위하고에서 내려받은 주식등변동상황명세서 PDF인지 확인해 주세요.`,true);return}
   S.chg=got;
   fillCo(company(rows));
   const end=period(rows);if(end)S.base=end;
@@ -683,7 +685,7 @@ function useChg(rows,pages,from){
 async function handle(f,which){
   const say=which==='chg'?sayB:sayA;
   say(`${f.name} 읽는 중…`);
-  try{const {rows,pages}=await readAny(f,say,which==='chg');which==='chg'?useChg(rows,pages,f.name):useReg(rows,f.name)}
+  try{const {rows,pages,form}=await readAny(f,say,which==='chg');which==='chg'?useChg(rows,pages,f.name,form):useReg(rows,f.name)}
   catch(e){say(`읽지 못했습니다: ${e.message||e}`,true)}
 }
 
