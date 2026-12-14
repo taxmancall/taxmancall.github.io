@@ -258,7 +258,6 @@ th,td{padding:4px 6px;font-size:11px}.kpi .v{font-size:18px}h2{font-size:16px}.b
 </div>
 <div data-m="emp" id="insBox">
 <h2>상여로 늘어나는 건강보험·국민연금 (대략)</h2>
-<label class="chk np" style="margin:6px 0 10px;display:flex;gap:8px;align-items:center"><input type="checkbox" id="ceo"><span><b>법인 대표자로 보기</b> — 회사 부담분까지 대표자 부담으로 합산 (대표이사는 고용·산재보험 제외)</span></label>
 <div class="scroll"><table id="insE"></table></div>
 <p class="note" id="insN" style="margin-top:8px;line-height:1.7"></p>
 </div>
@@ -271,7 +270,7 @@ th,td{padding:4px 6px;font-size:11px}.kpi .v{font-size:18px}h2{font-size:16px}.b
 <p style="margin-top:14px;font-weight:700;color:var(--gd)">이 자료는 2026년 소득이 달라질 때 세금이 어느 정도 될지 미리 준비하실 수 있도록 드리는 예상 안내입니다. 실제 세액은 신고할 때의 소득과 공제에 따라 확정됩니다.</p>
 </section>
 <button id="top" class="np" aria-label="맨 위로" hidden>↑ 맨 위로</button>
-<footer><div class="w">원제우세무사 · 부천시 소향로 135, 3층 · 032-321-4521 · taxmancall.com <span style="opacity:.6;font-size:12px">· v1.43</span></div></footer>
+<footer><div class="w">원제우세무사 · 부천시 소향로 135, 3층 · 032-321-4521 · taxmancall.com <span style="opacity:.6;font-size:12px">· v1.44</span></div></footer>
 
 <script>
 {
@@ -416,12 +415,14 @@ function renderEmp(){
   $('sens').innerHTML='<thead><tr><th>경우</th><th>상여</th><th>소득세</th><th>지방소득세</th><th>세금 합계</th><th>늘어나는 세금</th><th>상여 세후</th><th>상여 대비</th></tr></thead><tbody>'+row('2025년',Y,0,0,0)+O.map(x=>row(x.n,x.C,x.v,x.d,x.adj)).join('')+'</tbody>';
   {const hp=P.hr/2*(1+P.lr/100),pm=P.pmax||6590000,pen=v=>Math.max(0,Math.min((g26+v)/12,pm)-Math.min(g26/12,pm))*12*0.05;
    O.forEach(x=>{x.hi=Math.round(x.v*hp/100);x.pi=Math.round(pen(x.v));x.all=x.d+x.hi+x.pi});
-   const ceo=$('ceo').checked,k=ceo?2:1;
-   O.forEach(x=>{x.hiT=x.hi*k;x.piT=x.pi*k;x.allT=x.d+x.hiT+x.piT});
-   $('insE').innerHTML='<thead><tr><th>경우</th><th>상여</th><th>건강·장기요양'+(ceo?' (본인+회사)':' (본인)')+'</th><th>국민연금'+(ceo?' (본인+회사)':' (본인)')+'</th><th>보험료 합계</th><th>세금+보험료</th><th>상여 대비</th><th>'+(ceo?'대표자에게 실제 남는 금액':'최종 손에 남는 금액')+'</th></tr></thead><tbody>'
-     +O.map(x=>`<tr><td>${x.n}</td><td class="kc">${won(x.v)}</td><td>+${won(x.hiT)}<br><span class="note">${(hp*k).toFixed(2)}%${ceo?` (본인 ${won(x.hi)} + 회사 ${won(x.hi)})`:''}</span></td><td>+${won(x.piT)}<br><span class="note">${x.v?(x.piT/x.v*100).toFixed(2):'0.00'}%${ceo&&x.pi?` (본인 ${won(x.pi)} + 회사 ${won(x.pi)})`:''}</span></td><td>+${won(x.hiT+x.piT)}</td><td class="kc">+${won(x.allT)}</td><td>${x.v?(x.allT/x.v*100).toFixed(1)+'%':'-'}</td><td>${won(x.v-x.allT)}</td></tr>`).join('')+'</tbody>';
+   O.forEach(x=>{x.insW=x.hi+x.pi;x.insT=x.insW*2;x.allW=x.d+x.insW;x.allT=x.d+x.insT});
+   const pc=(a,v)=>v?(a/v*100).toFixed(2)+'%':'0.00%';
+   const R=(x,lab,hh,pp,all,cls)=>`<tr class="${cls||''}"><td>${lab}</td><td>+${won(hh)}<br><span class="note">${pc(hh,x.v)}</span></td><td>+${won(pp)}<br><span class="note">${pc(pp,x.v)}</span></td><td class="kc">+${won(hh+pp)}</td><td>${all==null?'-':'+'+won(all)}</td><td>${all==null?'-':(x.v?(all/x.v*100).toFixed(1)+'%':'-')}</td><td>${all==null?'-':won(x.v-all)}</td></tr>`;
+   $('insE').innerHTML='<thead><tr><th>구분</th><th>건강·장기요양</th><th>국민연금</th><th>보험료 계</th><th>세금+보험료</th><th>상여 대비</th><th>남는 금액</th></tr></thead><tbody>'
+     +O.map(x=>`<tr class="key"><td colspan="7"><b>${x.n}</b> · 상여 ${won(x.v)}원 · 세금 +${won(x.d)}원</td></tr>`
+       +R(x,'근로자 부담',x.hi,x.pi,x.allW)+R(x,'회사 부담',x.hi,x.pi,null)+R(x,'<b>총부담</b>',x.hi*2,x.pi*2,x.allT,'sum')).join('')+'</tbody>';
    const capped=g26/12>=pm;
-   $('insN').textContent=(ceo?`법인 대표자 기준으로, 회사가 내는 보험료도 결국 대표자 부담으로 보고 본인 부담분과 같은 금액을 더했습니다(건강·장기요양 합계 상여의 약 ${(hp*2).toFixed(2)}%, 국민연금 합계 약 10%). 대표이사는 고용보험·산재보험 대상이 아니어서 넣지 않았고, 회사 부담 보험료가 법인 비용으로 처리되어 법인세가 줄어드는 효과도 반영하지 않았습니다. `:`근로자 본인 부담분이며 회사도 같은 금액을 부담합니다. `)+`건강보험(장기요양 포함, 본인 상여의 약 ${hp.toFixed(2)}%)은 2026년분이 2027년 4월 정산으로 한꺼번에 청구되고, 2027년 4월부터 1년간 월 보험료도 2026년 보수 기준으로 올라갑니다(2027년 보수가 다시 줄면 2028년 4월 정산에서 돌려받음). 국민연금(2027년 요율 10%, 본인 5%)은 2027년 7월~2028년 6월 1년간 기준소득월액에 반영되며, `+(capped?`2026년 기본 급여가 이미 월 ${man(pm)} 상한을 넘어 상여로 늘어나는 연금보험료는 없습니다.`:`월 ${man(pm)} 상한까지만 늘어납니다.`)+(ceo?'':' 고용보험(0.9%)은 상여 지급 때 바로 떼며 이 표에는 넣지 않았습니다.');
+   $('insN').textContent=`근로자 부담: 상여에서 근로자 본인이 내는 보험료(건강·장기요양 약 ${hp.toFixed(2)}%, 국민연금 약 5%)이며, 남는 금액은 상여 − 세금 − 근로자 부담입니다. 회사 부담: 회사가 같은 금액을 더 냅니다. 총부담: 둘을 합친 금액으로, 법인 대표자처럼 회사 부담까지 결국 본인 부담으로 보는 경우의 기준이며, 남는 금액은 상여 − 세금 − 총부담입니다. 건강보험은 2026년분이 2027년 4월 정산으로 청구되고 2027년 4월부터 1년간 월 보험료도 오릅니다(2027년 보수가 다시 줄면 2028년 4월 정산에서 돌려받음). 국민연금(2027년 요율 10%)은 2027년 7월~2028년 6월 1년간 반영되며, `+(capped?`2026년 기본 급여가 이미 월 ${man(pm)} 상한을 넘어 상여로 늘어나는 연금보험료는 없습니다.`:`월 ${man(pm)} 상한까지만 늘어납니다.`)+' 고용보험(근로자 0.9%, 회사 1.15% 이상)·산재보험은 넣지 않았고(법인 대표이사는 대상 아님), 회사 부담 보험료가 비용 처리되어 법인세·소득세가 줄어드는 효과도 반영하지 않았습니다.';
   }
   if(!msgDirty)$('msg').value=
 `[원제우세무사] 2026년 12월 상여 지급 시 예상 세금 안내
@@ -433,7 +434,8 @@ function renderEmp(){
 ${O.map(x=>`■ ${x.n} — 상여 ${man(x.v)}
    · 늘어나는 세금 ${won(x.d)}원 (소득세 ${won(x.C.dec-A.dec)}원 + 지방소득세 ${won(x.C.loc-A.loc)}원)
    · 상여 대비 ${x.r.toFixed(1)}%, 세금을 뺀 금액 약 ${won(x.net)}원
-   · 건강보험(장기요양 포함) 약 ${won(x.hiT)}원 + 국민연금 약 ${won(x.piT)}원 늘어남 (${$('ceo').checked?'본인+회사 부담 합계':'본인 부담'}, 대략)${$('ceo').checked?`\n   · 세금과 보험료를 모두 빼면 대표님께 실제 남는 금액 약 ${won(x.v-x.allT)}원`:''}`).join('\n\n')}
+   · 늘어나는 보험료(건강·장기요양+국민연금, 대략): 근로자 부담 ${won(x.insW)}원 / 회사 부담 ${won(x.insW)}원 / 총부담 ${won(x.insT)}원
+   · 남는 금액: 근로자 부담 기준 약 ${won(x.v-x.allW)}원, 총부담 기준(회사 부담 포함) 약 ${won(x.v-x.allT)}원`).join('\n\n')}
 ${O.length>1?`\n→ 2안은 1안보다 상여가 ${man(O[1].v-O[0].v)} 많고, 세금은 ${won(O[1].d-O[0].d)}원 더 늘어납니다.\n`:''}
 ■ 안내
 - 세금은 상여 지급 때 원천징수되고, 2026년 연말정산(2027년 2월)에서 최종 정산됩니다.
@@ -690,12 +692,11 @@ const XLSXU=ONSITE?new URL('../mask/vendor/xlsx.full.min.js',location.href).href
 const wIds=()=>[...document.querySelectorAll('input[id],textarea[id],select[id]')].filter(e=>e.type!=='file'&&!['wname'].includes(e.id));
 const labOf=e=>{const l=document.querySelector(`label[for="${e.id}"]`)||e.closest('label');return l?(l.childNodes[0]&&l.childNodes[0].textContent||l.textContent).trim().replace(/\s+/g,' ').slice(0,40):e.id};
 const today8=()=>{const t=new Date();return ''+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')};
-$('ceo').addEventListener('change',()=>{msgDirty=false;render()});
 $('wsave').addEventListener('click',async()=>{
   const m=$('pdfsaveMsg');
   try{await load(XLSXU)}catch(e){m.textContent='엑셀 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.';return}
   const vals={};wIds().forEach(e=>vals[e.id]=e.type==='checkbox'?e.checked:e.value);
-  const st={app:'income-change',ver:'1.43',saved:new Date().toLocaleString('ko-KR'),mode,msgDirty,name:$('wname').value,vals};
+  const st={app:'income-change',ver:'1.44',saved:new Date().toLocaleString('ko-KR'),mode,msgDirty,name:$('wname').value,vals};
   const wb=XLSX.utils.book_new();
   const rows=[['항목','값','칸 (고치지 마세요)'],...wIds().filter(e=>e.id!=='msg'&&e.offsetParent!==null||['hr','lr','pr','pmax','pmin','hmin','hmax','er','lt'].includes(e.id)).map(e=>[labOf(e),e.type==='checkbox'?(e.checked?'예':'아니오'):e.value,e.id])];
   const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:30},{wch:18},{wch:12}];XLSX.utils.book_append_sheet(wb,ws,'입력값');
