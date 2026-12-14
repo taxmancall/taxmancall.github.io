@@ -80,6 +80,7 @@ section h2 span{font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight
 .legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--text2);margin:0 2px 16px}
 .legend .tag{margin:0 5px 0 0}
 .none{padding:40px 0;text-align:center;color:var(--text2)}
+/* v1.16 — 수수료 탭에 기장 수수료 계산기 v4.17·재산분야 수수료 계산기 고정 */
 /* v1.15 — 맨 앞 '수수료' 탭: 누르면 수수료 관련 도구만 모아서 보여 줌 (#fee 주소로 바로 열림) */
 .tab.fee{background:var(--lime);color:var(--g1);font-weight:700}
 .tab.fee::before{display:none}
@@ -250,11 +251,18 @@ function feeKind(a) {
   if (n.length > 1 || /재산|tax_fee/i.test(t)) return '재산 (상속·증여·양도)';
   return n[0] || '기타';
 }
+/* v1.16 — 잠긴 목록에 없어도 수수료 탭에 항상 나오는 도구 [이름, 주소, 설명, 내부/고객, 소분류] */
+const FEE_EXTRA = [
+  ['기장 수수료 계산기 v4.17', '/gijang-7f3e91c4b2d5/', '월 기장료·연 조정료 견적, 보수표·내부 비교표, 팸플릿 PDF v3.6', '내부', '기장·조정'],
+  ['재산분야 수수료 계산기', 'https://taxmancall.com/tax_fee/', '상속·증여·양도 신고 수수료 계산, 고객용 안내서 PDF', '고객', '재산 (상속·증여·양도)']
+];
+const feeKey = u => String(u).replace(/^https?:\/\/(www\.)?taxmancall\.(com|github\.io)/i, '').replace(/\/+$/, '').toLowerCase();
 function feeSection(data) {
   const seen = new Set(), apps = [];
+  FEE_EXTRA.forEach(a => { seen.add(feeKey(a[1])); apps.push(a); });
   data.groups.forEach(g => g.apps.forEach(a => {
-    if (!FEE_RE.test(a[0] + ' ' + a[2] + ' ' + a[1]) || seen.has(a[1])) return;
-    seen.add(a[1]); apps.push([a[0], a[1], a[2], a[3], feeKind(a)]);
+    if (!FEE_RE.test(a[0] + ' ' + a[2] + ' ' + a[1]) || seen.has(feeKey(a[1]))) return;
+    seen.add(feeKey(a[1])); apps.push([a[0], a[1], a[2], a[3], feeKind(a)]);
   }));
   const inner = apps.length ? body(apps, ['기장·조정', '재산 (상속·증여·양도)', '상속', '증여', '양도', '기타'])
     : '<div class="none">수수료 관련 도구가 아직 목록에 없습니다.</div>';
