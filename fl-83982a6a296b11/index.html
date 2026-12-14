@@ -38,7 +38,7 @@ header p{margin:0;max-width:760px;opacity:.92}
 <div class="brand">원제우세무사</div>
 <h1>2026년 소득이 달라지면,<br>세금과 보험료는 얼마나 달라질까</h1>
 <p>2025년 종합소득세 신고서(프리랜서) 또는 연말정산 원천징수영수증(근로자)을 올리고 2026년 예상 마진이나 추가 상여를 넣으면, 소득세·지방소득세가 얼마나 달라지는지 계산합니다. 근로자는 2025년과 같은 조건에서 상여에 따른 세금 증감을 봅니다.</p>
-<span class="ver">v1.32 · 2026.12.14. 기준</span>
+<span class="ver">v1.33 · 2026.12.14. 기준</span>
 </div></header>
 
 <style>
@@ -150,6 +150,8 @@ header p{margin:0;max-width:760px;opacity:.92}
 
 <style>
 .res h2{margin-bottom:4px}
+.topnote{border:2px solid var(--g);background:var(--gl);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px;line-height:1.6}
+.topnote b{color:var(--up)}
 .lead{color:var(--mute);margin:0 0 14px;font-size:15px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
 @media(max-width:560px){.kpis{grid-template-columns:minmax(0,1fr)}}
@@ -179,6 +181,7 @@ tr.key td,tr.key td.dn,tr.key td.up{font-weight:900;color:var(--up);font-size:15
 <section class="card res" aria-live="polite">
 <div class="btns np" style="justify-content:flex-end;margin:0 0 8px"><button id="pdfsave">PDF 저장</button></div>
 <p class="note np" id="pdfsaveMsg"></p>
+<div class="topnote"><b>2026년 개인 종합소득세는 이자·배당·사업·근로·연금·기타소득을 합산해 계산합니다.</b><br>지금 안내되는 세금 외에 다른 소득이 추가로 생기면 종합소득세가 달라집니다.</div>
 <h2 id="headline">계산 중…</h2>
 <p class="lead" id="sublead"></p>
 <div class="kpis" id="kpis"></div>
@@ -406,6 +409,8 @@ function renderEmp(){
 
 2025년 연말정산 결과(총급여 ${man(E.g)}, 결정세액 ${won(E.dec)}원)를 기준으로, 2026년 급여가 ${g26===E.g?'2025년과 같다고':man(g26)+'이라고'} 보고 12월에 상여를 더 받는 경우의 세금을 계산해 드립니다. (소득공제·세액공제는 작년과 같다고 가정)
 
+※ 2026년 개인 종합소득세는 이자·배당·사업·근로·연금·기타소득을 합산해 계산합니다. 지금 안내되는 세금 외에 다른 소득이 추가로 생기면 종합소득세가 달라집니다.
+
 ${O.map(x=>`■ ${x.n} — 상여 ${man(x.v)}
    · 늘어나는 세금 ${won(x.d)}원 (소득세 ${won(x.C.dec-A.dec)}원 + 지방소득세 ${won(x.C.loc-A.loc)}원)
    · 상여 대비 ${x.r.toFixed(1)}%, 세금을 뺀 금액 약 ${won(x.net)}원`).join('\n\n')}
@@ -463,6 +468,8 @@ function render(){
 `[원제우세무사] 2026년 마진별 예상 세금 안내
 
 대표님, 2025년 귀속 종합소득세 신고 결과를 기준으로 안내드립니다.
+
+※ 2026년 개인 종합소득세는 이자·배당·사업·근로·연금·기타소득을 합산해 계산합니다. 지금 안내되는 세금 외에 다른 소득이 추가로 생기면 종합소득세가 달라집니다.
 
 ■ 26년도 예상 (2025년 소득금액 ${man(P.inc)} 기준)
 - 소득세+지방소득세 ${won(A.taxY)}원
