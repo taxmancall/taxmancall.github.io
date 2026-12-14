@@ -38,7 +38,7 @@ header p{margin:0;max-width:760px;opacity:.92}
 <div class="brand">원제우세무사</div>
 <h1>2026년 소득이 달라지면,<br>세금과 보험료는 얼마나 달라질까</h1>
 <p>2025년 종합소득세 신고서(프리랜서) 또는 연말정산 원천징수영수증(근로자)을 올리고 2026년 예상 마진이나 추가 상여를 넣으면, 소득세·지방소득세가 얼마나 달라지는지 계산합니다. 근로자는 4대보험 본인 부담도 함께 봅니다.</p>
-<span class="ver">v1.18 · 2026.12.14. 기준</span>
+<span class="ver">v1.19 · 2026.12.14. 기준</span>
 </div></header>
 
 <style>
@@ -159,6 +159,7 @@ th:first-child,td:first-child{text-align:left}
 thead th{color:var(--mute);font-weight:500;font-size:13px}
 tr.sum td{font-weight:900;border-top:2px solid var(--g)}
 tr.hl td{background:var(--gl);font-weight:700}
+td.kc{font-weight:900;color:var(--up)}
 tr.key td,tr.key td.dn,tr.key td.up{font-weight:900;color:var(--up);font-size:15px}
 .bars{margin-top:14px;display:grid;gap:8px}
 .bar{display:grid;grid-template-columns:7em minmax(0,1fr) 7.5em;gap:8px;align-items:center;font-size:13px}
@@ -416,8 +417,8 @@ function render(){
   $('bars').innerHTML='';$('lg').hidden=true;
   const pct=m=>m===1?'예상 마진':(m<1?'−':'+')+Math.round(Math.abs(1-m)*100)+'%';
   $('scen').innerHTML=SC.map(x=>`<div class="sc ${x.m===1?'mid':''}"><div class="n">${x.n} · ${pct(x.m)}</div><div class="m">${man(x.v)}</div><div class="t">세금 ${man(x.C.taxY)}</div><div class="s">소득세 ${won(x.C.dec)}원<br>지방소득세 ${won(x.C.loc)}원<br><span class="${x.C.taxY-A.taxY>0?'up':'dn'}">26년도 대비 ${sgn(x.C.taxY-A.taxY)}</span></div></div>`).join('');
-  const row=(lab,v,C,cls,np)=>`<tr class="${cls}"><td>${lab}</td><td>${won(v)}</td><td>${won(C.dec)}</td><td>${won(C.loc)}</td><td>${won(C.taxY)}</td><td>${np?'':won(C.pay)}</td><td>${v>0?(C.taxY/v*100).toFixed(1)+'%':'-'}</td></tr>`;
-  $('sens').innerHTML='<thead><tr><th>경우</th><th>마진(소득금액)</th><th>소득세</th><th>지방소득세</th><th>세금 합계</th><th>5월 납부</th><th>마진 대비</th></tr></thead><tbody>'+row('26년도 예상 (2025 소득)',P.inc,A,'')+SC.map(x=>row(x.n+' ('+pct(x.m)+')',x.v,x.C,x.m===1?'hl':'',!nrev)).join('')+'</tbody>';
+  const row=(lab,v,C,cls,np)=>`<tr class="${cls}"><td>${lab}</td><td class="kc">${won(v)}</td><td>${won(C.dec)}</td><td>${won(C.loc)}</td><td class="kc">${won(C.taxY)}</td>${nrev?`<td>${won(C.pay)}</td>`:''}<td>${v>0?(C.taxY/v*100).toFixed(1)+'%':'-'}</td></tr>`;
+  $('sens').innerHTML='<thead><tr><th>경우</th><th>마진(소득금액)</th><th>소득세</th><th>지방소득세</th><th>세금 합계</th>'+(nrev?'<th>5월 납부</th>':'')+'<th>마진 대비</th></tr></thead><tbody>'+row('26년도 예상 (2025 소득)',P.inc,A,'')+SC.map(x=>row(x.n+' ('+pct(x.m)+')',x.v,x.C,x.m===1?'hl':'',!nrev)).join('')+'</tbody>';
   if(!msgDirty)$('msg').value=
 `[원제우세무사] 2026년 마진별 예상 세금 안내
 
