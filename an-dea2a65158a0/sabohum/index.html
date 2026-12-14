@@ -94,7 +94,7 @@ body{background:var(--bg);display:flex;justify-content:center;padding:20px 14px 
 </style>
 </head>
 <body>
-<!-- 4대보험 가입 증명 서류 안내 v1.2 (2026. 12. 14.) — 근거: 4대 사회보험 민원서류 접수 등에 관한 고시 별지 제1호서식(가입내역 확인청구서), 4대사회보험 정보연계센터 '증명서 발급 도우미' -->
+<!-- 4대보험 가입 증명 서류 안내 v1.3 (2026. 12. 14.) — 근거: 4대 사회보험 민원서류 접수 등에 관한 고시 별지 제1호서식(가입내역 확인청구서), 4대사회보험 정보연계센터 '증명서 발급 도우미' -->
 <div class="card">
 <div class="hd"><div class="hd-ic">🪪</div><div class="hd-title">4대보험 가입 증명 서류 안내</div><div class="hd-sub">원제우세무사사무소 · 대표님·직원용</div>
 <div class="seg"><button data-s="biz" onclick="seg('biz')">🏢 회사에서 발급</button><button data-s="emp" onclick="seg('emp')">🙋 직원 본인 발급</button></div></div>
@@ -154,12 +154,10 @@ body{background:var(--bg);display:flex;justify-content:center;padding:20px 14px 
 
 <div data-k="emp">
 <div class="sec"><div class="sec-hd">🙋 직원 본인 — 가입자 가입내역확인서</div>
-<div class="row"><div class="nb">1</div><div><div class="main">개인 로그인</div><div class="hint">4insure.or.kr → 개인 로그인(본인 인증서). 모바일에서도 됩니다</div></div></div>
-<div class="row"><div class="nb">2</div><div><div class="main">증명서발급 → 4대사회보험 증명서 → <span class="mk">●</span>증명서 신청/발급</div><div class="hint">국민연금 가입 기간만 필요하면 오른쪽 ‘국민연금 증명서 → 가입자 가입증명 신청/발급’</div></div></div>
-<div class="shot"><a href="p1.png" target="_blank" rel="noopener"><img src="p1.png" alt="개인 로그인 — 증명서발급 메뉴" loading="lazy"></a></div>
-<div class="row"><div class="nb">3</div><div><div class="main">개인정보 수집·이용 <b>‘동의’</b> 선택</div><div class="hint">처음엔 ‘미동의’로 되어 있습니다. 필수 항목이라 ‘동의’를 눌러야 다음으로 넘어갑니다</div></div></div>
-<div class="shot"><a href="p2.png" target="_blank" rel="noopener"><img src="p2.png" alt="개인정보 수집 이용 동의" loading="lazy"></a></div>
-<div class="row"><div class="nb">4</div><div><div class="main">가입자 가입내역확인서 신청 → ‘출력가능’ 되면 출력</div><div class="hint"><b>본인</b>이 현재 가입된 사업장과 4대보험 가입 내역만 나옵니다</div></div></div></div>
+<div class="row"><div class="nb">1</div><div><div class="main">개인 로그인 → 증명서발급 → 4대사회보험 증명서 → 증명서 신청/발급</div><div class="hint">개인정보 수집·이용 ‘동의’ 선택</div></div></div>
+<div class="row"><div class="nb">2</div><div><div class="main">가입자가입내역확인서 체크 → 신청</div><div class="hint">4곳 모두 ‘출력가능’이 되면 출력</div></div></div>
+<div class="row"><div class="nb">3</div><div><div class="main">나오는 내용</div><div class="hint"><b>본인</b>이 현재 가입된 사업장과 4대보험 가입 내역만 나옵니다</div></div></div>
+<div class="btns"><a class="btn p" href="gaein/">📸 화면 보며 따라 하기 (직원에게 이 링크 보내기)</a></div></div>
 
 <div class="sec"><div class="sec-hd">📂 과거 이력까지 필요하면</div>
 <div class="hint" style="margin-bottom:6px">가입내역확인서는 <b>현재 가입 상태</b> 위주입니다. 입사·퇴사 이력이 필요하면 보험별 서류를 함께 내세요.</div>
@@ -171,7 +169,7 @@ body{background:var(--bg);display:flex;justify-content:center;padding:20px 14px 
 <div class="sec"><div class="send"><span class="law">근거: 「4대 사회보험 민원서류 접수 등에 관한 고시」 별지 제1호서식(사업장용: 사업장가입내역확인서·사업장가입자명부 / 개인용: 가입자가입내역확인서), 4대사회보험 정보연계센터 증명서 발급 안내·신청 화면(2026. 12. 14. 확인). 메뉴 이름은 사이트 개편에 따라 달라질 수 있습니다.</span></div>
 <div class="btns"><button class="btn" onclick="copyLink()">🔗 이 안내 링크 복사</button><a class="btn p" href="https://www.4insure.or.kr" target="_blank" rel="noopener">정보연계센터 열기</a></div></div>
 <div class="ft"><div class="ft-l">원제우세무사사무소</div><a class="ft-r" href="tel:0323214521">📞 032-321-4521</a></div>
-<div class="ver">v1.2 · 2026. 12. 14. 기준 · 일반 안내이며 발급 화면은 정보연계센터 개편에 따라 달라질 수 있습니다</div>
+<div class="ver">v1.3 · 2026. 12. 14. 기준 · 일반 안내이며 발급 화면은 정보연계센터 개편에 따라 달라질 수 있습니다</div>
 </div>
 <div class="toast" id="toast"></div>
 <script>
