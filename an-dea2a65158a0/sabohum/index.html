@@ -94,7 +94,7 @@ body{background:var(--bg);display:flex;justify-content:center;padding:20px 14px 
 </style>
 </head>
 <body>
-<!-- 4대보험 가입 증명 서류 안내 v1.5 (2026. 12. 14.) — 근거: 4대 사회보험 민원서류 접수 등에 관한 고시 별지 제1호서식(가입내역 확인청구서), 4대사회보험 정보연계센터 '증명서 발급 도우미' -->
+<!-- 4대보험 가입 증명 서류 안내 v1.6 (2026. 12. 14.) — 근거: 4대 사회보험 민원서류 접수 등에 관한 고시 별지 제1호서식(가입내역 확인청구서), 4대사회보험 정보연계센터 '증명서 발급 도우미' -->
 <div class="card">
 <div class="hd"><div class="hd-ic">🪪</div><div class="hd-title">4대보험 가입 증명 서류 안내</div><div class="hd-sub">원제우세무사사무소 · 대표님·직원용</div>
 <div class="seg"><button data-s="biz" onclick="seg('biz')">🏢 회사에서 발급</button><button data-s="emp" onclick="seg('emp')">🙋 직원 본인 발급</button></div></div>
@@ -109,7 +109,7 @@ body{background:var(--bg);display:flex;justify-content:center;padding:20px 14px 
 <div class="note">회사가 4대보험에 가입된 사업장이라는 것만 증명하면 될 때는 회사에서 <b>사업장 가입내역확인서</b>를 발급합니다.</div></div>
 
 <div data-k="biz">
-<div class="sec"><div class="btns" style="margin-top:0"><a class="btn p" href="saeopjang/">🖥️ PC 화면 보며 따라 하기 (대표님께 이 링크 보내기)</a></div></div>
+<div class="sec"><div class="btns" style="margin-top:0"><a class="btn p" href="saeopjang/">🖥️ PC 화면 발급 안내 — 전체 명부 / 특정 직원 / 직원 본인</a></div></div>
 <div class="sec"><div class="sec-hd">🔐 먼저 준비할 것</div>
 <div class="row"><div class="nb">1</div><div><div class="main">사업장 인증서 로그인 (회사는 인증서로만)</div><div class="hint">사업장 회원 <b>인증서 로그인</b>(공동·금융인증서·브라우저 인증)이어야 증명서 메뉴가 열립니다. 아이디 로그인·카카오 간편인증으로는 안 됩니다. <b>PC</b>에서 진행하세요.</div></div></div>
 <div class="row"><div class="nb">2</div><div><div class="main">정보연계센터 사업장 회원</div><div class="hint">처음이면 회원가입 후 인증서를 등록해 주세요.</div></div></div>
@@ -128,10 +128,10 @@ body{background:var(--bg);display:flex;justify-content:center;padding:20px 14px 
 <div class="row"><div class="nb">2</div><div><div class="main">가입내역확인서 청구내역 → ‘사업장 가입자 명부’ → 신청</div><div class="hint">기본으로 선택돼 있습니다(현재 사업장에 가입 중인 직원 전체 명단). 회사가 가입된 사업장이라는 것만 필요하면 ‘사업장 가입내역 확인서’를 고릅니다</div></div></div>
 <div class="shot"><a href="step4.png" target="_blank" rel="noopener"><img src="step4.png" alt="가입내역확인서 청구내역 — 사업장 가입자 명부 선택 후 신청" loading="lazy"></a></div>
 <div class="note">같은 화면 위쪽에 ‘사업장가입자 명부 발급 안내 영상’ 단추도 있습니다. 중소기업사업주(가족종사자) 산재보험, 자영업자 고용보험, 예술인·특수형태근로종사자 가입내역은 근로복지공단 토탈서비스에서 발급합니다.</div>
-<div class="row"><div class="nb">3</div><div><div class="main">처리여부 ‘출력가능’ 확인 → 출력</div><div class="hint">신청 직후에는 4곳 모두 ‘처리중’입니다. <b>[새로고침]</b>을 눌러 국민연금·건강·산재·고용 <b>4곳 모두 ‘출력가능’</b>으로 바뀌면 증명서 출력을 누르세요</div></div></div>
+<div class="row"><div class="nb">3</div><div><div class="main">처리여부 ‘출력가능’ 확인 → 출력</div><div class="hint">신청 직후에는 4곳 모두 ‘처리중’입니다. <b>[새로고침]</b>을 눌러 <b>가입된 보험이 모두 ‘출력가능’</b>으로 바뀌면 증명서 출력을 누르세요</div></div></div>
 <div class="cap">① 신청 직후 — 4곳 모두 ‘처리중’ → [새로고침]</div>
 <div class="shot"><a href="step5.png" target="_blank" rel="noopener"><img src="step5.png" alt="증명서 상세내역 — 처리중, 새로고침" loading="lazy"></a></div>
-<div class="cap">② 4곳 모두 ‘출력가능’ → 증명서 출력 (처리확인 번호는 가렸습니다)</div>
+<div class="cap">② 가입된 보험이 모두 ‘출력가능’ → 증명서 출력 (처리확인 번호는 가렸습니다)</div>
 <div class="shot"><a href="step6.png" target="_blank" rel="noopener"><img src="step6.png" alt="증명서 상세내역 — 4곳 모두 출력가능" loading="lazy"></a></div>
 <div class="row"><div class="nb">4</div><div><div class="main">꼭 출력(프린트·PDF 저장) 또는 웹팩스 전송</div><div class="hint">증명서 진위 확인을 위해 출력(프린트출력·PDF저장) 또는 웹팩스전송을 해야 합니다. 신청한 증명서는 90일 이내에 발급할 수 있습니다</div></div></div>
 <div class="cap" style="margin-top:8px">③ 발급 결과 예시 — 왼쪽 위에 <b>‘확인용’</b>이 찍히고, 사업장 정보 아래 직원별 성명·자격취득일(국민연금·건강·산재·고용)이 나옵니다 (번호·상호는 가렸습니다)</div>
@@ -148,7 +148,7 @@ body{background:var(--bg);display:flex;justify-content:center;padding:20px 14px 
 <div class="tip"><div class="wt">온라인으로 안 되는 것</div><div>과거 가입이력, <b>과거 시점</b> 가입자 명부는 이 사이트에서 발급되지 않습니다. 4대보험 공단 콜센터나 지사에 <b>보험별로 각각</b> 신청합니다.</div></div></div>
 
 <div class="sec"><div class="sec-hd">⚠️ 발급할 때 주의</div>
-<div class="warn"><div class="wt">출력은 한 번만 됩니다</div><div>● ‘출력가능’이 된 날부터 <b>90일 안에 1회</b>만 출력됩니다. 지나면 ‘기간만료’ → 다시 신청<br>● 4곳 자료가 다 오기 전에 출력하면 빠진 기관 칸은 <b>“-”</b>로 나오고 <b>직인도 찍히지 않습니다</b><br>● 가입자 <b>300인 초과</b> 사업장은 처리오류가 날 수 있어 각 공단에서 직접 발급받습니다</div></div>
+<div class="warn"><div class="wt">출력은 한 번만 됩니다</div><div>● ‘출력가능’이 된 날부터 <b>90일 안에 1회</b>만 출력됩니다. 지나면 ‘기간만료’ → 다시 신청<br>● 가입된 보험 자료가 다 오기 전에 출력하면 빠진 기관 칸은 <b>“-”</b>로 나오고 <b>직인도 찍히지 않습니다</b><br>● 가입된 보험만 ‘출력가능’이면 출력합니다(대표자처럼 연금·건강만 가입했거나 고용보험 미가입자는 산재·고용이 바뀌지 않을 수 있음)<br>● 가입자 <b>300인 초과</b> 사업장은 처리오류가 날 수 있어 각 공단에서 직접 발급받습니다</div></div>
 <div class="tip"><div class="wt">인증서가 없으면</div><div>국민연금공단·국민건강보험공단·근로복지공단 가까운 지사 창구에서도 신청할 수 있습니다. 대리인이 가면 위임장과 신분증을 챙겨 주세요.</div></div>
 <div class="tip"><div class="wt">은행·기관이 정한 양식이 있으면</div><div>요청처가 자기 양식을 주는 경우에는 그 양식을 대표님 또는 직원 본인이 작성해야 합니다.</div></div></div>
 </div>
@@ -156,9 +156,9 @@ body{background:var(--bg);display:flex;justify-content:center;padding:20px 14px 
 <div data-k="emp">
 <div class="sec"><div class="sec-hd">🙋 직원 본인 — 가입자 가입내역확인서</div>
 <div class="row"><div class="nb">1</div><div><div class="main">개인 로그인 → 증명서발급 → 4대사회보험 증명서 → 증명서 신청/발급</div><div class="hint">개인은 회원가입 없이 <b>카카오 등 간편인증</b>으로도 로그인됩니다 · 휴대폰 가능 · 개인정보 수집·이용 ‘동의’ 선택</div></div></div>
-<div class="row"><div class="nb">2</div><div><div class="main">가입자가입내역확인서 체크 → 신청</div><div class="hint">4곳 모두 ‘출력가능’이 되면 출력</div></div></div>
+<div class="row"><div class="nb">2</div><div><div class="main">가입자가입내역확인서 체크 → 신청</div><div class="hint">가입된 보험이 모두 ‘출력가능’이 되면 출력</div></div></div>
 <div class="row"><div class="nb">3</div><div><div class="main">나오는 내용</div><div class="hint"><b>본인</b>이 현재 가입된 사업장과 4대보험 가입 내역만 나옵니다</div></div></div>
-<div class="btns"><a class="btn p" href="gaein/">📸 화면 보며 따라 하기 (직원에게 이 링크 보내기)</a></div></div>
+<div class="btns"><a class="btn p" href="gaein/">📱 직원 본인 발급 방법 (카톡용)</a></div></div>
 
 <div class="sec"><div class="sec-hd">📂 과거 이력까지 필요하면</div>
 <div class="hint" style="margin-bottom:6px">가입내역확인서는 <b>현재 가입 상태</b> 위주입니다. 입사·퇴사 이력이 필요하면 보험별 서류를 함께 내세요.</div>
@@ -170,7 +170,7 @@ body{background:var(--bg);display:flex;justify-content:center;padding:20px 14px 
 <div class="sec"><div class="send"><span class="law">근거: 「4대 사회보험 민원서류 접수 등에 관한 고시」 별지 제1호서식(사업장용: 사업장가입내역확인서·사업장가입자명부 / 개인용: 가입자가입내역확인서), 4대사회보험 정보연계센터 증명서 발급 안내·신청 화면(2026. 12. 14. 확인). 메뉴 이름은 사이트 개편에 따라 달라질 수 있습니다.</span></div>
 <div class="btns"><button class="btn" onclick="copyLink()">🔗 이 안내 링크 복사</button><a class="btn p" href="https://www.4insure.or.kr" target="_blank" rel="noopener">정보연계센터 열기</a></div></div>
 <div class="ft"><div class="ft-l">원제우세무사사무소</div><a class="ft-r" href="tel:0323214521">📞 032-321-4521</a></div>
-<div class="ver">v1.5 · 2026. 12. 14. 기준 · 일반 안내이며 발급 화면은 정보연계센터 개편에 따라 달라질 수 있습니다</div>
+<div class="ver">v1.6 · 2026. 12. 14. 기준 · 일반 안내이며 발급 화면은 정보연계센터 개편에 따라 달라질 수 있습니다</div>
 </div>
 <div class="toast" id="toast"></div>
 <script>
