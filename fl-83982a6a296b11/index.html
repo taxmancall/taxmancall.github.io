@@ -38,7 +38,7 @@ header p{margin:0;max-width:760px;opacity:.92}
 <div class="brand">원제우세무사</div>
 <h1>2026년 소득이 달라지면,<br>세금과 보험료는 얼마나 달라질까</h1>
 <p>2025년 종합소득세 신고서(프리랜서) 또는 연말정산 원천징수영수증(근로자)을 올리고 2026년 예상 마진이나 추가 상여를 넣으면, 소득세·지방소득세가 얼마나 달라지는지 계산합니다. 근로자는 4대보험 본인 부담도 함께 봅니다.</p>
-<span class="ver">v1.22 · 2026.12.14. 기준</span>
+<span class="ver">v1.23 · 2026.12.14. 기준</span>
 </div></header>
 
 <style>
@@ -118,6 +118,9 @@ header p{margin:0;max-width:760px;opacity:.92}
 <div class="f"><label for="eo">산출세액</label><input id="eo" inputmode="numeric" value="3,036,000"></div>
 <div class="f"><label for="ed">결정세액 (소득세)</label><input id="ed" inputmode="numeric" value="1,826,640"></div>
 <div class="f"><label for="ep">기납부세액<small>주(현)근무지 소득세</small></label><input id="ep" inputmode="numeric" value="2,100,000"></div>
+<div class="f"><label for="enp">국민연금 (2025년 납부액)<small>㉛ 공제금액 · 비우면 요율로 계산</small></label><input id="enp" inputmode="numeric" value="" placeholder="요율로 계산"></div>
+<div class="f"><label for="eh">건강보험 (장기요양 포함)<small>㉝ 공제금액 · 비우면 요율로 계산</small></label><input id="eh" inputmode="numeric" value="" placeholder="요율로 계산"></div>
+<div class="f"><label for="ee">고용보험<small>대표자·임원 등 미가입은 0</small></label><input id="ee" inputmode="numeric" value="" placeholder="요율로 계산"></div>
 <p class="note">입력된 금액은 예시입니다. 실제 영수증 값으로 바꿔 주세요.</p>
 </div>
 <p class="note" id="chkE"></p>
@@ -265,8 +268,8 @@ const f10=n=>Math.floor(n/10)*10;
 const BR=[[14e6,.06,0],[50e6,.15,126e4],[88e6,.24,576e4],[150e6,.35,1544e4],[300e6,.38,1994e4],[500e6,.40,2594e4],[1e9,.42,3594e4],[Infinity,.45,6594e4]];
 const itax=b=>{if(b<=0)return 0;for(const [lim,r,d] of BR)if(b<=lim)return Math.floor(b*r-d);return 0};
 const mrate=b=>{for(const [lim,r] of BR)if(b<=lim)return r;return .45};
-const ids=['rev','inc','ded','cred','pre','act','ninc','nrev','nded','ncred','step','prop','oth','hr','lr','hmin','hmax','pr','pmin','pmax','lt','er','eg','eb','eo','ed','ep','eg26','ebo','ebo2'];
-const moneyIds=['rev','inc','ded','cred','pre','act','ninc','nrev','nded','ncred','prop','oth','hmin','hmax','pmin','pmax','eg','eb','eo','ed','ep','eg26','ebo','ebo2'];
+const ids=['rev','inc','ded','cred','pre','act','ninc','nrev','nded','ncred','step','prop','oth','hr','lr','hmin','hmax','pr','pmin','pmax','lt','er','eg','eb','eo','ed','ep','eg26','ebo','ebo2','enp','eh','ee'];
+const moneyIds=['rev','inc','ded','cred','pre','act','ninc','nrev','nded','ncred','prop','oth','hmin','hmax','pmin','pmax','eg','eb','eo','ed','ep','eg26','ebo','ebo2','enp','eh','ee'];
 let mode='fl';
 const DEF={};ids.forEach(i=>DEF[i]=$(i).value);
 const KEY='wjw-freelancer-change-v1';
@@ -297,14 +300,17 @@ const ecr=(out,g)=>{const c=out<=13e5?out*.55:715000+(out-13e5)*.3;const lim=g<=
 function empBase(){
   const g=num('eg'),base=num('eb'),out=num('eo')||itax(num('eb')),dec=num('ed'),pre=num('ep');
   const inc=g-ewd(g),ded=Math.max(0,inc-base),wc=ecr(out,g),oth=Math.max(0,out-dec-wc);
-  return {g,inc,ded,base,out,dec,pre,wc,oth};
+  const hv=id=>$(id).value.trim()!==''?num(id):null;
+  return {g,inc,ded,base,out,dec,pre,wc,oth,aN:hv('enp'),aH:hv('eh'),aE:hv('ee')};
 }
 function calcE(g,E,P){
   const w=ewd(g),inc=g-w,base=Math.max(0,inc-E.ded),out=itax(base),wc=ecr(out,g),dec=Math.max(0,out-wc-E.oth),loc=Math.floor(dec*P.lt/100);
-  const h=Math.min(f10(g/12*P.hr/2/100),Math.floor(P.hmax))*12,ltc=f10(h/12*P.lr/100)*12;
-  const pb=Math.min(P.pmax,Math.max(P.pmin,Math.floor(g/12/1000)*1000)),pen=f10(pb*P.pr/2/100)*12;
-  const emp=Math.floor(g*P.er/100);
-  const taxY=dec+loc,insY=h+ltc,penY=pen+emp;
+  const comp=x=>{const hh=Math.min(f10(x/12*P.hr/2/100),Math.floor(P.hmax))*12;const pb=Math.min(P.pmax,Math.max(P.pmin,Math.floor(x/12/1000)*1000));return {hl:hh+f10(hh/12*P.lr/100)*12,pen:f10(pb*P.pr/2/100)*12,emp:Math.floor(x*P.er/100),pb}};
+  const c=comp(g),c0=comp(E.g);
+  const h=E.aH!=null?Math.max(0,E.aH+c.hl-c0.hl):c.hl,ltc=0;
+  const pen=E.aN!=null?Math.max(0,E.aN+c.pen-c0.pen):c.pen,pb=c.pb;
+  const emp=E.aE!=null?(E.aE===0?0:Math.max(0,E.aE+c.emp-c0.emp)):c.emp;
+  const taxY=dec+loc,insY=h,penY=pen+emp;
   return {g,w,inc,base,out,wc,dec,loc,h,ltc,pen,emp,taxY,insY,penY,tot:taxY+h+ltc+pen+emp,pb};
 }
 function pickEmp(lines,fuzzy){
@@ -326,25 +332,32 @@ function pickEmp(lines,fuzzy){
   if(r.base==null&&r.dec!=null&&r.inc!=null){const c=A.filter(b=>b<=r.inc&&b>r.dec&&itax(b)>=r.dec).sort((x,y)=>x-y)[0];if(c!=null){r.base=c;r.out=itax(c)}}
   if(r.out!=null){const S=new Set(A),o=r.out;
     const c1=A.filter(d=>d>0&&d<=o&&S.has(Math.floor(d/10))),c2=A.filter(d=>d>0&&d<o&&S.has(o-d)&&d>o-d);
-    const d=c1.filter(x=>c2.includes(x)||x===o).sort((x,y)=>y-x)[0]??c1.sort((x,y)=>y-x)[0]??c2.sort((x,y)=>y-x)[0];
+    const lb=lab(['결정세액']),fq=v=>A.filter(x=>x===v).length;
+    const d=c1.filter(x=>c2.includes(x)||x===o).sort((x,y)=>y-x)[0]??(lb!=null&&c1.includes(lb)?lb:undefined)??c1.sort((x,y)=>fq(y)-fq(x)||y-x)[0]??c2.sort((x,y)=>y-x)[0];
     if(d!=null){r.dec=d;r._ok.dec=1}}
   if(r.dec!=null&&r.out!=null&&r.dec>r.out)r.dec=null;
-  if(r.dec!=null){const S=new Set(A);const q=A.find(v=>v>=1000&&v!==r.dec&&Math.abs(r.dec-v)>=10&&S.has(Math.floor(Math.abs(r.dec-v)/10)*10));if(q!=null){r.pre=q;r._ok.pre=1}}
+  if(r.dec!=null){const S=new Set(A);const q=A.find(v=>v>=1000&&v!==r.dec&&![r.out,r.base,r.g,r.inc].includes(v)&&Math.abs(r.dec-v)>=10&&S.has(Math.floor(Math.abs(r.dec-v)/10)*10));if(q!=null){r.pre=q;r._ok.pre=1}}
   if(r.pre==null){const p=lab(['주(현)근무지','기납부세액']);if(p!=null&&p<1e10)r.pre=p}
+  if(r.g!=null){const S=new Set(A),cnt=v=>A.filter(x=>x===v).length,ex=[r.dec,r.pre,r.out,r.base,r.inc,r.g];
+    const cs=[...new Set(A.filter(v=>v>=r.g*.015&&v<=r.g*.07&&!ex.includes(v)&&cnt(v)>=2))];
+    if(cs.length>=2){r.np=cs[0];r.hl=cs[1];
+      const e=A.find(v=>v>=r.g*.004&&v<=r.g*.011&&S.has(r.hl+v));
+      if(e!=null){r.ei=e;r._ok.ei=1}else{r.ei=0;if(cnt(r.hl)>=3)r._ok.ei=1}}
+    else{const np=lab(['국민연금보험료']),hh=lab(['건강보험료']);if(np!=null&&np<=r.g*.07&&np>=1e4)r.np=np;if(hh!=null&&hh<=r.g*.07&&hh>=1e4)r.hl=hh}}
   return r;
 }
 function applyEmp(r){
   const set=(id,v)=>{if(v!=null)$(id).value=won(v)};
-  [['eg',r.g],['eb',r.base],['eo',r.out],['ed',r.dec],['ep',r.pre]].forEach(([id,v])=>$(id).value=v!=null?won(v):'');
+  [['eg',r.g],['eb',r.base],['eo',r.out],['ed',r.dec],['ep',r.pre],['enp',r.np],['eh',r.hl],['ee',r.ei]].forEach(([id,v])=>$(id).value=v!=null?won(v):'');
   const ok=Object.assign({},r._ok||{});if(ok.g)ok.inc=1;
-  const rows=[['g','총급여',r.g],['inc','근로소득금액',r.inc!=null?r.inc:(r.g!=null?r.g-ewd(r.g):null)],['base','과세표준',r.base],['out','산출세액',r.out],['dec','결정세액',r.dec],['pre','기납부세액(주현)',r.pre]];
+  const rows=[['g','총급여',r.g],['inc','근로소득금액',r.inc!=null?r.inc:(r.g!=null?r.g-ewd(r.g):null)],['base','과세표준',r.base],['out','산출세액',r.out],['dec','결정세액',r.dec],['pre','기납부세액(주현)',r.pre],['np','국민연금 (연)',r.np],['hl','건강보험 (장기요양 포함, 연)',r.hl],['ei','고용보험 (연)',r.ei]];
   const hit=rows.filter(x=>x[2]!=null).length;
   $('foundE').innerHTML='<table><thead><tr><th>항목</th><th>읽은 값</th><th>검증</th></tr></thead><tbody>'+rows.map(([k,n,v])=>`<tr><td>${n}</td><td class="${v==null?'miss':''}">${v==null?'못 찾음':won(v)}</td><td>${v==null?'':ok[k]?'✓':'<span class="miss">확인</span>'}</td></tr>`).join('')+'</tbody></table>';
   msgDirty=false;render();return hit;
 }
 function renderEmp(){
   const P=params(),E=empBase(),g26=num('eg26')||E.g,bo=num('ebo');
-  $('pnote').textContent='';$('lg').hidden=false;
+  $('pnote').textContent=(E.aH!=null||E.aN!=null?'2025년 건강보험·국민연금은 원천징수영수증의 실제 납부액이고, 2026년은 거기에 상여로 늘어나는 금액만 요율로 더했습니다. ':'4대보험은 요율로 계산한 금액입니다. ')+(E.aE===0?'고용보험은 가입되어 있지 않아(대표자·임원 등) 계산하지 않았습니다. ':'')+'국민연금은 기준소득월액 상한('+man(P.pmax)+')을 넘으면 상여가 늘어도 보험료가 늘지 않습니다.';$('lg').hidden=false;
   $('chkE').textContent=`근로소득공제 ${won(ewd(E.g))}원 · 근로소득금액 ${won(E.inc)}원 · 소득공제 합계 ${won(E.ded)}원 · 근로소득세액공제 ${won(E.wc)}원 · 그 밖의 세액공제·감면 ${won(E.oth)}원`+(!num('eb')||!num('ed')?' — 과세표준·결정세액을 읽지 못했습니다. 직접 입력 탭에서 넣어 주세요.':Math.abs(itax(E.base)-E.out)>10?' — 산출세액이 과세표준과 맞지 않습니다. 확인해 주세요.':'');
   $('chkE').className=!num('eb')||!num('ed')||Math.abs(itax(E.base)-E.out)>10?'warn':'note';
   const A=calcE(g26,E,P),Y=calcE(E.g,E,P),bo2=num('ebo2');
@@ -354,7 +367,7 @@ function renderEmp(){
   $('sublead').textContent=`2026년 기본 총급여 ${man(g26)} · `+O.map(x=>`${x.n} 부담률 ${x.r.toFixed(1)}% (소득세 한계세율 ${Math.round(mrate(x.C.base)*100)}%)`).join(' · ');
   const k=x=>`<div class="kpi"><div class="t">${x.n} · 상여 ${man(x.v)} 실수령</div><div class="v">${won(x.net)}원</div><div class="d up">세금·4대보험 ${sgn(x.d)}</div></div>`;
   $('kpis').innerHTML=O.map(k).join('')+(O.length>1?`<div class="kpi tot"><div class="t">2안 − 1안 실수령 차이</div><div class="v">${sgn(O[1].net-O[0].net)}원</div><div class="d">상여 ${sgn(O[1].v-O[0].v)} · 부담 ${sgn(O[1].d-O[0].d)}</div></div>`:'');
-  const F=[['총급여','g'],['근로소득공제','w'],['근로소득금액','inc'],['과세표준','base'],['산출세액','out'],['근로소득세액공제','wc'],['결정세액 (소득세)','dec'],['지방소득세','loc'],['건강보험료 (연, 본인)','h'],['장기요양보험료 (연, 본인)','ltc'],['국민연금 (연, 본인)','pen'],['고용보험 (연, 본인)','emp']];
+  const F=[['총급여','g'],['근로소득공제','w'],['근로소득금액','inc'],['과세표준','base'],['산출세액','out'],['근로소득세액공제','wc'],['결정세액 (소득세)','dec'],['지방소득세','loc'],['건강보험료 (장기요양 포함, 연)','h'],['국민연금 (연, 본인)','pen'],['고용보험 (연, 본인)','emp']];
   $('cmp').innerHTML='<thead><tr><th>항목</th><th>2025년</th>'+O.map(x=>`<th>${x.n}</th>`).join('')+'</tr></thead><tbody>'+`<tr><td>추가 상여</td><td>-</td>${O.map(x=>`<td>${won(x.v)}</td>`).join('')}</tr>`+F.map(([n,f])=>`<tr><td>${n}</td><td>${won(Y[f])}</td>${O.map(x=>`<td>${won(x.C[f])}</td>`).join('')}</tr>`).join('')+`<tr class="sum"><td>세금+4대보험 합계</td><td>${won(Y.tot)}</td>${O.map(x=>`<td>${won(x.C.tot)}</td>`).join('')}</tr><tr><td>상여로 늘어나는 부담</td><td>-</td>${O.map(x=>`<td class="up">${sgn(x.d)}</td>`).join('')}</tr><tr class="sum"><td>상여 실수령</td><td>-</td>${O.map(x=>`<td>${won(x.net)}</td>`).join('')}</tr><tr><td>부담률</td><td>-</td>${O.map(x=>`<td>${x.r.toFixed(1)}%</td>`).join('')}</tr></tbody>`;
   const mx=Math.max(...O.map(x=>x.C.tot),Y.tot,1);
   const bar=(t,X)=>`<div class="bar"><span>${t}</span><div class="tr"><i style="width:${X.taxY/mx*100}%;background:#1f7a4a"></i><i style="width:${X.insY/mx*100}%;background:#62b587"></i><i style="width:${X.penY/mx*100}%;background:#d9822b"></i></div><b>${man(X.tot)}</b></div>`;
