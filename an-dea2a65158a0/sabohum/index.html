@@ -94,7 +94,7 @@ body{background:var(--bg);display:flex;justify-content:center;padding:20px 14px 
 </style>
 </head>
 <body>
-<!-- 4대보험 가입 증명 서류 안내 v1.3 (2026. 12. 14.) — 근거: 4대 사회보험 민원서류 접수 등에 관한 고시 별지 제1호서식(가입내역 확인청구서), 4대사회보험 정보연계센터 '증명서 발급 도우미' -->
+<!-- 4대보험 가입 증명 서류 안내 v1.4 (2026. 12. 14.) — 근거: 4대 사회보험 민원서류 접수 등에 관한 고시 별지 제1호서식(가입내역 확인청구서), 4대사회보험 정보연계센터 '증명서 발급 도우미' -->
 <div class="card">
 <div class="hd"><div class="hd-ic">🪪</div><div class="hd-title">4대보험 가입 증명 서류 안내</div><div class="hd-sub">원제우세무사사무소 · 대표님·직원용</div>
 <div class="seg"><button data-s="biz" onclick="seg('biz')">🏢 회사에서 발급</button><button data-s="emp" onclick="seg('emp')">🙋 직원 본인 발급</button></div></div>
@@ -109,8 +109,9 @@ body{background:var(--bg);display:flex;justify-content:center;padding:20px 14px 
 <div class="note">회사가 4대보험에 가입된 사업장이라는 것만 증명하면 될 때는 회사에서 <b>사업장 가입내역확인서</b>를 발급합니다.</div></div>
 
 <div data-k="biz">
+<div class="sec"><div class="btns" style="margin-top:0"><a class="btn p" href="saeopjang/">🖥️ PC 화면 보며 따라 하기 (대표님께 이 링크 보내기)</a></div></div>
 <div class="sec"><div class="sec-hd">🔐 먼저 준비할 것</div>
-<div class="row"><div class="nb">1</div><div><div class="main">사업장 명의 공동인증서</div><div class="hint">대표님 <b>개인 인증서가 아니라</b> 사업장(사업자) 인증서로 로그인해야 증명서 메뉴가 열립니다.</div></div></div>
+<div class="row"><div class="nb">1</div><div><div class="main">사업장 명의 공동인증서</div><div class="hint">대표님 <b>개인 인증서가 아니라</b> 사업장(사업자) 인증서로 로그인해야 증명서 메뉴가 열립니다. 모바일은 개인 민원만 되므로 <b>PC</b>에서 발급합니다.</div></div></div>
 <div class="row"><div class="nb">2</div><div><div class="main">정보연계센터 사업장 회원</div><div class="hint">처음이면 회원가입 후 인증서를 등록해 주세요.</div></div></div>
 <div class="hl">사무소에 사업장 인증서를 맡기신 경우 사무소가 대신 발급해 드릴 수 있습니다. 카톡으로 요청해 주세요.</div></div>
 
@@ -169,7 +170,7 @@ body{background:var(--bg);display:flex;justify-content:center;padding:20px 14px 
 <div class="sec"><div class="send"><span class="law">근거: 「4대 사회보험 민원서류 접수 등에 관한 고시」 별지 제1호서식(사업장용: 사업장가입내역확인서·사업장가입자명부 / 개인용: 가입자가입내역확인서), 4대사회보험 정보연계센터 증명서 발급 안내·신청 화면(2026. 12. 14. 확인). 메뉴 이름은 사이트 개편에 따라 달라질 수 있습니다.</span></div>
 <div class="btns"><button class="btn" onclick="copyLink()">🔗 이 안내 링크 복사</button><a class="btn p" href="https://www.4insure.or.kr" target="_blank" rel="noopener">정보연계센터 열기</a></div></div>
 <div class="ft"><div class="ft-l">원제우세무사사무소</div><a class="ft-r" href="tel:0323214521">📞 032-321-4521</a></div>
-<div class="ver">v1.3 · 2026. 12. 14. 기준 · 일반 안내이며 발급 화면은 정보연계센터 개편에 따라 달라질 수 있습니다</div>
+<div class="ver">v1.4 · 2026. 12. 14. 기준 · 일반 안내이며 발급 화면은 정보연계센터 개편에 따라 달라질 수 있습니다</div>
 </div>
 <div class="toast" id="toast"></div>
 <script>
