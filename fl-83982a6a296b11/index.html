@@ -38,7 +38,7 @@ header p{margin:0;max-width:760px;opacity:.92}
 <div class="brand">원제우세무사</div>
 <h1>2026년 소득이 달라지면,<br>세금과 보험료는 얼마나 달라질까</h1>
 <p>2025년 종합소득세 신고서(프리랜서) 또는 연말정산 원천징수영수증(근로자)을 올리고 2026년 예상 마진이나 추가 상여를 넣으면, 소득세·지방소득세가 얼마나 달라지는지 계산합니다. 근로자는 4대보험 본인 부담도 함께 봅니다.</p>
-<span class="ver">v1.23 · 2026.12.14. 기준</span>
+<span class="ver">v1.24 · 2026.12.14. 기준</span>
 </div></header>
 
 <style>
@@ -338,12 +338,19 @@ function pickEmp(lines,fuzzy){
   if(r.dec!=null&&r.out!=null&&r.dec>r.out)r.dec=null;
   if(r.dec!=null){const S=new Set(A);const q=A.find(v=>v>=1000&&v!==r.dec&&![r.out,r.base,r.g,r.inc].includes(v)&&Math.abs(r.dec-v)>=10&&S.has(Math.floor(Math.abs(r.dec-v)/10)*10));if(q!=null){r.pre=q;r._ok.pre=1}}
   if(r.pre==null){const p=lab(['주(현)근무지','기납부세액']);if(p!=null&&p<1e10)r.pre=p}
-  if(r.g!=null){const S=new Set(A),cnt=v=>A.filter(x=>x===v).length,ex=[r.dec,r.pre,r.out,r.base,r.inc,r.g];
-    const cs=[...new Set(A.filter(v=>v>=r.g*.015&&v<=r.g*.07&&!ex.includes(v)&&cnt(v)>=2))];
-    if(cs.length>=2){r.np=cs[0];r.hl=cs[1];
-      const e=A.find(v=>v>=r.g*.004&&v<=r.g*.011&&S.has(r.hl+v));
-      if(e!=null){r.ei=e;r._ok.ei=1}else{r.ei=0;if(cnt(r.hl)>=3)r._ok.ei=1}}
-    else{const np=lab(['국민연금보험료']),hh=lab(['건강보험료']);if(np!=null&&np<=r.g*.07&&np>=1e4)r.np=np;if(hh!=null&&hh<=r.g*.07&&hh>=1e4)r.hl=hh}}
+  if(r.g!=null){const S=new Set(A),cnt=v=>A.filter(x=>x===v).length,ex=[r.dec,r.pre,r.out,r.base,r.inc,r.g],g=r.g,inc=r.inc??(g-ewd(g));
+    const D=[...new Set(A.filter(v=>!ex.includes(v)))];
+    const P1=D.filter(v=>v>=g*.015&&v<=Math.min(g*.046,3.7e6)),H1=D.filter(v=>v>=g*.025&&v<=g*.065),E1=[0].concat(D.filter(v=>v>=g*.004&&v<=g*.011));
+    const ver=(np,hl)=>{for(const ei of E1)for(let k=1;k<=10;k++)if(S.has(inc-np-hl-ei-15e5*k)&&(ei===0||S.has(hl+ei)))return ei;return null};
+    const hl=H1.filter(v=>cnt(v)>=2).sort((x,y)=>cnt(y)-cnt(x)||y-x)[0]??H1.find(v=>P1.some(n=>n!==v&&ver(n,v)!=null));
+    if(hl!=null){r.hl=hl;
+      const pc=P1.filter(v=>v!==hl);
+      const np=pc.find(v=>ver(v,hl)!=null)??pc.filter(v=>cnt(v)>=2).sort((x,y)=>cnt(y)-cnt(x))[0];
+      if(np!=null){r.np=np;const e=ver(np,hl);if(e!=null){r.ei=e;r._ok.np=r._ok.hl=r._ok.ei=1}}
+      if(r.ei==null){const e=E1.find(v=>v>0&&S.has(hl+v));r.ei=e??0;if(e!=null||cnt(hl)>=3)r._ok.ei=1}
+      if(cnt(hl)>=3)r._ok.hl=1}
+    if(r.hl==null){const hh=lab(['건강보험료']);if(hh!=null&&hh<=g*.065&&hh>=1e4)r.hl=hh}
+    if(r.np==null){const n2=lab(['국민연금보험료']);if(n2!=null&&n2<=g*.046&&n2>=1e4)r.np=n2}}
   return r;
 }
 function applyEmp(r){
@@ -357,7 +364,7 @@ function applyEmp(r){
 }
 function renderEmp(){
   const P=params(),E=empBase(),g26=num('eg26')||E.g,bo=num('ebo');
-  $('pnote').textContent=(E.aH!=null||E.aN!=null?'2025년 건강보험·국민연금은 원천징수영수증의 실제 납부액이고, 2026년은 거기에 상여로 늘어나는 금액만 요율로 더했습니다. ':'4대보험은 요율로 계산한 금액입니다. ')+(E.aE===0?'고용보험은 가입되어 있지 않아(대표자·임원 등) 계산하지 않았습니다. ':'')+'국민연금은 기준소득월액 상한('+man(P.pmax)+')을 넘으면 상여가 늘어도 보험료가 늘지 않습니다.';$('lg').hidden=false;
+  $('pnote').textContent=(E.aH!=null||E.aN!=null?'2025년 건강보험·국민연금은 원천징수영수증에 적힌 근로자 본인 부담액이고, 2026년은 거기에 상여로 늘어나는 금액만 요율로 더했습니다. ':'4대보험은 요율로 계산한 금액입니다. ')+(E.aE===0?'고용보험은 가입되어 있지 않아(대표자·임원 등) 계산하지 않았습니다. ':'')+'국민연금은 기준소득월액 상한('+man(P.pmax)+')을 넘으면 상여가 늘어도 보험료가 늘지 않습니다.';$('lg').hidden=false;
   $('chkE').textContent=`근로소득공제 ${won(ewd(E.g))}원 · 근로소득금액 ${won(E.inc)}원 · 소득공제 합계 ${won(E.ded)}원 · 근로소득세액공제 ${won(E.wc)}원 · 그 밖의 세액공제·감면 ${won(E.oth)}원`+(!num('eb')||!num('ed')?' — 과세표준·결정세액을 읽지 못했습니다. 직접 입력 탭에서 넣어 주세요.':Math.abs(itax(E.base)-E.out)>10?' — 산출세액이 과세표준과 맞지 않습니다. 확인해 주세요.':'');
   $('chkE').className=!num('eb')||!num('ed')||Math.abs(itax(E.base)-E.out)>10?'warn':'note';
   const A=calcE(g26,E,P),Y=calcE(E.g,E,P),bo2=num('ebo2');
