@@ -38,7 +38,7 @@ header p{margin:0;max-width:760px;opacity:.92}
 <div class="brand">원제우세무사</div>
 <h1>2026년 소득이 달라지면,<br>세금과 보험료는 얼마나 달라질까</h1>
 <p>2025년 종합소득세 신고서(프리랜서) 또는 연말정산 원천징수영수증(근로자)을 올리고 2026년 예상 마진이나 추가 상여를 넣으면, 소득세·지방소득세가 얼마나 달라지는지 계산합니다. 근로자는 4대보험 본인 부담도 함께 봅니다.</p>
-<span class="ver">v1.24 · 2026.12.14. 기준</span>
+<span class="ver">v1.25 · 2026.12.14. 기준</span>
 </div></header>
 
 <style>
@@ -602,7 +602,7 @@ async function ocr(){
     const imgs=[];
     if(pdfDoc||!/^image\//.test(lastFile.type)&&!/\.(png|jpe?g|webp|bmp)$/i.test(lastFile.name)){
       if(!pdfDoc){await pdfLib();pdfDoc=await pdfjsLib.getDocument({data:await lastFile.arrayBuffer(),cMapUrl:CMAP,cMapPacked:true}).promise}
-      for(let p=1;p<=Math.min(pdfDoc.numPages,4);p++){const pg=await pdfDoc.getPage(p),vp=pg.getViewport({scale:Math.min(4,3600/pg.getViewport({scale:1}).width)}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;imgs.push(cv)}
+      for(let p=1;p<=Math.min(pdfDoc.numPages,C.pages||3);p++){const pg=await pdfDoc.getPage(p),vp=pg.getViewport({scale:Math.min(4,3600/pg.getViewport({scale:1}).width)}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;imgs.push(cv)}
     }else{
       const bm=await createImageBitmap(lastFile),s=bm.width<1600?3:1,cv=document.createElement('canvas');cv.width=bm.width*s;cv.height=bm.height*s;const c=cv.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(bm,0,0,cv.width,cv.height);imgs.push(cv);
     }
@@ -610,7 +610,7 @@ async function ocr(){
     const recog=async(psm,label)=>{
       await ocrW.setParameters({tessedit_pageseg_mode:psm});const lines=[];
       for(let i=0;i<cleaned.length;i++){
-        $(C.m).textContent=`글자 인식 중${label}… ${i+1}/${cleaned.length}쪽`;
+        $(C.m).textContent=`글자 인식 중${label}… ${i+1}/${cleaned.length}쪽 (한 쪽에 10~30초쯤 걸립니다)`;
         const {data}=await ocrW.recognize(cleaned[i],{},{blocks:true,text:true});
         const W=[];(data.blocks||[]).forEach(b=>(b.paragraphs||[]).forEach(p=>(p.lines||[]).forEach(l=>(l.words||[]).forEach(w=>W.push(w)))));
         const rows=[];
@@ -622,7 +622,7 @@ async function ocr(){
     const full=r=>C.ok(r)&&Object.keys(r._ok||{}).length>=3;
     let lines=await recog('11',''),res=C.pick(lines,true);
     if(!full(res)){const l2=await recog('6',' (2차)');const r2=C.pick(l2.concat(lines),true),r3=C.pick(l2,true);const cnt=r=>Object.keys(r).filter(k=>k!=='_ok'&&r[k]!=null).length+Object.keys(r._ok||{}).length;lines=lines.concat(['────── 2차 ──────'],l2);const all=[res,r2,r3].sort((x,y)=>cnt(y)-cnt(x)),m={_ok:{}};for(const r of all)for(const k of Object.keys(r)){if(k==='_ok'||r[k]==null)continue;const v=(r._ok||{})[k]?1:0;if(m[k]==null||(v&&!m._ok[k])){m[k]=r[k];if(v)m._ok[k]=1}}res=m}
-    window._lines=lines;const hit=C.apply(res);
+    window._lines=lines;const hit=C.apply(res);$(C.o).hidden=false;
     $(C.f).insertAdjacentHTML('beforeend','<details><summary style="cursor:pointer;font-size:13px;min-height:36px">읽은 글자 보기 (안 맞을 때 확인용)</summary><pre style="font-size:11px;max-height:240px;overflow:auto;white-space:pre-wrap"></pre></details>');
     $(C.f).querySelector('pre').textContent=lines.join('\n');
     $(C.m).textContent=`글자 인식으로 ${hit}개 항목을 읽었습니다. 숫자는 꼭 신고서와 대조해 주세요.`;
@@ -631,8 +631,8 @@ async function ocr(){
   }catch(e){$(C.m).textContent='글자 인식을 하지 못했습니다: '+e.message+' — 직접 입력 탭을 써 주세요.';$(C.m).className='warn'}
 }
 const CTX={
-  fl:{m:'pdfmsg',f:'found',o:'ocrbox',pick:(l,fz)=>{const q=pickSeq(l),p=pick(l,fz);return q?Object.assign(p.rev!=null?{rev:p.rev}:{},q):p},ok:r=>r.inc!=null&&(r.dec!=null||r.out!=null),apply:r=>apply(r)},
-  emp:{m:'pdfmsgE',f:'foundE',o:'ocrboxE',pick:(l,fz)=>pickEmp(l,fz),ok:r=>r.g!=null&&(r.dec!=null||r.out!=null),apply:r=>applyEmp(r)}
+  fl:{pages:3,m:'pdfmsg',f:'found',o:'ocrbox',pick:(l,fz)=>{const q=pickSeq(l),p=pick(l,fz);return q?Object.assign(p.rev!=null?{rev:p.rev}:{},q):p},ok:r=>r.inc!=null&&(r.dec!=null||r.out!=null),apply:r=>apply(r)},
+  emp:{pages:2,m:'pdfmsgE',f:'foundE',o:'ocrboxE',pick:(l,fz)=>pickEmp(l,fz),ok:r=>r.g!=null&&(r.dec!=null||r.out!=null),apply:r=>applyEmp(r)}
 };
 const bindDrop=(inp,dz,ctx)=>{
   $(inp).addEventListener('change',e=>{const f=e.target.files[0];if(f)readFile(f,ctx)});
