@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="/staff/gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주주명부 통일 양식 변환기 v1.0</title>
+<meta name="claude:search" content="예전 주주명부 파일(엑셀, 워드, 한글 hwpx, PDF)이나 붙여넣은 표를 읽어 주주별 성명·등록번호·주소·주식수를 뽑아내고, 지정한 기준일 현재의 통일 양식 주주명부를 Word(.docx) 파일로 만들어 주는 도구입니다. 회사 정보와 주주 표를 고칠 수 있고, 오른쪽에 A4 미리보기가 나옵니다. 초록색 사무용 화면입니다.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f7f4,#0d1712);--pn:light-dark(#fff,#14231b);--ink:light-dark(#14201a,#e4efe8);--mute:light-dark(#5b6b62,#9fb3a7);--g:light-dark(#0d6b43,#3fbf82);--gd:#0a4f32;--gl:light-dark(#e3f1e8,#1b3327);--ln:light-dark(#d5e2da,#2a4034);--warn:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.15;margin:0}h2{font-size:19px;color:var(--g)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--g);background:var(--pn);color:var(--g);font-weight:700;cursor:pointer}
+button.pri{background:var(--g);color:#fff;border-color:var(--g)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f2b632;outline-offset:2px}
+input,textarea,select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--pn)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-size:13px;padding-top:10px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--gd);color:#fff;padding:28px 16px 30px}
+.top>div{max-width:1240px;margin:auto}
+.top h1{font-size:clamp(28px,4.5vw,44px);font-weight:700}
+.top p{margin:10px 0 0;max-width:62ch;color:#d4ecdf}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.steps span{background:#ffffff1f;border-radius:999px;padding:6px 14px;font-size:14px}
+.org{font-size:14px;color:#a9d8bf;margin-bottom:6px}
+</style>
+<header class="top"><div>
+<div class="org">원제우세무사사무소 · 내부 업무용 v1.0</div>
+<h1>주주명부 통일 양식 변환기</h1>
+<p>예전 주주명부 파일을 넣고 기준일을 정하면, 같은 양식의 Word 주주명부가 나옵니다. 파일은 이 브라우저 안에서만 읽고 어디에도 보내지 않습니다.</p>
+<div class="steps"><span>① 옛 주주명부 넣기</span><span>② 회사 정보·기준일 확인</span><span>③ 주주 표 확인</span><span>④ Word 저장</span></div>
+</div></header>
+
+<style>
+.wrap{max-width:1240px;margin:auto;padding:20px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:18px;margin-bottom:18px}
+.drop{border:2px dashed var(--g);border-radius:12px;padding:22px;text-align:center;background:var(--gl);cursor:pointer}
+.drop b{display:block;font-size:18px;color:var(--g)}
+.drop small{color:var(--mute)}
+.msg{margin:12px 0 0;font-size:15px;min-height:1.5em}
+.msg.bad{color:var(--warn)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+details summary{cursor:pointer;color:var(--g);font-weight:500;margin-top:12px;min-height:32px}
+textarea{min-height:120px;resize:vertical}
+pre.raw{white-space:pre-wrap;font-size:13px;max-height:240px;overflow:auto;background:var(--gl);padding:10px;border-radius:8px}
+</style>
+<main class="wrap">
+<div>
+<section class="card">
+<h2>① 옛 주주명부 넣기</h2>
+<label class="drop" id="drop" for="file">
+<b>파일을 끌어 놓거나 눌러서 선택</b>
+<small>엑셀(xlsx·xls·csv) · 워드(docx) · 한글(hwpx) · PDF — 한글 hwp는 hwpx나 PDF로 저장해서 넣어 주세요</small>
+</label>
+<input type="file" id="file" accept=".xlsx,.xls,.xlsm,.csv,.docx,.hwpx,.pdf,.txt" hidden>
+<p class="msg" id="msg" role="status"></p>
+<details><summary>표를 직접 붙여넣기</summary>
+<textarea id="paste" placeholder="엑셀이나 문서의 표를 복사해서 붙여넣으세요 (첫 줄에 주주명·주식수 같은 제목이 있으면 더 잘 읽습니다)"></textarea>
+<div class="row"><button id="pasteGo">붙여넣은 내용 읽기</button></div>
+</details>
+<details id="rawBox" hidden><summary>파일에서 읽은 글자 보기</summary><pre class="raw" id="raw"></pre></details>
+<div class="row"><button id="demo">예시로 채워 보기</button><button id="reset">처음부터 새로</button></div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.grid label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+.grid .w2{grid-column:1/-1}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;gap:8px;align-items:center;font-size:15px;margin-top:10px;min-height:32px}
+.opt input{width:22px;min-height:22px}
+</style>
+<section class="card">
+<h2>② 회사 정보와 기준일</h2>
+<div class="grid">
+<label>기준일 (○년 ○월 ○일 현재)<input type="date" id="base"></label>
+<label>작성일 (비우면 기준일)<input type="date" id="made"></label>
+<label class="w2">상호<input id="c_name" data-c="name" placeholder="주식회사 ○○"></label>
+<label>사업자등록번호<input id="c_bizno" data-c="bizno" inputmode="numeric"></label>
+<label>법인등록번호<input id="c_corpno" data-c="corpno" inputmode="numeric"></label>
+<label class="w2">본점소재지<input id="c_addr" data-c="addr"></label>
+<label>대표이사<input id="c_ceo" data-c="ceo"></label>
+<label>1주의 금액(원)<input id="c_par" data-c="par" inputmode="numeric"></label>
+<label>발행주식총수(주, 비우면 주주 합계)<input id="c_total" data-c="total" inputmode="numeric"></label>
+<label>자본금(원)<input id="cap" readonly tabindex="-1"></label>
+</div>
+<label class="opt"><input type="checkbox" id="o_mask"> 주민등록번호 뒷자리 가리기 (800101-1******)</label>
+<label class="opt"><input type="checkbox" id="o_note" checked> 비고 열 넣기</label>
+</section>
+
+<style>
+table.ed{width:100%;border-collapse:collapse;font-size:15px}
+table.ed th{font-size:13px;color:var(--mute);font-weight:500;text-align:start;padding:6px 4px;border-bottom:1px solid var(--ln)}
+table.ed td{padding:4px;vertical-align:middle}
+table.ed input{min-height:40px;padding:6px 8px}
+table.ed .r{font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap;padding-inline-end:8px}
+table.ed button{min-height:40px;padding:0 10px;border-color:var(--ln);color:var(--mute)}
+.chk{margin-top:12px;font-size:15px;padding:10px 12px;border-radius:8px;background:var(--gl)}
+.chk.bad{background:light-dark(#fdecea,#3a1d1b);color:var(--warn)}
+</style>
+<section class="card">
+<h2>③ 주주 표</h2>
+<div class="scroll"><table class="ed stack" id="ed">
+<thead><tr><th>주주명</th><th>주민(법인)등록번호</th><th>주소</th><th>주식의 종류</th><th>소유주식수</th><th>지분율</th><th>비고</th><th></th></tr></thead>
+<tbody id="tb"></tbody></table></div>
+<div class="row"><button id="add">행 추가</button><button id="sort">주식수 많은 순</button><button id="clear">주주 표 지우기</button></div>
+<p class="chk" id="chk"></p>
+</section>
+</div>
+
+<style>
+.side{position:sticky;top:12px}
+@media(max-width:1000px){.side{position:static}}
+.paper{background:#fff;color:#111;border-radius:6px;box-shadow:0 2px 14px #0003;padding:28px 24px;font-size:11px;line-height:1.45}
+.paper h3{text-align:center;font-size:22px;letter-spacing:.5em;margin:0 0 4px}
+.paper .sub{text-align:center;margin:0 0 14px;font-size:12px}
+.paper table{width:100%;border-collapse:collapse;margin-bottom:12px;table-layout:fixed}
+.paper td,.paper th{border:1px solid #333;padding:4px 3px;text-align:center;overflow-wrap:anywhere}
+.paper th,.paper .h{background:#e8f3ec;font-weight:700}
+.paper .l{text-align:left}.paper .n{text-align:right}
+.paper .foot{text-align:center;margin-top:16px}
+.paper .sign{text-align:right;margin-top:12px;line-height:1.9}
+.save{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.save button.pri{min-height:52px;font-size:18px;padding:0 24px}
+</style>
+<aside class="side">
+<div class="save"><button class="pri" id="dl">④ Word로 저장</button><span id="dmsg" class="msg" role="status" style="margin:0"></span></div>
+<div class="paper" id="pv"></div>
+</aside>
+</main>
+
+<script>
+{
+// ---------- 공통 ----------
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=s=>{const d=String(s??'').replace(/[^\d]/g,'');return d?Number(d):0};
+const fmt=n=>n?Number(n).toLocaleString('ko-KR'):'';
+const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const kd=s=>{if(!s)return '';const [y,m,d]=s.split('-');return `${y}년 ${+m}월 ${+d}일`};
+const normId=s=>{s=String(s??'').trim();const d=s.replace(/[^\d*]/g,'');return d.length===13?d.slice(0,6)+'-'+d.slice(6):s};
+const maskId=s=>String(s).replace(/^(\d{6})-?(\d)[\d*]{6}$/,'$1-$2******');
+const blank=()=>({name:'',id:'',addr:'',kind:'보통주',shares:'',note:''});
+const KEY='jumin-register-v1';
+
+let S={co:{name:'',bizno:'',corpno:'',addr:'',ceo:'',par:'',total:''},base:today(),made:'',mask:false,note:true,rows:[blank()]};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.rows)S=Object.assign(S,v)}catch(e){}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+// ---------- 계산 ----------
+function calc(){
+  const rows=S.rows.filter(r=>String(r.name).trim());
+  const sum=rows.reduce((a,r)=>a+num(r.shares),0);
+  const total=num(S.co.total)||sum;
+  const par=num(S.co.par);
+  return {rows,sum,total,par,cap:par&&total?par*total:0,ratio:r=>total?(num(r.shares)/total*100).toFixed(2):''};
+}
+
+// ---------- 읽기: 행 → 주주 ----------
+const HK=[['kind',/종\s*류/],['ratio',/지\s*분|비\s*율|%/],['shares',/주\s*식\s*수|소유\s*주식|보유\s*주식|주식의?\s*수|수\s*량|^주\s*식$|주\s*식\s*\(\s*주\s*\)/],['id',/주\s*민|등\s*록\s*번\s*호|생\s*년\s*월\s*일|법\s*인\s*번\s*호/],['addr',/주\s*소|소\s*재\s*지/],['note',/비\s*고|취\s*득/],['name',/주\s*주\s*명|성\s*명|이\s*름|^주\s*주$|명\s*칭|상\s*호/]];
+const STOP=/합\s*계|총\s*계|^\s*계\s*$|소\s*계/;
+const END=/상위\s*없|틀림\s*없|위\s*와\s*같이|위\s*주주명부는/;
+function byHeader(rows){
+  for(let i=0;i<rows.length;i++){
+    const m={};
+    rows[i].forEach((c,k)=>{if(!c||c.length>24||/명\s*부/.test(c))return;for(const [key,re] of HK){if(m[key]==null&&re.test(c)){m[key]=k;break}}});
+    if(m.name==null||m.shares==null)continue;
+    const out=[];
+    for(let j=i+1;j<rows.length;j++){
+      const r=rows[j];if(!r.length)continue;
+      if(END.test(r.join('')))break;
+      if(STOP.test(r.slice(0,Math.max(3,m.name+1)).join(' ')))break;
+      const nm=(r[m.name]||'').trim();
+      if(!nm||HK[6][1].test(nm)&&r.some(c=>/주\s*식\s*수/.test(c)))continue;
+      out.push({name:nm,id:normId(m.id!=null?r[m.id]:''),addr:m.addr!=null?(r[m.addr]||''):'',kind:(m.kind!=null&&r[m.kind])||'보통주',shares:num(r[m.shares])||'',note:m.note!=null?(r[m.note]||''):''});
+    }
+    const good=out.filter(o=>o.shares).length;
+    if(out.length&&good>=Math.ceil(out.length/2))return out;
+  }
+  return null;
+}
+function byGuess(rows){
+  const out=[];
+  for(const r of rows){
+    const s=r.join(' ').replace(/\s+/g,' ').trim();
+    if(!s||STOP.test(s)&&!/\d{6}\s*-/.test(s))continue;
+    if(END.test(s))break;
+    const idm=s.match(/\d{6}\s*-\s*[\d*]{7}/);
+    if(idm){
+      const before=s.slice(0,idm.index).trim().split(' ').filter(t=>!/^\d+$/.test(t));
+      const b2=before.at(-2)||'';
+      const name=(/^(주식회사|\(주\)|㈜|유한회사)$/.test(b2)?b2+' ':'')+(before.at(-1)||'');
+      let rest=s.slice(idm.index+idm[0].length).trim();
+      const km=rest.match(/보통주|우선주|종류주/);
+      const toks=rest.split(' ');
+      const isInt=t=>/^[\d,]+(주)?$/.test(t)&&num(t)>0;
+      let addr='',sh=null;
+      const ki=km?toks.findIndex(t=>t.includes(km[0])):-1;
+      if(ki>=0){addr=toks.slice(0,ki).join(' ');sh=toks.slice(ki+1).find(isInt)}
+      else{
+        let st=toks.length;while(st>0&&/^[\d,.]+(%|주)?$/.test(toks[st-1]))st--;
+        let best=-1;for(let k=st;k<toks.length;k++)if(isInt(toks[k])&&(best<0||num(toks[k])>num(toks[best])))best=k;
+        if(best>=0){sh=toks[best];addr=toks.slice(0,best).join(' ')}
+      }
+      if(name&&sh)out.push({name,id:normId(idm[0].replace(/\s/g,'')),addr,kind:km?km[0]:'보통주',shares:num(sh),note:''});
+      continue;
+    }
+    const cells=r.map(c=>c.trim()).filter(Boolean);
+    const nmC=cells.find(c=>/^[가-힣()㈜ ]{2,20}$/.test(c)&&!/[시도구군]\s|로$|길$|주식회사$/.test(c)&&!HK.some(([,re])=>re.test(c)));
+    const shs=cells.filter(c=>/^[\d,]+\s*주?$/.test(c)).map(num).filter(n=>n>0);
+    if(nmC&&shs.length&&cells.length>=2){
+      const ad=cells.find(c=>c!==nmC&&/[가-힣]+(시|도|군|구)\s|[가-힣\d]+(로|길)\s*\d/.test(c))||'';
+      out.push({name:nmC,id:'',addr:ad,kind:/우선주/.test(s)?'우선주':'보통주',shares:Math.max(...shs),note:''});
+    }
+  }
+  return out.length?out:null;
+}
+const CL=[['name',/^(상\s*호|회\s*사\s*명(\s*칭)?|법\s*인\s*명(\s*칭)?)$/],['bizno',/^사\s*업\s*자\s*(등\s*록\s*)?번\s*호$/],['corpno',/^법\s*인\s*(등\s*록\s*)?번\s*호$/],['addr',/^(본\s*점(\s*소\s*재\s*지|\s*주\s*소)?|소\s*재\s*지)$/],['ceo',/^(대\s*표\s*이\s*사|대\s*표\s*자(\s*성\s*명)?)$/],['par',/^(1\s*주\s*의?\s*(금\s*액|액\s*면\s*가?)|액\s*면\s*(가\s*액?|금\s*액)?|주\s*당\s*액\s*면\s*가?)$/],['total',/^(발\s*행\s*주\s*식\s*(의\s*)?총\s*수|총\s*발\s*행\s*주\s*식\s*수?)$/]];
+function company(rows){
+  const co={};
+  const put=(k,v)=>{v=String(v||'').trim();if(!v||co[k])return;if(k==='par'||k==='total')v=num(v)||'';if(v)co[k]=v};
+  for(const r of rows){
+    r.forEach((c,i)=>{
+      const parts=c.split(/\s*[:：]\s*/);
+      const lab=parts[0].trim();
+      for(const [k,re] of CL){
+        if(!re.test(lab))continue;
+        if(parts.length>1&&parts.slice(1).join(':').trim())put(k,parts.slice(1).join(':'));
+        else{const nx=r.slice(i+1).find(x=>x&&x.trim());if(nx&&!CL.some(([,r2])=>r2.test(nx.trim())))put(k,nx)}
+      }
+    });
+  }
+  const all=rows.map(r=>r.join(' ')).join('\n');
+  if(!co.bizno){const m=all.match(/\b\d{3}-\d{2}-\d{5}\b/);if(m)co.bizno=m[0]}
+  if(!co.name){const m=all.match(/(주식회사\s*[가-힣A-Za-z0-9&]+|[가-힣A-Za-z0-9&]+\s*주식회사|\(주\)\s*[가-힣A-Za-z0-9&]+|㈜\s*[가-힣A-Za-z0-9&]+)/);if(m)co.name=m[0]}
+  if(!co.ceo){const m=all.match(/대\s*표\s*이\s*사\s*[:：]?\s*([가-힣]{2,4})(?![가-힣])/);if(m)co.ceo=m[1]}
+  if(co.corpno)co.corpno=normId(co.corpno);
+  return co;
+}
+function apply(rows,from){
+  rows=rows.map(r=>r.map(c=>String(c??'').replace(/\s+/g,' ').trim()));
+  $('#raw').textContent=rows.map(r=>r.filter(Boolean).join(' | ')).filter(Boolean).join('\n').slice(0,20000);
+  $('#rawBox').hidden=false;
+  const co=company(rows);
+  const list=byHeader(rows)||byGuess(rows);
+  Object.assign(S.co,co);
+  if(list){S.rows=list;}
+  paintCo();paintRows();refresh();keep();
+  const c=calc();
+  const found=Object.keys(co).length;
+  if(list)say(`${from}에서 주주 ${list.length}명, 주식 합계 ${fmt(c.sum)}주를 읽었습니다${found?` (회사 정보 ${found}개 항목 포함)`:''}. 아래 표에서 꼭 확인해 주세요.`);
+  else say(`${from}에서 주주 표를 찾지 못했습니다. '파일에서 읽은 글자 보기'를 참고해 아래 표에 직접 넣어 주세요.`,true);
+}
+function say(t,bad){const m=$('#msg');m.textContent=t;m.className='msg'+(bad?' bad':'')}
+
+// ---------- 파일 읽기 ----------
+const load=src=>new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('라이브러리를 불러오지 못했습니다'));document.head.appendChild(s)});
+const XLSX_URL='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+const PDF_URL='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+const PDFW_URL='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+async function unzip(buf){
+  const dv=new DataView(buf);let e=-1;
+  for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break}}
+  if(e<0)throw new Error('압축 형식이 아닙니다');
+  const cnt=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const ent={};const dec=new TextDecoder();
+  for(let k=0;k<cnt;k++){const method=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);ent[dec.decode(new Uint8Array(buf,p+46,nl))]={method,csz,lo};p+=46+nl+el+cl}
+  return {names:Object.keys(ent),get:async n=>{const f=ent[n];if(!f)return null;const ln=dv.getUint16(f.lo+26,true),le=dv.getUint16(f.lo+28,true);const d=new Uint8Array(buf,f.lo+30+ln+le,f.csz);if(f.method===0)return dec.decode(d);return await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}};
+}
+function xmlRows(xmls){
+  const rows=[];
+  const inTbl=el=>{for(let p=el.parentNode;p&&p.nodeType===1;p=p.parentNode)if(p.localName==='tbl')return true;return false};
+  const txt=el=>Array.from(el.getElementsByTagNameNS('*','t')).map(t=>t.textContent).join('');
+  for(const x of xmls){
+    const doc=new DOMParser().parseFromString(x,'application/xml');
+    for(const p of doc.getElementsByTagNameNS('*','p'))if(!inTbl(p)){const t=txt(p).trim();if(t)rows.push([t])}
+    for(const tb of doc.getElementsByTagNameNS('*','tbl')){
+      if(inTbl(tb))continue;rows.push([]);
+      for(const tr of Array.from(tb.children).filter(c=>c.localName==='tr')){
+        rows.push(Array.from(tr.children).filter(c=>c.localName==='tc').map(tc=>Array.from(tc.getElementsByTagNameNS('*','p')).map(txt).join(' ')));
+      }
+    }
+  }
+  return rows;
+}
+async function readPdf(buf){
+  await load(PDF_URL);await load(PDFW_URL);
+  const lib=window.pdfjsLib;lib.GlobalWorkerOptions.workerSrc=PDFW_URL;
+  const pdf=await lib.getDocument({data:buf,cMapUrl:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/',cMapPacked:true,isEvalSupported:false}).promise;
+  const rows=[];
+  for(let n=1;n<=pdf.numPages;n++){
+    const page=await pdf.getPage(n);const tc=await page.getTextContent();
+    const it=tc.items.filter(i=>i.str&&i.str.trim()).map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width,h:Math.abs(i.transform[3])||8}));
+    it.sort((a,b)=>b.y-a.y||a.x-b.x);
+    const lines=[];
+    for(const i of it){const L=lines.find(l=>Math.abs(l.y-i.y)<=Math.max(2.5,i.h*0.35));L?L.items.push(i):lines.push({y:i.y,items:[i]})}
+    lines.sort((a,b)=>b.y-a.y);
+    for(const L of lines){
+      L.items.sort((a,b)=>a.x-b.x);const cells=[];let cur='',end=null;
+      for(const i of L.items){const gap=end==null?0:i.x-end;if(end!=null&&gap>Math.max(6,i.h*0.9)){cells.push(cur);cur=i.s}else cur+=(end!=null&&gap>1.5?' ':'')+i.s;end=i.x+i.w}
+      cells.push(cur);rows.push(cells);
+    }
+    rows.push([]);
+  }
+  return rows;
+}
+async function handle(f){
+  const ext=(f.name.split('.').pop()||'').toLowerCase();
+  say(`${f.name} 읽는 중…`);
+  try{
+    let rows;
+    if(['xlsx','xls','xlsm','csv'].includes(ext)){
+      await load(XLSX_URL);const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});rows=[];
+      for(const n of wb.SheetNames){rows.push(...XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:''}));rows.push([])}
+    }else if(ext==='docx'){const z=await unzip(await f.arrayBuffer());rows=xmlRows([await z.get('word/document.xml')])}
+    else if(ext==='hwpx'){const z=await unzip(await f.arrayBuffer());const sec=z.names.filter(n=>/^Contents\/section\d+\.xml$/i.test(n)).sort((a,b)=>num(a)-num(b));rows=xmlRows(await Promise.all(sec.map(z.get)))}
+    else if(ext==='pdf'){rows=await readPdf(await f.arrayBuffer());if(rows.flat().join('').replace(/\s/g,'').length<20)return say('PDF에서 글자를 읽지 못했습니다(스캔 이미지로 보입니다). 엑셀·워드 원본을 넣거나 아래 표에 직접 입력해 주세요.',true)}
+    else if(ext==='txt'){rows=splitText(await f.text())}
+    else if(ext==='hwp')return say('한글 hwp는 바로 읽을 수 없습니다. 한글에서 hwpx나 PDF로 저장해서 넣어 주세요.',true);
+    else return say('엑셀·워드·hwpx·PDF 파일을 넣어 주세요. 사진(스캔)은 읽지 못합니다.',true);
+    apply(rows,f.name);
+  }catch(e){say(`읽는 중 문제가 생겼습니다: ${e.message||e}. 표를 복사해 '직접 붙여넣기'로 넣어 보세요.`,true)}
+}
+const splitText=t=>t.split(/\r?\n/).map(l=>l.includes('\t')?l.split('\t'):l.trim().split(/\s{2,}/));
+
+// ---------- 화면 ----------
+function paintCo(){
+  for(const k in S.co){const el=$('#c_'+k);if(el)el.value=k==='par'||k==='total'?fmt(S.co[k]):S.co[k]}
+  $('#base').value=S.base||'';$('#made').value=S.made||'';$('#o_mask').checked=!!S.mask;$('#o_note').checked=S.note!==false;
+}
+const COLS=[['name','주주명'],['id','주민(법인)등록번호'],['addr','주소'],['kind','주식의 종류'],['shares','소유주식수']];
+function paintRows(){
+  $('#tb').innerHTML=S.rows.map((r,i)=>`<tr>${COLS.map(([k,l])=>`<td><input data-i="${i}" data-k="${k}" aria-label="${l}" value="${esc(k==='shares'?fmt(r[k]):r[k])}"${k==='shares'?' inputmode="numeric"':''}></td>`).join('')}<td class="r" id="rt${i}"></td><td><input data-i="${i}" data-k="note" aria-label="비고" value="${esc(r.note)}"></td><td><button data-del="${i}" aria-label="${i+1}번째 줄 지우기">삭제</button></td></tr>`).join('');
+}
+function refresh(){
+  const c=calc();
+  S.rows.forEach((r,i)=>{const el=$('#rt'+i);if(el)el.textContent=String(r.name).trim()&&c.total?c.ratio(r)+'%':''});
+  $('#cap').value=c.cap?fmt(c.cap):'';
+  const ck=$('#chk');
+  if(!c.rows.length){ck.textContent='주주를 한 명 이상 넣어 주세요.';ck.className='chk bad'}
+  else if(num(S.co.total)&&c.sum!==num(S.co.total)){ck.textContent=`주식수 합계 ${fmt(c.sum)}주가 발행주식총수 ${fmt(num(S.co.total))}주와 ${fmt(Math.abs(c.sum-num(S.co.total)))}주 다릅니다. 확인해 주세요.`;ck.className='chk bad'}
+  else{ck.textContent=`주주 ${c.rows.length}명 · 주식 합계 ${fmt(c.sum)}주${num(S.co.total)?' · 발행주식총수와 일치':''}`;ck.className='chk'}
+  preview(c);
+}
+function preview(c){
+  const co=S.co,note=S.note!==false,idf=v=>S.mask?maskId(v):v;
+  const head=['번호','주주명','주민(법인)등록번호','주소','주식의 종류','소유주식수','지분율(%)'].concat(note?['비고']:[]);
+  const w=note?[6,12,17,28,9,11,9,8]:[6,12,17,36,9,11,9];
+  $('#pv').innerHTML=`<h3>주주명부</h3><p class="sub">(${esc(kd(S.base))||'기준일'} 현재)</p>
+<table><colgroup><col style="width:16%"><col style="width:34%"><col style="width:16%"><col style="width:34%"></colgroup>
+<tr><td class="h">상호</td><td class="l">${esc(co.name)}</td><td class="h">사업자등록번호</td><td>${esc(co.bizno)}</td></tr>
+<tr><td class="h">법인등록번호</td><td>${esc(co.corpno)}</td><td class="h">대표이사</td><td>${esc(co.ceo)}</td></tr>
+<tr><td class="h">본점소재지</td><td class="l" colspan="3">${esc(co.addr)}</td></tr>
+<tr><td class="h">1주의 금액</td><td class="n">${c.par?fmt(c.par)+'원':''}</td><td class="h">발행주식총수</td><td class="n">${c.total?fmt(c.total)+'주':''}</td></tr>
+<tr><td class="h">자본금</td><td class="n" colspan="3">${c.cap?fmt(c.cap)+'원':''}</td></tr></table>
+<table><colgroup>${w.map(x=>`<col style="width:${x}%">`).join('')}</colgroup><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>
+${c.rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${esc(idf(r.id))}</td><td class="l">${esc(r.addr)}</td><td>${esc(r.kind||'보통주')}</td><td class="n">${fmt(num(r.shares))}</td><td class="n">${c.ratio(r)}</td>${note?`<td>${esc(r.note)}</td>`:''}</tr>`).join('')}
+<tr><td colspan="5" class="h">합 계</td><td class="n h">${fmt(c.sum)}</td><td class="n h">${c.total?(c.sum/c.total*100).toFixed(2):''}</td>${note?'<td class="h"></td>':''}</tr></table>
+<p class="foot">위 주주명부는 ${esc(kd(S.base))} 현재 당사의 주주명부와 틀림없음을 확인합니다.</p>
+<p class="foot">${esc(kd(S.made||S.base))}</p>
+<p class="sign">${esc(co.name)}<br>대표이사 ${esc(co.ceo)} (인)</p>`;
+}
+
+// ---------- Word 만들기 ----------
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=d=>{let c=0xffffffff;for(let i=0;i<d.length;i++)c=CRC[(c^d[i])&255]^(c>>>8);return (c^0xffffffff)>>>0};
+function zip(files){
+  const enc=new TextEncoder(),parts=[],cen=[];let off=0,csz=0;
+  for(const f of files){
+    const nb=enc.encode(f.name),d=enc.encode(f.data),crc=crc32(d);
+    const l=new DataView(new ArrayBuffer(30));[[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,0,2],[12,33,2],[14,crc,4],[18,d.length,4],[22,d.length,4],[26,nb.length,2],[28,0,2]].forEach(([o,v,s])=>s===4?l.setUint32(o,v,true):l.setUint16(o,v,true));
+    const c=new DataView(new ArrayBuffer(46));[[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,0,2],[14,33,2],[16,crc,4],[20,d.length,4],[24,d.length,4],[28,nb.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,off,4]].forEach(([o,v,s])=>s===4?c.setUint32(o,v,true):c.setUint16(o,v,true));
+    parts.push(l,nb,d);cen.push(c,nb);off+=30+nb.length+d.length;csz+=46+nb.length;
+  }
+  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,csz,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,e]);
+}
+const X=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+const run=(t,o={})=>`<w:r><w:rPr>${o.b?'<w:b/>':''}${o.sp?`<w:spacing w:val="${o.sp}"/>`:''}<w:sz w:val="${o.sz||20}"/><w:szCs w:val="${o.sz||20}"/></w:rPr><w:t xml:space="preserve">${X(t)}</w:t></w:r>`;
+const par=(runs,o={})=>`<w:p><w:pPr><w:spacing w:before="${o.before||0}" w:after="${o.after||0}"/>${o.jc?`<w:jc w:val="${o.jc}"/>`:''}</w:pPr>${runs}</w:p>`;
+const cell=(t,w,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.span?`<w:gridSpan w:val="${o.span}"/>`:''}${o.fill?`<w:shd w:val="clear" w:color="auto" w:fill="E8F3EC"/>`:''}<w:vAlign w:val="center"/></w:tcPr>${par(run(t,{b:o.b,sz:o.sz||18}),{jc:o.jc||'center',before:30,after:30})}</w:tc>`;
+const trow=(cells,h)=>`<w:tr><w:trPr><w:trHeight w:val="420"/>${h?'<w:tblHeader/>':''}</w:trPr>${cells}</w:tr>`;
+const bd=['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="4" w:space="0" w:color="333333"/>`).join('');
+const table=(grid,rows)=>`<w:tbl><w:tblPr><w:tblW w:w="${grid.reduce((a,b)=>a+b,0)}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="60" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${grid.map(g=>`<w:gridCol w:w="${g}"/>`).join('')}</w:tblGrid>${rows.join('')}</w:tbl>`;
+function docx(){
+  const c=calc(),co=S.co,note=S.note!==false,idf=v=>S.mask?maskId(v):v;
+  const g1=[1500,3603,1500,3603];
+  const H=(t)=>cell(t,0,{fill:1,b:1});
+  const t1=table(g1,[
+    trow(cell('상호',1500,{fill:1,b:1})+cell(co.name,3603,{jc:'left'})+cell('사업자등록번호',1500,{fill:1,b:1})+cell(co.bizno,3603)),
+    trow(cell('법인등록번호',1500,{fill:1,b:1})+cell(co.corpno,3603)+cell('대표이사',1500,{fill:1,b:1})+cell(co.ceo,3603)),
+    trow(cell('본점소재지',1500,{fill:1,b:1})+cell(co.addr,8706,{span:3,jc:'left'})),
+    trow(cell('1주의 금액',1500,{fill:1,b:1})+cell(c.par?fmt(c.par)+'원':'',3603,{jc:'right'})+cell('발행주식총수',1500,{fill:1,b:1})+cell(c.total?fmt(c.total)+'주':'',3603,{jc:'right'})),
+    trow(cell('자본금',1500,{fill:1,b:1})+cell(c.cap?fmt(c.cap)+'원':'',8706,{span:3,jc:'right'}))
+  ]);
+  const g2=note?[560,1250,1750,3046,850,1150,900,700]:[560,1250,1750,3746,850,1150,900];
+  const heads=['번호','주주명','주민(법인)등록번호','주소','주식의 종류','소유주식수','지분율(%)'].concat(note?['비고']:[]);
+  const rows=[trow(heads.map((h,i)=>cell(h,g2[i],{fill:1,b:1,sz:17})).join(''),true)];
+  c.rows.forEach((r,i)=>{
+    const v=[String(i+1),r.name,idf(r.id),r.addr,r.kind||'보통주',fmt(num(r.shares)),c.ratio(r)].concat(note?[r.note]:[]);
+    const jc=['center','center','center','left','center','right','right','center'];
+    rows.push(trow(v.map((x,k)=>cell(x,g2[k],{jc:jc[k],sz:17})).join('')));
+  });
+  rows.push(trow(cell('합 계',g2.slice(0,5).reduce((a,b)=>a+b,0),{span:5,fill:1,b:1})+cell(fmt(c.sum),g2[5],{jc:'right',fill:1,b:1,sz:17})+cell(c.total?(c.sum/c.total*100).toFixed(2):'',g2[6],{jc:'right',fill:1,b:1,sz:17})+(note?cell('',g2[7],{fill:1}):'')));
+  const body=par(run('주주명부',{b:1,sz:40,sp:200}),{jc:'center',after:80})
+    +par(run(`(${kd(S.base)} 현재)`,{sz:22}),{jc:'center',after:280})
+    +t1+par('',{after:200})+table(g2,rows)
+    +par(run(`위 주주명부는 ${kd(S.base)} 현재 당사의 주주명부와 틀림없음을 확인합니다.`,{sz:21}),{jc:'center',before:480,after:200})
+    +par(run(kd(S.made||S.base),{sz:21}),{jc:'center',after:400})
+    +par(run(co.name,{sz:22,b:1}),{jc:'right',after:120})
+    +par(run(`대표이사  ${co.ceo}   (인)`,{sz:22,b:1}),{jc:'right'});
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="850" w:bottom="1134" w:left="850" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="맑은 고딕" w:eastAsia="맑은 고딕" w:hAnsi="맑은 고딕" w:cs="맑은 고딕"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:lang w:val="ko-KR" w:eastAsia="ko-KR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>`;
+  return zip([
+    {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'},
+    {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
+    {name:'word/_rels/document.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {name:'word/document.xml',data:doc},
+    {name:'word/styles.xml',data:styles}
+  ]);
+}
+
+// ---------- 저장 ----------
+let dlp=null;
+try{if(window.claude&&window.claude.use)dlp=window.claude.use('downloads').catch(()=>null)}catch(e){}
+async function save(){
+  const d=$('#dmsg');
+  if(!calc().rows.length){d.textContent='주주를 먼저 넣어 주세요.';return}
+  if(!S.base){d.textContent='기준일을 정해 주세요.';return}
+  const nm=('주주명부_'+(S.co.name||'회사')+'_'+S.base.replace(/-/g,'')).replace(/[^가-힣A-Za-z0-9 _.-]/g,'').trim()+'.docx';
+  const blob=docx();
+  let dl=null;
+  if(dlp)dl=await Promise.race([dlp,new Promise(r=>setTimeout(()=>r(null),4000))]);
+  if(dl){
+    try{await dl.save({filename:nm,data:blob});d.textContent=`${nm} 저장했습니다.`}
+    catch(e){d.textContent=e&&e.code==='declined'?'저장을 취소했습니다.':`저장하지 못했습니다 (${e&&e.code||e}).`}
+    return;
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  d.textContent=`${nm} 내려받기를 시작했습니다.`;
+}
+
+// ---------- 이벤트 ----------
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(f)handle(f);e.target.value=''});
+const dz=$('#drop');
+['dragover','dragenter'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.style.background='var(--ln)'}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,()=>dz.style.background=''));
+dz.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f)handle(f)});
+$('#pasteGo').addEventListener('click',()=>{const t=$('#paste').value;if(t.trim())apply(splitText(t),'붙여넣은 내용')});
+document.querySelectorAll('[data-c]').forEach(el=>{
+  el.addEventListener('input',()=>{S.co[el.dataset.c]=el.value;refresh();keep()});
+  if(el.dataset.c==='par'||el.dataset.c==='total')el.addEventListener('blur',()=>{el.value=fmt(num(el.value))});
+});
+$('#base').addEventListener('input',e=>{S.base=e.target.value;refresh();keep()});
+$('#made').addEventListener('input',e=>{S.made=e.target.value;refresh();keep()});
+$('#o_mask').addEventListener('change',e=>{S.mask=e.target.checked;refresh();keep()});
+$('#o_note').addEventListener('change',e=>{S.note=e.target.checked;refresh();keep()});
+$('#tb').addEventListener('input',e=>{const t=e.target;if(t.dataset.i==null)return;S.rows[+t.dataset.i][t.dataset.k]=t.dataset.k==='shares'?num(t.value)||'':t.value;refresh();keep()});
+$('#tb').addEventListener('focusout',e=>{const t=e.target;if(t.dataset.k==='shares')t.value=fmt(num(t.value));if(t.dataset.k==='id')t.value=S.rows[+t.dataset.i].id=normId(t.value)});
+$('#tb').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S.rows.splice(+b.dataset.del,1);if(!S.rows.length)S.rows.push(blank());paintRows();refresh();keep()});
+$('#add').addEventListener('click',()=>{S.rows.push(blank());paintRows();refresh();keep();const ins=document.querySelectorAll('#tb tr:last-child input');ins[0]&&ins[0].focus()});
+$('#sort').addEventListener('click',()=>{S.rows.sort((a,b)=>num(b.shares)-num(a.shares));paintRows();refresh();keep()});
+let armed=null;
+const twice=(btn,label,fn)=>btn.addEventListener('click',()=>{if(armed===btn){armed=null;btn.textContent=label;fn();return}armed=btn;btn.textContent='한 번 더 누르면 지웁니다';setTimeout(()=>{if(armed===btn){armed=null;btn.textContent=label}},3000)});
+twice($('#clear'),'주주 표 지우기',()=>{S.rows=[blank()];paintRows();refresh();keep()});
+twice($('#reset'),'처음부터 새로',()=>{S={co:{name:'',bizno:'',corpno:'',addr:'',ceo:'',par:'',total:''},base:today(),made:'',mask:false,note:true,rows:[blank()]};$('#rawBox').hidden=true;say('');paintCo();paintRows();refresh();keep()});
+$('#demo').addEventListener('click',()=>{
+  apply(splitText(['상호\t주식회사 그린테크\t사업자등록번호\t123-81-45678','법인등록번호\t110111-1234567\t대표이사\t김예시','본점소재지\t경기도 부천시 소향로 100, 5층','1주의 금액\t5,000\t발행주식총수\t20,000','','번호\t주주명\t주민등록번호\t주소\t주식의 종류\t주식수\t지분율\t비고','1\t김예시\t700101-1234567\t경기도 부천시 소향로 100\t보통주\t12,000\t60.00\t대표이사','2\t이예시\t720202-2345678\t서울특별시 양천구 목동로 1\t보통주\t6,000\t30.00\t','3\t박예시\t900303-1456789\t인천광역시 부평구 부평대로 2\t보통주\t2,000\t10.00\t','합계\t\t\t\t\t20,000\t100.00\t'].join('\n')),'예시 자료(가상의 회사)');
+});
+$('#dl').addEventListener('click',save);
+paintCo();paintRows();refresh();
+}
+</script>
+</body>
+</html>
