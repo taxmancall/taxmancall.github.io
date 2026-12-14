@@ -38,7 +38,7 @@ header p{margin:0;max-width:760px;opacity:.92}
 <div class="brand">원제우세무사</div>
 <h1>2026년 소득이 달라지면,<br>세금과 보험료는 얼마나 달라질까</h1>
 <p>2025년 종합소득세 신고서(프리랜서) 또는 연말정산 원천징수영수증(근로자)을 올리고 2026년 예상 마진이나 추가 상여를 넣으면, 소득세·지방소득세와 건강보험·국민연금이 얼마나 달라지는지 5가지 경우로 계산합니다.</p>
-<span class="ver">v1.7 · 2026.12.14. 기준</span>
+<span class="ver">v1.8 · 2026.12.14. 기준</span>
 </div></header>
 
 <style>
@@ -390,7 +390,7 @@ function render(){
   const act=num('act');
   $('chkmsg').textContent=act?(Math.abs(act-A.dec)<=10?'✓ 계산 결정세액이 신고서와 일치합니다 ('+won(A.dec)+'원).':'계산 결정세액 '+won(A.dec)+'원 ≠ 신고서 '+won(act)+'원 — 소득공제·세액공제 입력을 확인해 주세요.'):'과세표준 '+won(A.base)+'원 · 산출세액 '+won(A.out)+'원 · 결정세액 '+won(A.dec)+'원';
   $('chkmsg').className=act&&Math.abs(act-A.dec)>10?'warn':'note';
-  $('scalemsg').textContent=P.scale&&P.inc>0?(nrev?'2026 예상 매출 '+man(B.rev):'예상 매출을 비워 2025년 소득률로 추정')+' · 기납부세액 '+won(B.pre)+'원':'';
+  $('scalemsg').textContent=P.scale&&P.inc>0?nrev?'2026 예상 매출 '+man(B.rev)+' · 기납부세액 '+won(B.pre)+'원':'예상 매출을 넣어야 기납부세액과 5월 납부액이 계산됩니다 (지금은 빈칸)':'';
   const dI=ni-P.inc, dT=B.tot-A.tot;
   $('headline').textContent='2026년 마진이 '+man(ni)+'이면 27년도 예상 부담은 26년도보다 '+(dT>=0?man(dT)+' 늘어납니다':man(-dT)+' 줄어듭니다');
   $('pnote').textContent='26년도 예상 = 2025년 신고 소득 기준(세금 2026년 5월, 건강보험 2026년 11월분부터 1년). 27년도 예상 = 2026년 마진 기준(세금 2027년 5월, 건강보험 2027년 11월분부터 1년). 지역가입자 건강보험료는 소득과 재산(주택·토지·전월세 보증금 등)을 합쳐 세대 단위로 계산됩니다. '+(P.prop>0?'위 금액은 소득분에 입력한 재산분 월 '+won(P.prop)+'원을 더한 금액입니다.':'재산분을 입력하지 않아 위 금액은 소득분만 계산한 것이며, 재산이 있으면 실제 고지액은 더 많습니다.');
@@ -398,7 +398,7 @@ function render(){
   const k=(t,a,b,cls='')=>`<div class="kpi ${cls}"><div class="t">${t}</div><div class="v">${won(b)}원</div><div class="d ${b-a>0?'up':b-a<0?'dn':''}">26년도 예상 ${won(a)}원 · ${sgn(b-a)}</div></div>`;
   $('kpis').innerHTML=k('소득세+지방소득세 (연)',A.taxY,B.taxY)+k('건강+장기요양 (월)',A.h+A.ltc,B.h+B.ltc)+k('국민연금 (월)',A.pm,B.pm);
   const hasRev=P.rev>0;
-  const R=[['매출 (총수입금액)',hasRev?A.rev:null,nrev?B.rev:null],['필요경비',hasRev?A.rev-P.inc:null,nrev?B.rev-ni:null],['소득금액 (마진)',P.inc,ni],['과세표준',A.base,B.base],['산출세액',A.out,B.out],['결정세액 (소득세)',A.dec,B.dec],['지방소득세',A.loc,B.loc],['기납부세액',A.pre,B.pre],['5월 납부(−환급)',A.pay,B.pay],['건강보험료 (월)',A.h,B.h],['장기요양보험료 (월)',A.ltc,B.ltc],['국민연금 기준소득월액',A.pb,B.pb],['국민연금 보험료 (월)',A.pm,B.pm],['건강+장기요양 (연)',A.insY,B.insY],['국민연금 (연)',A.penY,B.penY]];
+  const R=[['매출 (총수입금액)',hasRev?A.rev:null,nrev?B.rev:null],['필요경비',hasRev?A.rev-P.inc:null,nrev?B.rev-ni:null],['소득금액 (마진)',P.inc,ni],['과세표준',A.base,B.base],['산출세액',A.out,B.out],['결정세액 (소득세)',A.dec,B.dec],['지방소득세',A.loc,B.loc],['기납부세액',A.pre,nrev?B.pre:null],['5월 납부(−환급)',A.pay,nrev?B.pay:null],['건강보험료 (월)',A.h,B.h],['장기요양보험료 (월)',A.ltc,B.ltc],['국민연금 기준소득월액',A.pb,B.pb],['국민연금 보험료 (월)',A.pm,B.pm],['건강+장기요양 (연)',A.insY,B.insY],['국민연금 (연)',A.penY,B.penY]];
   $('cmp').innerHTML='<thead><tr><th>항목</th><th>26년도 예상<br><span class="note">2025년 소득 기준</span></th><th>27년도 예상<br><span class="note">2026년 마진 기준</span></th><th>차이</th></tr></thead><tbody>'+R.map(r=>r[1]==null||r[2]==null?`<tr><td>${r[0]}</td><td>${r[1]==null?'':won(r[1])}</td><td>${r[2]==null?'':won(r[2])}</td><td></td></tr>`:`<tr><td>${r[0]}</td><td>${won(r[1])}</td><td>${won(r[2])}</td><td class="${r[2]-r[1]>0?'up':r[2]-r[1]<0?'dn':''}">${sgn(r[2]-r[1])}</td></tr>`).join('')+`<tr class="sum"><td>연간 총부담<br><span class="note">세금+건보+연금</span></td><td>${won(A.tot)}</td><td>${won(B.tot)}</td><td class="${dT>0?'up':dT<0?'dn':''}">${sgn(dT)}</td></tr></tbody>`;
   const st=num('step')/100;
   const SC=[[1-2*st,'많이 적은 경우'],[1-st,'조금 적은 경우'],[1,'예상대로'],[1+st,'조금 큰 경우'],[1+2*st,'많이 큰 경우']].map(([m,n])=>{const v=Math.max(0,Math.round(ni*m/10000)*10000);return {n,m,v,C:calc(v,P,nrev)}});
@@ -407,8 +407,8 @@ function render(){
   $('bars').innerHTML=bar('26년도 예상',A)+bar('27년도 예상',B);
   const pct=m=>m===1?'예상 마진':(m<1?'−':'+')+Math.round(Math.abs(1-m)*100)+'%';
   $('scen').innerHTML=SC.map(x=>`<div class="sc ${x.m===1?'mid':''}"><div class="n">${x.n} · ${pct(x.m)}</div><div class="m">${man(x.v)}</div><div class="t">연 ${man(x.C.tot)}</div><div class="s">세금 ${man(x.C.taxY)}<br>건보 월 ${won(x.C.h+x.C.ltc)}원<br>연금 월 ${won(x.C.pm)}원<br><span class="${x.C.tot-A.tot>0?'up':'dn'}">26년도 대비 ${sgn(x.C.tot-A.tot)}</span></div></div>`).join('');
-  const row=(lab,v,C,cls)=>`<tr class="${cls}"><td>${lab}</td><td>${won(v)}</td><td>${won(C.taxY)}</td><td>${won(C.pay)}</td><td>${won(C.h+C.ltc)}</td><td>${won(C.pm)}</td><td>${won(C.tot)}</td><td>${v>0?(C.tot/v*100).toFixed(1)+'%':'-'}</td></tr>`;
-  $('sens').innerHTML='<thead><tr><th>경우</th><th>마진(소득금액)</th><th>소득세+지방세</th><th>5월 납부</th><th>건보+장기 월</th><th>연금 월</th><th>연 총부담</th><th>마진 대비</th></tr></thead><tbody>'+row('26년도 예상 (2025 소득)',P.inc,A,'')+SC.map(x=>row(x.n+' ('+pct(x.m)+')',x.v,x.C,x.m===1?'hl':'')).join('')+'</tbody>';
+  const row=(lab,v,C,cls,np)=>`<tr class="${cls}"><td>${lab}</td><td>${won(v)}</td><td>${won(C.taxY)}</td><td>${np?'':won(C.pay)}</td><td>${won(C.h+C.ltc)}</td><td>${won(C.pm)}</td><td>${won(C.tot)}</td><td>${v>0?(C.tot/v*100).toFixed(1)+'%':'-'}</td></tr>`;
+  $('sens').innerHTML='<thead><tr><th>경우</th><th>마진(소득금액)</th><th>소득세+지방세</th><th>5월 납부</th><th>건보+장기 월</th><th>연금 월</th><th>연 총부담</th><th>마진 대비</th></tr></thead><tbody>'+row('26년도 예상 (2025 소득)',P.inc,A,'')+SC.map(x=>row(x.n+' ('+pct(x.m)+')',x.v,x.C,x.m===1?'hl':'',!nrev)).join('')+'</tbody>';
   if(!msgDirty)$('msg').value=
 `[원제우세무사] 2026년 마진별 예상 세금·보험료 안내
 
@@ -422,12 +422,12 @@ function render(){
 2026년 예상 마진 ${man(ni)}과 그보다 적거나 큰 경우입니다. (소득공제·세액공제는 작년과 같다고 가정)
 
 ${SC.map((x,i)=>`${i+1}. ${x.n}(${pct(x.m)}) — 마진 ${man(x.v)}
-   · 소득세+지방소득세 ${won(x.C.taxY)}원 (5월 ${x.C.pay>=0?'납부':'환급'} 약 ${won(Math.abs(x.C.pay)*1.1)}원)
+   · 소득세+지방소득세 ${won(x.C.taxY)}원${nrev?` (5월 ${x.C.pay>=0?'납부':'환급'} 약 ${won(Math.abs(x.C.pay)*1.1)}원)`:''}
    · 건강보험 월 ${won(x.C.h+x.C.ltc)}원${P.np?` · 국민연금 월 ${won(x.C.pm)}원`:''}
    · 연간 총부담 ${man(x.C.tot)} (26년도 예상 대비 ${x.C.tot-A.tot>=0?'+':'−'}${man(Math.abs(x.C.tot-A.tot))})`).join('\n\n')}
 
 ■ 반영 시기
-- 종합소득세: 2027년 5월 신고·납부 (3.3% 원천징수액 정산)
+- 종합소득세: 2027년 5월 신고·납부 (3.3% 원천징수로 먼저 낸 세금은 그때 빼고 정산)
 - 지역 건강보험료: 2027년 11월분부터 1년간
 - 지역가입자 건강보험료는 소득과 재산(주택·토지·전월세 보증금 등)을 합쳐 세대 단위로 계산됩니다. ${P.prop>0?'위 금액은 재산분 월 '+won(P.prop)+'원을 포함한 금액입니다.':'위 금액은 소득분만 계산한 것으로, 재산이 있으면 실제 고지액은 더 많습니다.'}
 ${P.np?'- 국민연금: 공단 소득 반영(또는 변경 신청) 시점부터\n':''}
