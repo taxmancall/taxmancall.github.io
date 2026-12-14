@@ -253,18 +253,23 @@ th,td{padding:4px 6px;font-size:11px}.kpi .v{font-size:18px}h2{font-size:16px}.b
 <div data-m="fl"><b>국민연금 (지역가입자로 보고 안내)</b>신고한 소득을 기준으로 공단이 기준소득월액 조정을 안내하며, 소득이 늘면 보험료가 오를 수 있습니다. 건강보험료·국민연금 금액은 공단에서 따로 고지되고 사무소에서는 확인해 드릴 수 없으니 공단에 직접 확인해 주세요 (건강보험 1577-1000, 국민연금 1355).</div>
 <div data-m="emp"><b>세금</b>2025년 연말정산과 같은 조건에서 상여 금액에 따라 늘어나는 세금만 계산합니다. 세금은 상여 지급 때 원천징수되고 2026년 연말정산(2027년 2월)에서 최종 정산됩니다.</div>
 <div data-m="emp"><b>건강보험 (직장가입자로 보고 안내)</b>2026년에는 2025년 보수를 기준으로 매달 냅니다. 2027년 초 연말정산으로 2026년 보수가 확정되면 상여로 늘어난 만큼 2026년분 보험료가 2027년 4월에 정산되고, 그 뒤 2027년 보험료도 오른 보수 기준으로 바뀝니다.</div>
-<div data-m="emp"><b>국민연금 (직장가입자로 보고 안내)</b>정산은 없고, 2026년 보수가 2027년 7월부터 1년간 기준소득월액에 반영됩니다. 이미 상한에 걸려 있으면 상여가 늘어도 보험료는 그대로입니다. 4대보험료 금액은 이 자료에 포함하지 않았습니다.</div>
+<div data-m="emp"><b>국민연금 (직장가입자로 보고 안내)</b>정산은 없고, 2026년 보수가 2027년 7월부터 1년간 기준소득월액에 반영됩니다. 이미 상한에 걸려 있으면 상여가 늘어도 보험료는 그대로입니다. 대략 금액은 아래 표를 참고해 주세요.</div>
+</div>
+<div data-m="emp" id="insBox">
+<h2>상여로 늘어나는 건강보험·국민연금 (대략)</h2>
+<div class="scroll"><table id="insE"></table></div>
+<p class="note" id="insN" style="margin-top:8px;line-height:1.7"></p>
 </div>
 <h2>계산 기준</h2>
 <ol>
 <li data-m="fl"><span class="k">소득세</span> 과세표준 = 종합소득금액 − 소득공제(2025 신고값 유지). 산출세액은 소득세법 제55조 제1항 기본세율(6~45%, 8구간). 결정세액 = 산출세액 − 세액공제·감면(산출세액 한도). 26년도 칸은 2025년 신고값, 27년도 칸은 다른 소득이 없다고 보고 표준세액공제 7만원만 적용하며 따로 입력하면 그 금액을 씁니다. 지방소득세는 결정세액의 10%.</li>
-<li data-m="emp"><span class="k">근로자(상여)</span> 2025년 총급여에 상여를 더해 근로소득공제(소득세법 제47조)와 근로소득세액공제(제59조, 총급여별 한도)를 다시 계산합니다. 그 밖의 소득공제·세액공제는 2025년 연말정산 금액 그대로이며, 4대보험료는 계산하지 않습니다.</li>
+<li data-m="emp"><span class="k">근로자(상여)</span> 2025년 총급여에 상여를 더해 근로소득공제(소득세법 제47조)와 근로소득세액공제(제59조, 총급여별 한도)를 다시 계산합니다. 그 밖의 소득공제·세액공제는 2025년 연말정산 금액 그대로입니다. 4대보험료는 세금 계산에 넣지 않고, 위 표에 근로자 본인 부담분을 대략 따로 표시했습니다(건강보험 3.595% × 장기요양 1.1314배 ≈ 4.07%, 국민연금 2027년 요율 10%의 절반 5%, 기준소득월액 상한 초과분 제외).</li>
 <li data-m="fl"><span class="k">가정</span> 소득공제·세액공제는 2025년 금액 그대로입니다. 산출세액에 비례하는 공제(기장세액공제 등)나 소득 한도가 있는 공제는 실제로 달라질 수 있습니다. 지역가입자의 건강보험료·국민연금은 계산하지 않습니다.</li>
 </ol>
 <p style="margin-top:14px;font-weight:700;color:var(--gd)">이 자료는 2026년 소득이 달라질 때 세금이 어느 정도 될지 미리 준비하실 수 있도록 드리는 예상 안내입니다. 실제 세액은 신고할 때의 소득과 공제에 따라 확정됩니다.</p>
 </section>
 <button id="top" class="np" aria-label="맨 위로" hidden>↑ 맨 위로</button>
-<footer><div class="w">원제우세무사 · 부천시 소향로 135, 3층 · 032-321-4521 · taxmancall.com <span style="opacity:.6;font-size:12px">· v1.40</span></div></footer>
+<footer><div class="w">원제우세무사 · 부천시 소향로 135, 3층 · 032-321-4521 · taxmancall.com <span style="opacity:.6;font-size:12px">· v1.41</span></div></footer>
 
 <script>
 {
@@ -407,6 +412,13 @@ function renderEmp(){
   $('scen').innerHTML=O.map(x=>`<div class="sc mid"><div class="n">${x.n}</div><div class="m">상여 ${man(x.v)}</div><div class="t">세금 ${sgn(x.d)}원</div><div class="s">소득세 ${sgn(x.C.dec-A.dec)}원<br>지방소득세 ${sgn(x.C.loc-A.loc)}원<br>상여 대비 ${x.r.toFixed(1)}%<br>세금 뺀 금액 ${won(x.net)}원</div></div>`).join('');
   const row=(lab,X,v,d,adj)=>`<tr><td>${lab}</td><td class="kc">${won(v)}</td><td>${won(X.dec)}</td><td>${won(X.loc)}</td><td class="kc">${won(X.taxY)}</td><td>${v?sgn(d):'-'}</td><td>${v?won(v-d):'-'}</td><td>${v?(d/v*100).toFixed(1)+'%':'-'}</td></tr>`;
   $('sens').innerHTML='<thead><tr><th>경우</th><th>상여</th><th>소득세</th><th>지방소득세</th><th>세금 합계</th><th>늘어나는 세금</th><th>상여 세후</th><th>상여 대비</th></tr></thead><tbody>'+row('2025년',Y,0,0,0)+O.map(x=>row(x.n,x.C,x.v,x.d,x.adj)).join('')+'</tbody>';
+  {const hp=P.hr/2*(1+P.lr/100),pm=P.pmax||6590000,pen=v=>Math.max(0,Math.min((g26+v)/12,pm)-Math.min(g26/12,pm))*12*0.05;
+   O.forEach(x=>{x.hi=Math.round(x.v*hp/100);x.pi=Math.round(pen(x.v));x.all=x.d+x.hi+x.pi});
+   $('insE').innerHTML='<thead><tr><th>경우</th><th>상여</th><th>건강·장기요양 (본인)</th><th>국민연금 (본인)</th><th>보험료 합계</th><th>세금+보험료</th><th>상여 대비</th><th>최종 손에 남는 금액</th></tr></thead><tbody>'
+     +O.map(x=>`<tr><td>${x.n}</td><td class="kc">${won(x.v)}</td><td>+${won(x.hi)}<br><span class="note">${hp.toFixed(2)}%</span></td><td>+${won(x.pi)}<br><span class="note">${x.v?(x.pi/x.v*100).toFixed(2):'0.00'}%</span></td><td>+${won(x.hi+x.pi)}</td><td class="kc">+${won(x.all)}</td><td>${x.v?(x.all/x.v*100).toFixed(1)+'%':'-'}</td><td>${won(x.v-x.all)}</td></tr>`).join('')+'</tbody>';
+   const capped=g26/12>=pm;
+   $('insN').textContent=`근로자 본인 부담분이며 회사도 같은 금액을 부담합니다. 건강보험(장기요양 포함, 상여의 약 ${hp.toFixed(2)}%)은 2026년분이 2027년 4월 정산으로 한꺼번에 청구되고, 2027년 4월부터 1년간 월 보험료도 2026년 보수 기준으로 올라갑니다(2027년 보수가 다시 줄면 2028년 4월 정산에서 돌려받음). 국민연금(2027년 요율 10%의 절반 5%)은 2027년 7월~2028년 6월 1년간 기준소득월액에 반영되며, `+(capped?`2026년 기본 급여가 이미 월 ${man(pm)} 상한을 넘어 상여로 늘어나는 연금보험료는 없습니다.`:`월 ${man(pm)} 상한까지만 늘어납니다.`)+' 고용보험(0.9%)은 상여 지급 때 바로 떼며 이 표에는 넣지 않았습니다.';
+  }
   if(!msgDirty)$('msg').value=
 `[원제우세무사] 2026년 12월 상여 지급 시 예상 세금 안내
 
@@ -416,11 +428,12 @@ function renderEmp(){
 
 ${O.map(x=>`■ ${x.n} — 상여 ${man(x.v)}
    · 늘어나는 세금 ${won(x.d)}원 (소득세 ${won(x.C.dec-A.dec)}원 + 지방소득세 ${won(x.C.loc-A.loc)}원)
-   · 상여 대비 ${x.r.toFixed(1)}%, 세금을 뺀 금액 약 ${won(x.net)}원`).join('\n\n')}
+   · 상여 대비 ${x.r.toFixed(1)}%, 세금을 뺀 금액 약 ${won(x.net)}원
+   · 건강보험(장기요양 포함) 약 ${won(x.hi)}원 + 국민연금 약 ${won(x.pi)}원 늘어남 (본인 부담, 대략)`).join('\n\n')}
 ${O.length>1?`\n→ 2안은 1안보다 상여가 ${man(O[1].v-O[0].v)} 많고, 세금은 ${won(O[1].d-O[0].d)}원 더 늘어납니다.\n`:''}
 ■ 안내
 - 세금은 상여 지급 때 원천징수되고, 2026년 연말정산(2027년 2월)에서 최종 정산됩니다.
-- 2025년 연말정산 조건(소득공제·세액공제)이 2026년에도 같다고 보고 상여만 더한 금액이며, 4대보험료는 포함하지 않았습니다.
+- 2025년 연말정산 조건(소득공제·세액공제)이 2026년에도 같다고 보고 상여만 더한 금액입니다. 건강보험·국민연금은 대략 금액(건강 약 4.07%, 연금 약 5%, 연금 상한 초과분 제외)입니다.
 - 직장가입자로 보고 안내드립니다. 건강보험료는 2027년 초 연말정산으로 2026년 보수가 확정되면 상여로 늘어난 만큼 2027년 4월에 정산되고 이후 보험료가 달라지며, 국민연금은 2027년 7월부터 기준소득월액에 반영됩니다(상한 초과 시 변동 없음).
 
 ※ 예상치이며 총급여에 따라 달라지는 공제 등으로 실제 세액은 달라질 수 있습니다.
