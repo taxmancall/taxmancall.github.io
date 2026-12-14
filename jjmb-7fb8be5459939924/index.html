@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/staff/gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>주주명부 통일 양식 변환기 v1.4</title>
+<title>주주명부 통일 양식 변환기 v1.5</title>
 <meta name="claude:search" content="예전 주주명부와 주식등변동상황명세서(엑셀, 워드, 한글 hwpx, PDF, 스캔 사진)를 읽어 주주별 성명·등록번호·주소·주식수를 뽑아내고, 지정한 기준일 현재의 통일 양식 주주명부를 Word(.docx) 파일로 만들어 주는 도구입니다. 회사 정보와 주주 표를 고칠 수 있고, 오른쪽에 A4 미리보기가 나옵니다. 초록색 사무용 화면입니다.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +38,7 @@ input,textarea,select{width:100%;min-height:44px;padding:8px 10px;border:1px sol
 .org{font-size:14px;color:#a9d8bf;margin-bottom:6px}
 </style>
 <header class="top"><div>
-<div class="org">원제우세무사사무소 · 내부 업무용 v1.4</div>
+<div class="org">원제우세무사사무소 · 내부 업무용 v1.5</div>
 <h1>주주명부 통일 양식 변환기</h1>
 <p>예전 주주명부 파일을 넣고 기준일을 정하면, 같은 양식의 Word 주주명부가 나옵니다. 파일은 이 브라우저 안에서만 읽고 어디에도 보내지 않습니다.</p>
 <div class="steps"><span>① 옛 명부·변동명세서 넣기</span><span>② 회사 정보·기준일 확인</span><span>③ 주주 표 확인</span><span>④ Word·작업 파일 저장</span></div>
@@ -195,7 +195,7 @@ const maskId=s=>String(s).replace(/^(\d{6})-?(\d)[\d*]{6}$/,'$1-$2******');
 const blank=()=>({name:'',id:'',addr:'',kind:'보통주',shares:'',note:''});
 const clone=o=>JSON.parse(JSON.stringify(o));
 const KEY='jumin-register-v1';
-const VER='1.4';
+const VER='1.5';
 
 const fresh=()=>({form:'std',co:{name:'',bizno:'',corpno:'',addr:'',ceo:'',par:'',total:''},base:today(),made:'',mask:false,note:true,cnote:true,rows:[blank()],reg:null,chg:null});
 let S=fresh();
@@ -374,10 +374,10 @@ function parse54a(items){
     for(const i of n.nums){const k=colOf(cx(i));if(k==='idz')continue;(by[k]=by[k]||[]).push(i)}
     for(const k of ['before','beforeR','after','afterR','code'])if(by[k])v[k]=by[k].map(i=>i.s.trim()).join('');
     for(const [k,arr] of [['inc',inc],['dec',dec]])for(const i of by[k]||[]){const q=num(i.s);if(q)arr.push({t:subName(cx(i)),q})}
-    const idt=n.idt.sort((a,b)=>a.y-b.y||a.x-b.x).map(i=>i.s).join(' ').replace(/\s+/g,' ').trim();
+    const idt=n.idt.sort((a,b)=>Math.abs(a.y-n.L.y)-Math.abs(b.y-n.L.y)||a.x-b.x).map(i=>i.s).join(' ').replace(/\s+/g,' ').trim();
     const idm=idt.match(/\d{6}\s*-?\s*[\d*]{7}|\d{3}-\d{2}-\d{5}/);
     let name=idt.replace(idm?idm[0]:'',' ').replace(/[^가-힣A-Za-z()㈜&\s]/g,' ').replace(/\b(성명|법인명|주주)\b/g,'').replace(/\s+/g,' ').trim();
-    const nameToks=name.split(' ').filter(w=>/[가-힣A-Za-z]{2,}/.test(w)&&!/^(개인|법인|합계|소계|KR|성명|구분|외국인?|기타)$/.test(w)&&!/제출|의무|면제/.test(w));
+    const nameToks=name.split(' ').filter(w=>/[가-힣A-Za-z]{2,}/.test(w)&&!/^(개인|법인|합계|소계|KR|성명|구분|외국인?|기타|대한민국|거주지국|내국인)$/.test(w)&&!/제출|의무|면제|소계|주주/.test(w));
     name=nameToks.find(w=>/주식회사|㈜|\(주\)/.test(w))?nameToks.join(' '):(nameToks.find(w=>/^[가-힣]{2,5}$/.test(w))||nameToks[0]||'');
     const rec={name,id:idm?normId(idm[0].replace(/\s/g,'')):'',before:num(v.before),beforeR:parseFloat(String(v.beforeR).replace(/,/g,''))||0,inc,dec,afterTxt:v.after,afterR:parseFloat(String(v.afterR).replace(/,/g,''))||0,code:String(v.code).replace(/[^\d]/g,'')};
     rec.incSum=inc.reduce((a,b)=>a+b.q,0);rec.decSum=dec.reduce((a,b)=>a+b.q,0);
@@ -572,11 +572,23 @@ async function pdfDoc(buf){
   const lib=window.pdfjsLib;lib.GlobalWorkerOptions.workerSrc=abs(PDFW_URL);
   return lib.getDocument({data:buf,cMapUrl:abs(CMAP),cMapPacked:true,isEvalSupported:false}).promise;
 }
+// 위하고 PDF처럼 글자가 한 글자씩 따로 찍힌 경우, 바로 붙은 글자끼리 단어로 합침
+function mergeChars(items){
+  const out=[];
+  for(const L of lines(items)){let cur=null;
+    for(const i of L.items){const gap=cur?i.x-(cur.x+cur.w):99;
+      if(cur&&gap<=Math.max(0.6,Math.min(cur.h,i.h)*0.08)){cur.s+=i.s;cur.w=Math.max(cur.w,i.x+i.w-cur.x);cur.h=Math.max(cur.h,i.h)}
+      else{if(cur)out.push(cur);cur={...i}}}
+    if(cur)out.push(cur)}
+  return out;
+}
 async function pdfText(pdf){
   const pages=[];
   for(let n=1;n<=pdf.numPages;n++){
     const page=await pdf.getPage(n);const vp=page.getViewport({scale:1});const tc=await page.getTextContent();
-    pages.push(tc.items.filter(i=>i.str&&i.str.trim()).map(i=>{const hh=Math.abs(i.transform[3])||8;return {s:i.str,x:i.transform[4],y:vp.height-i.transform[5]-hh/2,w:i.width,h:hh}}));
+    const its=tc.items.filter(i=>i.str&&i.str.trim()).map(i=>{const hh=Math.abs(i.transform[3])||8;return {s:i.str,x:i.transform[4],y:vp.height-i.transform[5]-hh/2,w:i.width,h:hh}});
+    const single=its.filter(i=>i.s.trim().length===1).length;
+    pages.push(single>its.length*0.6?mergeChars(its):its);
   }
   return pages;
 }
