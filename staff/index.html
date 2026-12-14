@@ -6,101 +6,99 @@
 <meta name="robots" content="noindex, nofollow">
 <title>직원 전용 · 원제우세무사사무소</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--g1:#1a4a2a;--g2:#235c35;--g3:#2d7045;--lime:#d4f06a;--text:#122a18;--text2:#305a38;--bg:#eef5e8;--card:#fff;--line:#d5e3cc}
+/* v1.17 — 전체 그린톤 통일: 글꼴 1종(Noto Sans KR), 글자 크기 5단계, 모서리 3단계, 분류별 무지개색 제거 */
+:root{
+  --g900:#163d24;--g800:#1a4a2a;--g700:#22613a;--g600:#2d7a4a;--g500:#3f9460;
+  --g100:#e4f1e6;--g50:#f3f9f2;--lime:#d4f06a;
+  --text:#15281b;--text2:#4b6352;--line:#d5e5d7;--bg:#eef5ec;--card:#fff;
+  --fs-xs:12px;--fs-sm:13px;--fs-md:14px;--fs-lg:16px;--fs-xl:20px;
+  --r-sm:6px;--r-md:10px;--r-lg:14px;--r-pill:999px
+}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:'Noto Sans KR',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
+body{font-family:'Noto Sans KR',system-ui,sans-serif;font-size:var(--fs-md);background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
 a{color:inherit}
 [hidden]{display:none!important}
 
 /* 로그인 */
-#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,var(--g1),var(--g3))}
-.box{background:#fff;border-radius:14px;padding:36px 32px;width:100%;max-width:380px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-.mark{width:44px;height:44px;border-radius:10px;background:var(--g1);color:var(--lime);font-family:'Noto Serif KR',serif;font-size:22px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
-.box h1{font-family:'Noto Serif KR',serif;font-size:21px;margin:0 0 4px}
-.box p{font-size:13px;color:var(--text2);margin:0 0 22px}
-label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bottom:6px}
-input[type=password],input[type=search]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--text)}
-input:focus{outline:none;border-color:var(--g3);box-shadow:0 0 0 3px rgba(45,112,69,.15)}
-.btn{width:100%;margin-top:14px;font:inherit;font-weight:700;font-size:15px;padding:13px;border:0;border-radius:8px;background:var(--g1);color:#fff;cursor:pointer}
-.btn:hover{background:var(--g2)}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,var(--g900),var(--g600))}
+.box{background:#fff;border-radius:var(--r-lg);padding:36px 32px;width:100%;max-width:380px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.mark{width:44px;height:44px;border-radius:var(--r-md);background:var(--g800);color:var(--lime);font-size:var(--fs-xl);font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.box h1{font-size:var(--fs-xl);font-weight:700;color:var(--g800);margin:0 0 4px}
+.box p{font-size:var(--fs-sm);color:var(--text2);margin:0 0 22px}
+label{display:block;font-size:var(--fs-xs);font-weight:500;color:var(--text2);margin-bottom:6px}
+input[type=password],input[type=search]{width:100%;font:inherit;font-size:var(--fs-lg);padding:11px 14px;border:1.5px solid var(--line);border-radius:var(--r-md);background:#fff;color:var(--text)}
+input:focus{outline:none;border-color:var(--g600);box-shadow:0 0 0 3px rgba(45,122,74,.18)}
+.btn{width:100%;margin-top:14px;font:inherit;font-weight:700;font-size:var(--fs-lg);padding:12px;border:0;border-radius:var(--r-md);background:var(--g800);color:#fff;cursor:pointer}
+.btn:hover{background:var(--g700)}
 .btn:disabled{opacity:.6;cursor:wait}
-.err{min-height:20px;margin-top:10px;font-size:13px;color:#b3261e}
-.back{display:block;text-align:center;margin-top:16px;font-size:12px;color:var(--text2)}
+.err{min-height:20px;margin-top:10px;font-size:var(--fs-sm);color:#b3261e}
+.back{display:block;text-align:center;margin-top:16px;font-size:var(--fs-xs);color:var(--text2)}
 
-/* 대시보드 */
-header{background:var(--g1);color:#fff;position:sticky;top:0;z-index:5}
+/* 대시보드 머리 */
+header{background:var(--g800);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.12)}
 .hin{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.hin .t{font-family:'Noto Serif KR',serif;font-size:18px;flex:1;min-width:180px}
-.hin .t small{font-family:'Noto Sans KR',sans-serif;font-size:11px;color:rgba(255,255,255,.55);margin-left:8px}
-.hin input{max-width:280px;border:0;padding:9px 14px;font-size:14px}
-.out{font:inherit;font-size:13px;background:transparent;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:7px 12px;cursor:pointer}
-.out:hover{background:rgba(255,255,255,.1)}
+.hin .t{font-size:var(--fs-lg);font-weight:700;flex:1;min-width:180px}
+.hin .t small{font-size:var(--fs-xs);font-weight:400;color:rgba(255,255,255,.6);margin-left:8px}
+.hin input{max-width:280px;border:0;padding:8px 14px;font-size:var(--fs-md);border-radius:var(--r-pill)}
+.out{font:inherit;font-size:var(--fs-sm);background:transparent;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.35);border-radius:var(--r-pill);padding:6px 14px;cursor:pointer}
+.out:hover{background:rgba(255,255,255,.12)}
 .tabs{max-width:1180px;margin:0 auto;padding:0 20px 12px;display:flex;gap:6px;overflow-x:auto}
-/* v1.1 — 분류(그룹)마다 색을 달리해 한눈에 구분 */
-.tab{flex:none;display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:500;padding:6px 13px 6px 10px;border-radius:999px;border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;text-decoration:none}
-.tab::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(255,255,255,.85)}
-.tab:hover{background:#fff;color:var(--c)}
-main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
-section{margin-bottom:22px;scroll-margin-top:120px;background:var(--s);border:1px solid color-mix(in srgb,var(--c) 22%,transparent);border-radius:14px;padding:16px 16px 18px}
-section h2{display:flex;align-items:center;gap:10px;font-family:'Noto Serif KR',serif;font-size:19px;color:var(--c);margin:0 0 14px}
-section h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--c)}
-section h2 span{font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:1px 9px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.app{display:block;background:var(--card);border:1px solid color-mix(in srgb,var(--c) 18%,#fff);border-left:5px solid var(--c);border-radius:10px;padding:13px 15px;text-decoration:none;transition:transform .12s,box-shadow .12s}
-.app:hover{transform:translateY(-2px);box-shadow:0 8px 20px color-mix(in srgb,var(--c) 25%,transparent)}
-.app b{display:block;font-size:15.5px;font-weight:700;color:#111;margin-bottom:4px}
-.app:hover b{color:var(--c)}
-.app i{display:block;font-style:normal;font-size:12.5px;color:#5b6660;line-height:1.45}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:start}
-.sub{background:#fff;border:1px solid color-mix(in srgb,var(--c) 20%,transparent);border-top:4px solid var(--c);border-radius:10px;padding:10px 10px 6px}
-.sub h3{display:flex;align-items:center;justify-content:space-between;font-size:14.5px;font-weight:700;color:var(--c);margin:0 4px 6px}
-.sub h3 span{font-size:11px;color:#fff;background:var(--c);border-radius:999px;padding:0 7px}
-.sub .app{display:flex;align-items:baseline;gap:7px;border:0;border-left:0;border-radius:6px;padding:7px 6px;border-bottom:1px solid #eef1ec}
-.sub .app:last-child{border-bottom:0}
-.sub .app:hover{transform:none;box-shadow:none;background:var(--s)}
-.sub .app b{font-size:14px;margin:0;flex:1}
-.sub .app i{display:none}
-.sub .app .tag{flex:none;margin:0;font-size:10px;padding:1px 5px}
-.sub[hidden],.sub .app[hidden]{display:none}
-.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:7px}
-.tag.in{background:var(--g1);color:var(--lime)}
-.tag.cu{background:#fff4e5;color:#b45309;border:1px solid #f5c98b}
-/* v1.7 — 자주 쓰는 기관 바로가기 (홈페이지 바로가기 전부 포함) */
-.quick{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 22px}
-.quick .qg b{display:block;font-size:12px;color:var(--text2);margin-bottom:7px}
-.quick .qg div{display:flex;flex-wrap:wrap;gap:6px}
-@media(min-width:900px){.quick{grid-template-columns:repeat(4,1fr)}}
-.quick .wide{grid-column:1/-1}
-.quick .qcol{display:grid;gap:12px;align-content:start}
-.quick a{font-size:13.5px;font-weight:500;text-decoration:none;padding:6px 12px;border-radius:8px;background:var(--qs);color:var(--qc);border:1px solid color-mix(in srgb,var(--qc) 25%,transparent)}
-.quick a:hover{background:var(--qc);color:#fff}
-.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--text2);margin:0 2px 16px}
-.legend .tag{margin:0 5px 0 0}
-.none{padding:40px 0;text-align:center;color:var(--text2)}
-/* v1.16 — 수수료 탭에 기장 수수료 계산기 v4.17·재산분야 수수료 계산기 고정 */
-/* v1.15 — 맨 앞 '수수료' 탭: 누르면 수수료 관련 도구만 모아서 보여 줌 (#fee 주소로 바로 열림) */
-.tab.fee{background:var(--lime);color:var(--g1);font-weight:700}
-.tab.fee::before{display:none}
-.tab.fee:hover{background:#fff;color:var(--g1)}
-.tab.all{background:transparent;border:1px solid rgba(255,255,255,.35)}
-.tab.all::before{display:none}
+.tab{flex:none;display:inline-flex;align-items:center;font:inherit;font-size:var(--fs-sm);font-weight:500;padding:6px 14px;border-radius:var(--r-pill);border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;text-decoration:none}
+.tab:hover{background:#fff;color:var(--g800);border-color:#fff}
+.tab.fee{background:var(--lime);color:var(--g900);font-weight:700;border-color:var(--lime)}
+.tab.fee:hover{background:#fff;border-color:#fff}
+.tab.all{background:transparent;border-color:rgba(255,255,255,.4)}
 body.fee-mode .tab.fee{box-shadow:0 0 0 2px #fff}
 body:not(.fee-mode) .tab.all{display:none}
 body:not(.fee-mode) #fee{display:none}
 body.fee-mode #main section:not(#fee),body.fee-mode .quick{display:none!important}
-#fee .feenote{font-size:12.5px;color:var(--text2);margin:-6px 2px 12px}
-/* v1.14 — 정부24 주소를 plus.gov.kr 로 변경 */
-/* v1.13 — 바로가기 추가: 세움터 */
-/* v1.12 — 바로가기 추가: 밸류터치 */
-/* v1.11 — 바로가기 추가: 밸류쇼핑 */
-/* v1.10 — 바로가기 추가: 세법집행기준, 한국표준산업분류, 개별공시지가 */
-/* v1.9 — 그룹 안 소분류(재산: 양도·증여·상속·공통 / 급여: 급여·원천, 4대보험, 퇴사·휴직) */
-/* v1.8 — 브라우저 비밀번호 저장·자동완성 지원, 로그인 유지 90일 */
+
+/* 본문 */
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+section{margin-bottom:20px;scroll-margin-top:120px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 18px 20px}
+section h2{display:flex;align-items:center;gap:10px;font-size:var(--fs-xl);font-weight:700;color:var(--g800);margin:0 0 14px}
+section h2::before{content:"";width:5px;height:20px;border-radius:3px;background:var(--g600)}
+section h2 span,.sub h3 span{font-size:var(--fs-xs);font-weight:700;color:var(--g700);background:var(--g100);border-radius:var(--r-pill);padding:1px 9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.app{display:block;background:#fff;border:1px solid var(--line);border-left:4px solid var(--g600);border-radius:var(--r-md);padding:12px 14px;text-decoration:none;transition:transform .12s,box-shadow .12s,background .12s}
+.app:hover{transform:translateY(-2px);background:var(--g50);box-shadow:0 8px 20px rgba(34,97,58,.14)}
+.app b{display:block;font-size:var(--fs-lg);font-weight:700;color:var(--text);margin-bottom:4px}
+.app:hover b{color:var(--g700)}
+.app i{display:block;font-style:normal;font-size:var(--fs-sm);color:var(--text2);line-height:1.45}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:start}
+.sub{background:var(--g50);border:1px solid var(--line);border-top:3px solid var(--g600);border-radius:var(--r-md);padding:10px 10px 6px}
+.sub h3{display:flex;align-items:center;justify-content:space-between;font-size:var(--fs-md);font-weight:700;color:var(--g800);margin:0 4px 6px}
+.sub .app{display:flex;align-items:baseline;gap:7px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:var(--r-sm);padding:7px 6px}
+.sub .app:last-child{border-bottom:0}
+.sub .app:hover{transform:none;box-shadow:none;background:#fff}
+.sub .app b{font-size:var(--fs-md);margin:0;flex:1}
+.sub .app i{display:none}
+.sub .app .tag{flex:none;margin:0}
+.sub[hidden],.sub .app[hidden]{display:none}
+.tag{display:inline-block;font-size:var(--fs-xs);font-weight:700;line-height:1.4;padding:1px 7px;border-radius:var(--r-sm);margin-bottom:7px;border:1px solid var(--g800)}
+.tag.in{background:var(--g800);color:var(--lime)}
+.tag.cu{background:#fff;color:var(--g700);border-color:var(--g500)}
+
+/* 기관 바로가기 */
+.quick{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;margin-bottom:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 22px}
+.quick .qg b{display:block;font-size:var(--fs-xs);font-weight:700;color:var(--g700);margin-bottom:7px}
+.quick .qg div{display:flex;flex-wrap:wrap;gap:6px}
+@media(min-width:900px){.quick{grid-template-columns:repeat(4,1fr)}}
+.quick .wide{grid-column:1/-1}
+.quick .qcol{display:grid;gap:14px;align-content:start}
+.quick a{font-size:var(--fs-sm);font-weight:500;text-decoration:none;padding:5px 12px;border-radius:var(--r-pill);background:var(--g50);color:var(--g800);border:1px solid var(--line)}
+.quick a:hover{background:var(--g700);border-color:var(--g700);color:#fff}
+
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:var(--fs-sm);color:var(--text2);margin:0 2px 16px}
+.legend .tag{margin:0 5px 0 0}
+.none{padding:40px 0;text-align:center;color:var(--text2)}
+#fee .feenote{font-size:var(--fs-sm);color:var(--text2);margin:-6px 2px 12px}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);border:0}
-footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;font-size:12px;color:var(--text2)}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;font-size:var(--fs-xs);color:var(--text2)}
+/* 이전 기록: v1.16 수수료 탭 고정 도구 · v1.15 수수료 탭 · v1.14 정부24 주소 · v1.10~13 바로가기 추가 · v1.9 소분류 · v1.8 로그인 유지 90일 · v1.7 기관 바로가기 · v1.1 분류별 색(→ v1.17에서 그린 통일로 대체) */
 </style>
 </head>
 <body>
@@ -130,7 +128,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;font-size:12px;color:v
   </header>
   <main>
     <nav class="quick" aria-label="기관 바로가기">
-      <div class="qg" style="--qc:#1f7a45;--qs:#eef7f0"><b>국세</b><div>
+      <div class="qg"><b>국세</b><div>
         <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a>
         <a href="https://www.wehago.com" target="_blank" rel="noopener">위하고</a>
         <a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청</a>
@@ -140,18 +138,18 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;font-size:12px;color:v
         <a href="https://kssc.mods.go.kr:8443/ksscNew_web/kssc/common/ClassificationContent.do?gubun=1&amp;strCategoryNameCode=001" target="_blank" rel="noopener">한국표준산업분류</a>
       </div></div>
       <div class="qcol">
-      <div class="qg" style="--qc:#c2580c;--qs:#fdf3ea"><b>지방세</b><div>
+      <div class="qg"><b>지방세</b><div>
         <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>
         <a href="https://etax.seoul.go.kr" target="_blank" rel="noopener">이택스(서울)</a>
       </div></div>
-      <div class="qg" style="--qc:#0f7a72;--qs:#eaf6f4"><b>중소기업 지원</b><div>
+      <div class="qg"><b>중소기업 지원</b><div>
         <a href="https://www.smes.go.kr/bizlink/support/intro.do" target="_blank" rel="noopener">비즈니스지원단 (세무·노무·법무 상담)</a>
         <a href="https://www.bizinfo.go.kr" target="_blank" rel="noopener">기업마당</a>
         <a href="https://www.startbiz.go.kr" target="_blank" rel="noopener">온라인 법인설립시스템</a>
         <a href="https://www.8899.or.kr" target="_blank" rel="noopener">노란우산공제</a>
       </div></div>
       </div>
-      <div class="qg" style="--qc:#7444b0;--qs:#f4effa"><b>법령·불복</b><div>
+      <div class="qg"><b>법령·불복</b><div>
         <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a>
         <a href="https://taxlaw.nts.go.kr/index.do" target="_blank" rel="noopener">국세법령정보시스템</a>
         <a href="https://taxlaw.nts.go.kr/st/USESTE001P.do?ntstBscId=" target="_blank" rel="noopener">세법집행기준</a>
@@ -159,7 +157,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;font-size:12px;color:v
         <a href="https://www.tt.go.kr" target="_blank" rel="noopener">조세심판원</a>
         <a href="https://www.klac.or.kr" target="_blank" rel="noopener">대한법률구조공단</a>
       </div></div>
-      <div class="qg" style="--qc:#8a6d00;--qs:#faf5e3"><b>등기·부동산·민원</b><div>
+      <div class="qg"><b>등기·부동산·민원</b><div>
         <a href="https://www.iros.go.kr" target="_blank" rel="noopener">인터넷등기소</a>
         <a href="https://plus.gov.kr/" target="_blank" rel="noopener">정부24</a>
         <a href="https://www.eais.go.kr/" target="_blank" rel="noopener">세움터 (건축물대장)</a>
@@ -169,7 +167,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;font-size:12px;color:v
         <a href="https://valueshopping.land/main/map" target="_blank" rel="noopener">밸류쇼핑 (시세 지도)</a>
         <a href="https://valuetouch.kr/main" target="_blank" rel="noopener">밸류터치</a>
       </div></div>
-      <div class="qg wide" style="--qc:#2563a8;--qs:#edf3fb"><b>4대보험·노동</b><div>
+      <div class="qg wide"><b>4대보험·노동</b><div>
         <a href="https://edi.nps.or.kr" target="_blank" rel="noopener">국민연금 EDI</a>
         <a href="https://edi.nhis.or.kr" target="_blank" rel="noopener">건강보험 EDI</a>
         <a href="https://total.comwel.or.kr" target="_blank" rel="noopener">고용·산재 토탈</a>
@@ -223,12 +221,7 @@ function saved() {
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
-/* 분류별 색 [진한 색, 옅은 바탕] — 순서대로 돌아가며 씀 */
-const COLORS = [
-  ['#1f7a45', '#eef7f0'], ['#2563a8', '#edf3fb'], ['#c2580c', '#fdf3ea'], ['#7444b0', '#f4effa'],
-  ['#0f7a72', '#eaf6f4'], ['#b3303b', '#fcefef'], ['#8a6d00', '#faf5e3'], ['#3a4aa0', '#eef0f9']
-];
-const pal = i => `--c:${COLORS[i % COLORS.length][0]};--s:${COLORS[i % COLORS.length][1]}`;
+/* v1.17 — 분류별 색 제거: 모든 분류 같은 그린톤 */
 
 /* v1.9 — 그룹 안 소분류: 앱 항목의 5번째 값으로 묶음. 순서는 그룹의 subs 배열, 없으면 처음 나온 순서 */
 const card = a => `<a class="app" href="${esc(a[1])}" target="_blank" rel="noopener" title="${esc(a[2])}" data-k="${esc((a[0] + ' ' + a[2] + ' ' + (a[4] || '')).toLowerCase())}">
@@ -266,7 +259,7 @@ function feeSection(data) {
   }));
   const inner = apps.length ? body(apps, ['기장·조정', '재산 (상속·증여·양도)', '상속', '증여', '양도', '기타'])
     : '<div class="none">수수료 관련 도구가 아직 목록에 없습니다.</div>';
-  return `<section id="fee" style="--c:#1a4a2a;--s:#f3f9ec"><h2>수수료<span>${apps.length}개</span></h2>
+  return `<section id="fee"><h2>수수료<span>${apps.length}개</span></h2>
     <p class="feenote">기장 수수료·조정료, 상속·증여·양도 신고 수수료 도구만 모았습니다. 고객 안내 전 금액 기준(부가세 별도/포함)을 꼭 확인하세요.</p>${inner}</section>`;
 }
 function feeMode(on) {
@@ -277,12 +270,12 @@ function feeMode(on) {
 window.addEventListener('hashchange', () => feeMode(location.hash === '#fee'));
 function render(data) {
   $('ver').textContent = data.version + ' · ' + data.updated;
-  $('tabs').innerHTML = '<a class="tab fee" href="#fee">💰 수수료</a><a class="tab all" href="#">← 전체 보기</a>' +
-    data.groups.map((g, i) => `<a class="tab" style="${pal(i)}" href="#g${i}">${esc(g.name)}</a>`).join('');
+  $('tabs').innerHTML = '<a class="tab fee" href="#fee">수수료</a><a class="tab all" href="#">← 전체 보기</a>' +
+    data.groups.map((g, i) => `<a class="tab" href="#g${i}">${esc(g.name)}</a>`).join('');
   $('main').innerHTML = '<div class="legend"><span><span class="tag in">내부</span>직원 전용 도구</span><span><span class="tag cu">고객</span>고객에게 링크로 보내는 페이지</span></div>' +
     feeSection(data) +
     data.groups.map((g, i) => `
-    <section id="g${i}" style="${pal(i)}"><h2>${esc(g.name)}<span>${g.apps.length}개</span></h2>${body(g.apps, g.subs)}</section>`).join('') + '<div class="none" id="none" hidden>찾는 도구가 없습니다.</div>';
+    <section id="g${i}"><h2>${esc(g.name)}<span>${g.apps.length}개</span></h2>${body(g.apps, g.subs)}</section>`).join('') + '<div class="none" id="none" hidden>찾는 도구가 없습니다.</div>';
   $('login').hidden = true; $('dash').hidden = false;
   document.querySelectorAll('#tabs .tab:not(.fee):not(.all)').forEach(t => t.addEventListener('click', () => document.body.classList.remove('fee-mode')));
   feeMode(location.hash === '#fee');
