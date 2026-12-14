@@ -94,7 +94,7 @@ body{background:var(--bg);display:flex;justify-content:center;padding:20px 14px 
 </style>
 </head>
 <body>
-<!-- 4대보험 가입 증명 서류 안내 v1.0 (2026. 12. 14.) — 근거: 4대 사회보험 민원서류 접수 등에 관한 고시 별지 제1호서식(가입내역 확인청구서), 4대사회보험 정보연계센터 '증명서 발급 도우미' -->
+<!-- 4대보험 가입 증명 서류 안내 v1.1 (2026. 12. 14.) — 근거: 4대 사회보험 민원서류 접수 등에 관한 고시 별지 제1호서식(가입내역 확인청구서), 4대사회보험 정보연계센터 '증명서 발급 도우미' -->
 <div class="card">
 <div class="hd"><div class="hd-ic">🪪</div><div class="hd-title">4대보험 가입 증명 서류 안내</div><div class="hd-sub">원제우세무사사무소 · 대표님·직원용</div>
 <div class="seg"><button data-s="biz" onclick="seg('biz')">🏢 회사에서 발급</button><button data-s="emp" onclick="seg('emp')">🙋 직원 본인 발급</button></div></div>
@@ -133,6 +133,8 @@ body{background:var(--bg);display:flex;justify-content:center;padding:20px 14px 
 <div class="cap">② 4곳 모두 ‘출력가능’ → 증명서 출력 (처리확인 번호는 가렸습니다)</div>
 <div class="shot"><a href="step6.png" target="_blank" rel="noopener"><img src="step6.png" alt="증명서 상세내역 — 4곳 모두 출력가능" loading="lazy"></a></div>
 <div class="row"><div class="nb">4</div><div><div class="main">꼭 출력(프린트·PDF 저장) 또는 웹팩스 전송</div><div class="hint">증명서 진위 확인을 위해 출력(프린트출력·PDF저장) 또는 웹팩스전송을 해야 합니다. 신청한 증명서는 90일 이내에 발급할 수 있습니다</div></div></div>
+<div class="cap" style="margin-top:8px">③ 발급 결과 예시 — 왼쪽 위에 <b>‘확인용’</b>이 찍히고, 사업장 정보 아래 직원별 성명·자격취득일(국민연금·건강·산재·고용)이 나옵니다 (번호·상호는 가렸습니다)</div>
+<div class="shot"><a href="step7.png" target="_blank" rel="noopener"><img src="step7.png" alt="사업장 가입자 명부 발급 결과 예시 — 확인용" loading="lazy"></a></div>
 </div>
 
 <div class="sec"><div class="sec-hd"><span class="mk" style="background:var(--g)">B</span>개별가입자 — 특정 직원만</div>
@@ -166,7 +168,7 @@ body{background:var(--bg);display:flex;justify-content:center;padding:20px 14px 
 <div class="sec"><div class="send"><span class="law">근거: 「4대 사회보험 민원서류 접수 등에 관한 고시」 별지 제1호서식(사업장용: 사업장가입내역확인서·사업장가입자명부 / 개인용: 가입자가입내역확인서), 4대사회보험 정보연계센터 증명서 발급 안내·신청 화면(2026. 12. 14. 확인). 메뉴 이름은 사이트 개편에 따라 달라질 수 있습니다.</span></div>
 <div class="btns"><button class="btn" onclick="copyLink()">🔗 이 안내 링크 복사</button><a class="btn p" href="https://www.4insure.or.kr" target="_blank" rel="noopener">정보연계센터 열기</a></div></div>
 <div class="ft"><div class="ft-l">원제우세무사사무소</div><a class="ft-r" href="tel:0323214521">📞 032-321-4521</a></div>
-<div class="ver">v1.0 · 2026. 12. 14. 기준 · 일반 안내이며 발급 화면은 정보연계센터 개편에 따라 달라질 수 있습니다</div>
+<div class="ver">v1.1 · 2026. 12. 14. 기준 · 일반 안내이며 발급 화면은 정보연계센터 개편에 따라 달라질 수 있습니다</div>
 </div>
 <div class="toast" id="toast"></div>
 <script>
