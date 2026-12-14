@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* v1.19 — 맨 끝 '~2026년 귀속' 탭 추가 (보관본 비교용)
+/* v1.20 — 분류(그룹)별 구분색: 탭 점·제목 막대·소분류 띠·카드 왼쪽 선을 그룹 색으로. 머리·로그인·배지는 그린 유지 · 바로가기 맨 위 '메일·일정'(Gmail·구글 캘린더) 추가
+   v1.19 — 맨 끝 '~2026년 귀속' 탭 추가 (보관본 비교용)
    v1.18 — 상담 안내 자료·시가 계산기 추가 (EXTRA)
    v1.17 — 전체 그린톤 통일: 글꼴 1종(Noto Sans KR), 글자 크기 5단계, 모서리 3단계, 분류별 무지개색 제거 */
 :root{
@@ -61,9 +62,9 @@ body.fee-mode #main section:not(#fee),body.fee-mode .quick{display:none!importan
 
 /* 본문 */
 main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
-section{margin-bottom:20px;scroll-margin-top:120px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 18px 20px}
-section h2{display:flex;align-items:center;gap:10px;font-size:var(--fs-xl);font-weight:700;color:var(--g800);margin:0 0 14px}
-section h2::before{content:"";width:5px;height:20px;border-radius:3px;background:var(--g600)}
+section{border-top:4px solid var(--c,var(--line))!important;margin-bottom:20px;scroll-margin-top:120px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 18px 20px}
+section h2{display:flex;align-items:center;gap:10px;font-size:var(--fs-xl);font-weight:700;color:var(--c,var(--g800));margin:0 0 14px}
+section h2::before{content:"";width:5px;height:20px;border-radius:3px;background:var(--c,var(--g600))}
 section h2 span,.sub h3 span{font-size:var(--fs-xs);font-weight:700;color:var(--g700);background:var(--g100);border-radius:var(--r-pill);padding:1px 9px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .app{display:block;background:#fff;border:1px solid var(--line);border-left:4px solid var(--g600);border-radius:var(--r-md);padding:12px 14px;text-decoration:none;transition:transform .12s,box-shadow .12s,background .12s}
@@ -102,6 +103,14 @@ section h2 span,.sub h3 span{font-size:var(--fs-xs);font-weight:700;color:var(--
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);border:0}
 footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;font-size:var(--fs-xs);color:var(--text2)}
 /* 이전 기록: v1.16 수수료 탭 고정 도구 · v1.15 수수료 탭 · v1.14 정부24 주소 · v1.10~13 바로가기 추가 · v1.9 소분류 · v1.8 로그인 유지 90일 · v1.7 기관 바로가기 · v1.1 분류별 색(→ v1.17에서 그린 통일로 대체) */
+/* v1.20 분류 구분색 */
+section h2 span{color:var(--c,var(--g700));background:color-mix(in srgb,var(--c,var(--g600)) 12%,#fff)}
+section .sub{border-top-color:var(--c,var(--g600));background:color-mix(in srgb,var(--c,var(--g600)) 5%,#fff)}
+section .sub h3{color:var(--c,var(--g800))}
+section .sub h3 span{color:var(--c,var(--g700));background:color-mix(in srgb,var(--c,var(--g600)) 12%,#fff)}
+section .grid .app{border-left-color:var(--c,var(--g600))}
+section .app:hover b{color:var(--c,var(--g700))}
+.tab[style]::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
 </style>
 </head>
 <body>
@@ -131,6 +140,10 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;font-size:var(--fs-xs)
   </header>
   <main>
     <nav class="quick" aria-label="기관 바로가기">
+      <div class="qg wide"><b>메일·일정</b><div>
+        <a href="https://mail.google.com/mail/" target="_blank" rel="noopener">Gmail (구글 메일)</a>
+        <a href="https://calendar.google.com/calendar/" target="_blank" rel="noopener">구글 캘린더</a>
+      </div></div>
       <div class="qg"><b>국세</b><div>
         <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a>
         <a href="https://www.wehago.com" target="_blank" rel="noopener">위하고</a>
@@ -224,7 +237,14 @@ function saved() {
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
-/* v1.17 — 분류별 색 제거: 모든 분류 같은 그린톤 */
+/* v1.20 — 분류별 구분색 (그룹 이름으로 정함, 순서가 바뀌어도 색 유지). 머리·배지는 그린 */
+const GCOLOR = [
+  [/통합/, '#2d7a4a'], [/개정|기록/, '#5a6b78'], [/부가세|카드/, '#2b6cb0'], [/종합소득/, '#d06a12'],
+  [/법인|세액공제/, '#5a4bb0'], [/급여|보험|노무/, '#a87b10'], [/재산|양도|상속|증여/, '#b5363f'],
+  [/수임|사무소|운영/, '#14808c'], [/사업자|라이프|개업|폐업/, '#8e4a9e'], [/귀속|보관/, '#7b8178']
+];
+const SPARE = ['#2b6cb0', '#d06a12', '#5a4bb0', '#b5363f', '#14808c', '#8e4a9e', '#a87b10'];
+const gcolor = (name, i) => (GCOLOR.find(c => c[0].test(name)) || [0, SPARE[i % SPARE.length]])[1];
 
 /* v1.9 — 그룹 안 소분류: 앱 항목의 5번째 값으로 묶음. 순서는 그룹의 subs 배열, 없으면 처음 나온 순서 */
 const card = a => `<a class="app" href="${esc(a[1])}" target="_blank" rel="noopener" title="${esc(a[2])}" data-k="${esc((a[0] + ' ' + a[2] + ' ' + (a[4] || '')).toLowerCase())}">
@@ -262,7 +282,7 @@ function feeSection(data) {
   }));
   const inner = apps.length ? body(apps, ['기장·조정', '재산 (상속·증여·양도)', '상속', '증여', '양도', '기타'])
     : '<div class="none">수수료 관련 도구가 아직 목록에 없습니다.</div>';
-  return `<section id="fee"><h2>수수료<span>${apps.length}개</span></h2>
+  return `<section id="fee" style="--c:var(--g800)"><h2>수수료<span>${apps.length}개</span></h2>
     <p class="feenote">기장 수수료·조정료, 상속·증여·양도 신고 수수료 도구만 모았습니다. 고객 안내 전 금액 기준(부가세 별도/포함)을 꼭 확인하세요.</p>${inner}</section>`;
 }
 function feeMode(on) {
@@ -303,13 +323,13 @@ function addExtra(data) {
 }
 function render(data) {
   addExtra(data);
-  $('ver').textContent = data.version + ' · ' + data.updated;
+  $('ver').textContent = data.version + ' · ' + data.updated + ' · 화면 v1.20';
   $('tabs').innerHTML = '<a class="tab fee" href="#fee">수수료</a><a class="tab all" href="#">← 전체 보기</a>' +
-    data.groups.map((g, i) => `<a class="tab${g.name === ARCHIVE.name ? ' arc' : ''}" href="#g${i}">${esc(g.name)}</a>`).join('');
+    data.groups.map((g, i) => `<a class="tab${g.name === ARCHIVE.name ? ' arc' : ''}" href="#g${i}" style="--c:${gcolor(g.name, i)}">${esc(g.name)}</a>`).join('');
   $('main').innerHTML = '<div class="legend"><span><span class="tag in">내부</span>직원 전용 도구</span><span><span class="tag cu">고객</span>고객에게 링크로 보내는 페이지</span></div>' +
     feeSection(data) +
     data.groups.map((g, i) => `
-    <section id="g${i}"><h2>${esc(g.name)}<span>${g.apps.length}개</span></h2>${body(g.apps, g.subs)}</section>`).join('') + '<div class="none" id="none" hidden>찾는 도구가 없습니다.</div>';
+    <section id="g${i}" style="--c:${gcolor(g.name, i)}"><h2>${esc(g.name)}<span>${g.apps.length}개</span></h2>${body(g.apps, g.subs)}</section>`).join('') + '<div class="none" id="none" hidden>찾는 도구가 없습니다.</div>';
   $('login').hidden = true; $('dash').hidden = false;
   document.querySelectorAll('#tabs .tab:not(.fee):not(.all)').forEach(t => t.addEventListener('click', () => document.body.classList.remove('fee-mode')));
   feeMode(location.hash === '#fee');
