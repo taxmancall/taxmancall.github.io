@@ -38,7 +38,7 @@ header p{margin:0;max-width:760px;opacity:.92}
 <div class="brand">원제우세무사</div>
 <h1>2026년 소득이 달라지면,<br>세금과 보험료는 얼마나 달라질까</h1>
 <p>2025년 종합소득세 신고서(프리랜서) 또는 연말정산 원천징수영수증(근로자)을 올리고 2026년 예상 마진이나 추가 상여를 넣으면, 소득세·지방소득세가 얼마나 달라지는지 계산합니다. 근로자는 4대보험 본인 부담도 함께 봅니다.</p>
-<span class="ver">v1.25 · 2026.12.14. 기준</span>
+<span class="ver">v1.26 · 2026.12.14. 기준</span>
 </div></header>
 
 <style>
@@ -342,12 +342,14 @@ function pickEmp(lines,fuzzy){
     const D=[...new Set(A.filter(v=>!ex.includes(v)))];
     const P1=D.filter(v=>v>=g*.015&&v<=Math.min(g*.046,3.7e6)),H1=D.filter(v=>v>=g*.025&&v<=g*.065),E1=[0].concat(D.filter(v=>v>=g*.004&&v<=g*.011));
     const ver=(np,hl)=>{for(const ei of E1)for(let k=1;k<=10;k++)if(S.has(inc-np-hl-ei-15e5*k)&&(ei===0||S.has(hl+ei)))return ei;return null};
-    const hl=H1.filter(v=>cnt(v)>=2).sort((x,y)=>cnt(y)-cnt(x)||y-x)[0]??H1.find(v=>P1.some(n=>n!==v&&ver(n,v)!=null));
+    const expN=Math.min(g,7524e4)*.045,expH=g*.03545*1.1295,dev=(v,e)=>Math.abs(v-e)/e,sc=(v,e)=>cnt(v)-(dev(v,e)>.25?2:0)-dev(v,e);
+    const np=P1.filter(v=>cnt(v)>=2||dev(v,expN)<.05).sort((x,y)=>sc(y,expN)-sc(x,expN))[0];
+    const hc=H1.filter(v=>v!==np);
+    const hl=hc.filter(v=>cnt(v)>=2||dev(v,expH)<.15).sort((x,y)=>sc(y,expH)-sc(x,expH))[0]??(np!=null?hc.find(v=>ver(np,v)!=null):undefined);
+    if(np!=null){r.np=np;if(cnt(np)>=3)r._ok.np=1}
     if(hl!=null){r.hl=hl;
-      const pc=P1.filter(v=>v!==hl);
-      const np=pc.find(v=>ver(v,hl)!=null)??pc.filter(v=>cnt(v)>=2).sort((x,y)=>cnt(y)-cnt(x))[0];
-      if(np!=null){r.np=np;const e=ver(np,hl);if(e!=null){r.ei=e;r._ok.np=r._ok.hl=r._ok.ei=1}}
-      if(r.ei==null){const e=E1.find(v=>v>0&&S.has(hl+v));r.ei=e??0;if(e!=null||cnt(hl)>=3)r._ok.ei=1}
+      const e=np!=null?ver(np,hl):null;if(e!=null){r.ei=e;r._ok.np=r._ok.hl=r._ok.ei=1}
+      if(r.ei==null){const e2=E1.find(v=>v>0&&S.has(hl+v));r.ei=e2??0;if(e2!=null||cnt(hl)>=3)r._ok.ei=1}
       if(cnt(hl)>=3)r._ok.hl=1}
     if(r.hl==null){const hh=lab(['건강보험료']);if(hh!=null&&hh<=g*.065&&hh>=1e4)r.hl=hh}
     if(r.np==null){const n2=lab(['국민연금보험료']);if(n2!=null&&n2<=g*.046&&n2>=1e4)r.np=n2}}
