@@ -38,7 +38,7 @@ header p{margin:0;max-width:760px;opacity:.92}
 <div class="brand">원제우세무사</div>
 <h1>2026년 소득이 달라지면,<br>세금과 보험료는 얼마나 달라질까</h1>
 <p>2025년 종합소득세 신고서(프리랜서) 또는 연말정산 원천징수영수증(근로자)을 올리고 2026년 예상 마진이나 추가 상여를 넣으면, 소득세·지방소득세와 건강보험·국민연금이 얼마나 달라지는지 5가지 경우로 계산합니다.</p>
-<span class="ver">v1.10 · 2026.12.14. 기준</span>
+<span class="ver">v1.11 · 2026.12.14. 기준</span>
 </div></header>
 
 <style>
@@ -122,6 +122,8 @@ header p{margin:0;max-width:760px;opacity:.92}
 <div class="f big" style="padding:10px;border-radius:10px;margin-bottom:8px"><label for="ebo"><b>추가 상여 1안</b><small>과세되는 근로소득으로 추가</small></label><input id="ebo" inputmode="numeric" value="10,000,000"></div>
 <div class="f big" style="padding:10px;border-radius:10px"><label for="ebo2"><b>추가 상여 2안</b><small>비우면 1안만 계산</small></label><input id="ebo2" inputmode="numeric" value="20,000,000"></div>
 </div>
+<div class="btns" style="margin-top:14px"><button id="recalc" style="flex:1;font-size:17px">재계산</button></div>
+<p class="note" id="recalcMsg">올린 자료는 그대로 두고, 2026년 금액만 바꿔서 누르면 됩니다.</p>
 <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;color:var(--gd);min-height:44px;display:flex;align-items:center">적용 요율·상하한 (직접 수정 가능)</summary>
 <div class="f"><label for="hr">건강보험료율 (%)<small>2026·2027 7.19%</small></label><input id="hr" value="7.19"></div>
 <div class="f"><label for="lr">장기요양 (건보료 대비 %)<small>2026 13.14% · 2027 13.90%</small></label><input id="lr" value="13.90"></div>
@@ -614,6 +616,7 @@ bindDrop('pdf','drop',CTX.fl);bindDrop('pdfE','dropE',CTX.emp);
 $('ocr').addEventListener('click',()=>{C=CTX.fl;ocr()});$('ocrE').addEventListener('click',()=>{C=CTX.emp;ocr()});
 $('pdfsave').addEventListener('click',()=>{const t=document.title;try{document.title='원제우세무사_'+(mode==='emp'?'상여_예상세금보험료':'2026마진별_예상세금보험료');window.print()}catch(e){}document.title=t;if(!ONSITE)$('pdfsaveMsg').innerHTML='이 화면에서는 인쇄가 막혀 있을 수 있습니다. <a href="https://taxmancall.com/fl-83982a6a296b11/">사무소 사이트 주소</a>에서 ‘PDF 저장’을 눌러 인쇄 창의 ‘PDF로 저장’을 선택해 주세요.'});
 const topB=$('top');addEventListener('scroll',()=>{topB.hidden=scrollY<500},{passive:true});topB.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+$('recalc').addEventListener('click',()=>{moneyIds.forEach(i=>{const el=$(i);if(el.value.trim()!=='')el.value=won(num(i))});msgDirty=false;render();const d=new Date();$('recalcMsg').textContent='올린 자료 그대로 다시 계산했습니다 ('+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')+').';document.querySelector('.res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 setMode(mode,true);
 }
 </script>
