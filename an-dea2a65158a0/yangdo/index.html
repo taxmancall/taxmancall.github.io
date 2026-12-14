@@ -104,7 +104,7 @@ body{background:var(--bg);display:flex;justify-content:center;padding:20px 14px 
 </div><div class="note law">소득세법 제105조 제1항 제2호(국내주식 예정신고), 제110조(확정신고) · 해외주식은 예정신고 없이 확정신고만</div>
 <div class="calc">판 날 <input type="date" id="dy2"><select id="sy2"><option value="k">국내주식</option><option value="f">해외주식</option></select><button class="btn p" style="flex:none;padding:7px 14px" onclick="const d=val('dy2');if(d)show('ry2',document.getElementById('sy2').value==='k'?[['양도세 예정신고·납부',halfPlus(d,2)],['증권거래세(직접 양도 시)',halfPlus(d,2)]]:[['해외주식 확정신고·납부',nextMay(d)]])">계산</button></div>
 <div class="res" id="ry2"></div></div>
-<div data-k="house"><div class="tip"><div class="wt">🆕 2027년부터 달라지는 점 (2026.12.2. 국회 통과)</div><div>● 다주택자 조정대상지역 주택 중과 한시 완화: 2주택 +20%p → 2027년 양도분 +5%p (2028년 +10%p), 3주택 이상도 완화(+30%p → +10%p·+15%p, 적용 연도는 상담 때 확인)<br>● 1세대 1주택 장기보유특별공제는 2028년부터 거주 기간 중심으로 바뀝니다(2027년 양도분은 종전과 같음)<br>● 세부 요건은 상담 때 확인해 드립니다</div></div></div>
+<div data-k="house"><div class="tip"><div class="wt">🆕 2027년부터 달라지는 점 (2026.12.2. 국회 통과)</div><div>● 다주택자 조정대상지역 주택 중과 한시 완화: 2주택 +20%p → 2027년 양도분 +5%p (2028년 +10%p), 3주택 이상 +30%p → 2027년 +10%p (2028년 +15%p) — 보유 2년 이상 주택만, 중과 주택은 장기보유특별공제 배제 유지<br>● 10년 이상 거주·양도가액 30억원 이하 1세대 1주택은 2027년 양도분부터 기본공제 2,500만원<br>● 1세대 1주택 장기보유특별공제는 2028년부터 거주 기간 중심으로 바뀝니다(2027년 양도분은 종전과 같음)<br>● 세부 요건은 상담 때 확인해 드립니다</div></div></div>
 <div class="tip"><div class="wt">📌 지방소득세도 함께</div><div>양도소득세의 10%를 지방소득세로 같은 기한까지 위택스에 신고·납부합니다. 사무소에서 함께 처리해 드립니다.</div></div>
 <div class="warn"><div class="wt">⚠️ 기한을 넘기면</div><div>● 무신고가산세: 납부할 세액의 20%<br>● 납부지연가산세: 하루 0.022%<br><span class="law">국세기본법 제47조의2, 제47조의4</span></div></div>
 </div><div class="sec"><div class="sec-hd">📮 서류 보내실 곳</div>

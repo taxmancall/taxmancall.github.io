@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* v1.18 — 상담 안내 자료·시가 계산기 추가 (EXTRA)
+/* v1.19 — 맨 끝 '~2026년 귀속' 탭 추가 (보관본 비교용)
+   v1.18 — 상담 안내 자료·시가 계산기 추가 (EXTRA)
    v1.17 — 전체 그린톤 통일: 글꼴 1종(Noto Sans KR), 글자 크기 5단계, 모서리 3단계, 분류별 무지개색 제거 */
 :root{
   --g900:#163d24;--g800:#1a4a2a;--g700:#22613a;--g600:#2d7a4a;--g500:#3f9460;
@@ -54,6 +55,7 @@ header{background:var(--g800);color:#fff;position:sticky;top:0;z-index:5;box-sha
 .tab.all{background:transparent;border-color:rgba(255,255,255,.4)}
 body.fee-mode .tab.fee{box-shadow:0 0 0 2px #fff}
 body:not(.fee-mode) .tab.all{display:none}
+.tab.arc{background:transparent;border-style:dashed;color:rgba(255,255,255,.85)}
 body:not(.fee-mode) #fee{display:none}
 body.fee-mode #main section:not(#fee),body.fee-mode .quick{display:none!important}
 
@@ -278,7 +280,16 @@ const EXTRA = [
   [/^재산/, '특수관계인 시가 계산기', 'https://taxmancall.com/tax-tools/siga-calc.html', '저가·고가 양수도 시 증여세·양도세 문제없는 금액 범위', '내부', '공통'],
   [/부가세/, '사업용 계좌·카드 등록 안내', '/an-dea2a65158a0/saeop/', '개인사업자 — 계좌 미등록 감면 배제·가산세, 카드 미등록 공제 누락', '고객', '']
 ];
+/* v1.19 — 맨 끝 '~2026년 귀속' 탭: 2027 개정 전 버전 보관본 (2026.12.14. 시점 복사). 비교용 */
+const ARCHIVE = { name: '~2026년 귀속', subs: ['재산', '급여·노무', '배당'], apps: [
+  ['특수관계인 시가 계산기 (~2026 귀속)', '/y2026-7272a083b6/tax-tools/siga-calc.html', '다주택 중과 2026.5.10. 부활 기준', '내부', '재산'],
+  ['세금 즉답 계산기 taxcal (~2026 귀속)', '/y2026-7272a083b6/taxcal/', '2026 세율·중과·장기요양 13.14%', '내부', '재산'],
+  ['급여 계산기 (~2026 귀속)', '/y2026-7272a083b6/salary/', '최저임금 10,320원 · 국민연금 9.5%', '내부', '급여·노무'],
+  ['노무 통합 대시보드 (~2026 귀속)', '/y2026-7272a083b6/nomu/', '2026 요율·최저임금 기준', '내부', '급여·노무'],
+  ['배당 계산기 (~2026 귀속)', '/y2026-7272a083b6/dividend/', '2026 건강보험·장기요양 기준', '내부', '배당']
+] };
 function addExtra(data) {
+  if (!data.groups.some(g => g.name === ARCHIVE.name)) data.groups.push(JSON.parse(JSON.stringify(ARCHIVE)));
   EXTRA.forEach(e => {
     const g = data.groups.find(x => e[0].test(x.name)) || (() => { const n = { name: '추가 도구', apps: [] }; data.groups.push(n); return n; })();
     if (g.apps.some(a => feeKey(a[1]) === feeKey(e[2]))) return;
@@ -290,7 +301,7 @@ function render(data) {
   addExtra(data);
   $('ver').textContent = data.version + ' · ' + data.updated;
   $('tabs').innerHTML = '<a class="tab fee" href="#fee">수수료</a><a class="tab all" href="#">← 전체 보기</a>' +
-    data.groups.map((g, i) => `<a class="tab" href="#g${i}">${esc(g.name)}</a>`).join('');
+    data.groups.map((g, i) => `<a class="tab${g.name === ARCHIVE.name ? ' arc' : ''}" href="#g${i}">${esc(g.name)}</a>`).join('');
   $('main').innerHTML = '<div class="legend"><span><span class="tag in">내부</span>직원 전용 도구</span><span><span class="tag cu">고객</span>고객에게 링크로 보내는 페이지</span></div>' +
     feeSection(data) +
     data.groups.map((g, i) => `

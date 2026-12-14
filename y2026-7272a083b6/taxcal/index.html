@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<!-- taxcal v7.0 (2026-12-09) — PDF: 쪽 번호(1 / 3), 오른쪽 끝 글자 잘림·머리글 잘림·글자 겹침·단어 중간 줄바꿈 수정, 입력 안내 문구 제거 / 피부양자 탈락 안내·마진 정의 보완 / v6.9 (2026-12-09) — 단독vs공동 하단: 출자금 작성 안내 + 구성원별 출자금 입력(금액·노무 참여) → 신청서 출자금 합계 표시, 동업계약서에 출자 조항 자동 기재 / v6.8 (2026-12-09) — PDF: 페이지 나눔으로 생기는 큰 공란에 그림(성장 막대)과 문구 표시 / v6.7 (2026-12-09) — 단독vs공동 자금 안내: 출자금 대출이자·지분 이전 과세를 경우별로 명확히 정리(대법원 2025두35585 반영) / v6.6 (2026-12-09) — PDF 파일명·머리글에 마진 표시(예: 마진1억) / v6.5 (2026-12-09) — 단독vs공동 절차표: 사업자등록번호 유지 여부 표시(단독→공동·공동→단독 모두 정정이면 유지) / v6.4 (2026-12-09) — 단독vs공동: 지분율을 %로 표시(기본값 균등 50%·33.33%), 분수 표기 제거 / v6.3 (2026-12-09) — 동업계약서: 세무서 제출용(간이) 양식 추가·기본값, 상세 양식은 당사자 간 약정용으로 구분 / v6.2 (2026-12-09) — 단독vs공동: 구성원 이름 입력(미입력 시 대표·구성원1·2), 비율 기본 균등(1/2·1/3)·입력 시 그 비율, 동업계약서 워드에 이름·비율 자동 기재 / v6.1 (2026-12-09) — PDF 저장: 인쇄 대화상자 없이 파일명 자동 지정 후 바로 다운로드(실패 시 기존 인쇄 방식) / v6.0 (2026-12-09) — 단독vs공동: 동업계약서 워드 양식 다운로드(신규용·전환용 × 2인·3인) / v5.9 (2026-12-09) — 단독vs공동: 인원을 1명 더 늘릴 때(2인→3인 1/3씩, 3인→4인 1/4씩) 세금 비교표 + 고객 PDF 표시 체크박스 / v5.8 (2026-12-09) — 단독vs공동: 유리 금액을 연간으로 명시하고 월 환산액 병기 / v5.7 (2026-12-09) — 단독vs공동: "아주 기본적인 세금·건보료 비교용" 보고서 취지 문구 / v5.6 (2026-12-09) — 단독vs공동: 보수 외 소득·타소득 건보료 추가 안내 문구 / v5.5 (2026-12-09) — 단독vs공동 표: 건강보험료 요율 표시 / v5.4 (2026-12-09) — 단독vs공동 절차표: 임대차계약서 공동명의로 다시 작성 / v5.3 (2026-12-09) — 단독vs공동: 기본공제만 반영·공제 감면 미반영 안내 박스 / v5.2 (2026-12-09) — 단독vs공동 표: 개인 단독·공동사업 합계 열 테두리 진하게 / v5.1 (2026-12-09) — 단독vs공동: 마진 증감(±20·±40%) 비교표 추가 + 고객 PDF 표시 체크박스 / v5.0 (2026-12-09) — 단독vs공동: 행정 절차·자금 안내 추가, 비율별 비교표·절차 안내의 고객 PDF 표시 여부 체크박스 / v4.9 (2026-12-09) — 단독vs공동: 대표 비율 ±10·±20%p 변화 비교표 추가 / v4.8 (2026-12-09) — 단독vs공동 표 가운데 정렬 / v4.7 (2026-12-09) — 단독vs공동 탭 추가: 개인 단독 vs 공동사업(2·3인, 손익분배비율 입력) 세금·건보료 비교 / v4.6 (2026-11-30) — PDF(고객용)에서 계산 상세행·법령 안내문 숨김, 화면(사무소용)에는 유지 / v4.5 PDF: 상세표 모든 행 글자 크기 통일·행 간격 축소 / v4.4 PDF: 상세표 머리글 줄 깨짐 수정, 빈 페이지 제거(강제 페이지 나눔 해제) / v4.3 보고 취지 안내문 "국민연금, 개별 공제·감면 등 제외"로 정리 / v4.2 보고 취지 안내문에서 "법인 설립·운영 비용" 문구 삭제 / v4.1 미반영 안내: 노란우산공제·인적공제 맨 앞 강조 / v4.0 개인vs법인: "계산에 반영하지 않은 항목(감면·공제 등)" 안내 박스 / v3.9 최저 부담 카드 배지의 "단독 대비" 글자 안 보이던 문제 수정 / v3.8 보고 취지를 "개인 vs 법인 고민하는 대표님" 대상 문구로, 인쇄 머리글에 사무소 연락처 / v3.7 개인vs법인: 보고 취지 명시, 제목·입력 라벨 ①~⑤ 체계로 정리 / v3.6 ④·⑤ 등 긴 제목 글자 크기 조정(한 줄 유지) / v3.5 개인vs법인 표 머리글 그린(브랜드색) 적용, 머리글 줄바꿈 정리 / v3.4 PDF 저장 시 박스·카드·표가 페이지 경계에서 잘리지 않도록 인쇄 레이아웃 보정 / v3.3 카드 하단 유리/불리 배지 높이 통일, 단독 대비 요약 줄을 정렬된 표로 / v3.2 개인vs법인 카드: 항목별 줄(제목·총부담·막대·활용금액·보관금·배지) 높이 통일 / v3.1 개인vs법인: 비교 탭 화면 폭 확대, 카드 배지·보관금 문구 줄바꿈 정리 / v3.0 개인vs법인: 개인 공동사업(인원·대표 지분) 추가 → 단독·공동·법인(급여만·일부배당·전액배당) 5안 비교 / v2.9 개인vs법인: 대표 소득세를 근로소득세·배당소득세·종소세 추가납부 세목별 분리 / v2.8 개인vs법인: 배당 일부(C, 기본 2천만)·전액(D) 구분 4안 비교 / v2.7 개인vs법인: "어떤 구조가 유리한가" 결론 박스(최적: 법인+급여만, 전부 꺼낼 때, 배당 2천 분할 팁) / v2.6 꺼내는 비용 박스 금액 줄바꿈 방지 / v2.5 개인vs법인: "대표자 활용 금액" 기준 표시(법인 보관금은 대표 임의 사용 불가로 분리), 법인 돈 꺼내는 비용(B→C) 표시 / v2.4 개인vs법인 카드: A·B·C 테두리 색 구분(파랑·초록·주황) / v2.3 개인vs법인: B안 표현 "유보" → "급여만 (이익은 법인에)" / v2.2 개인vs법인 카드: 유리/불리 금액 붉은색 강조 / v2.1 개인vs법인 표: 줄 간격·세로 정렬 통일 / v2.0 개인vs법인 표: 금액 줄바꿈 방지("이상/이하" 분리), 항목명 열 폭 고정 / v1.9 개인vs법인: 비교 카드 배지를 "개인 대비 ○원 유리/불리"로 표현 / v1.8 개인vs법인: 표준세액공제 반영(사업자 7만·근로자 13만, 소득세법 §59의4⑨) / v1.7 개인vs법인: 세목별 국세·지방소득세 분리 표시, 개인 종소세에 본인 기본공제 150만 반영(법인 측과 동일 조건) / v1.6 개인vs법인: 결과 상단 3안 비교 카드(총부담·실수령·개인 대비 차액, 최저부담 강조) / v1.5 개인vs법인 결과 PDF 저장 버튼, 전 탭 맨위로 가기 버튼 / v1.4 개인vs법인 C열: 배당 종합과세를 종소세 확정신고로 표시(원천징수 기납부·5월 추가납부) / v1.3 개인vs법인: 유보금 전액 배당 시나리오(분리/종합과세·비교과세·Gross-up 10%·배당세액공제) + 보수외소득 2천만 초과 건보료 / v1.2 (2026-10-30) — 증여세 탭: 재산 유형(현금/주택/상가) 선택 시 취득세 합산 총 부담 표시 / v1.1 부담부증여 주택·상가 구분 -->
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>(~2026 귀속) 세금 즉답 계산기 | 원제우세무사사무소</title>
+<style>
+  :root{
+    --navy:#0d2b2a;
+    --teal:#0f6656;
+    --teal-light:#e8f3f0;
+    --cream:#faf8f4;
+    --ink:#1b2320;
+    --sub:#5b6b66;
+    --line:#d9e3df;
+    --warn:#a5470f;
+    --warn-bg:#fbeee3;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    background:var(--navy); color:#f2f7f5; padding:22px 20px 18px;
+    position:sticky; top:0; z-index:10;
+  }
+  header h1{margin:0; font-size:19px; letter-spacing:-0.02em;}
+  header p{margin:4px 0 0; font-size:12.5px; color:#9fb8b3;}
+  .warnbar{
+    background:var(--warn-bg); color:var(--warn); font-size:12px;
+    padding:9px 16px; border-bottom:1px solid #f0d9c3; line-height:1.5;
+  }
+  nav{
+    display:flex; overflow-x:auto; gap:6px; padding:10px 12px; background:#fff;
+    border-bottom:1px solid var(--line); position:sticky; top:76px; z-index:9;
+  }
+  nav button{
+    flex:0 0 auto; border:1px solid var(--line); background:#fff; color:var(--sub);
+    padding:8px 14px; border-radius:999px; font-size:13.5px; cursor:pointer;
+    font-weight:600; white-space:nowrap;
+  }
+  nav button.active{ background:var(--teal); border-color:var(--teal); color:#fff; }
+  main{ padding:16px; max-width:640px; margin:0 auto 60px; }
+  .panel{ display:none; }
+  .panel.active{ display:block; }
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:18px 16px; margin-bottom:14px;
+  }
+  .card h2{ font-size:15px; margin:0 0 12px; color:var(--navy); }
+  .field{ margin-bottom:12px; }
+  .field label{ display:block; font-size:12.5px; color:var(--sub); margin-bottom:5px; font-weight:600; }
+  .field input[type=number], .field select{
+    width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:9px;
+    font-size:15px; font-family:inherit; background:#fcfcfb;
+  }
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .chip-group{ display:flex; flex-wrap:wrap; gap:6px; }
+  .chip-group label{
+    border:1px solid var(--line); border-radius:999px; padding:7px 12px; font-size:13px;
+    cursor:pointer; color:var(--ink); font-weight:500; background:#fff;
+  }
+  .chip-group input{ display:none; }
+  .chip-group input:checked + span{ font-weight:700; }
+  .chip-group label:has(input:checked){ background:var(--teal); border-color:var(--teal); color:#fff; }
+  .checkline{ display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--ink); margin-bottom:10px;}
+  .result{
+    background:var(--teal-light); border-radius:12px; padding:16px; margin-top:4px;
+  }
+  .result .big{ font-size:26px; font-weight:800; color:var(--teal); font-variant-numeric:tabular-nums; }
+  .result .biglabel{ font-size:12px; color:var(--sub); font-weight:600; margin-bottom:2px;}
+  .breakdown{ margin-top:10px; font-size:12.5px; color:var(--sub); line-height:1.9; }
+  .breakdown div{ display:flex; justify-content:space-between; }
+  .breakdown b{ color:var(--ink); font-variant-numeric:tabular-nums; }
+  .note{ font-size:11.5px; color:var(--sub); margin-top:10px; line-height:1.6; }
+  .divider{ height:1px; background:var(--line); margin:14px 0; }
+  .sumline{ display:flex; justify-content:space-between; font-size:13.5px; padding:6px 0; border-bottom:1px dashed var(--line); }
+  .sumline:last-child{ border-bottom:none; }
+  .sumtotal{ font-size:16px; font-weight:800; color:var(--navy); padding-top:8px; }
+  .cmp{ width:100%; border-collapse:collapse; font-size:12.5px; margin-top:6px; background:#fff; border-radius:10px; overflow:hidden; }
+  .cmp th, .cmp td{ padding:9px 8px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  .cmp th{ background:var(--navy); color:#fff; font-size:12px; text-align:center; }
+  .cmp td:first-child{ text-align:left; color:var(--sub); font-weight:600; }
+  .cmp tr.total td{ font-weight:800; font-size:14px; color:var(--navy); background:var(--teal-light); border-top:2px solid var(--teal); }
+  .cmp td.win{ color:var(--teal); font-weight:800; }
+  .cmp td.dim{ color:#b7c4c0; }
+  .cmp tr.sub td{ font-size:11.5px; color:var(--sub); padding:5px 8px; border-bottom:1px dashed var(--line); }
+  .cmp tr.sub td:first-child{ padding-left:16px; font-weight:500; }
+  .ratebox{ margin-top:10px; }
+  .ratebox details{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:0; overflow:hidden; }
+  .ratebox summary{ cursor:pointer; padding:11px 14px; font-size:13px; font-weight:700; color:var(--navy); list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  .ratebox summary::after{ content:'▾'; color:var(--sub); font-size:12px; }
+  .ratebox details[open] summary::after{ content:'▴'; }
+  .ratebox .rt-title{ font-size:11.5px; font-weight:700; color:var(--sub); padding:8px 14px 2px; }
+  table.rt{ width:100%; border-collapse:collapse; font-size:12px; }
+  table.rt th{ background:var(--teal-light); color:var(--navy); font-size:11.5px; padding:6px 8px; text-align:center; border-bottom:1px solid var(--line); }
+  table.rt td{ padding:6px 10px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  table.rt td:first-child{ text-align:left; color:var(--sub); }
+  table.rt tr:last-child td{ border-bottom:none; }
+  .ratebox .rt-note{ font-size:11px; color:var(--sub); padding:8px 14px 12px; line-height:1.5; }
+  .cmp th, .cmp td{ vertical-align:middle; line-height:1.45; padding:8px 8px; }
+  .cmp tr.sub td{ padding:6px 8px; line-height:1.4; }
+  .cmp td span[style*="font-size:10.5px"]{ display:inline-block; line-height:1.35; margin-top:1px; }
+  .cmp .qual{ line-height:1.2; margin-top:1px; }
+  .cmp tr.total td{ line-height:1.3; }
+  .cmp .nw{ white-space:nowrap; }
+  .cmp .qual{ display:block; font-size:10.5px; font-weight:700; color:var(--warn); }
+  .cmp td:first-child{ width:30%; word-break:keep-all; }
+  .cmp td{ word-break:keep-all; }
+  .cmp tr.taxhead td{ background:var(--navy); color:#fff !important; font-size:11.5px; font-weight:700; text-align:left !important; padding:6px 8px; }
+  .cmp tr.subtot td{ background:#f4f7f6; font-weight:700; color:var(--ink); }
+  .cmp .tag{ display:inline-block; font-size:10px; font-weight:700; padding:1px 6px; border-radius:6px; background:#e3ebf5; color:#2b4a7a; vertical-align:1px; }
+  .cmp .tag.loc{ background:#f6ead9; color:#8a5a12; }
+  .vs{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0 14px; }
+  .vs .tile{ background:#fff; border:2px solid var(--line); border-radius:14px; padding:12px 10px; text-align:center; position:relative; }
+  .vs .tile .t-name{ font-size:12.5px; font-weight:800; color:var(--navy); }
+  .vs .tile .t-sub{ font-size:10.5px; color:var(--sub); margin-bottom:8px; }
+  .vs .tile .t-lab{ font-size:10.5px; color:var(--sub); font-weight:600; }
+  .vs .tile .t-big{ font-size:19px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:-0.02em; line-height:1.25; }
+  .vs .tile .t-net{ font-size:12px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .vs .tile .t-diff{ display:inline-block; margin-top:8px; font-size:11.5px; font-weight:800; padding:4px 9px; border-radius:999px; background:var(--teal-light); color:var(--teal); }
+  .vs .tile .t-diff.worse{ background:var(--warn-bg); color:var(--warn); }
+  .vs .tile .t-diff.base{ background:#eef1f0; color:var(--sub); }
+  .vs .tile .bar{ height:7px; border-radius:4px; background:#eef1f0; margin:8px 0 6px; overflow:hidden; }
+  .vs .tile .bar i{ display:block; height:100%; background:#9fb8b3; border-radius:4px; }
+  .vs .tile.best{ border-color:var(--teal); background:var(--teal); }
+  .vs .tile.best *{ color:#fff !important; }
+  .vs .tile.best .bar{ background:rgba(255,255,255,.25); }
+  .vs .tile.best .bar i{ background:#fff; }
+  .vs .tile.best .t-diff{ background:rgba(255,255,255,.2); }
+  .vs .tile .t-diff .red{ color:#d32f2f; font-weight:900; }
+  .vs .tile.best .t-diff{ background:#fff; color:var(--navy) !important; }
+  .vs .tile.best .t-diff .red{ color:#d32f2f !important; }
+  .vs .tile .t-keep{ font-size:10.5px; color:var(--sub); margin-top:3px; line-height:1.35; }
+  .verdict{ background:#fff; border:2px solid var(--navy); border-radius:12px; padding:11px 14px 6px; margin:0 0 12px; }
+  .verdict .v-title{ font-size:14px; font-weight:800; color:var(--navy); margin-bottom:4px; }
+  .verdict ul{ margin:0; padding-left:18px; }
+  .verdict li{ font-size:13px; line-height:1.6; margin-bottom:6px; color:var(--ink); }
+  .verdict .win2{ color:var(--teal); }
+  .verdict b.red{ white-space:nowrap; }
+  .pullcost b{ white-space:nowrap; }
+  .pullcost{ background:#fff; border:1px dashed #d32f2f; border-radius:10px; padding:9px 12px; font-size:12.5px; line-height:1.55; color:var(--ink); margin:0 0 12px; }
+  .red{ color:#d32f2f; }
+  .vs .tile.t-a{ --c:#3f6db3; }
+  .vs .tile.t-b{ --c:#0f6656; }
+  .vs .tile{ border:2.5px solid var(--c); }
+  .vs .tile .t-name{ color:var(--c); }
+  .vs .tile .bar i{ background:var(--c); opacity:.55; }
+  .vs .tile.best{ border-color:var(--c); background:var(--c); }
+  .vs .tile.best .bar i{ opacity:1; }
+  .vs.vs4{ grid-template-columns:repeat(4,1fr); }
+  .vs .tile.t-c{ --c:#7a4fb3; }
+  .vs .tile.t-d{ --c:#c2700f; }
+  .cmpwrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .cmp.cmp5{ min-width:620px; font-size:12px; }
+  .cmp.cmp5 td:first-child{ width:22%; }
+  @media (max-width:640px){ .vs.vs4{ grid-template-columns:repeat(2,1fr); row-gap:16px; } }
+  @media print{ .cmp.cmp5{ min-width:0; font-size:10.5px; } .vs.vs4{ grid-template-columns:repeat(4,1fr); } }
+  .vs .tile{ display:flex; flex-direction:column; align-items:stretch; }
+  .vs .tile .t-name{ white-space:nowrap; }
+  .vs .tile .t-sub{ min-height:2.7em; line-height:1.35; display:flex; align-items:flex-start; justify-content:center; }
+  .vs .tile .t-big{ white-space:nowrap; }
+  .vs .tile .t-net{ white-space:nowrap; }
+  .vs .tile .t-keep{ min-height:2.8em; }
+  .vs .tile .t-diff{ margin-top:auto; align-self:center; }
+  .vs .tile .t-diff.base{ min-height:2.7em; display:flex; align-items:center; }
+  .vs .tile .t-diff{ min-height:3.1em; display:flex; flex-direction:column; justify-content:center; }
+  table.adv{ width:100%; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; margin:0 0 12px; font-size:12.5px; }
+  table.adv th{ background:#eef3f1; color:var(--navy); font-size:11.5px; padding:7px 8px; text-align:left; }
+  table.adv td{ padding:7px 8px; border-top:1px solid var(--line); vertical-align:middle; line-height:1.4; }
+  table.adv th:nth-child(3), table.adv th:nth-child(4), table.adv td:nth-child(3), table.adv td:nth-child(4){ text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  table.adv td:first-child{ font-weight:700; white-space:nowrap; }
+  table.adv td:nth-child(2){ color:var(--sub); }
+  table.adv tr.b td{ background:var(--teal-light); }
+  main:has(#panel-compare.active){ max-width:1040px; }
+  .vs .tile .t-diff{ line-height:1.35; }
+  .vs .tile .t-diff .t-dl{ display:block; font-size:10.5px; font-weight:700; }
+  .vs .tile .t-diff b.red{ display:block; white-space:nowrap; }
+  .vs .tile .t-keep{ word-break:keep-all; }
+  .vs.vs5{ grid-template-columns:repeat(5,1fr); gap:7px; }
+  .vs.vs5 .tile{ padding:12px 6px; }
+  .vs.vs5 .tile .t-big{ font-size:17px; }
+  .vs .tile.t-j{ --c:#2a8fa8; }
+  .cmp.cmp6{ min-width:760px; font-size:12px; }
+  .cmp.cmp6 td:first-child{ width:19%; }
+  @media (max-width:900px){ .vs.vs5{ grid-template-columns:repeat(3,1fr); row-gap:16px; } }
+  @media (max-width:560px){ .vs.vs5{ grid-template-columns:repeat(2,1fr); } }
+  @media print{ .cmp.cmp6{ min-width:0; font-size:10px; } .vs.vs5{ grid-template-columns:repeat(5,1fr); } }
+  .vs .tile.best::before{ content:'최저 부담'; position:absolute; top:-10px; left:50%; transform:translateX(-50%);
+    background:var(--navy); color:#fff; font-size:10.5px; font-weight:800; padding:2px 9px; border-radius:999px; white-space:nowrap; }
+  @media (max-width:480px){ .vs{ gap:6px; } .vs .tile{ padding:12px 6px; } .vs .tile .t-big{ font-size:15px; } .vs .tile .t-net{ font-size:11px; } }
+  .pdfbar{ display:flex; justify-content:flex-end; margin-bottom:10px; }
+  .pdfbtn{ border:1px solid var(--teal); background:var(--teal); color:#fff; font-weight:700; font-size:13.5px;
+    padding:9px 16px; border-radius:999px; cursor:pointer; font-family:inherit; }
+  .pdfbtn:hover{ opacity:.9; }
+  #toTop{ position:fixed; right:16px; bottom:20px; z-index:20; width:46px; height:46px; border-radius:50%;
+    border:none; background:var(--navy); color:#fff; font-size:13px; font-weight:700; line-height:1.1;
+    box-shadow:0 4px 14px rgba(0,0,0,.25); cursor:pointer; opacity:0; pointer-events:none; transition:opacity .2s; font-family:inherit; }
+  #toTop.show{ opacity:1; pointer-events:auto; }
+  .printhead{ display:none; }
+  @page{ size:A4; margin:12mm; }
+  @media print{
+    header, nav, .warnbar, .pdfbar, #toTop, .ratebox{ display:none !important; }
+    body{ background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    main{ max-width:none; margin:0; padding:0; }
+    .panel{ display:none !important; }
+    .panel.active{ display:block !important; }
+    .printhead{ display:block; border-bottom:2px solid var(--navy); padding-bottom:6px; margin-bottom:10px; }
+    .printhead b{ font-size:16px; color:var(--navy); }
+    .printhead span{ float:right; font-size:11px; color:var(--sub); }
+    .card{ border:1px solid var(--line); break-inside:auto; }
+    .cmp tr{ break-inside:avoid; }
+    input{ border:none !important; background:none !important; font-weight:700; }
+  }
+  @media print{
+    main, main:has(#panel-compare.active){ max-width:none !important; }
+    .card, .card.result{ break-inside:auto !important; page-break-inside:auto !important; box-shadow:none; }
+    .vs, .vs .tile, .verdict, .verdict li, .pullcost, table.adv, .sumline, .note{ break-inside:avoid !important; page-break-inside:avoid !important; }
+    .cmpwrap{ overflow:visible !important; }
+    .cmp tr, table.adv tr{ break-inside:avoid !important; page-break-inside:avoid !important; }
+    .vs.vs5{ gap:5px; }
+    .vs .tile{ padding:8px 4px !important; }
+    .vs .tile .t-big{ font-size:14px !important; }
+  }
+  .cmp th{ background:var(--teal) !important; }
+  .cmp tr.taxhead td{ background:var(--teal) !important; }
+  .cmp th .thn{ display:block; white-space:nowrap; font-size:12px; }
+  .cmp th .ths{ display:block; font-weight:400; font-size:10.5px; opacity:.9; word-break:keep-all; line-height:1.3; margin-top:2px; }
+  table.adv th{ background:var(--teal); color:#fff; }
+  .cmp th .thn{ font-size:11.5px; letter-spacing:-0.03em; }
+  .cmp th .ths{ font-size:10px; }
+  .vs.vs5 .tile .t-name{ font-size:12px; letter-spacing:-0.03em; }
+  .vs.vs5 .tile .t-sub{ font-size:10px; }
+  table.adv td:first-child{ letter-spacing:-0.02em; }
+  .purpose{ background:var(--teal-light); border-left:4px solid var(--teal); border-radius:8px; padding:9px 12px; font-size:12.5px; line-height:1.6; color:var(--ink); margin:0 0 14px; }
+  .purpose b:first-child{ color:var(--teal); }
+  .purpose-s{ display:block; font-size:11px; color:var(--sub); margin-top:5px; line-height:1.5; }
+  .vs .tile.best .t-diff .t-dl{ color:var(--navy) !important; }
+  .excl{ background:#fff8f0; border:1.5px solid #e0a95c; border-radius:12px; padding:11px 14px 9px; margin:0 0 12px; }
+  .excl .ex-title{ font-size:13.5px; font-weight:800; color:#a5470f; margin-bottom:4px; }
+  .excl .ex-lead{ font-size:12.5px; line-height:1.55; color:var(--ink); margin-bottom:5px; }
+  .excl ul{ margin:0 0 5px; padding-left:18px; }
+  .excl li{ font-size:12px; line-height:1.6; color:var(--ink); }
+  .excl .ex-s{ font-size:11px; color:var(--sub); }
+  @media print{ .excl{ break-inside:avoid !important; page-break-inside:avoid !important; } }
+  .excl .ex-hl{ color:#a5470f; }
+  @media print{
+    .cmp.cmp6{ table-layout:fixed; width:100%; }
+    .cmp.cmp6 th:first-child, .cmp.cmp6 td:first-child{ width:20%; }
+    .cmp.cmp6 th, .cmp.cmp6 td{ padding:5px 5px; vertical-align:middle; }
+    .cmp.cmp6 td{ word-break:keep-all; overflow-wrap:anywhere; }
+    .cmp.cmp6 th .thn{ white-space:normal; }
+  }
+  @media print{
+    .cmp.cmp6 td, .cmp.cmp6 tr.sub td, .cmp.cmp6 tr.subtot td{ font-size:9.5px !important; line-height:1.35 !important; }
+    .cmp.cmp6 tr.total td{ font-size:11px !important; }
+    .cmp.cmp6 td span[style*="font-size:10.5px"]{ font-size:8.5px !important; }
+    .cmp.cmp6 tr.taxhead td{ font-size:10px !important; }
+  }
+  @media print{
+    .cmp.cmp6 th, .cmp.cmp6 td, .cmp.cmp6 tr.sub td{ padding:3px 5px !important; }
+    .verdict li{ margin-bottom:3px; line-height:1.5; }
+    .excl li{ line-height:1.45; }
+  }
+  .gratio{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .gratio.n3{ grid-template-columns:repeat(3,1fr); }
+  .gratio input[readonly]{ background:#f1f5f4; color:var(--sub); }
+  .vs.vs2{ grid-template-columns:repeat(2,1fr); }
+  #jt_capcard .cmp th, #jt_capcard .cmp td{ text-align:center; }
+  #jt_capcard .cmp td:first-child, #jt_capcard .cmp th:first-child{ text-align:left; }
+  #jt_capcard .caprow{ display:grid; grid-template-columns:110px 1fr auto; gap:10px; align-items:center; margin-bottom:8px; }
+  #jt_capcard .caprow .capname{ font-size:13px; font-weight:700; color:var(--ink); word-break:keep-all; }
+  #jt_capcard .caprow label.lab{ font-size:12.5px; color:var(--ink); display:flex; align-items:center; gap:5px; white-space:nowrap; }
+  #jt_capcard .capsum{ background:var(--teal-light); border-radius:10px; padding:10px 12px; font-size:13px; margin:10px 0 12px; }
+  #jt_capcard .capsum b{ font-size:16px; color:var(--teal); }
+  .purpose, .purpose-s, .note, .verdict li, .excl li, .excl .ex-lead, #jt_capcard, .biglabel{ word-break:keep-all; overflow-wrap:break-word; }
+  .excl .ex-s{ display:inline-block; }
+  @media print{
+    /* 고객용 PDF: 입력 UI 안내 문구·선택 안 한 항목 숨김 */
+    .uihint{ display:none !important; }
+    .chip-group label:not(:has(input:checked)){ display:none !important; }
+    #jt_capcard .caprow label.lab:not(:has(input:checked)){ display:none !important; }
+    #jt_capcard .caprow input:placeholder-shown{ border-color:transparent !important; background:transparent !important; }
+    #jt_capcard .caprow input::placeholder{ color:transparent !important; }
+    /* 7열 표가 A4 폭을 넘지 않도록 */
+    #jt_result .cmp.cmp6{ table-layout:auto !important; width:100% !important; }
+    #jt_result .cmp.cmp6 th, #jt_result .cmp.cmp6 td{ padding:4px 4px !important; }
+    #jt_result .cmp.cmp6 th .thn, #jt_result .cmp.cmp6 th .ths{ white-space:normal !important; word-break:keep-all; }
+  }
+  @media print{ .nopdf{ display:none !important; } .keepblk, #panel-joint .cmpwrap{ break-inside:avoid !important; page-break-inside:avoid !important; } }
+  @media print{
+    .field input[type=text], .field input[type=number], .field select{ border:1px solid var(--line) !important; background:#fcfcfb !important; border-radius:9px; }
+    #panel-joint .gratio input[readonly]{ background:#f1f5f4 !important; }
+    input.nmin:placeholder-shown{ display:none !important; }
+  }
+  .docbtn{ border:1.5px solid var(--teal); background:#fff; color:var(--teal); font-weight:700; font-size:13.5px; font-family:inherit; padding:9px 14px; border-radius:999px; cursor:pointer; }
+  .docbtn:hover{ background:var(--teal-light); }
+  .pdfbar .docsel{ border:1px solid var(--line); border-radius:999px; padding:8px 10px; font-size:13px; font-family:inherit; background:#fff; color:var(--ink); }
+  #panel-joint .pdfbar{ gap:8px; flex-wrap:wrap; align-items:center; }
+  .cmp.jtmain tr:not(.taxhead) > :nth-child(2), .cmp.jtmain tr:not(.taxhead) > :nth-child(3){ border-left:2.5px solid var(--navy); border-right:2.5px solid var(--navy); }
+  .cmp.jtmain tr:first-child > :nth-child(2), .cmp.jtmain tr:first-child > :nth-child(3){ border-top:2.5px solid var(--navy); }
+  .cmp.jtmain tr:last-child > :nth-child(2), .cmp.jtmain tr:last-child > :nth-child(3){ border-bottom:2.5px solid var(--navy); }
+  #panel-joint .field input[type=text]{ width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:9px; font-size:15px; font-family:inherit; background:#fcfcfb; box-sizing:border-box; }
+  #panel-joint .gratio input[readonly]{ background:#f1f5f4; color:var(--sub); }
+  main:has(#panel-joint.active){ max-width:920px; }
+  #jt_result .cmp th, #jt_result .cmp td{ text-align:center; }
+  #jt_result .cmp td:first-child, #jt_result .cmp th:first-child{ text-align:left; }
+  @media print{ main:has(#panel-joint.active){ max-width:none !important; } }
+  .staffonly-tag{ display:inline-block; font-size:10px; font-weight:700; color:var(--sub); background:#eef1f0; border-radius:6px; padding:1px 6px; margin-left:4px; vertical-align:1px; }
+  @media print{
+    .cmp tr.sub{ display:none !important; }
+    #x_result > .note:not(.keep), #jt_result > .note:not(.keep){ display:none !important; }
+    .staffonly{ display:none !important; }
+  }
+</style>
+</head>
+<body><div style="position:sticky;top:0;z-index:99999;background:#7a5c00;color:#fff;font:600 13px/1.4 'Noto Sans KR',sans-serif;padding:8px 14px;text-align:center">📦 ~2026년 귀속 보관본입니다 (2026.12.14. 시점 그대로). 2027년 기준은 <a href="https://taxmancall.com/taxcal/" style="color:#ffe27a">최신 버전</a>을 쓰세요.</div>
+<header>
+  <h1>세금 즉답 계산기</h1>
+  <p>상담 중 바로 어림세액 확인 — 원제우세무사사무소</p>
+</header>
+<div class="warnbar">⚠ 간이 추정 계산입니다. 실제 신고세액은 개별 사실관계(보유·거주기간, 특례, 공제요건 등)에 따라 달라지므로 정식 신고 전 반드시 재검토하세요.</div>
+
+<nav id="tabnav"></nav>
+<main>
+  <div class="printhead"><b>원제우세무사사무소 · 세금 즉답 계산기</b> <span style="float:none;font-size:11px;color:var(--sub);margin-left:6px;">☎ 032-321-4521 · taxmancall.com</span><span id="printdate"></span></div>
+
+  <!-- 양도소득세 -->
+  <section class="panel" id="panel-transfer">
+    <div class="card">
+      <h2>양도소득세 (개인, 부동산)</h2>
+      <div class="field">
+        <label>양도차익 (양도가액 − 취득가액 − 필요경비)</label>
+        <input type="text" inputmode="numeric" id="t_gain" value="100000000">
+      </div>
+      <div class="field">
+        <label>보유기간</label>
+        <div class="chip-group" id="t_period"></div>
+      </div>
+      <div class="field">
+        <label>자산 유형</label>
+        <div class="chip-group" id="t_type"></div>
+      </div>
+      <div class="checkline"><input type="checkbox" id="t_multihome"> 조정대상지역 다주택자 중과 대상 (장특공제 배제)</div>
+      <div class="field" id="t_yearswrap">
+        <label>2년 이상 보유 시 — 장기보유특별공제 계산용 보유(거주)연수</label>
+        <div class="row2">
+          <input type="number" id="t_years" value="5" min="0" placeholder="보유연수">
+          <input type="number" id="t_liveyears" value="0" min="0" placeholder="거주연수(1주택만)">
+        </div>
+      </div>
+      <div class="checkline"><input type="checkbox" id="t_onehouse"> 1세대1주택 특례 (9억 초과분만 과세, 보유+거주 각 4%/년)</div>
+    </div>
+    <div class="card result" id="t_result"></div>
+  </section>
+
+  <!-- 종합소득세 -->
+  <section class="panel" id="panel-income">
+    <div class="card">
+      <h2>종합소득세</h2>
+      <div class="field">
+        <label>종합소득 과세표준 (소득금액 − 각종 소득공제 후)</label>
+        <input type="text" inputmode="numeric" id="i_base" value="100000000">
+      </div>
+      <div class="note">"마진(이익) 1억"을 그대로 과세표준으로 가정한 값입니다. 실제로는 소득공제(인적공제·4대보험 등) 차감 후 금액이 과세표준이므로, 실제 신고 시엔 더 낮아질 수 있습니다.</div>
+    </div>
+    <div class="card result" id="i_result"></div>
+  </section>
+
+  <!-- 증여세 -->
+  <section class="panel" id="panel-gift">
+    <div class="card">
+      <h2>증여세</h2>
+      <div class="field">
+        <label>증여 유형</label>
+        <div class="chip-group" id="g_mode"></div>
+      </div>
+      <div class="field">
+        <label id="g_valuelabel">증여재산가액</label>
+        <input type="text" inputmode="numeric" id="g_value" value="100000000">
+      </div>
+      <div class="field" id="g_assetwrap">
+        <label>재산 유형 (부동산이면 취득세 합산 표시)</label>
+        <div class="chip-group" id="g_asset"></div>
+      </div>
+      <div class="field" id="g_relwrap">
+        <label>증여자와의 관계 (10년 합산 공제한도 자동 적용)</label>
+        <select id="g_relation">
+          <option value="spouse">배우자 (6억)</option>
+          <option value="lineal_desc_adult" selected>직계존속 → 직계비속(성년) (5천만)</option>
+          <option value="lineal_desc_minor">직계존속 → 직계비속(미성년자) (2천만)</option>
+          <option value="lineal_asc">직계비속 → 직계존속 (5천만)</option>
+          <option value="relative">기타친족 (1천만)</option>
+          <option value="none">그 외 (공제 없음)</option>
+        </select>
+      </div>
+      <div class="checkline" id="g_adjline" style="display:none;"><input type="checkbox" id="g_adj"> 조정대상지역 소재 (시가표준액 3억↑ 주택 증여 취득세 중과 12%)</div>
+      <div class="checkline" id="g_85line" style="display:none;"><input type="checkbox" id="g_85"> 전용면적 85㎡ 초과</div>
+      <div class="checkline" id="g_skipline"><input type="checkbox" id="g_skip"> 세대생략 증여 (조부모 → 손자녀 등, 자녀 아닌 직계비속)</div>
+      <div class="checkline" id="g_hireline" style="display:none;"><input type="checkbox" id="g_hire10"> 창업으로 10명 이상 신규 고용 (한도 50억 → 100억)</div>
+      <div class="checkline" id="g_reportline"><input type="checkbox" id="g_report"> 신고기한 내 자진신고 (신고세액공제 3%)</div>
+      <div class="note" id="g_startupreq" style="display:none;"><b>창업자금 특례 요건 (조특법 §30의5 — 모두 충족 필요)</b><br>
+        ① 수증자: 18세 이상 거주자 자녀 · 증여자: 60세 이상 부모<br>
+        ② 증여재산: 양도소득세 과세대상이 <b>아닌</b> 재산 (현금·예금, 소액주주 상장주식, 채권 등 — 토지·건물·비상장주식 불가)<br>
+        ③ 증여일부터 <b>2년 이내</b> 조특법 §6③ 업종 중소기업 창업 (음식점업·제조업·정보통신업 등 — 부동산임대업·유흥업 등 제외)<br>
+        ④ 증여일부터 <b>4년 이내</b> 창업자금 전액 해당 목적 사용</div>
+    </div>
+    <div class="card result" id="g_result"></div>
+  </section>
+
+  <!-- 상속세 -->
+  <section class="panel" id="panel-inherit">
+    <div class="card">
+      <h2>상속세</h2>
+      <div class="field">
+        <label>상속재산가액 (총 상속재산 − 공과금·장례비용 후, 사전증여재산 가산 전)</label>
+        <input type="text" inputmode="numeric" id="h_value" value="100000000">
+      </div>
+      <div class="field">
+        <label>채무 (임대보증금·대출 등)</label>
+        <input type="text" inputmode="numeric" id="h_debt" value="0">
+      </div>
+      <div class="checkline"><input type="checkbox" id="h_spouse" checked> 배우자 있음 (일괄공제 5억 + 배우자공제)</div>
+      <div class="field" id="h_spousewrap">
+        <label>배우자 상속공제액 (최소 5억 ~ 최대 30억, 실제 배우자 상속분 기준)</label>
+        <input type="text" inputmode="numeric" id="h_spouseamt" value="500000000">
+      </div>
+      <div class="divider"></div>
+      <div class="field">
+        <label>순금융재산가액 계산 — 금융재산 총액 (예금·보험·주식·펀드 등)</label>
+        <input type="text" inputmode="numeric" id="h_finasset" value="0">
+      </div>
+      <div class="field">
+        <label>금융채무 (금융기관 차입금 등)</label>
+        <input type="text" inputmode="numeric" id="h_findebt" value="0">
+      </div>
+      <div class="checkline"><input type="checkbox" id="h_livehouse"> 동거주택 상속공제 대상 (10년 이상 동거·1세대1주택·무주택 직계비속 상속인)</div>
+      <div class="field" id="h_livehousewrap" style="display:none;">
+        <label>상속주택가액 (담보된 피상속인 채무액 차감 후)</label>
+        <input type="text" inputmode="numeric" id="h_liveamt" value="0">
+      </div>
+      <div class="checkline"><input type="checkbox" id="h_skip"> 세대생략 상속 (자녀 아닌 직계비속·손자녀 등이 상속, 대습상속 제외)</div>
+      <div class="checkline" id="h_skipminorline" style="display:none; padding-left:16px;"><input type="checkbox" id="h_skipminor"> 그 상속인이 미성년자</div>
+      <div class="checkline"><input type="checkbox" id="h_report" checked> 신고기한 내 신고 (신고세액공제 3%)</div>
+      <div class="note">일괄공제(2억 기초공제+인적공제 vs 5억 중 큰 금액, 통상 5억 선택), 금융재산상속공제(상증법§22), 동거주택상속공제(상증법§23의2, 최대 6억)를 반영한 간이 계산입니다. 재해손실공제·가업상속공제·상속공제 종합한도(사전증여 등 차감) 등은 미반영.</div>
+    </div>
+    <div class="card result" id="h_result"></div>
+  </section>
+
+  <!-- 취득세 -->
+  <section class="panel" id="panel-acq">
+    <div class="card">
+      <h2>취득세 (부동산)</h2>
+      <div class="field">
+        <label>취득가액</label>
+        <input type="text" inputmode="numeric" id="a_value" value="500000000">
+      </div>
+      <div class="field">
+        <label>취득 원인</label>
+        <div class="chip-group" id="a_cause"></div>
+      </div>
+      <div class="field" id="a_housewrap">
+        <label>주택 수 (취득 후 기준) — 유상취득 시</label>
+        <div class="chip-group" id="a_house"></div>
+      </div>
+      <div class="field" id="a_inheritcntwrap" style="display:none;">
+        <label>상속인의 상속개시 당시 주택 보유 현황</label>
+        <div class="chip-group" id="a_inheritcnt"></div>
+      </div>
+      <div class="checkline"><input type="checkbox" id="a_nonhouse"> 주택 외 부동산 (토지·상가·오피스텔 등 — 중과·면적 무관, 농특세 항상 과세)</div>
+      <div class="checkline" id="a_adjustedline"><input type="checkbox" id="a_adjusted"> 조정대상지역 소재</div>
+      <div class="checkline" id="a_over85line"><input type="checkbox" id="a_over85"> 전용면적 85㎡ 초과 (85㎡ 이하 주택은 농특세 비과세 — 비수도권 읍·면은 100㎡)</div>
+    </div>
+    <div class="card result" id="a_result"></div>
+  </section>
+
+  <!-- 부담부증여 -->
+  <section class="panel" id="panel-burden">
+    <div class="card">
+      <h2>부담부증여 (증여재산에 담보된 채무 인수 포함)</h2>
+      <div class="field">
+        <label>자산 유형</label>
+        <div class="chip-group" id="b_type"></div>
+      </div>
+      <div class="field">
+        <label>증여 대상 자산 시가(=취득세 과세표준)</label>
+        <input type="text" inputmode="numeric" id="b_asset" value="1000000000">
+      </div>
+      <div class="field">
+        <label>인수 채무액 (임대보증금 + 담보대출)</label>
+        <input type="text" inputmode="numeric" id="b_debt" value="400000000">
+      </div>
+      <div class="field">
+        <label>당초 취득가액 (양도차익 계산용)</label>
+        <input type="text" inputmode="numeric" id="b_acq" value="300000000">
+      </div>
+      <div class="field">
+        <label>증여자와의 관계</label>
+        <select id="b_relation">
+          <option value="spouse">배우자 (6억)</option>
+          <option value="lineal_desc_adult" selected>직계존속 → 직계비속(성년) (5천만)</option>
+          <option value="lineal_desc_minor">직계존속 → 직계비속(미성년자) (2천만)</option>
+          <option value="lineal_asc">직계비속 → 직계존속 (5천만)</option>
+          <option value="relative">기타친족 (1천만)</option>
+          <option value="none">그 외 (공제 없음)</option>
+        </select>
+      </div>
+      <div class="row2">
+        <div class="field"><label>증여자 보유기간 (양도분 판단)</label><div class="chip-group" id="b_period"></div></div>
+        <div class="field" id="b_housefield"><label>수증자 주택 수 (취득 후, 유상분 취득세)</label><div class="chip-group" id="b_house"></div></div>
+      </div>
+      <div class="row2" id="b_yearswrap">
+        <div class="field"><label>증여자 보유연수 (장특공제)</label><input type="number" id="b_years" value="10" min="0"></div>
+        <div class="field" id="b_livefield"><label>증여자 거주연수 (1주택 특례)</label><input type="number" id="b_live" value="0" min="0"></div>
+      </div>
+      <div class="checkline" id="b_oneline"><input type="checkbox" id="b_onehouse"> 증여자 1세대1주택 비과세 요건 충족 (양도가액 12억 이하분 비과세, 초과분 안분 과세)</div>
+      <div class="checkline" id="b_adjline"><input type="checkbox" id="b_adjusted"> 조정대상지역 소재 (시가표준액 3억↑ 증여분 취득세 중과)</div>
+      <div class="checkline" id="b_85line"><input type="checkbox" id="b_over85"> 전용면적 85㎡ 초과</div>
+      <div class="note">채무 인수액만큼은 <b>양도</b>(증여자가 양도세 납부), 나머지는 <b>증여</b>(수증자가 증여세 납부)로 보아 구분 과세합니다 (상증법 §47①, 소득세법 §88①). 취득세도 채무분은 유상, 나머지는 무상으로 나누어 수증자가 부담합니다 (지방세법 §7⑪ 단서).</div>
+    </div>
+    <div class="card result" id="b_result"></div>
+  </section>
+
+  <!-- 재산세 -->
+  <section class="panel" id="panel-prop">
+    <div class="card">
+      <h2>재산세 (보유세, 매년 6/1 기준)</h2>
+      <div class="field">
+        <label>자산 유형</label>
+        <div class="chip-group" id="p_type"></div>
+      </div>
+      <div class="field">
+        <label id="p_valuelabel">공시가격 (공동·개별주택가격)</label>
+        <input type="text" inputmode="numeric" id="p_value" value="500000000">
+      </div>
+      <div class="checkline" id="p_oneline"><input type="checkbox" id="p_onehouse" checked> 1세대 1주택 (공정시장가액비율 43~45% + 공시 9억 이하 특례세율)</div>
+      <div class="checkline"><input type="checkbox" id="p_urban" checked> 도시지역분 부과 대상 (과세표준 × 0.14%)</div>
+    </div>
+    <div class="card result" id="p_result"></div>
+  </section>
+
+
+  <!-- 법인세 -->
+  <section class="panel" id="panel-corp">
+    <div class="card">
+      <h2>법인세 (2026.1.1 이후 개시 사업연도)</h2>
+      <div class="field">
+        <label>각사업연도소득 과세표준 (토지등 양도소득 포함)</label>
+        <input type="text" inputmode="numeric" id="j_base" value="300000000">
+      </div>
+      <div class="field">
+        <label>주택·별장·조합원입주권·분양권 양도소득 (해당 시)</label>
+        <input type="text" inputmode="numeric" id="j_house" value="0">
+      </div>
+      <div class="field">
+        <label>비사업용 토지 양도소득 (해당 시)</label>
+        <input type="text" inputmode="numeric" id="j_land" value="0">
+      </div>
+      <div class="checkline"><input type="checkbox" id="j_unreg"> 미등기 양도 (추가세율 40%)</div>
+      <div class="checkline"><input type="checkbox" id="j_rental"> 성실신고확인대상 소규모 법인 (부동산임대업 등 — 최저구간 배제, 20%~)</div>
+      <div class="note">토지등 양도소득은 각사업연도소득에 포함되어 일반 법인세가 과세되고, 별도로 양도소득 × 추가세율(주택 등 20%, 비사업용토지 10%)의 법인세가 <b>추가</b> 납부됩니다(법인세법 §55의2). 양도차손 통산·이월결손금 공제 등은 미반영.</div>
+    </div>
+    <div class="card result" id="j_result"></div>
+  </section>
+
+  <!-- 개인 단독 vs 공동 -->
+  <section class="panel" id="panel-joint">
+    <div class="card">
+      <div class="pdfbar"><select class="docsel" id="jt_dockind" aria-label="동업계약서 종류"><option value="simple">세무서 제출용 (간이)</option><option value="new">당사자 간 상세 — 신규</option><option value="conv">당사자 간 상세 — 전환</option></select><button type="button" class="docbtn" onclick="downloadPartnership()">📝 동업계약서 워드</button><button type="button" class="pdfbtn" onclick="savePdf('개인단독_공동사업_세금건보료_비교','jt_margin')">📄 결과 PDF로 저장</button></div>
+      <h2>개인 단독 vs 공동사업 — 세금·건보료 비교</h2>
+      <div class="purpose"><b>혼자 할까, 공동사업자로 할까 고민하시는 대표님께</b><br>같은 마진을 <b>개인 단독</b>으로 낼 때와 <b>공동사업(2~3인)</b>으로 나눌 때 <b>세금과 건강보험료</b>가 얼마나 달라지는지 비교합니다.<br><b style="color:var(--warn);">※ 이 보고서는 아주 기본적인 세금과 건강보험료 비교용입니다.</b><span class="purpose-s">세금·건강보험료 총액만 단순 비교한 추정치입니다 (국민연금, 개별 공제·감면 등 제외). 최종 결정 전 원제우세무사사무소와 상담하세요.</span></div>
+      <div class="field">
+        <label>연간 마진 (사업장 전체 순이익 = 매출 − 필요경비)</label>
+        <input type="text" inputmode="numeric" id="jt_margin" value="200000000">
+      </div>
+      <div class="field">
+        <label>공동사업자 인원</label>
+        <div class="chip-group" id="jt_n"></div>
+      </div>
+      <div class="field">
+        <label>구성원 이름 · 손익분배비율 (%)<span class="uihint"> — 이름을 비우면 대표·구성원1·2로, 비율 기본값은 균등 분배 (직접 수정 가능)</span></label>
+        <div class="gratio" id="jt_ratios">
+          <div><label style="font-size:11.5px;">대표</label><input type="text" class="nmin" id="jt_nm1" placeholder="이름 (선택)" maxlength="20" style="margin-bottom:6px;"><input type="number" id="jt_r1" value="50" placeholder="50" min="1" max="99" step="any"></div>
+          <div id="jt_r2wrap" style="display:none;"><label style="font-size:11.5px;">구성원1</label><input type="text" class="nmin" id="jt_nm2" placeholder="이름 (선택)" maxlength="20" style="margin-bottom:6px;"><input type="number" id="jt_r2" value="33.33" placeholder="33.33" min="1" max="98" step="any"></div>
+          <div><label style="font-size:11.5px;" id="jt_lastlab">구성원1 (자동)</label><input type="text" class="nmin" id="jt_nm3" placeholder="이름 (선택)" maxlength="20" style="margin-bottom:6px;"><input type="text" id="jt_rlast" value="50" readonly tabindex="-1"></div>
+        </div>
+      </div>
+      <div class="checkline staffonly"><input type="checkbox" id="jt_pdf_scen" checked> <label for="jt_pdf_scen">고객 PDF에 <b>비율별 비교표</b> 표시</label></div>
+      <div class="checkline staffonly"><input type="checkbox" id="jt_pdf_more" checked> <label for="jt_pdf_more">고객 PDF에 <b>인원 추가 비교표</b> 표시</label></div>
+      <div class="checkline staffonly"><input type="checkbox" id="jt_pdf_mg" checked> <label for="jt_pdf_mg">고객 PDF에 <b>마진 증감 비교표</b> 표시</label></div>
+      <div class="checkline staffonly"><input type="checkbox" id="jt_pdf_proc" checked> <label for="jt_pdf_proc">고객 PDF에 <b>행정 절차·자금 안내</b> 표시</label></div>
+      <div class="checkline staffonly"><input type="checkbox" id="jt_pdf_cap" checked> <label for="jt_pdf_cap">고객 PDF에 <b>출자금 작성 안내</b>(페이지 하단) 표시</label></div>
+      <div class="note"><b>마진</b>은 매출총이익(판매 마진)이 아니라 <b>매출에서 필요경비를 모두 뺀 순이익(사업소득금액)</b>을 말합니다. 공동사업은 손익분배비율대로 나눈 뒤 구성원별로 종합소득세를 계산합니다. 1인당 본인 기본공제 150만·표준세액공제 7만만 반영. 건강보험료는 지역가입자 소득분(소득 × 7.19% + 장기요양 13.14%) 기준.</div>
+    </div>
+    <div class="card result" id="jt_result"></div>
+    <div class="card" id="jt_capcard">
+      <h2>출자금 — 사업자등록 신청서·동업계약서에 적는 법</h2>
+      <div class="note" style="margin-top:0;">사업자등록 신청서(정정신고서)의 <b>공동사업자 명세</b>에는 출자금을 적는 칸이 있습니다. <b>실제로 사업에 넣은(넣을) 금액</b>을 적고, 동업계약서와 같은 숫자로 맞춥니다.</div>
+      <div class="cmpwrap"><table class="cmp">
+        <tr><th style="text-align:left;">경우</th><th>신청서 출자금 칸</th><th>동업계약서 출자 문구</th></tr>
+        <tr><td>처음부터 공동 · 각자 돈을 냄</td><td>각자 낸 금액의 합계</td><td>갑 ○원, 을 ○원</td></tr>
+        <tr><td>단독 → 공동 · 새 구성원이 돈을 냄</td><td>기존 보증금·시설액 + 새 출자액</td><td>갑은 기존 사업용 자산 ○원, 을 ○원</td></tr>
+        <tr><td>가족이 돈 없이 참여</td><td>기존 보증금·시설액</td><td>갑은 기존 사업용 자산 ○원, 을은 노무로 참여</td></tr>
+      </table></div>
+      <div class="field" id="jt_capfield" style="margin-top:14px;">
+        <label>구성원별 출자금<span class="uihint"> 입력 — 보증금·시설·초기 자금 중 각자 낸(낼) 금액. 돈 없이 일로 참여하면 '노무 참여' 체크</span></label>
+        <div class="caprow"><span class="capname" id="jt_cn1">대표</span><input type="text" inputmode="numeric" id="jt_c1" value="" placeholder="출자금액 (원)"><label class="lab"><input type="checkbox" id="jt_l1"> 노무 참여</label></div>
+        <div class="caprow"><span class="capname" id="jt_cn2">구성원1</span><input type="text" inputmode="numeric" id="jt_c2" value="" placeholder="출자금액 (원)"><label class="lab"><input type="checkbox" id="jt_l2"> 노무 참여</label></div>
+        <div class="caprow" id="jt_caprow3" style="display:none;"><span class="capname" id="jt_cn3">구성원2</span><input type="text" inputmode="numeric" id="jt_c3" value="" placeholder="출자금액 (원)"><label class="lab"><input type="checkbox" id="jt_l3"> 노무 참여</label></div>
+      </div>
+      <div class="capsum" id="jt_capsum"></div>
+      <div class="verdict"><div class="v-title">📌 함께 확인할 것</div><ul>
+        <li><b>가족이 돈 없이 참여할 때</b> → 가족이 <b>실제로 일하고</b>, 이익을 <b>실제로 그 비율대로 각자 통장에 나눠야</b> 합니다. 그렇지 않으면 가족 몫 소득이 비율이 큰 사람에게 합산되어 과세될 수 있습니다.</li>
+        <li><b>출자금을 대출로 마련하면</b> → 그 이자는 사업 경비로 인정되지 않습니다.</li>
+        <li class="uihint"><b>동업계약서 받기</b> → 위에 입력한 출자 내용은 상단 <b>동업계약서 워드</b> 버튼으로 받는 양식에 자동으로 들어갑니다.</li>
+      </ul></div>
+      <div class="note staffonly">사무소 메모: 출자금 칸은 형식 금액(1만원) 대신 실제 금액으로 기재. 접수 전 "이 사업에 넣은(넣을) 돈이 보증금·시설·초기자금 합쳐 얼마이고 누가 냈는지" 확인. 기존 1만원 기재 건은 일괄 정정 대신 ① 차입금 이자를 경비 처리하는 공동사업장 ② 소득이 큰 가족 공동사업장만 출자 근거(계약서·입금내역·보증금·시설 명세) 정리, 다음 정정신고 때 금액 바로잡기. 근거: 소득세법 §87④(지분·출자명세 신고), §43③·시행령 §100④(가족 합산과세), 서면1팀-687(2007.5.25. 비율은 실제 출자 상황, 특별한 사정 시 약정), 대법원 2025두35585(출자 대출이자·노무출자). 서식 작성방법에 출자금 칸 기재 요령은 없음 — 관할 세무서 확인.</div>
+    </div>
+  </section>
+
+  <!-- 개인 vs 법인 -->
+  <section class="panel" id="panel-compare">
+    <div class="card">
+      <div class="pdfbar"><button type="button" class="pdfbtn" onclick="savePdf('사업형태별_세금건보료_비교','x_margin')">📄 결과 PDF로 저장</button></div>
+      <h2>사업 형태별 세금·건보료 비교 — 개인(단독·공동) vs 법인</h2>
+      <div class="purpose"><b>개인사업자로 할까, 법인으로 할까 고민하시는 대표님께</b><br>같은 이익을 낼 때 <b>개인(단독·공동)</b>과 <b>법인</b>이 각각 <b>세금과 건강보험료를 얼마나 내는지</b> 한눈에 비교해, 대표님 상황에 맞는 <b>가장 유리한 사업 형태</b>를 찾기 위한 자료입니다.<span class="purpose-s">※ 세금·건강보험료 총액만 단순 비교한 추정치입니다 (국민연금, 개별 공제·감면 등 제외). 최종 결정 전 원제우세무사사무소와 상담하세요.</span></div>
+      <div class="field">
+        <label>연간 마진 (대표자 인건비 차감 전 이익)</label>
+        <input type="text" inputmode="numeric" id="x_margin" value="200000000">
+      </div>
+      <div class="field">
+        <label>대표자 연봉 (③~⑤ 법인 — 법인 손금, 대표자 근로소득)</label>
+        <input type="text" inputmode="numeric" id="x_salary" value="80000000">
+      </div>
+      <div class="field">
+        <label>일부 배당액 (④ 일부배당 — 기본 2천만원: 분리과세 한도 / ⑤ 전액배당은 법인 이익 전액)</label>
+        <input type="text" inputmode="numeric" id="x_div" value="20000000" placeholder="비우면 2천만원">
+      </div>
+      <div class="row2">
+        <div class="field"><label>공동사업자 인원 (② 공동)</label>
+          <select id="x_jn"><option value="2" selected>2인</option><option value="3">3인</option><option value="4">4인</option><option value="5">5인</option></select></div>
+        <div class="field"><label>대표 손익분배비율 (%)</label><input type="number" id="x_js" value="50" min="1" max="99"></div>
+      </div>
+      <div class="checkline"><input type="checkbox" id="x_rental"> 성실신고확인대상 소규모 법인 (부동산임대업 등 — 최저구간 배제, 20%~)</div>
+      <div class="note">개인: 마진 전액을 종합소득 과세표준으로 가정 (대표자 본인 급여는 필요경비 불산입). 법인: 대표자 급여는 손금 산입, 급여에는 근로소득공제·본인 기본공제(150만)·근로소득세액공제를 반영한 근로소득세 부과. 2026년 개시 사업연도 법인세율(10~25%) 적용.</div>
+    </div>
+    <div class="card result" id="x_result"></div>
+  </section>
+
+</main>
+
+<script>
+const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+const wonUk = n => (n/100000000).toFixed(2).replace(/\.00$/,'') + '억원';
+
+// 콤마 입력 헬퍼: 숫자 입력칸에 천단위 콤마를 자동으로 표시
+function numVal(id){
+  const el = document.getElementById(id);
+  return Number((el.value||'0').replace(/[^0-9]/g,''))||0;
+}
+function attachComma(id, onChange){
+  const el = document.getElementById(id);
+  const format = () => {
+    const digits = el.value.replace(/[^0-9]/g,'');
+    const prevLen = el.value.length;
+    const cursorFromEnd = prevLen - el.selectionStart;
+    el.value = digits === '' ? '' : Number(digits).toLocaleString('ko-KR');
+    const newPos = Math.max(el.value.length - cursorFromEnd, 0);
+    el.setSelectionRange(newPos, newPos);
+  };
+  format();
+  el.addEventListener('input', ()=>{ format(); if(onChange) onChange(); });
+}
+
+const INCOME_BRACKETS = [
+ {limit:14000000, rate:0.06, deduct:0},
+ {limit:50000000, rate:0.15, deduct:1260000},
+ {limit:88000000, rate:0.24, deduct:5760000},
+ {limit:150000000, rate:0.35, deduct:15440000},
+ {limit:300000000, rate:0.38, deduct:19940000},
+ {limit:500000000, rate:0.40, deduct:25940000},
+ {limit:1000000000, rate:0.42, deduct:35940000},
+ {limit:Infinity, rate:0.45, deduct:65940000}
+];
+const GIFT_BRACKETS = [
+ {limit:100000000, rate:0.10, deduct:0},
+ {limit:500000000, rate:0.20, deduct:10000000},
+ {limit:1000000000, rate:0.30, deduct:60000000},
+ {limit:3000000000, rate:0.40, deduct:160000000},
+ {limit:Infinity, rate:0.50, deduct:460000000}
+];
+function calcProgressive(base, brackets, extraRate){
+  extraRate = extraRate||0;
+  if(base<=0) return 0;
+  for(const b of brackets){
+    if(base<=b.limit) return Math.max(base*(b.rate+extraRate)-b.deduct,0);
+  }
+}
+const GIFT_DEDUCTIONS = {
+  spouse:600000000, lineal_desc_adult:50000000, lineal_desc_minor:20000000,
+  lineal_asc:50000000, relative:10000000, none:0
+};
+
+// ---- tabs ----
+const tabs = [
+  {id:'transfer', label:'양도세'},
+  {id:'income', label:'종합소득세'},
+  {id:'gift', label:'증여세'},
+  {id:'inherit', label:'상속세'},
+  {id:'acq', label:'취득세'},
+  {id:'burden', label:'부담부증여'},
+  {id:'prop', label:'재산세'},
+  {id:'corp', label:'법인세'},
+  {id:'joint', label:'단독vs공동'},
+  {id:'compare', label:'개인vs법인'},
+];
+const nav = document.getElementById('tabnav');
+tabs.forEach((t,i)=>{
+  const b = document.createElement('button');
+  b.textContent = t.label;
+  b.className = i===0?'active':'';
+  b.onclick = ()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('panel-'+t.id).classList.add('active');
+  };
+  nav.appendChild(b);
+});
+document.getElementById('panel-'+tabs[0].id).classList.add('active');
+
+function chipGroup(container, options, defaultVal, onChange){
+  const el = document.getElementById(container);
+  el.innerHTML='';
+  const name = container+'_radio';
+  options.forEach((o,idx)=>{
+    const lbl = document.createElement('label');
+    const inp = document.createElement('input');
+    inp.type='radio'; inp.name=name; inp.value=o.value;
+    if(o.value===defaultVal) inp.checked=true;
+    const span = document.createElement('span'); span.textContent=o.label;
+    lbl.appendChild(inp); lbl.appendChild(span);
+    inp.onchange = onChange;
+    el.appendChild(lbl);
+  });
+}
+function chipVal(container){
+  const name = container+'_radio';
+  const checked = document.querySelector(`input[name="${name}"]:checked`);
+  return checked ? checked.value : null;
+}
+
+// ===================== 양도소득세 =====================
+chipGroup('t_period', [
+  {value:'under1', label:'1년 미만'},
+  {value:'under2', label:'1~2년'},
+  {value:'over2', label:'2년 이상'},
+], 'over2', renderTransfer);
+chipGroup('t_type', [
+  {value:'house', label:'주택/입주권'},
+  {value:'preSale', label:'분양권'},
+  {value:'general', label:'일반부동산'},
+], 'general', renderTransfer);
+
+function renderTransfer(){
+  const gain = numVal('t_gain');
+  const period = chipVal('t_period');
+  const type = chipVal('t_type');
+  const multihome = document.getElementById('t_multihome').checked;
+  const years = Number(document.getElementById('t_years').value)||0;
+  const liveYears = Number(document.getElementById('t_liveyears').value)||0;
+  const oneHouse = document.getElementById('t_onehouse').checked;
+
+  document.getElementById('t_yearswrap').style.display = period==='over2' ? 'block':'none';
+
+  const basicDeduction = 2500000;
+  let ltcgRate = 0, ltcgNote='';
+  if(period==='over2' && !multihome && years<3){
+    ltcgNote = '보유 3년 미만 — 장기보유특별공제 미적용 (소득세법 §95②)';
+  } else if(period==='over2' && !multihome){
+    if(oneHouse){
+      const holdPct = Math.min(years*4,40);
+      const livePct = liveYears>=2 ? Math.min(liveYears*4,40) : 0;
+      ltcgRate = (holdPct+livePct)/100;
+      ltcgNote = `1세대1주택 특례: 보유 ${holdPct}%p + 거주 ${livePct}%p`;
+    } else {
+      const pct = Math.min(years*2, 30);
+      ltcgRate = pct/100;
+      ltcgNote = `일반 장기보유특별공제 ${pct}% (연 2%, 최대 30%)`;
+    }
+  } else if(multihome){
+    ltcgNote = '중과 대상 — 장기보유특별공제 배제';
+  }
+
+  const afterLtcg = Math.max(gain - gain*ltcgRate, 0);
+  const taxBase = Math.max(afterLtcg - basicDeduction, 0);
+
+  let tax=0, rateNote='';
+  if(period==='under1'){
+    const r = (type==='general') ? 0.50 : 0.70;
+    tax = taxBase*r;
+    rateNote = `단기세율 ${Math.round(r*100)}% (1년 미만)`;
+  } else if(period==='under2'){
+    const r = (type==='general') ? 0.40 : 0.60;
+    tax = taxBase*r;
+    rateNote = `단기세율 ${Math.round(r*100)}% (1~2년)`;
+  } else if(type==='preSale'){
+    tax = taxBase*0.60;
+    rateNote = '분양권 세율 60% (2년 이상도 동일)';
+  } else {
+    const surcharge = multihome ? 0.20 : 0; // 간이: 2주택 기준. 3주택+는 사용자가 별도 인지 필요
+    tax = calcProgressive(taxBase, INCOME_BRACKETS, surcharge);
+    rateNote = multihome ? '기본세율 + 20%p 중과(2주택 기준, 3주택 이상은 +30%p 별도 확인)' : '기본세율(누진)';
+  }
+  const local = tax*0.1;
+  const total = tax+local;
+
+  document.getElementById('t_result').innerHTML = `
+    <div class="biglabel">예상 총 납부세액 (지방소득세 포함)</div>
+    <div class="big">${won(total)}</div>
+    <div class="breakdown">
+      <div><span>양도차익</span><b>${won(gain)}</b></div>
+      <div><span>장기보유특별공제</span><b>${ltcgNote||'-'}</b></div>
+      <div><span>양도소득 기본공제</span><b>-${won(basicDeduction)}</b></div>
+      <div><span>과세표준</span><b>${won(taxBase)}</b></div>
+      <div><span>적용</span><b>${rateNote}</b></div>
+      <div><span>양도소득세(국세)</span><b>${won(tax)}</b></div>
+      <div><span>지방소득세(10%)</span><b>${won(local)}</b></div>
+    </div>
+    <div class="note">1세대1주택 비과세(9억 이하분)는 반영되어 있지 않습니다 — 비과세 대상이면 9억 초과분에 대해서만 위 계산이 적용됩니다.</div>
+  `;
+}
+attachComma('t_gain', renderTransfer);
+['t_multihome','t_years','t_liveyears','t_onehouse'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', renderTransfer);
+  document.getElementById(id).addEventListener('change', renderTransfer);
+});
+
+// ===================== 종합소득세 =====================
+function renderIncome(){
+  const base = numVal('i_base');
+  const tax = calcProgressive(base, INCOME_BRACKETS);
+  const local = tax*0.1;
+  const total = tax+local;
+  document.getElementById('i_result').innerHTML = `
+    <div class="biglabel">예상 총 납부세액 (지방소득세 포함)</div>
+    <div class="big">${won(total)}</div>
+    <div class="breakdown">
+      <div><span>과세표준</span><b>${won(base)}</b></div>
+      <div><span>종합소득세(국세)</span><b>${won(tax)}</b></div>
+      <div><span>지방소득세(10%)</span><b>${won(local)}</b></div>
+    </div>
+  `;
+}
+attachComma('i_base', renderIncome);
+
+// ===================== 증여세 =====================
+chipGroup('g_mode', [
+  {value:'normal', label:'일반 증여'},
+  {value:'startup', label:'창업자금 특례 (조특법 §30의5)'},
+], 'normal', renderGift);
+chipGroup('g_asset', [
+  {value:'cash', label:'현금·금융'},
+  {value:'house', label:'주택'},
+  {value:'nonhouse', label:'상가·주택 외'},
+], 'cash', renderGift);
+
+function renderGift(){
+  const mode = chipVal('g_mode');
+  const value = numVal('g_value');
+  const relation = document.getElementById('g_relation').value;
+  const report = document.getElementById('g_report').checked;
+  const isDesc = relation==='lineal_desc_adult' || relation==='lineal_desc_minor';
+
+  // 모드별 UI 전환
+  const isStartup = mode==='startup';
+  const assetType = chipVal('g_asset');
+  const isRealty = !isStartup && assetType!=='cash';
+  const isGHouse = assetType==='house';
+  document.getElementById('g_relwrap').style.display = isStartup?'none':'block';
+  document.getElementById('g_skipline').style.display = (!isStartup && isDesc) ? 'flex':'none';
+  document.getElementById('g_hireline').style.display = isStartup?'flex':'none';
+  document.getElementById('g_reportline').style.display = isStartup?'none':'flex';
+  document.getElementById('g_startupreq').style.display = isStartup?'block':'none';
+  document.getElementById('g_valuelabel').textContent = isStartup?'창업자금 증여액 (현금·예금 등)':'증여재산가액';
+  document.getElementById('g_assetwrap').style.display = isStartup?'none':'block';
+  document.getElementById('g_adjline').style.display = (isRealty && isGHouse) ? 'flex':'none';
+  document.getElementById('g_85line').style.display = (isRealty && isGHouse) ? 'flex':'none';
+
+  if(isStartup){ renderGiftStartup(value); return; }
+
+  const skip = isDesc && document.getElementById('g_skip').checked;
+  const deduction = GIFT_DEDUCTIONS[relation];
+  const base = Math.max(value-deduction,0);
+  const tax = calcProgressive(base, GIFT_BRACKETS);
+  // 세대생략 할증 (상증법 §57): 산출세액 × 30%, 미성년 수증자 + 증여재산가액 20억 초과 시 40%
+  const skipRate = skip ? ((relation==='lineal_desc_minor' && value>2000000000) ? 0.4 : 0.3) : 0;
+  const surtax = tax * skipRate;
+  const credit = report ? (tax+surtax)*0.03 : 0;
+  const total = tax+surtax-credit;
+
+  // 부동산 증여: 취득세 등 합산 (주택: 3.5%/조정 3억↑ 12% — 상가·주택 외: 3.5%, §11①2)
+  let acqHtml='', acqSum='', grandTotal=total, bigLabel='예상 납부세액';
+  if(isRealty){
+    const adj = document.getElementById('g_adj').checked;
+    const o85 = document.getElementById('g_85').checked;
+    const gp = acqPartsGift(value, adj, o85, !isGHouse);
+    const acqTotal = value*gp.rate;
+    grandTotal = total + acqTotal;
+    bigLabel = '예상 총 부담 (증여세 + 취득세 등)';
+    const pc = (r)=> (r*100).toFixed(2).replace(/\.?0+$/,'')+'%';
+    acqHtml = `
+      <div><span>취득세 등 (${gp.note})</span><b>+${won(acqTotal)}</b></div>`;
+    acqSum = `
+    <div class="divider"></div>
+    <div class="sumline"><span>증여세 (국세)</span><span>${won(total)}</span></div>
+    <div class="sumline"><span>취득세 등 (지방세·농특세)</span><span>${won(acqTotal)}</span></div>
+    <div class="sumline"><span><b>총 부담</b></span><span><b>${won(grandTotal)}</b></span></div>
+    <div class="note">취득세 세부: ${gp.note} — 취득세 ${pc(gp.acq)} + 지방교육세 ${pc(gp.edu)} + 농특세 ${pc(gp.rural)}. 취득세 과세표준은 <b>시가인정액</b>(지방세법 §10의2, 시가표준액 1억 이하는 선택 가능)이며, 여기서는 증여재산가액과 동일하다고 가정했습니다. 취득세는 취득일(증여계약일)이 속하는 달의 말일부터 3개월 이내 신고·납부.</div>`;
+  }
+
+  document.getElementById('g_result').innerHTML = `
+    <div class="biglabel">${bigLabel}</div>
+    <div class="big">${won(grandTotal)}</div>
+    <div class="breakdown">
+      <div><span>증여재산가액</span><b>${won(value)}</b></div>
+      <div><span>증여재산공제</span><b>-${won(deduction)}</b></div>
+      <div><span>과세표준</span><b>${won(base)}</b></div>
+      <div><span>산출세액</span><b>${won(tax)}</b></div>
+      ${skip?`<div><span>세대생략 할증(${skipRate*100}%)</span><b>+${won(surtax)}</b></div>`:''}
+      <div><span>신고세액공제(3%)</span><b>-${won(credit)}</b></div>${acqHtml}
+    </div>${acqSum}
+    <div class="note">10년 이내 동일인(직계존속은 부모 합산)으로부터 받은 증여재산은 합산 과세되며, 공제도 10년간 1회 한도입니다. 혼인·출산 증여재산공제(1억, 별도 요건) 등 특례는 미반영.${skip?' 세대생략 할증은 자녀가 이미 사망하여 손자녀가 대신 증여받는 경우(대습)에는 적용되지 않습니다(상증법 §57 단서).':''}${isRealty?' 채무(전세보증금·대출)를 함께 넘기는 경우에는 <b>부담부증여 탭</b>에서 계산하세요.':''}</div>
+  `;
+}
+// 창업자금 증여세 과세특례 (조특법 §30의5): (한도 내 과세가액 − 5억) × 10%, 신고세액공제 배제
+function renderGiftStartup(value){
+  const hire10 = document.getElementById('g_hire10').checked;
+  const cap = hire10 ? 10000000000 : 5000000000;   // 100억 / 50억
+  const inCap = Math.min(value, cap);
+  const over = Math.max(value - cap, 0);
+  const spcBase = Math.max(inCap - 500000000, 0);  // 특례 과세표준 (5억 공제)
+  const spcTax = spcBase * 0.10;
+  // 한도 초과분: 특례 미적용 → 일반세율 (직계존속 공제 5천만 가정, 10년 내 다른 증여 없음 전제)
+  const overBase = over>0 ? Math.max(over - 50000000, 0) : 0;
+  const overTax = over>0 ? calcProgressive(overBase, GIFT_BRACKETS) : 0;
+  const total = spcTax + overTax;
+
+  // 비교: 같은 금액 일반 증여 시 (성년 자녀, 공제 5천만, 신고세액공제 3% 반영)
+  const nBase = Math.max(value - 50000000, 0);
+  const nTax = calcProgressive(nBase, GIFT_BRACKETS);
+  const nTotal = nTax * 0.97;
+  const saving = nTotal - total;
+
+  document.getElementById('g_result').innerHTML = `
+    <div class="biglabel">창업자금 특례 적용 시 납부세액 (신고세액공제 배제)</div>
+    <div class="big">${won(total)}</div>
+    <div class="breakdown">
+      <div><span>창업자금 증여액</span><b>${won(value)}</b></div>
+      <div><span>특례 한도 ${hire10?'(10명 이상 고용: 100억)':'(50억)'}</span><b>${won(cap)}</b></div>
+      <div><span>특례 적용분</span><b>${won(inCap)}</b></div>
+      <div><span>창업자금 공제</span><b>-${won(Math.min(inCap,500000000))}</b></div>
+      <div><span>특례 과세표준 × 10% (단일세율)</span><b>${won(spcTax)}</b></div>
+      ${over>0?`<div><span>한도 초과분 (일반세율 과세)</span><b>${won(over)}</b></div>
+      <div><span>초과분 증여세 (공제 5천만 가정)</span><b>+${won(overTax)}</b></div>`:''}
+    </div>
+    <div class="divider"></div>
+    <div class="sumline"><span>같은 금액 <b>일반 증여</b> 시 (성년 자녀, 신고공제 반영)</span><span><b>${won(nTotal)}</b></span></div>
+    <div class="sumline"><span><b>특례 절감액</b></span><span><b style="color:var(--teal)">${saving>0?'-':''}${won(Math.abs(saving))}</b></span></div>
+    <div class="note" style="color:var(--warn)"><b>⚠ 사후관리 (위반 시 일반세율 증여세 + 이자상당액 추징)</b> — 2년 내 미창업 · 4년 내 미사용 · §6③ 외 업종 경영 · 10년 내 폐업·휴업 또는 창업자금(가치증가분 포함)의 사업 외 용도 사용 · 50억 초과분은 5년 내 근로자 수 유지 요건.</div>
+    <div class="note">특례 적용분은 <b>신고세액공제(3%) 배제</b>, 일반 증여재산과 <b>합산하지 않고</b> 별도 과세하며, 증여자 사망 시 <b>기간 제한 없이</b> 상속세 과세가액에 가산되어 상속세로 정산됩니다(증여세액공제 적용, 선납 성격). 가업승계 주식 특례(§30의6)와 중복 적용 불가. 반드시 신고기한 내 특례 신청 필요. 초과분 계산은 10년 내 동일인 타 증여가 없다는 가정입니다.</div>
+  `;
+}
+attachComma('g_value', renderGift);
+['g_relation','g_report','g_skip','g_hire10','g_adj','g_85'].forEach(id=>document.getElementById(id).addEventListener('change', renderGift));
+['g_relation','g_report','g_skip','g_hire10'].forEach(id=>document.getElementById(id).addEventListener('input', renderGift));
+document.getElementById('g_relation').addEventListener('change', renderGift);
+document.getElementById('g_report').addEventListener('change', renderGift);
+document.getElementById('g_skip').addEventListener('change', renderGift);
+document.getElementById('g_hire10').addEventListener('change', renderGift);
+
+// ===================== 상속세 =====================
+function renderInherit(){
+  const value = numVal('h_value');
+  const debt = numVal('h_debt');
+  const hasSpouse = document.getElementById('h_spouse').checked;
+  const spouseAmt = numVal('h_spouseamt');
+  const finAsset = numVal('h_finasset');
+  const finDebt = numVal('h_findebt');
+  const hasLiveHouse = document.getElementById('h_livehouse').checked;
+  const liveAmt = numVal('h_liveamt');
+  const skip = document.getElementById('h_skip').checked;
+  const skipMinor = document.getElementById('h_skipminor').checked;
+  const report = document.getElementById('h_report').checked;
+  document.getElementById('h_spousewrap').style.display = hasSpouse?'block':'none';
+  document.getElementById('h_livehousewrap').style.display = hasLiveHouse?'block':'none';
+  document.getElementById('h_skipminorline').style.display = skip?'flex':'none';
+
+  const basicDeduction = 500000000; // 일괄공제
+  const spouseDeduction = hasSpouse ? Math.min(Math.max(spouseAmt,500000000),3000000000) : 0;
+
+  // 금융재산 상속공제 (상증법 §22, 시행령 §19)
+  const netFinancial = Math.max(finAsset-finDebt,0);
+  let finDeduction;
+  if(netFinancial<=0) finDeduction = 0;
+  else if(netFinancial<=20000000) finDeduction = netFinancial;
+  else if(netFinancial<=100000000) finDeduction = 20000000;
+  else if(netFinancial<=1000000000) finDeduction = netFinancial*0.2;
+  else finDeduction = 200000000;
+
+  // 동거주택 상속공제 (상증법 §23의2, 최대 6억)
+  const liveHouseDeduction = hasLiveHouse ? Math.min(Math.max(liveAmt,0),600000000) : 0;
+
+  const totalDeduction = basicDeduction + spouseDeduction + finDeduction + liveHouseDeduction;
+  const base = Math.max(value-debt-totalDeduction,0);
+  const tax = calcProgressive(base, GIFT_BRACKETS);
+
+  // 세대를 건너뛴 상속에 대한 할증과세 (상증법 §27): 30%, 미성년 상속인 + 상속재산가액 20억 초과 시 40%. 대습상속은 적용 제외.
+  const skipRate = skip ? ((skipMinor && value>2000000000) ? 0.4 : 0.3) : 0;
+  const surtax = tax * skipRate;
+
+  const credit = report ? (tax+surtax)*0.03 : 0;
+  const total = tax+surtax-credit;
+
+  document.getElementById('h_result').innerHTML = `
+    <div class="biglabel">예상 납부세액</div>
+    <div class="big">${won(total)}</div>
+    <div class="breakdown">
+      <div><span>상속재산가액</span><b>${won(value)}</b></div>
+      <div><span>채무</span><b>-${won(debt)}</b></div>
+      <div><span>일괄공제</span><b>-${won(basicDeduction)}</b></div>
+      <div><span>배우자상속공제</span><b>-${won(spouseDeduction)}</b></div>
+      <div><span>금융재산상속공제</span><b>-${won(finDeduction)}</b></div>
+      ${hasLiveHouse?`<div><span>동거주택상속공제</span><b>-${won(liveHouseDeduction)}</b></div>`:''}
+      <div><span>과세표준</span><b>${won(base)}</b></div>
+      <div><span>산출세액</span><b>${won(tax)}</b></div>
+      ${skip?`<div><span>세대생략 할증(${skipRate*100}%)</span><b>+${won(surtax)}</b></div>`:''}
+      <div><span>신고세액공제(3%)</span><b>-${won(credit)}</b></div>
+    </div>
+    <div class="note">순금융재산가액=금융재산−금융채무이며, 예금·보험·주식은 상속개시일 현재(주식은 전후 2개월 평균종가) 평가액 기준입니다. 동거주택상속공제는 10년 이상 동거·1세대1주택·무주택 요건을 갖춘 직계비속 상속인에게만 적용되며 배우자 상속분에는 적용되지 않습니다.${skip?' 세대생략 할증은 상속인이 될 자녀 등이 상속개시 전 사망·결격되어 손자녀가 대신 상속받는 대습상속인 경우에는 적용되지 않습니다(상증법 §27).':''} 사전증여재산 합산, 가업·영농상속공제, 재해손실공제, 상속공제 종합한도(사전증여·상속인 외 유증 등 차감) 등은 미반영 — 실제 세액과 차이가 클 수 있습니다.</div>
+  `;
+}
+attachComma('h_value', renderInherit);
+attachComma('h_debt', renderInherit);
+attachComma('h_spouseamt', renderInherit);
+attachComma('h_finasset', renderInherit);
+attachComma('h_findebt', renderInherit);
+attachComma('h_liveamt', renderInherit);
+['h_spouse','h_report','h_livehouse','h_skip','h_skipminor'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', renderInherit);
+  document.getElementById(id).addEventListener('change', renderInherit);
+});
+
+
+// ===================== 취득세 =====================
+chipGroup('a_cause', [
+  {value:'sale', label:'매매(유상)'},
+  {value:'gift', label:'증여'},
+  {value:'inherit', label:'상속'},
+], 'sale', renderAcq);
+chipGroup('a_house', [
+  {value:'1', label:'1주택'},
+  {value:'2', label:'2주택'},
+  {value:'3', label:'3주택'},
+  {value:'4+', label:'4주택+/법인'},
+], '1', renderAcq);
+chipGroup('a_inheritcnt', [
+  {value:'none', label:'무주택'},
+  {value:'1', label:'1주택'},
+  {value:'2', label:'2주택'},
+  {value:'3', label:'3주택+'},
+], 'none', renderAcq);
+
+// 취득세 3요소 분해 — 지방세법 §11·§13의2·§151①1, 농특세법 §5①6
+// 반환: {acq, edu, rural, rate, note}  (각각 과세표준 대비 비율)
+function mkParts(acq, edu, rural, note){ return {acq, edu, rural, rate:acq+edu+rural, note}; }
+
+// 주택 유상취득 (매매)
+function acqRateSale(value, houseCnt, adjusted, over85){
+  const R = (r)=> mkParts(r, r*0.1, over85?0.002:0, '');             // §11①8: 교육세 = 세율×50%×20%
+  const H8  = ()=> mkParts(0.08, 0.004, over85?0.006:0, '');          // §13의2 8%: 교육세 (4%−2%)×20%
+  const H12 = ()=> mkParts(0.12, 0.004, over85?0.010:0, '');          // §13의2 12%
+  let r;
+  if(value<=600000000) r=0.01;
+  else if(value<=900000000) r=(value/100000000*2/3 - 3)/100;          // 6~9억: (취득가액×2/3억 − 3) / 100
+  else r=0.03;
+  let p, note;
+  if(houseCnt==='1'){ p=R(r); note='1주택(무주택→1주택) 표준세율 1~3%'; }
+  else if(houseCnt==='2'){ if(adjusted){ p=H8(); note='조정대상지역 2주택 중과 8%'; } else { p=R(r); note='비조정 2주택 — 표준세율'; } }
+  else if(houseCnt==='3'){ if(adjusted){ p=H12(); note='조정대상지역 3주택 중과 12%'; } else { p=H8(); note='비조정 3주택 중과 8%'; } }
+  else { p=H12(); note='4주택 이상·법인 중과 12%'; }
+  p.note=note; return p;
+}
+// 증여(무상) — 주택: 조정지역 공시 3억↑ 중과 12%, 그 외 3.5%
+function acqPartsGift(value, adjusted, over85, nonHouse){
+  if(nonHouse) return mkParts(0.035, 0.003, 0.002, '주택 외 부동산 증여 3.5% (§11①2)');
+  if(adjusted && value>=300000000) return mkParts(0.12, 0.004, over85?0.010:0, '조정대상지역 시가표준액 3억↑ 주택 증여 중과 12% (§13의2②)');
+  return mkParts(0.035, 0.003, over85?0.002:0, '주택 증여 3.5% (§11①2)');
+}
+// 상속
+function acqPartsInherit(inheritCnt, over85, nonHouse){
+  if(nonHouse) return mkParts(0.028, 0.0016, 0.002, '주택 외 부동산 상속 2.8% (§11①1나, 농지는 2.3%)');
+  if(inheritCnt==='none') return mkParts(0.008, 0.0016, 0, '무주택 1가구 상속 특례 0.8% (§15①2, 농특세 비과세·면적 무관)');
+  return mkParts(0.028, 0.0016, over85?0.002:0, '주택 상속 2.8% (§11①1나, 상속은 중과 없음)');
+}
+
+function renderAcq(){
+  const value = numVal('a_value');
+  const cause = chipVal('a_cause');
+  const houseCnt = chipVal('a_house');
+  const inheritCnt = chipVal('a_inheritcnt');
+  const nonHouse = document.getElementById('a_nonhouse').checked;
+  const adjusted = document.getElementById('a_adjusted').checked;
+  const over85 = document.getElementById('a_over85').checked && !nonHouse;
+  document.getElementById('a_housewrap').style.display = (cause==='sale' && !nonHouse) ? 'block':'none';
+  document.getElementById('a_inheritcntwrap').style.display = (cause==='inherit' && !nonHouse) ? 'block':'none';
+  document.getElementById('a_adjustedline').style.display = (cause!=='inherit' && !nonHouse) ? 'flex':'none';
+  document.getElementById('a_over85line').style.display = nonHouse ? 'none':'flex';
+
+  let p;
+  if(cause==='sale') p = nonHouse ? mkParts(0.04, 0.004, 0.002, '주택 외 부동산 유상취득 4% (§11①7나)') : acqRateSale(value, houseCnt, adjusted, over85);
+  else if(cause==='gift') p = acqPartsGift(value, adjusted, over85, nonHouse);
+  else p = acqPartsInherit(inheritCnt, over85, nonHouse);
+
+  const pc = (r)=> (r*100).toFixed(2).replace(/\.?0+$/,'')+'%';
+  const ruralNote = p.rural>0 ? '' : (nonHouse ? '' : (cause==='inherit' && inheritCnt==='none' && !nonHouse ? ' (특례 비과세)' : ' (85㎡ 이하 비과세)'));
+  document.getElementById('a_result').innerHTML = `
+    <div class="biglabel">예상 취득세 등 총액 (취득세 + 지방교육세 + 농어촌특별세)</div>
+    <div class="big">${won(value*p.rate)}</div>
+    <table class="cmp">
+      <tr><th style="text-align:left;">세목</th><th>세율</th><th>세액</th></tr>
+      <tr><td>취득세</td><td>${pc(p.acq)}</td><td>${won(value*p.acq)}</td></tr>
+      <tr><td>지방교육세</td><td>${pc(p.edu)}</td><td>${won(value*p.edu)}</td></tr>
+      <tr><td>농어촌특별세${ruralNote}</td><td>${pc(p.rural)}</td><td>${won(value*p.rural)}</td></tr>
+      <tr class="total"><td>합계</td><td>${pc(p.rate)}</td><td>${won(value*p.rate)}</td></tr>
+    </table>
+    <div class="breakdown"><div><span>적용구분</span><b>${p.note}</b></div></div>
+    <div class="note">지방교육세: (표준세율 − 2%) × 20% [유상주택은 세율 × 10%, 중과는 (4%−2%)×20% = 0.4%] (지방세법 §151①1). 농어촌특별세: 2% 기준 취득세액의 10% = 0.2% [중과 8%→0.6%, 12%→1.0%], 85㎡ 이하 주택 비과세 (농특세법 §4·§5). 6~9억 유상주택 세율은 (취득가액×2/3억 − 3)% 산식. 감면(생애최초 등) 미반영.</div>
+  `;
+}
+attachComma('a_value', renderAcq);
+['a_adjusted','a_over85','a_nonhouse'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', renderAcq);
+  document.getElementById(id).addEventListener('change', renderAcq);
+});
+
+// ===================== 부담부증여 =====================
+chipGroup('b_type', [
+  {value:'house', label:'주택'},
+  {value:'nonhouse', label:'상가·주택 외'},
+], 'house', renderBurden);
+chipGroup('b_period', [
+  {value:'under1', label:'1년 미만'},
+  {value:'under2', label:'1~2년'},
+  {value:'over2', label:'2년 이상'},
+], 'over2', renderBurden);
+chipGroup('b_house', [
+  {value:'1', label:'1주택'},
+  {value:'2', label:'2주택'},
+  {value:'3', label:'3주택'},
+  {value:'4+', label:'4주택+/법인'},
+], '1', renderBurden);
+
+function renderBurden(){
+  const isHouse = chipVal('b_type')==='house';
+  const asset = numVal('b_asset');
+  const debt = Math.min(numVal('b_debt'), asset);
+  const acq = numVal('b_acq');
+  const relation = document.getElementById('b_relation').value;
+  const period = chipVal('b_period');
+  const houseCnt = chipVal('b_house');
+  const years = Number(document.getElementById('b_years').value)||0;
+  const live = Number(document.getElementById('b_live').value)||0;
+  const oneHouse = isHouse && document.getElementById('b_onehouse').checked;
+  const adjusted = document.getElementById('b_adjusted').checked;
+  const over85 = document.getElementById('b_over85').checked;
+  document.getElementById('b_yearswrap').style.display = period==='over2' ? 'grid':'none';
+  // 주택 전용 입력 토글 (상가·주택 외 선택 시 숨김)
+  document.getElementById('b_housefield').style.display = isHouse ? 'block':'none';
+  document.getElementById('b_livefield').style.display = isHouse ? 'block':'none';
+  ['b_oneline','b_adjline','b_85line'].forEach(id=>{
+    document.getElementById(id).style.display = isHouse ? 'flex':'none';
+  });
+
+  const ratio = asset>0 ? debt/asset : 0;     // 채무인수비율
+  const giftAmt = asset - debt;               // 증여분
+  const saleAmt = debt;                       // 양도분 (양도가액 = 인수채무)
+
+  // ===== A. 증여분 — 수증자 증여세 =====
+  const gDed = GIFT_DEDUCTIONS[relation];
+  const gBase = Math.max(giftAmt - gDed, 0);
+  const gTax = calcProgressive(gBase, GIFT_BRACKETS);
+  const gCredit = gTax*0.03;
+  const gFinal = gTax - gCredit;
+  const gMR = gBase>0 ? (()=>{for(const b of GIFT_BRACKETS){ if(gBase<=b.limit) return b.rate; }})() : 0;
+
+  // ===== B. 양도분 — 증여자 양도소득세 =====
+  const acqAlloc = acq*ratio;                 // 취득가액 안분 (취득가액 × 채무/시가)
+  let gain = Math.max(saleAmt - acqAlloc, 0);
+  let taxableGain = gain, ohNote='';
+  // 1세대1주택 비과세: 2년 이상 보유, 실지양도가액(전체 시가 기준) 12억 초과분만 과세 (소득세법 §89①3, §95③)
+  if(oneHouse && period==='over2'){
+    if(asset<=1200000000){ taxableGain=0; ohNote='1세대1주택 비과세 (12억 이하)'; }
+    else { taxableGain = gain*(asset-1200000000)/asset; ohNote=`고가주택 12억 초과분 안분 (${((asset-1200000000)/asset*100).toFixed(1)}%)`; }
+  }
+  // 장기보유특별공제 (소득세법 §95②): 3년 이상 보유부터
+  let ltcg=0, ltcgNote='보유 3년 미만 — 미적용';
+  if(period==='over2' && years>=3){
+    if(oneHouse){
+      const hp=Math.min(years*4,40), lp = live>=2 ? Math.min(live*4,40) : 0;
+      ltcg=(hp+lp)/100; ltcgNote=`1주택 특례 보유 ${hp}% + 거주 ${lp}%`;
+    } else { ltcg=Math.min(years*2,30)/100; ltcgNote=`일반 ${Math.min(years*2,30)}% (연 2%, 최대 30%)`; }
+  }
+  const afterLtcg = taxableGain*(1-ltcg);
+  const tBase = Math.max(afterLtcg - 2500000, 0);
+  let tTax, tRate;
+  // 단기세율: 주택·입주권·분양권 70%/60%, 그 외 부동산 50%/40% (소득세법 §104①2·3)
+  if(period==='under1'){ const r=isHouse?0.7:0.5; tTax=tBase*r; tRate=`단기 ${r*100}% (${isHouse?'주택':'주택 외 부동산'} 1년 미만)`; }
+  else if(period==='under2'){ const r=isHouse?0.6:0.4; tTax=tBase*r; tRate=`단기 ${r*100}% (${isHouse?'주택':'주택 외 부동산'} 1~2년)`; }
+  else { tTax=calcProgressive(tBase, INCOME_BRACKETS); const b=INCOME_BRACKETS.find(x=>tBase<=x.limit); tRate=`기본세율 ${tBase>0?(b.rate*100)+'%':'—'}`; }
+  const tFinal = tTax*1.1;
+
+  // ===== C. 취득세 — 수증자 (유상분 + 무상분) =====
+  // 주택: 유상 1~3%/중과, 무상 3.5%/조정 3억↑ 12% — 상가·주택 외: 유상 4%(§11①7나), 무상 3.5%(§11①2), 중과 없음
+  const sp = isHouse ? acqRateSale(asset, houseCnt, adjusted, over85)  // 세율 판단은 주택 전체 가액 기준
+                     : mkParts(0.04, 0.004, 0.002, '주택 외 부동산 유상취득 4% (§11①7나)');
+  const gp = acqPartsGift(asset, adjusted, over85, !isHouse);          // 중과 3억 기준도 전체 시가표준액
+  const acqSale = saleAmt*sp.rate, acqGift = giftAmt*gp.rate;
+  const pc = (r)=> (r*100).toFixed(2).replace(/\.?0+$/,'')+'%';
+
+  const donee = gFinal + acqSale + acqGift;   // 수증자 부담
+  const donor = tFinal;                       // 증여자 부담
+  const grand = donee + donor;
+
+  // 비교: 전액 일반 증여 시 (수증자 증여세 + 무상 취득세)
+  const pureBase = Math.max(asset - gDed, 0);
+  const pureTax = calcProgressive(pureBase, GIFT_BRACKETS)*0.97 + asset*gp.rate;
+  const diff = pureTax - grand;
+
+  document.getElementById('b_result').innerHTML = `
+    <div class="biglabel">부담부증여 총 세부담 (증여자 + 수증자)</div>
+    <div class="big">${won(grand)}</div>
+    <table class="cmp">
+      <tr><th style="text-align:left;">구분</th><th>증여분<br><span style="font-weight:400;font-size:10.5px;">수증자 납부</span></th><th>양도분 (채무인수)<br><span style="font-weight:400;font-size:10.5px;">증여자 납부</span></th></tr>
+      <tr><td>대상가액</td><td>${won(giftAmt)}</td><td>${won(saleAmt)}</td></tr>
+      <tr><td>비율</td><td>${((1-ratio)*100).toFixed(1)}%</td><td>${(ratio*100).toFixed(1)}%</td></tr>
+      <tr class="sub"><td>공제 / 필요경비</td><td>증여재산공제 −${won(gDed)}</td><td>안분 취득가액 −${won(acqAlloc)}</td></tr>
+      <tr class="sub"><td>양도차익</td><td class="dim">—</td><td>${won(gain)}${ohNote?`<br><span style="font-size:10.5px;">${ohNote} → ${won(taxableGain)}</span>`:''}</td></tr>
+      <tr class="sub"><td>장기보유특별공제</td><td class="dim">—</td><td>${ltcgNote}${ltcg>0?`<br>−${won(taxableGain*ltcg)}`:''}</td></tr>
+      <tr class="sub"><td>기본공제</td><td class="dim">—</td><td>−2,500,000원</td></tr>
+      <tr><td>과세표준</td><td>${won(gBase)}</td><td>${won(tBase)}</td></tr>
+      <tr><td>적용세율</td><td>${gMR?(gMR*100)+'% (누진)':'—'}</td><td>${tRate}</td></tr>
+      <tr><td>산출세액</td><td>${won(gTax)}</td><td>${won(tTax)}</td></tr>
+      <tr class="sub"><td>신고세액공제 / 지방소득세</td><td>−${won(gCredit)} (3%)</td><td>+${won(tTax*0.1)} (10%)</td></tr>
+      <tr><td><b>증여세 / 양도세</b></td><td><b>${won(gFinal)}</b></td><td><b>${won(tFinal)}</b></td></tr>
+      <tr><td>취득세 등 (수증자)</td><td>무상 ${pc(gp.rate)}<br>${won(acqGift)}</td><td>유상 ${pc(sp.rate)}<br>${won(acqSale)}</td></tr>
+      <tr class="total"><td>납세자별 부담</td><td>수증자 ${won(donee)}</td><td>증여자 ${won(donor)}</td></tr>
+    </table>
+    <div class="divider"></div>
+    <div class="sumline"><span>같은 자산 <b>전액 일반 증여</b> 시 (증여세+무상 취득세)</span><span>${won(pureTax)}</span></div>
+    <div class="sumline"><span><b>부담부증여 ${diff>=0?'절감':'추가 부담'}</b></span><span><b style="color:${diff>=0?'var(--teal)':'var(--warn)'}">${won(Math.abs(diff))}</b></span></div>
+    <div class="note">취득세 세부: 무상분 ${gp.note} — 취득세 ${pc(gp.acq)} + 교육세 ${pc(gp.edu)} + 농특세 ${pc(gp.rural)} / 유상분 ${sp.note} — 취득세 ${pc(sp.acq)} + 교육세 ${pc(sp.edu)} + 농특세 ${pc(sp.rural)}.</div>
+    <div class="note">양도세는 <b>증여자</b>의 납세의무입니다(수증자가 대신 내면 그 금액도 추가 증여). ${isHouse?'다주택 중과(한시 배제 여부)는 미반영. ':''}인수채무는 임대차계약서·대출서류로 객관적 입증이 되어야 하며, 직계존비속·배우자 간에는 채무 인수가 추정되지 않아 입증 책임이 납세자에게 있고 사후관리(채무 상환자금 출처) 대상입니다(상증법 §47③, 시행령 §36·§10). 양도분 취득가액이 불분명하면 기준시가 비율 안분 등 별도 검토 필요.</div>
+    ${isHouse?'':`
+    <div class="note" style="background:var(--warn-bg);"><b>상가 부담부증여 체크포인트</b><br>
+    ① <b>부가가치세</b> — 증여자가 일반과세 사업자(상가 임대 등)이면 채무인수분(유상 양도분)은 재화의 공급에 해당하여 <b>건물분 부가세 10%</b>가 과세될 수 있습니다(토지분은 면세). 임대사업 전체를 포괄적으로 승계하면 재화의 공급으로 보지 않으나(부가세법 §10⑨2 사업양도), 요건 충족 여부(임차인·보증금·사업 동일성 유지 등)를 사전 검토해야 합니다.<br>
+    ② <b>재산 평가</b> — 저당권·임대보증금이 있는 재산은 Max(평가액, 담보 채무액)으로 평가합니다(상증법 §66). 상가는 매매사례가액이 드물어 기준시가·임대료 등 환산가액(상증법 §61⑤)·감정평가액 중 어느 가액이 적용되는지에 따라 세액이 크게 달라지며, 기준시가 신고 시 국세청 감정평가 사업 대상이 될 수 있습니다.</div>`}
+  `;
+}
+attachComma('b_asset', renderBurden);
+attachComma('b_debt', renderBurden);
+attachComma('b_acq', renderBurden);
+['b_relation','b_adjusted','b_over85','b_onehouse','b_years','b_live'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', renderBurden);
+  document.getElementById(id).addEventListener('change', renderBurden);
+});
+
+// ===================== 재산세 =====================
+chipGroup('p_type', [
+  {value:'house', label:'주택'},
+  {value:'building', label:'건축물(상가 등)'},
+  {value:'land_sep', label:'토지(별도합산)'},
+  {value:'land_agg', label:'토지(종합합산)'},
+], 'house', renderProp);
+
+// 주택 표준세율 (지방세법 §111①3나)
+const PROP_HOUSE_STD = [
+ {limit:60000000, rate:0.001, deduct:0},
+ {limit:150000000, rate:0.0015, deduct:30000},
+ {limit:300000000, rate:0.0025, deduct:180000},
+ {limit:Infinity, rate:0.004, deduct:630000}
+];
+// 1세대1주택 특례세율 (§111의2, 공시 9억 이하) — 각 구간 0.05%p 인하
+const PROP_HOUSE_SPC = [
+ {limit:60000000, rate:0.0005, deduct:0},
+ {limit:150000000, rate:0.001, deduct:30000},
+ {limit:300000000, rate:0.002, deduct:180000},
+ {limit:Infinity, rate:0.0035, deduct:630000}
+];
+// 토지 종합합산 (§111①1가)
+const PROP_LAND_AGG = [
+ {limit:50000000, rate:0.002, deduct:0},
+ {limit:100000000, rate:0.003, deduct:50000},
+ {limit:Infinity, rate:0.005, deduct:250000}
+];
+// 토지 별도합산 (§111①1나)
+const PROP_LAND_SEP = [
+ {limit:200000000, rate:0.002, deduct:0},
+ {limit:1000000000, rate:0.003, deduct:200000},
+ {limit:Infinity, rate:0.004, deduct:1200000}
+];
+
+function renderProp(){
+  const type = chipVal('p_type');
+  const value = numVal('p_value');
+  const oneHouse = document.getElementById('p_onehouse').checked;
+  const urban = document.getElementById('p_urban').checked;
+
+  document.getElementById('p_oneline').style.display = type==='house' ? 'flex':'none';
+  document.getElementById('p_valuelabel').textContent =
+    type==='house' ? '공시가격 (공동·개별주택가격)' :
+    type==='building' ? '건축물 시가표준액' : '토지 공시지가 합계 (관내 합산)';
+
+  let fmv, fmvNote, tax, rateNote;
+  if(type==='house'){
+    if(oneHouse){
+      fmv = value<=300000000 ? 0.43 : value<=600000000 ? 0.44 : 0.45;
+      fmvNote = `1주택 특례 ${(fmv*100)}%`;
+    } else { fmv = 0.60; fmvNote='일반 60%'; }
+    const base = value*fmv;
+    const useSpc = oneHouse && value<=900000000;
+    tax = calcProgressive(base, useSpc?PROP_HOUSE_SPC:PROP_HOUSE_STD);
+    rateNote = useSpc ? '1주택 특례세율 0.05~0.35% (공시 9억 이하)' : '주택 표준세율 0.1~0.4%';
+    const urbanTax = urban ? base*0.0014 : 0;
+    const eduTax = tax*0.2;
+    const total = tax+urbanTax+eduTax;
+    document.getElementById('p_result').innerHTML = `
+      <div class="biglabel">예상 연간 재산세 등 총액 (도시지역분·지방교육세 포함)</div>
+      <div class="big">${won(total)}</div>
+      <div class="breakdown">
+        <div><span>공시가격</span><b>${won(value)}</b></div>
+        <div><span>공정시장가액비율</span><b>${fmvNote}</b></div>
+        <div><span>과세표준</span><b>${won(base)}</b></div>
+        <div><span>적용세율</span><b>${rateNote}</b></div>
+        <div><span>재산세 본세</span><b>${won(tax)}</b></div>
+        <div><span>도시지역분(0.14%)</span><b>${won(urbanTax)}</b></div>
+        <div><span>지방교육세(본세×20%)</span><b>${won(eduTax)}</b></div>
+        <div><span>7월/9월 분납 (각 1/2)</span><b>${won(total/2)} × 2회</b></div>
+      </div>
+      <div class="note">세부담상한(직전연도 대비 105~130%), 지역자원시설세(소방분, 건물분 별도 부과), 과세표준상한제는 미반영. 세액 20만원 이하는 7월 일괄 고지. 1주택 공정시장가액비율(43~45%)·특례세율은 2026년 시행령 기준 — 매년 변경 가능하므로 위택스 재확인 권장.</div>
+    `;
+    return;
+  }
+  // 건축물·토지
+  fmv = 0.70;
+  const base = value*fmv;
+  if(type==='building'){ tax = base*0.0025; rateNote='일반 건축물 0.25% (골프장·고급오락장 4%, 주거지역 내 공장 0.5% 별도)'; }
+  else if(type==='land_sep'){ tax = calcProgressive(base, PROP_LAND_SEP); rateNote='별도합산 0.2~0.4% 누진 (상가 부속토지 등)'; }
+  else { tax = calcProgressive(base, PROP_LAND_AGG); rateNote='종합합산 0.2~0.5% 누진 (나대지 등)'; }
+  const urbanTax = urban ? base*0.0014 : 0;
+  const eduTax = tax*0.2;
+  const total = tax+urbanTax+eduTax;
+  document.getElementById('p_result').innerHTML = `
+    <div class="biglabel">예상 연간 재산세 등 총액</div>
+    <div class="big">${won(total)}</div>
+    <div class="breakdown">
+      <div><span>시가표준액</span><b>${won(value)}</b></div>
+      <div><span>공정시장가액비율</span><b>70%</b></div>
+      <div><span>과세표준</span><b>${won(base)}</b></div>
+      <div><span>적용세율</span><b>${rateNote}</b></div>
+      <div><span>재산세 본세</span><b>${won(tax)}</b></div>
+      <div><span>도시지역분(0.14%)</span><b>${won(urbanTax)}</b></div>
+      <div><span>지방교육세(본세×20%)</span><b>${won(eduTax)}</b></div>
+    </div>
+    <div class="note">토지분은 관할 지자체 관내 소유 토지를 합산해 과세(9월 고지)하며, 분리과세 대상(농지·공장용지 등 0.07%/0.2%/4%)은 미반영. 건축물분·토지분 구분은 재산세 과세대장 기준으로 확인 필요.</div>
+  `;
+}
+attachComma('p_value', renderProp);
+['p_onehouse','p_urban'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', renderProp);
+  document.getElementById(id).addEventListener('change', renderProp);
+});
+
+
+// ===================== 개인 vs 법인 =====================
+// 법인세율 — 2026.1.1 이후 개시 사업연도 (법인세법 §55①, 2025.12 개정)
+const CORP_BRACKETS = [
+ {limit:200000000, rate:0.10, deduct:0},
+ {limit:20000000000, rate:0.20, deduct:20000000},
+ {limit:300000000000, rate:0.22, deduct:420000000},
+ {limit:Infinity, rate:0.25, deduct:9420000000}
+];
+// 성실신고확인대상 소규모 법인(부동산임대업 등) — 최저구간 배제
+const CORP_BRACKETS_RENTAL = [
+ {limit:20000000000, rate:0.20, deduct:0},
+ {limit:300000000000, rate:0.22, deduct:400000000},
+ {limit:Infinity, rate:0.25, deduct:9400000000}
+];
+
+// 근로소득공제 (소득세법 §47①, 한도 2,000만)
+function earnedIncomeDeduction(gross){
+  let d;
+  if(gross<=5000000) d = gross*0.7;
+  else if(gross<=15000000) d = 3500000+(gross-5000000)*0.4;
+  else if(gross<=45000000) d = 7500000+(gross-15000000)*0.15;
+  else if(gross<=100000000) d = 12000000+(gross-45000000)*0.05;
+  else d = 14750000+(gross-100000000)*0.02;
+  return Math.min(d, 20000000);
+}
+// 근로소득세액공제 (소득세법 §59)
+function earnedIncomeTaxCredit(calcTax, gross){
+  const raw = calcTax<=1300000 ? calcTax*0.55 : 715000+(calcTax-1300000)*0.3;
+  let cap;
+  if(gross<=33000000) cap = 740000;
+  else if(gross<=70000000) cap = Math.max(740000-(gross-33000000)*0.008, 660000);
+  else if(gross<=120000000) cap = Math.max(660000-(gross-70000000)*0.5, 500000);
+  else cap = Math.max(500000-(gross-120000000)*0.5, 200000);
+  return Math.min(raw, cap);
+}
+// 간이 근로소득세 (본인 기본공제 150만만 반영)
+const STD_CREDIT_EARN = 130000, STD_CREDIT_BIZ = 70000;  // 표준세액공제: 근로소득자 13만 / 근로소득 없는 사업자 7만(성실사업자 12만)
+function calcSalaryTax(gross){
+  const eid = earnedIncomeDeduction(gross);
+  const base = Math.max(gross - eid - 1500000, 0);
+  const calc = calcProgressive(base, INCOME_BRACKETS);
+  const credit = earnedIncomeTaxCredit(calc, gross);
+  const std = gross>0 ? Math.min(STD_CREDIT_EARN, Math.max(calc-credit,0)) : 0;   // 표준세액공제 13만 (§59의4⑨1)
+  const national = Math.max(calc-credit-std, 0);
+  return {eid, base, calc, credit, std, national, local:national*0.1, total:national*1.1};
+}
+
+// 2026년 건강보험료율 7.19%, 장기요양 = 건보료 × 13.14%
+const HI_RATE = 0.0719, LTC_RATIO = 0.1314;
+
+// ===================== 법인세 =====================
+function renderCorp(){
+  const base = numVal('j_base');
+  const houseGain = numVal('j_house');
+  const landGain = numVal('j_land');
+  const unreg = document.getElementById('j_unreg').checked;
+  const rental = document.getElementById('j_rental').checked;
+
+  const brackets = rental ? CORP_BRACKETS_RENTAL : CORP_BRACKETS;
+  const regular = calcProgressive(base, brackets);
+  // 토지등 양도소득 추가과세 (법인세법 §55의2)
+  const houseRate = unreg ? 0.40 : 0.20;
+  const landRate = unreg ? 0.40 : 0.10;
+  const addHouse = houseGain * houseRate;
+  const addLand = landGain * landRate;
+  const national = regular + addHouse + addLand;
+  const local = national * 0.1;
+  const total = national + local;
+  const br = (b)=>{ if(b<=0) return brackets[0]; for(const x of brackets){ if(b<=x.limit) return x; } };
+  const b = br(base);
+  const gainWarn = (houseGain+landGain) > base;
+
+  document.getElementById('j_result').innerHTML = `
+    <div class="biglabel">예상 법인세 등 총액 (지방소득세 포함)</div>
+    <div class="big">${won(total)}</div>
+    <div class="breakdown">
+      <div><span>과세표준</span><b>${won(base)}</b></div>
+      <div><span>적용 한계세율 ${rental?'(임대법인 20%~)':''}</span><b>${(b.rate*100).toLocaleString('ko-KR')}%</b></div>
+      <div><span>산출 산식</span><b>${wonShort(Math.round(base))} × ${(b.rate*100).toLocaleString('ko-KR')}%${b.deduct?` − ${won(b.deduct)}`:''}</b></div>
+      <div><span>일반 법인세</span><b>${won(regular)}</b></div>
+      ${houseGain>0?`<div><span>주택 등 양도 추가과세(${houseRate*100}%)</span><b>+${won(addHouse)}</b></div>`:''}
+      ${landGain>0?`<div><span>비사업용토지 추가과세(${landRate*100}%)</span><b>+${won(addLand)}</b></div>`:''}
+      <div><span>법인지방소득세(10%)</span><b>${won(local)}</b></div>
+    </div>
+    ${gainWarn?'<div class="note" style="color:var(--warn)">⚠ 양도소득 합계가 과세표준을 초과 — 양도소득은 과세표준에 포함된 금액이어야 합니다. 입력값 확인 필요.</div>':''}
+    <div class="note">추가과세는 각사업연도소득 법인세와 <b>별도로 합산</b> 납부하며, 법인의 결손 여부와 무관하게 양도소득이 있으면 부과됩니다. 지방소득세는 추가과세분에도 10% 적용. 중소기업 특별세액감면·세액공제, 최저한세, 가산세는 미반영.</div>
+  `;
+}
+attachComma('j_base', renderCorp);
+attachComma('j_house', renderCorp);
+attachComma('j_land', renderCorp);
+['j_unreg','j_rental'].forEach(id=>document.getElementById(id).addEventListener('change', renderCorp));
+
+// 배당 종합과세 (소득세법 §14③·§17③·§56·§62) — 근로소득과 합산
+const GROSSUP = 0.10;            // 배당가산율: 2024.1.1 이후 지급분 10% (2027 지급분 11% 개정안)
+const FIN_THRESHOLD = 20000000;  // 금융소득 종합과세기준금액
+function calcSalaryPlusDividend(salary, div){
+  const sal = calcSalaryTax(salary);
+  if(div<=0) return {mode:'none', sal, total:sal.total, divTax:0};
+  if(div<=FIN_THRESHOLD){
+    const wh = div*0.14;                       // 원천징수 14%로 분리과세 종결
+    return {mode:'sep', sal, wh, total:sal.total + wh*1.1, divTax:wh*1.1};
+  }
+  const E = salary - sal.eid;                  // 근로소득금액
+  const G = (div - FIN_THRESHOLD)*GROSSUP;     // Gross-up: 2천만 초과분(기본세율 적용분) × 10%
+  const incomeSum = E + div + G;               // 종합소득금액
+  const T = Math.max(incomeSum - 1500000, 0);  // 과세표준 (본인 기본공제)
+  const genTax = FIN_THRESHOLD*0.14 + calcProgressive(Math.max(T - FIN_THRESHOLD,0), INCOME_BRACKETS);       // §62 1호
+  const cmpTax = div*0.14 + calcProgressive(Math.max(T - div - G,0), INCOME_BRACKETS);                       // §62 2호 비교산출세액
+  const calc = Math.max(genTax, cmpTax);
+  const divCredit = Math.min(G, Math.max(calc - cmpTax, 0));                                                 // §56 배당세액공제 (한도: 산출 − 비교산출)
+  const earnCalc = incomeSum>0 ? calc*(E/incomeSum) : 0;                                                     // 근로소득 산출세액 안분
+  const earnCredit = earnedIncomeTaxCredit(earnCalc, salary);
+  const stdCredit = Math.min(STD_CREDIT_EARN, Math.max(calc - divCredit - earnCredit, 0));   // 근로소득 있는 종합소득자 13만
+  const national = Math.max(calc - divCredit - earnCredit - stdCredit, 0);
+  const total = national*1.1;
+  return {mode:'comp', sal, E, G, incomeSum, T, genTax, cmpTax, calc, divCredit, earnCredit, stdCredit, national, total, divTax: total - sal.total};
+}
+// 직장가입자 보수외소득 건보료 (국민건강보험법 §71①, 시행령 §41): 이자·배당 1천만 초과 시 전액 반영, 보수외소득 2천만 초과분 × 7.19% (본인 전액 부담) + 장기요양
+function calcOtherIncomeHI(div){
+  const otherIncome = div>10000000 ? div : 0;
+  const excess = Math.max(otherIncome - 20000000, 0);
+  return excess*HI_RATE*(1+LTC_RATIO);
+}
+
+function divScenario(salary, div, sal, corpTax, ceoHI, corpRetain){
+  const dv = calcSalaryPlusDividend(salary, div);
+  const divHI = calcOtherIncomeHI(div);
+  const nat = dv.mode==='comp' ? dv.national : dv.mode==='sep' ? sal.national + dv.wh : sal.national;
+  const total = corpTax + dv.total + ceoHI + divHI;
+  const net = salary + div - dv.total - ceoHI - divHI;
+  return {div, dv, divHI, nat, total, net, retain: corpRetain - div};
+}
+// 개인사업자 1인분 종합소득세 (본인 기본공제 150만, 표준세액공제 7만)
+function bizIncomeTax(inc){
+  const base = Math.max(inc - 1500000, 0);
+  const calc = calcProgressive(base, INCOME_BRACKETS);
+  const std = Math.min(STD_CREDIT_BIZ, calc);
+  return {inc, base, calc, std, national: calc - std};
+}
+// ===================== 개인 단독 vs 공동사업 =====================
+chipGroup('jt_n', [{value:'2', label:'2인'},{value:'3', label:'3인'}], '2', ()=>{
+  const n3 = chipVal('jt_n')==='3';
+  document.getElementById('jt_r1').value = n3 ? '33.33' : '50';     // 기본값: 균등 분배
+  document.getElementById('jt_r2').value = '33.33';
+  // 이름 칸: 2인의 구성원1은 마지막 칸, 3인의 구성원1은 가운데 칸 — 인원을 바꿀 때 구성원1 이름을 따라 옮김
+  const nm2 = document.getElementById('jt_nm2'), nm3 = document.getElementById('jt_nm3');
+  if(n3){ nm2.value = nm3.value; nm3.value = ''; } else { nm3.value = nm2.value; nm2.value = ''; }
+  renderJoint();
+});
+function renderJoint(){
+  const margin = numVal('jt_margin');
+  const n = chipVal('jt_n')==='3' ? 3 : 2;
+  document.getElementById('jt_r2wrap').style.display = n===3 ? '' : 'none';
+  document.getElementById('jt_ratios').className = 'gratio' + (n===3?' n3':'');
+  document.getElementById('jt_lastlab').innerHTML = `구성원${n-1}<span class="uihint"> (자동)</span>`;
+  // 비율(%): 기본값은 균등 분배, 비워 두면 균등으로 계산 (마지막 구성원은 100%에서 자동)
+  const v1 = document.getElementById('jt_r1').value.trim(), v2 = n===3 ? document.getElementById('jt_r2').value.trim() : '';
+  const blankAll = v1==='' && v2==='', eq = false;
+  let r1, r2 = 0;
+  if(n===2){ r1 = v1==='' ? 50 : Number(v1)||0; }
+  else if(blankAll){ r1 = 33.33; r2 = 33.33; }
+  else if(v2===''){ r1 = Number(v1)||0; r2 = (100-r1)/2; }
+  else if(v1===''){ r2 = Number(v2)||0; r1 = (100-r2)/2; }
+  else { r1 = Number(v1)||0; r2 = Number(v2)||0; }
+  const last = eq ? 100/n : Math.round((100 - r1 - r2)*100)/100;
+  const f2 = v => String(Math.round(v*100)/100);
+  const rlab = v => f2(v)+'%';
+  document.getElementById('jt_r1').placeholder = n===3 ? '33.33' : '50';
+  document.getElementById('jt_r2').placeholder = (v2===''&&v1!=='') ? f2(r2) : '33.33';
+  if(n===3 && v1==='' && v2!=='') document.getElementById('jt_r1').placeholder = f2(r1);
+  document.getElementById('jt_rlast').value = f2(last);
+  // 이름: 입력하면 그 이름, 비우면 대표·구성원1·2
+  const esc = t => t.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const nmIds = n===3 ? ['jt_nm1','jt_nm2','jt_nm3'] : ['jt_nm1','jt_nm3'];
+  const nmRaw = nmIds.map(id=>document.getElementById(id).value.trim());
+  const out = document.getElementById('jt_result');
+  if(r1<=0 || (n===3 && r2<=0) || last<=0){
+    out.innerHTML = '<div class="note keep" style="color:var(--warn);font-size:13px;">⚠ 손익분배비율을 확인하세요 — 각 구성원 비율이 0%보다 커야 하고 합계가 100%여야 합니다.</div>';
+    return;
+  }
+  const ratios = n===3 ? [r1, r2, last] : [r1, last];
+  const mname = i => nmRaw[i] ? esc(nmRaw[i]) : (i===0 ? '대표' : '구성원'+i);
+  // 하단 출자금 카드: 이름·인원에 맞춰 갱신, 합계 계산
+  const caps = [];
+  for(let i=0;i<3;i++){
+    document.getElementById('jt_cn'+(i+1)).textContent = nmRaw[i] ? nmRaw[i] : (i===0 ? '대표' : '구성원'+i);
+    if(i<n) caps.push({amt: numVal('jt_c'+(i+1)), labor: document.getElementById('jt_l'+(i+1)).checked});
+  }
+  document.getElementById('jt_caprow3').style.display = n===3 ? '' : 'none';
+  const capTotal = caps.reduce((a,c)=>a+c.amt,0), capAny = caps.some(c=>c.amt>0||c.labor);
+  document.getElementById('jt_capsum').innerHTML = capAny
+    ? `신청서 <b style="font-size:13px;color:var(--ink);">출자금 칸</b>에 적을 금액: <b>${won(capTotal)}</b><br><span style="font-size:11.5px;color:var(--sub);">${caps.map((c,i)=>`${nmRaw[i]?esc(nmRaw[i]):(i===0?'대표':'구성원'+i)} ${c.amt>0?won(c.amt):''}${c.labor?(c.amt>0?' + ':'')+'노무 참여':(c.amt>0?'':'미입력')}`).join(' · ')}</span>`
+    : '구성원별 출자금을 입력하면 신청서 <b style="font-size:13px;color:var(--ink);">출자금 칸</b>에 적을 합계가 여기에 표시됩니다.';
+  document.getElementById('jt_capcard').classList.toggle('nopdf', !document.getElementById('jt_pdf_cap').checked);
+  ['jt_capfield','jt_capsum'].forEach(id=>document.getElementById(id).classList.toggle('nopdf', !capAny));   // 출자금 미입력이면 PDF에서 입력칸 숨김
+  window._jtDoc = {n, names: nmRaw.slice(), ratios: ratios.slice(), eq, caps, capTotal, capAny};
+  const hiOf = inc => inc*HI_RATE*(1+LTC_RATIO);
+  const one = inc => { const t = bizIncomeTax(inc); const tax = t.national*1.1, hi = hiOf(inc); return {...t, tax, hi, total: tax+hi, after: inc-tax-hi}; };
+  const S = one(margin);
+  const M = ratios.map(r => one(margin*r/100));
+  const sum = k => M.reduce((a,x)=>a+x[k],0);
+  const J = {national:sum('national'), tax:sum('tax'), hi:sum('hi'), total:sum('total'), after:sum('after')};
+  const save = S.total - J.total, saveTax = S.tax - J.tax;
+  const fk = (v)=> Math.abs(v)>=100000000 ? (v/100000000).toFixed(2).replace(/\.?0+$/,'')+'억' : Math.round(v/10000).toLocaleString('ko-KR')+'만';
+  const sm = (t)=> `<br><span style="font-size:10.5px;">${t}</span>`;
+  const pct = (t, b)=> b>0 ? (t/b*100).toFixed(1)+'%' : '0.0%';
+  // 유리·불리 금액: 연간 금액 + (월 환산)
+  const adv = (d)=> Math.round(d)===0 ? '<b class="red">동일</b>' : `<b class="red"><span style="white-space:nowrap;">연 ${won(Math.abs(d))}</span> <span style="white-space:nowrap;">${d>0?'유리':'불리'}</span></b><br><span style="font-size:10.5px;">(월 ${won(Math.abs(d)/12)})</span>`;
+  const brInfo = (base)=>{ if(base<=0) return INCOME_BRACKETS[0]; for(const b of INCOME_BRACKETS){ if(base<=b.limit) return b; } };
+  const rr = (base)=> (brInfo(base).rate*100).toLocaleString('ko-KR')+'%';
+  const fmla = (base)=>{ const b = brInfo(base); return `${wonShort(Math.round(base))} × ${(b.rate*100).toLocaleString('ko-KR')}%${b.deduct?` − ${won(b.deduct)}`:''}`; };
+  const ratioTxt = ratios.map(f2).join(' : ');
+  const maxT = Math.max(S.total, J.total) || 1;
+  const jBest = Math.round(save) > 0, same = Math.round(save)===0;
+  const tile = (key, name, sub, o, best, diffHtml)=> `<div class="tile t-${key}${best?' best':''}">
+      <div class="t-name">${name}</div><div class="t-sub">${sub}</div>
+      <div class="t-lab">총 부담 (세금 + 건보료)</div><div class="t-big">${fk(o.total)}원<span style="font-size:11px;"> 이상</span></div>
+      <div class="bar"><i style="width:${Math.max(o.total/maxT*100,3).toFixed(1)}%"></i></div>
+      <div class="t-lab">세금 ${fk(o.tax)}원 · 건보료 ${fk(o.hi)}원</div>
+      <div class="t-net">세후 ${fk(o.after)}원 이하</div>
+      ${diffHtml}</div>`;
+  const mcol = fn => M.map((x,i)=>`<td>${fn(x,i)}</td>`).join('');
+  // 대표 비율을 줄이거나 늘렸을 때 (현재 ±10·±20%p) — 3인은 나머지를 구성원 현재 비율대로 배분
+  const rd = v => Math.round(v*10)/10;
+  const scen = [-20,-10,0,10,20].map(d=>rd(r1+d)).filter(a=>a>0 && a<100).map(a=>{
+    const rest = 100 - a;
+    const cur = a===rd(r1);
+    let rs = n===3 ? [a, rd(rest*r2/(r2+last)), 0] : [a, rd(rest)];
+    if(n===3) rs[2] = rd(rest - rs[1]);
+    if(cur) rs = ratios.slice();
+    const ms = rs.map(r=> one(margin*r/100));
+    const tax = ms.reduce((t,x)=>t+x.tax,0), hi = ms.reduce((t,x)=>t+x.hi,0);
+    return {a, rs, ms, tax, hi, total: tax+hi, cur};
+  });
+  const scenBest = Math.min(...scen.map(x=>Math.round(x.total)));
+  const pdfScen = document.getElementById('jt_pdf_scen').checked, pdfProc = document.getElementById('jt_pdf_proc').checked;
+  const offTag = '<span class="staffonly-tag staffonly">PDF 미표시</span>';
+  const scenHtml = `<div class="keepblk ${pdfScen?'':'nopdf'}">
+    <div class="biglabel" style="margin-top:14px;">대표 비율을 줄이거나 늘리면 — 손익분배비율별 비교 (현재 ${ratioTxt} 기준 ±10·±20%p)${pdfScen?'':offTag}</div>
+    <div class="cmpwrap"><table class="cmp cmp6">
+      <tr><th style="text-align:left;">손익분배비율<span class="ths">${Array.from({length:n},(_,i)=>mname(i)).join(' : ')}</span></th>${Array.from({length:n},(_,i)=>`<th><span class="thn">${mname(i)} 세금</span></th>`).join('')}<th><span class="thn">세금 합계</span></th><th><span class="thn">건보료 합계</span></th><th><span class="thn">총 부담</span></th><th><span class="thn">단독 대비</span><span class="ths">연간 (월 환산)</span></th></tr>
+      ${scen.map(x=>{ const d = S.total - x.total; const best = Math.round(x.total)===scenBest;
+        return `<tr${x.cur?' class="subtot"':''}><td><b>${x.cur ? ratioTxt : x.rs.map(f2).join(' : ')}</b>${x.cur?' <span class="tag">현재</span>':''}${best?' <span class="tag loc">최저</span>':''}</td>${x.ms.map(m=>`<td>${won(m.tax)}</td>`).join('')}<td><b>${won(x.tax)}</b></td><td>${won(x.hi)}</td><td${best?' class="win"':''}><b>${won(x.total)}</b></td><td>${adv(d)}</td></tr>`; }).join('')}
+      <tr><td>개인 단독 <span class="dim">(참고)</span></td>${'<td class="dim">—</td>'.repeat(n)}<td>${won(S.tax)}</td><td>${won(S.hi)}</td><td>${won(S.total)}</td><td class="dim">비교 기준</td></tr>
+    </table></div>
+    <div class="note keep">비율이 고를수록(각자 소득이 비슷할수록) 낮은 세율 구간을 더 많이 쓰게 되어 세금 합계가 줄어듭니다. 건보료 소득분 합계는 비율과 무관하게 같습니다.${n===3?' 3인은 대표 비율만 바꾸고 나머지는 구성원 현재 비율대로 나눴습니다.':''}</div></div>`;
+  // 인원을 1명 더 늘리면 (2인 → 3인 균등, 3인 → 4인 균등)
+  const pdfMore = document.getElementById('jt_pdf_more').checked;
+  const n2 = n+1, eqM = one(margin/n2);
+  const K = {tax: eqM.tax*n2, hi: eqM.hi*n2, total: eqM.total*n2};
+  const moreRow = (lab, sub, per, o, cls, cmpCur)=> `<tr${cls?` class="${cls}"`:''}><td><b>${lab}</b>${sm(sub)}</td><td>${per}</td><td><b>${won(o.tax)}</b></td><td>${won(o.hi)}</td><td><b>${won(o.total)}</b></td><td>${cmpCur}</td></tr>`;
+  const moreHtml = margin<=0 ? '' : `<div class="keepblk ${pdfMore?'':'nopdf'}">
+    <div class="biglabel" style="margin-top:16px;">인원을 1명 더 늘리면 — 공동 ${n}인 vs ${n2}인(균등 ${f2(100/n2)}%씩) 세금 비교${pdfMore?'':offTag}</div>
+    <div class="cmpwrap"><table class="cmp cmp6">
+      <tr><th style="text-align:left;">구성</th><th><span class="thn">1인당 소득</span></th><th><span class="thn">세금 합계</span></th><th><span class="thn">건보료 합계</span></th><th><span class="thn">총 부담</span></th><th><span class="thn">단독 대비</span><span class="ths">연간 (월 환산)</span></th></tr>
+      ${moreRow('개인 단독','대표 1인', won(margin), S, '', '<span class="dim">비교 기준</span>')}
+      ${moreRow(`공동 ${n}인 <span class="tag">현재</span>`, `손익분배 ${ratioTxt}`, M.map(x=>fk(x.inc)+'원').join(' / '), J, 'subtot', adv(S.total-J.total))}
+      ${moreRow(`공동 ${n2}인`, `균등 ${f2(100/n2)}%씩`, `각 ${won(eqM.inc)}`, K, '', adv(S.total-K.total))}
+    </table></div>
+    <div class="note keep"><b>세금은 나누면 나눌수록 줄어듭니다.</b> ${n}인에서 ${n2}인(균등 분배)으로 늘리면 세금이 <b class="red">연 ${won(Math.abs(J.tax-K.tax))} (월 ${won(Math.abs(J.tax-K.tax)/12)}) ${J.tax>=K.tax?'더 줄어듭니다':'늘어납니다'}</b>. 건강보험료 소득분 합계는 인원과 무관하게 같습니다. 단, 늘어나는 구성원도 실제로 출자·경영에 참여해야 합니다.</div></div>`;
+  // 마진이 줄거나 늘면 (현재 ±20·±40%) — 손익분배비율은 현재 입력값 유지
+  const pdfMg = document.getElementById('jt_pdf_mg').checked;
+  const mgRows = [-40,-20,0,20,40].map(d=>{
+    const mg = Math.round(margin*(100+d)/100);
+    const s1 = one(mg), ms = ratios.map(r=> one(mg*r/100));
+    const jt = ms.reduce((t,x)=>t+x.tax,0), jh = ms.reduce((t,x)=>t+x.hi,0);
+    return {d, mg, s1, jt, jh, jtot: jt+jh, sv: s1.total-(jt+jh)};
+  });
+  const mgHtml = margin<=0 ? '' : `<div class="keepblk ${pdfMg?'':'nopdf'}">
+    <div class="biglabel" style="margin-top:16px;">마진이 줄거나 늘면 — 마진별 비교 (현재 ${fk(margin)}원 기준 ±20·±40%, 손익분배 ${ratioTxt})${pdfMg?'':offTag}</div>
+    <div class="cmpwrap"><table class="cmp cmp6">
+      <tr><th style="text-align:left;">연간 마진</th><th><span class="thn">단독 세금</span></th><th><span class="thn">공동 세금</span></th><th><span class="thn">건보료</span><span class="ths">단독 = 공동 합계</span></th><th><span class="thn">단독 총부담</span></th><th><span class="thn">공동 총부담</span></th><th><span class="thn">공동 시 절감</span><span class="ths">연간 (월 환산)</span></th></tr>
+      ${mgRows.map(x=>`<tr${x.d===0?' class="subtot"':''}><td><b>${fk(x.mg)}원</b>${x.d===0?' <span class="tag">현재</span>':` <span class="dim">(${x.d>0?'+':''}${x.d}%)</span>`}</td><td>${won(x.s1.tax)}</td><td>${won(x.jt)}</td><td>${won(x.jh)}</td><td>${won(x.s1.total)}</td><td><b>${won(x.jtot)}</b></td><td>${adv(x.sv)}</td></tr>`).join('')}
+    </table></div>
+    <div class="note keep">마진이 클수록 단독은 높은 세율 구간에 걸리는 금액이 늘어나므로, 공동으로 나눌 때의 절감액도 대체로 커집니다.</div></div>`;
+  const procHtml = `<div class="keepblk ${pdfProc?'':'nopdf'}">
+    <div class="biglabel" style="margin-top:16px;">공동사업 행정 절차와 자금 — 단독에서 바꿀 때 / 처음부터 공동으로 할 때${pdfProc?'':offTag}</div>
+    <div class="cmpwrap"><table class="cmp">
+      <tr><th style="text-align:left;">구분</th><th>단독 → 공동으로 변경</th><th>처음부터 공동으로 시작</th></tr>
+      <tr><td>세무서 절차</td><td><b>사업자등록 정정신고</b>${sm('폐업·신규 등록이 아니라 정정 · 변경 즉시(지체 없이)')}</td><td><b>사업자등록 신청</b>${sm('공동사업자 중 1인을 대표로 신청')}</td></tr>
+      <tr><td>사업자등록번호</td><td><b>그대로 유지</b>${sm('정정이므로 기존 번호로 등록증만 다시 발급')}</td><td>새 번호 부여</td></tr>
+      <tr><td>핵심 서류</td><td>정정신고서 · 기존 사업자등록증 · <b>동업계약서</b></td><td>신청서 · <b>동업계약서</b> · 공동사업자명세</td></tr>
+      <tr><td>인허가 업종</td><td>구청 등에서 인허가증(영업신고증)을 <b>먼저</b> 공동명의로 변경</td><td>공동명의 인허가증 사본</td></tr>
+      <tr><td>임차 사업장</td><td>임대차계약서를 <b>공동명의로 다시 작성</b>${sm('임대인과 공동 임차인으로 계약서 재작성 후 제출')}</td><td><b>공동명의</b> 임대차계약서 사본</td></tr>
+      <tr><td>방문·처리</td><td>못 오는 공동사업자는 인감증명서 첨부${sm('정정 처리 2일 이내')}</td><td>못 오는 공동사업자는 인감증명서 첨부</td></tr>
+    </table></div>
+    <div class="note keep" style="font-size:12px;color:var(--ink);"><b>공동 → 단독으로 되돌릴 때</b>도 사업자등록 <b>정정</b>(동업해지계약서 첨부)으로 처리하면 사업자등록번호가 <b>그대로 유지</b>됩니다. 폐업 후 새로 등록하면 번호가 바뀌고, 폐업한 번호는 다시 쓸 수 없습니다.</div>
+    <div class="verdict" style="margin-top:10px;"><div class="v-title">💰 자금 — 미리 정해야 할 것</div><ul>
+      <li><b>출자금 약정</b> → 법으로 정해진 최소 금액은 없지만, 동업계약서에 <b>각자의 지분 · 출자금 · 손익분배비율 · 대표자</b>를 적어야 합니다. 누가 얼마를 무엇(현금·시설 등)으로 내는지 먼저 정하세요.</li>
+      <li><b>출자금을 대출로 마련하면</b> → 구성원이 <b>자기 출자금을 내려고 개인적으로 받은 대출의 이자는 사업 경비로 인정되지 않습니다</b>. 예) 출자금 1억원을 새 구성원이 1억원 대출받아 넣으면 그 이자는 경비 처리 불가. 반면 <b>공동사업장이 운영·시설 자금으로 함께 빌려 함께 갚는 차입금</b>의 이자는 경비가 됩니다. 계약서 문구만이 아니라 실제 자금 흐름으로 판단하므로 자금 계획 단계에서 상담하세요.</li>
+      <li><b>단독에서 바꿀 때 지분을 넘기는 방식</b> → 어느 쪽이든 세금 검토가 필요하고, 방식에 따라 <b>세금 종류와 내는 사람</b>이 달라집니다.<br>
+        ① <b>대가 없이</b> 지분을 주면 → <b>받은 사람</b>에게 증여세 (가족이면 증여재산공제 범위 확인)<br>
+        ② <b>대가를 받고</b> 주면 → <b>넘긴 대표</b>에게 소득세 (권리금 성격은 기타소득, 사업용 부동산과 함께 넘기면 양도소득)<br>
+        ③ 새 구성원이 <b>사업장에 자기 몫을 출자</b>하고 들어오면 → 지분을 넘기는 것이 아니지만, 기존 사업 가치에 비해 적게 내면 그 차액은 ①과 같은 문제<br>
+        ※ 사업용 부동산을 공동사업에 넣으면(현물출자) 양도소득세가 과세될 수 있습니다.</li>
+    </ul></div>
+    <div class="note staffonly">근거: 부가가치세법 시행령 §14①6호·②·③(공동사업자 구성원·출자지분 변경 = 정정 사유, 사업자등록증 첨부, 기재사항 정정 후 재발급·2일 이내 처리 → 번호 유지), 소득세법 시행령 §150④(변동신고: 정정신고 시 함께 신고하면 갈음), 국세상담센터 Q&A(폐업 번호 재사용 불가), 국세청 사업자등록 안내(제출서류·정정신고서 작성방법). 출자 차입금 이자: 대법원 2026.3.12. 선고 2025두35585(출자금 마련을 위한 개인 대출이자는 특별한 사정이 없는 한 공동사업장 필요경비 아님), 소득세법 §27①·§33①13호, 시행령 §55①13호·§78 3호, 조심2010서1730 / 인정 사례 중부청이의2007-0241(계약서에 출자금 명시 + 차입금을 공통부채로 인식). 지분 이전: 소득세법 §21①7호·시행령 §41③(영업권 기타소득), §94①4호가목(사업용 부동산과 함께 양도하는 영업권), 기본통칙 88-0…2(공동사업 현물출자 = 양도) — ③ 출자 과소 시 증여 쟁점은 해석례 미확인, 개별 검토. 홈택스 접수 가능 여부는 관할 세무서 확인. 소득세법 §87·시행령 §150 공동사업장 변동신고, 국세기본법 §25 연대납세의무, 증여·현물출자 과세는 조문 대조 후 안내.</div></div>`;
+
+  out.innerHTML = `
+    <div class="biglabel">총부담 비교 — 개인 단독 vs 공동사업 ${n}인 (세금 + 건강보험료, 국민연금 제외)</div>
+    <div class="vs vs2">
+      ${tile('a','개인 단독','대표 1인 종합소득세', S, !jBest && !same, '<span class="t-diff base">비교 기준</span>')}
+      ${tile('j',`공동사업 ${n}인`,`손익분배 ${ratioTxt} · 구성원 합산`, J, jBest,
+        same ? '<span class="t-diff base">단독과 동일</span>' : `<span class="t-diff ${save<0?'worse':''}"><span class="t-dl">단독 대비</span><b class="red">연 ${fk(Math.abs(save))}원 ${save>0?'유리':'불리'}</b><span class="t-dl">(월 ${fk(Math.abs(save)/12)}원)</span></span>`)}
+    </div>
+    <div class="verdict"><div class="v-title">💡 한눈에 보기</div><ul>
+      <li><b>세금</b> → 단독 ${won(S.tax)} / 공동 ${won(J.tax)} — 소득이 나뉘어 각자 낮은 세율 구간을 쓰므로 공동이 <b class="red">연 ${won(Math.abs(saveTax))} (월 ${won(Math.abs(saveTax)/12)}) ${saveTax>=0?'적습니다':'많습니다'}</b> (단독 한계세율 ${rr(S.base)} → 공동 ${M.map(x=>rr(x.base)).join(' · ')}).</li>
+      <li><b>건강보험료</b> → 단독 ${won(S.hi)} / 공동 합계 ${won(J.hi)} — 지역가입자 소득분은 소득에 비례하므로 <b>합계는 같고</b>, 구성원별로 나뉘어 부과됩니다.</li>
+      <li><b>단, 전제 조건</b> → 구성원이 실제로 출자·경영에 참여해야 하며, 가족 간 손익분배비율이 사실과 다르면 주된 공동사업자에게 합산과세됩니다.</li>
+    </ul></div>
+    <div class="excl">
+      <div class="ex-title">⚠ 본인 기본공제(150만원)만 반영한 계산입니다</div>
+      <div class="ex-lead">아래 공제·감면은 <b>반영하지 않았습니다</b>. 실제 세금은 대표님·구성원 각자의 상황에 따라 <b>더 줄어들 수 있습니다</b>.</div>
+      <ul>
+        <li><b>소득공제</b> — <b class="ex-hl">국민연금보험료</b>, <b class="ex-hl">노란우산공제</b>, 인적공제(배우자·부양가족) 등</li>
+        <li><b>세액공제·감면</b> — 연금저축·IRP, 자녀·기부금 세액공제, 중소기업 특별세액감면, 창업중소기업 감면, 통합고용세액공제 등 <span class="ex-s">(표준세액공제 7만원만 반영)</span></li>
+        <li><b>그 밖의 부담</b> — 국민연금, 지역 건강보험료 재산분</li>
+      </ul>
+    </div>
+    <div class="staffonly" style="font-size:11px;color:var(--sub);margin:0 0 6px;">회색 들여쓴 계산 상세행과 하단 법령 안내는 <b>사무소 확인용</b>이며 PDF(고객용)에는 표시되지 않습니다.</div>
+    <div class="cmpwrap"><table class="cmp cmp6 jtmain">
+      <tr><th style="text-align:left;">구분</th><th><span class="thn">개인 단독</span><span class="ths">대표 1인</span></th><th><span class="thn">공동사업 합계</span><span class="ths">${n}인 · ${ratioTxt}</span></th>${M.map((x,i)=>`<th><span class="thn">${mname(i)}</span><span class="ths">${rlab(ratios[i])}</span></th>`).join('')}</tr>
+      <tr><td>마진 (소득금액)</td><td>${won(margin)}</td><td>${won(margin)}</td>${mcol(x=>won(x.inc))}</tr>
+      <tr class="sub"><td>기본공제 (본인)</td><td>−150만</td><td>−150만 × ${n}인</td>${mcol(()=>'−150만')}</tr>
+      <tr><td>과세표준</td><td>${won(S.base)}</td><td>${won(sum('base'))}</td>${mcol(x=>won(x.base))}</tr>
+      <tr><td>적용 한계세율</td><td>${rr(S.base)}</td><td class="dim">—</td>${mcol(x=>rr(x.base))}</tr>
+      <tr class="sub"><td>산출 산식</td><td>${fmla(S.base)}</td><td class="dim">—</td>${mcol(x=>fmla(x.base))}</tr>
+      <tr class="sub"><td>표준세액공제</td><td>−7만</td><td>−7만 × ${n}인</td>${mcol(x=>'−'+wonShort(x.std))}</tr>
+      <tr class="taxhead"><td colspan="${n+3}">세금 · 건강보험료</td></tr>
+      <tr><td>종합소득세 <span class="tag">국세</span></td><td>${won(S.national)}</td><td>${won(J.national)}</td>${mcol(x=>won(x.national))}</tr>
+      <tr><td>개인지방소득세 <span class="tag loc">지방</span>${sm('종합소득세(국세)의 10%')}</td><td>${won(S.national*0.1)}</td><td>${won(J.national*0.1)}</td>${mcol(x=>won(x.national*0.1))}</tr>
+      <tr class="subtot"><td><b>세금 합계</b></td><td><b>${won(S.tax)}</b></td><td><b>${won(J.tax)}</b></td>${mcol(x=>`<b>${won(x.tax)}</b>`)}</tr>
+      <tr class="subtot"><td><b>건강보험료+장기요양</b>${sm('연간 금액 (월 납부액)')}${sm('지역 — 소득분만')}${sm(`건강보험 ${(HI_RATE*100).toFixed(2)}%`)}${sm(`+ 장기요양 건보료의 ${(LTC_RATIO*100).toFixed(2)}%`)}${sm(`= 소득의 약 ${(HI_RATE*(1+LTC_RATIO)*100).toFixed(2)}%`)}</td><td><span class="nw"><b>${won(S.hi)}</b></span>${sm(`(월 ${won(S.hi/12)})`)}<span class="qual">이상</span></td><td><span class="nw"><b>${won(J.hi)}</b></span>${sm(`(월 ${won(J.hi/12)})`)}<span class="qual">이상</span></td>${mcol(x=>`<span class="nw"><b>${won(x.hi)}</b></span>${sm(`(월 ${won(x.hi/12)})`)}<span class="qual">이상</span>`)}</tr>
+      <tr class="total"><td>총 부담</td><td${!jBest&&!same?' class="win"':''}><span class="nw">${won(S.total)}</span><span class="qual">이상</span></td><td${jBest?' class="win"':''}><span class="nw">${won(J.total)}</span><span class="qual">이상</span></td>${mcol(x=>`<span class="nw">${won(x.total)}</span>`)}</tr>
+      <tr><td>실효부담률 (소득 대비)</td><td>${pct(S.total,margin)}</td><td>${pct(J.total,margin)}</td>${mcol(x=>pct(x.total,x.inc))}</tr>
+      <tr class="subtot"><td><b>세후 금액</b>${sm('마진 − 세금 − 건보료')}</td><td><span class="nw"><b>${won(S.after)}</b></span><span class="qual">이하</span></td><td><span class="nw"><b>${won(J.after)}</b></span><span class="qual">이하</span></td>${mcol(x=>`<b>${won(x.after)}</b>`)}</tr>
+      <tr><td>단독 대비${sm('연간 금액 (월 환산)')}</td><td class="dim">비교 기준</td><td>${adv(save)}</td>${mcol(()=>'<span class="dim">—</span>')}</tr>
+    </table></div>
+    <div class="note keep" style="font-size:12px;color:var(--ink);"><b>⚠ 건강보험료가 더 나올 수 있는 경우</b><br>
+      · <b>다른 곳에서 급여를 받는 직장가입자</b>: 사업소득 등 <b>보수 외 소득이 연 2,000만원을 넘으면</b> 초과분에 건강보험료(${(HI_RATE*100).toFixed(2)}% + 장기요양)가 급여분과 별도로 <b>추가</b> 부과됩니다 (본인 전액 부담).<br>
+      · <b>지역가입자</b>: 이자·배당·임대·연금 등 <b>다른 소득</b>과 재산이 있으면 합산되어 위 금액보다 늘어납니다.<br>
+      · <b>가족의 피부양자였던 구성원</b>: 공동사업자로 등록되어 사업소득이 생기면 <b>피부양자 자격을 잃고</b> 지역가입자가 되어, 소득분에 더해 <b>재산분 보험료가 새로 부과</b>될 수 있습니다. 가족을 구성원으로 넣기 전에 확인하세요.</div>
+    ${scenHtml}
+    ${moreHtml}
+    ${mgHtml}
+    ${procHtml}
+    <div class="note"><b>공동사업 과세</b>: 공동사업장 소득금액을 손익분배비율에 따라 구성원별로 나눠 각자 종합소득세를 계산합니다(소득세법 §43). 특수관계인과의 공동사업에서 손익분배비율을 거짓으로 정하는 등 조세회피 목적이 인정되면 주된 공동사업자의 소득으로 합산과세될 수 있습니다(§43③). 구성원의 실제 출자·근무 사실, 공동사업 약정서가 필요합니다.</div>
+    <div class="note"><b>건강보험료</b>: 지역가입자 소득분(소득 × 7.19% + 장기요양 13.14%)만 계산했고 재산분·보험료 상하한은 반영하지 않았습니다. 직장가입자 보수외소득 보험료는 보수외소득 2천만원 초과분 × 7.19% + 장기요양(국민건강보험법 §71①, 시행령 §41) — 이 표에는 미반영. 구성원이 기존에 직장가입자·피부양자인 경우(피부양자 자격 상실 등) 실제 부과액이 달라지므로 구성원별 가입 형태를 확인하세요.</div>
+    <div class="note">구성원에게 다른 종합소득(근로·임대 등)이 있으면 합산되어 한계세율이 올라가므로 절감액이 줄어듭니다. 구성원이 대표의 배우자·부양가족이면 대표의 기본공제대상자에서 빠지는 점도 함께 검토하세요. <b>국민연금은 제외</b>, 2026년 세율·보험료율 기준.</div>
+  `;
+}
+// 동업계약서 워드 양식 다운로드 — 선택한 인원(2·3인)과 종류(신규·전환)에 맞는 파일
+let _docxLoading = null;
+function loadDocx(){
+  if(window.docx) return Promise.resolve();
+  if(!_docxLoading) _docxLoading = new Promise((res, rej)=>{
+    const sc = document.createElement('script'); sc.src = 'lib/docx.iife.js';
+    sc.onload = res; sc.onerror = ()=>{ _docxLoading = null; rej(new Error('docx lib load failed')); };
+    document.head.appendChild(sc);
+  });
+  return _docxLoading;
+}
+// 동업계약서 문서 생성 — kind: new(신규)/conv(전환), d: {n, names[], ratios[], eq}
+function buildPartnershipDoc(kind, d){
+  const {Document,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,AlignmentType,BorderStyle,ShadingType,VerticalAlign,Footer} = docx;
+  const n = d.n, FONT = '맑은 고딕', GREEN = '0F6656';
+  if(kind==='simple'){
+    // 세무서 제출용 간이 양식 (7개 조) — 사업자등록 신청·정정 첨부용
+    const run = (t,o={})=> new TextRun({text:t, font:FONT, size:22, ...o});
+    const P = (t,o={})=> new Paragraph({children:[run(t,o.run||{})], spacing:{after:150,line:380}, ...o});
+    const names = n===3 ? ['갑','을','병'] : ['갑','을'];
+    const q = s=> `“${s}”`;
+    const all = n===3 ? '“갑”, “을”, “병”' : '“갑”과 “을”';
+    const f2 = v=> String(Math.round(v*100)/100);
+    const pct = i=> d.ratios && d.ratios[i]>0 ? (d.eq && n===3 ? `(${n}분의 1)` : `( ${f2(d.ratios[i])} %)`) : '(      %)';
+    const body = [];
+    body.push(new Paragraph({alignment:AlignmentType.CENTER, spacing:{after:360}, children:[run('동 업 계 약 서',{bold:true,size:40})]}));
+    names.forEach((nm,i)=>{
+      const real = (d.names[i]||'').trim();
+      body.push(P(`성 명 :  ${real ? real+'                    ' : '                              '}주민등록번호 :`, {spacing:{after:60,line:380}}));
+      body.push(P('주 소 :', {spacing:{after:60,line:380}}));
+      body.push(P(`이하 ${q(nm)}이라 칭한다.`, {spacing:{after:260,line:380}}));
+    });
+    body.push(P(`상기 ${all}은 (소재지:                                        )에서 (                    ) 사업을 시작함에 있어 다음과 같이 동업계약을 체결한다.`));
+    body.push(new Paragraph({alignment:AlignmentType.CENTER, spacing:{before:160,after:200}, children:[run('- 다   음 -',{bold:true})]}));
+    // 출자 조항: 화면 하단에 출자금을 입력한 경우에만 제3조로 추가 (미입력 시 기존 7개 조 그대로)
+    const w0 = v=> Math.round(v).toLocaleString('ko-KR');
+    const capTxt = (c)=> c.amt>0 ? `금 ${w0(c.amt)}원${c.labor?' 및 노무(경영 참여)':''}` : c.labor ? '노무(경영 참여)' : '금 (               )원';
+    const arts = [
+      `${all}은 20    .    .    .부터 공동 사업을 영위하기로 하며 사업의 명칭은 (                    )(으)로 정하고 대표는 “갑”으로 한다.`,
+      `공동사업지분은 ${names.map((nm,i)=>`${q(nm)} ${pct(i)}`).join(', ')}(으)로 하며, 모든 수익과 비용은 지분에 따라 분배한다.`,
+    ];
+    if(d.capAny && d.caps) arts.push(`출자는 ${names.map((nm,i)=>`${q(nm)} ${capTxt(d.caps[i]||{amt:0,labor:false})}`).join(', ')}(으)로 하며, 출자금 합계는 금 ${w0(d.capTotal||0)}원으로 한다.`);
+    const nShare = 2;
+    arts.push(
+      `${all}은 제${nShare}조의 지분 비율에 따라, 상기 사업장에 대한 개업에 따른 추가자금 필요 시 각각 지분비율에 따라 추가 출자한다.`,
+      `동업 계약 이후 사업과 관련된 비용 및 부채는 사업의 폐지와 관계없이 각자 지분에 따라 책임진다.`,
+      `(                    ) 운영에 관한 내용은 상호 협의하에 결정·집행한다.`,
+      `기타 사항은 상관례에 따른다.`,
+      `상기 동업계약 사실을 증명하기 위하여 각각의 인감을 날인하여 각자 1통씩 보관한다.`);
+    arts.forEach((t,i)=> body.push(P(`제${i+1}조 : ${t}`)));
+    body.push(new Paragraph({alignment:AlignmentType.CENTER, spacing:{before:420,after:360}, children:[run('20      년      월      일')]}));
+    body.push(new Paragraph({alignment:AlignmentType.CENTER, spacing:{after:360}, children:[run(names.map((nm,i)=>{ const real=(d.names[i]||'').trim(); return `${q(nm)} :  ${real||'              '}  (인)`; }).join('          '))]}));
+    body.push(P('첨부서류 :', {run:{bold:true}, spacing:{before:200,after:80,line:340}}));
+    body.push(P(`1. ${names.map(q).join('/')} 인감증명서 각 1통`, {indent:{left:300}, spacing:{after:50,line:340}}));
+    body.push(P('2. 제출자 신분증', {indent:{left:300}, spacing:{after:50,line:340}}));
+    return new Document({creator:'원제우세무사사무소', title:'동업계약서',
+      styles:{default:{document:{run:{font:FONT,size:22}}}},
+      sections:[{properties:{page:{margin:{top:1500,bottom:1300,left:1500,right:1500}}}, children:body}]});
+  }
+  const run = (t,o={})=> new TextRun({text:t, font:FONT, size:21, ...o});
+  const P = (children,o={})=> new Paragraph({children:Array.isArray(children)?children:[children], spacing:{after:110,line:340}, ...o});
+  const txt = (t,o={})=> P(run(t),o);
+  const bd = {style:BorderStyle.SINGLE,size:4,color:'8A9A96'}, borders = {top:bd,bottom:bd,left:bd,right:bd};
+  const cell = (t,w,o={})=> new TableCell({width:{size:w,type:WidthType.DXA}, borders, verticalAlign:VerticalAlign.CENTER, margins:{top:90,bottom:90,left:120,right:120},
+    shading:o.head?{type:ShadingType.CLEAR,fill:'E8F3F0',color:'auto'}:undefined, columnSpan:o.span,
+    children:[new Paragraph({alignment:o.head?AlignmentType.CENTER:AlignmentType.LEFT, children:[run(t,{bold:!!o.head})]})]});
+  const W = [1100,1300,2500,1700,2426], TW = W.reduce((a,b)=>a+b,0);
+  const names = n===3 ? ['갑','을','병'] : ['갑','을'];
+  const q = s=> `“${s}”`;
+  const real = i=> (d.names[i]||'').trim();
+  const blank = '      ';
+  const f2 = v=> String(Math.round(v*100)/100);
+  const pctTxt = i=> d.ratios && d.ratios[i]>0 ? (d.eq && n===3 ? `(${n}분의 1)` : `( ${f2(d.ratios[i])} %)`) : `(${blank}%)`;
+  const rows = [];
+  names.forEach((nm,i)=>{
+    rows.push(new TableRow({children:[
+      new TableCell({width:{size:W[0],type:WidthType.DXA}, borders, rowSpan:2, verticalAlign:VerticalAlign.CENTER, shading:{type:ShadingType.CLEAR,fill:'E8F3F0',color:'auto'}, margins:{top:90,bottom:90,left:120,right:120},
+        children:[new Paragraph({alignment:AlignmentType.CENTER, children:[run(q(nm),{bold:true})]})]}),
+      cell('성 명',W[1],{head:true}), cell(real(i),W[2]), cell('주민등록번호',W[3],{head:true}), cell('',W[4])]}));
+    rows.push(new TableRow({children:[cell('주 소',W[1],{head:true}), cell('',W[2]+W[3]+W[4],{span:3})]}));
+  });
+  const allTxt = n===3 ? '“갑”, “을”, “병”' : '“갑”과 “을”';
+  const each = f=> names.map(f).join(',  ');
+  const circ = ['①','②','③','④','⑤'];
+  const art = (no,title,lines)=> [
+    P([run(`제${no}조 (${title})`,{bold:true})], {spacing:{before:160,after:60,line:340}, keepNext:true}),
+    ...lines.map(l=> txt(l,{indent:{left:300}, spacing:{after:50,line:340}}))];
+  let no = 0; const body = [];
+  body.push(P(run('동 업 계 약 서',{bold:true,size:36}), {alignment:AlignmentType.CENTER, spacing:{after:60}}));
+  body.push(P(run(kind==='new'?'(신규 공동사업용)':'(단독사업 → 공동사업 전환용)',{size:19,color:'5B6B67'}), {alignment:AlignmentType.CENTER, spacing:{after:200}, border:{bottom:{style:BorderStyle.SINGLE,size:12,color:GREEN,space:8}}}));
+  body.push(new Table({width:{size:TW,type:WidthType.DXA}, columnWidths:W, rows}));
+  body.push(P(run(''),{spacing:{after:60}}));
+  if(kind==='new') body.push(txt(`${allTxt}은 (소재지:                                        )에서 (                    ) 사업을 공동으로 경영하기 위하여 다음과 같이 동업계약을 체결한다.`));
+  else body.push(txt(`${allTxt}은 “갑”이 (소재지:                                        )에서 운영해 온 (                    ) 사업(상호:                    , 사업자등록번호:                    )을 공동으로 경영하기 위하여 다음과 같이 동업계약을 체결한다.`));
+  body.push(P(run('- 다   음 -',{bold:true}), {alignment:AlignmentType.CENTER, spacing:{before:120,after:60}}));
+  body.push(...art(++no,'공동사업의 개시와 대표',[`${allTxt}은 20    년    월    일부터 공동사업을 영위하며, 사업의 명칭(상호)은 (                    )(으)로 하고 대표공동사업자는 “갑”으로 한다.`]));
+  if(kind==='conv'){
+    const others = n===3 ? '“을”·“병”' : '“을”';
+    body.push(...art(++no,'기존 사업의 승계',[
+      `① 제1조의 공동사업 개시일(이하 “기준일”) 현재 “갑”이 운영하던 사업의 사업용 자산, 부채 및 임차보증금의 명세는 별지와 같다.`,
+      `② ${others}의 지분 취득 대가: 금                    원 (대가가 없는 경우 “없음”으로 기재한다.)`,
+      `③ 기준일 전에 발생한 사업 관련 채무와 세금은 “갑”이 책임진다.`,
+      `④ 사업장 임대차계약 및 인허가(영업신고) 명의는 공동명의로 변경한다.`]));
+  }
+  body.push(...art(++no,'출자',[
+    ...names.map((nm,i)=>{ const c = (d.capAny && d.caps && d.caps[i]) || {amt:0, labor:false};
+      const amt = c.amt>0 ? Math.round(c.amt).toLocaleString('ko-KR') : '                   ';
+      return `${circ[i]} ${q(nm)}: 출자금액 금 ${amt}원,  출자 방법(현금·시설·노무 등): ${c.labor ? (c.amt>0?'현금 등 및 노무(경영 참여)':'노무(경영 참여)') : '                   '}`; }),
+    `${circ[n]} 각자의 출자금은 각자의 책임으로 마련한다.`]));
+  body.push(...art(++no,'출자지분과 손익분배비율',[
+    `① 출자지분:  ${each(nm=>`${q(nm)} (${blank}%)`)}`,
+    `② 손익분배비율:  ${names.map((nm,i)=>`${q(nm)} ${pctTxt(i)}`).join(',  ')}`,
+    `③ 공동사업의 모든 수익과 비용은 제2항의 손익분배비율에 따라 분배한다.`]));
+  body.push(...art(++no,'추가 출자와 사업장 차입',[
+    `① 사업 운영상 추가 자금이 필요한 경우 출자지분 비율에 따라 각각 추가 출자한다.`,
+    `② 공동사업의 운영자금으로 차입하는 경우 그 차입금은 공동사업장의 채무로 하고 공동사업장 장부에 계상한다.`]));
+  body.push(...art(++no,'업무 분담과 운영',[
+    `① 담당 업무:  ${each(nm=>`${q(nm)} (                    )`)}`,
+    `② 그 밖에 (                    ) 운영에 관한 사항은 상호 협의하여 결정·집행한다.`]));
+  body.push(...art(++no,'인출',[`각자가 사업장에서 인출하는 금액과 시기는 상호 협의하여 정하고, 손익분배 시 정산한다.`]));
+  body.push(...art(++no,'비용 및 부채의 책임',[`이 계약 이후 사업과 관련하여 발생한 비용 및 부채는 사업의 폐지와 관계없이 당사자 사이에서 각자의 손익분배비율에 따라 책임진다.`]));
+  body.push(...art(++no,'지분 양도·탈퇴·해지',[
+    `① 지분의 양도 및 새로운 동업자의 가입은 당사자 전원의 동의를 얻어야 한다.`,
+    `② 탈퇴 또는 계약 해지 시에는 탈퇴일(해지일) 현재의 자산과 부채를 기준으로 출자지분에 따라 정산한다.`,
+    `③ 구성원 또는 지분이 변경되는 경우 지체 없이 사업자등록 정정신고를 한다.`]));
+  body.push(...art(++no,'기타',[`이 계약에서 정하지 않은 사항은 「민법」의 조합에 관한 규정 및 상관례에 따른다.`]));
+  body.push(...art(++no,'계약서의 보관',[`위 동업계약 사실을 증명하기 위하여 각각 인감을 날인하고 각자 1통씩 보관한다.`]));
+  body.push(P(run('20      년      월      일'), {alignment:AlignmentType.CENTER, spacing:{before:320,after:260}}));
+  names.forEach((nm,i)=> body.push(P(run(`${q(nm)}  성명:  ${real(i) ? real(i)+'                    ' : '                                      '}(인)`), {alignment:AlignmentType.RIGHT, spacing:{after:200}})));
+  body.push(P(run('첨부서류',{bold:true}), {spacing:{before:200,after:60}, border:{top:{style:BorderStyle.SINGLE,size:6,color:'8A9A96',space:8}}}));
+  const att = [`1. ${names.map(q).join('·')} 인감증명서 각 1통`, `2. 제출자 신분증`];
+  if(kind==='conv') att.push('3. 기존 사업자등록증','4. 별지: 기준일 현재 사업용 자산·부채·임차보증금 명세');
+  att.forEach(a=> body.push(txt(a,{indent:{left:300}, spacing:{after:40,line:320}})));
+  return new Document({creator:'원제우세무사사무소', title:'동업계약서',
+    styles:{default:{document:{run:{font:FONT,size:21}}}},
+    sections:[{properties:{page:{margin:{top:1300,bottom:1200,left:1440,right:1440}}},
+      footers:{default:new Footer({children:[new Paragraph({alignment:AlignmentType.CENTER, children:[run('※ 참고용 표준 양식입니다. 당사자의 사정에 맞게 수정하여 사용하시기 바랍니다.  |  원제우세무사사무소 032-321-4521',{size:15,color:'7A8884'})]})]})},
+      children:body}]});
+}
+// 동업계약서 워드 다운로드 — 화면에 입력한 이름·손익분배비율을 채워서 생성 (실패 시 빈 양식 파일)
+async function downloadPartnership(){
+  const n = chipVal('jt_n')==='3' ? 3 : 2;
+  const kv = document.getElementById('jt_dockind').value;
+  const kind = kv==='conv' ? 'conv' : kv==='new' ? 'new' : 'simple';
+  const fname = `동업계약서_${kind==='conv'?'상세_전환용':kind==='new'?'상세_신규용':'세무서제출용'}_${n}인.docx`;
+  const dl = (href)=>{ const a = document.createElement('a'); a.href = href; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); };
+  try{
+    await loadDocx();
+    const d = (window._jtDoc && window._jtDoc.n===n) ? window._jtDoc : {n, names:[], ratios:[], eq:false};
+    const blob = await docx.Packer.toBlob(buildPartnershipDoc(kind, d));
+    const url = URL.createObjectURL(blob); dl(url); setTimeout(()=>URL.revokeObjectURL(url), 3000);
+  }catch(e){ console.warn('동업계약서 생성 실패 — 빈 양식으로 대체', e); dl(`forms/partnership_${kind}_${n}.docx`); }
+}
+attachComma('jt_margin', renderJoint);
+['jt_c1','jt_c2','jt_c3'].forEach(id=>attachComma(id, renderJoint));
+['jt_r1','jt_r2','jt_nm1','jt_nm2','jt_nm3'].forEach(id=>document.getElementById(id).addEventListener('input', renderJoint));
+['jt_pdf_scen','jt_pdf_more','jt_pdf_mg','jt_pdf_proc','jt_pdf_cap','jt_l1','jt_l2','jt_l3'].forEach(id=>document.getElementById(id).addEventListener('change', renderJoint));
+
+function renderCompare(){
+  const margin = numVal('x_margin');
+  const salary = numVal('x_salary');
+  const rental = document.getElementById('x_rental').checked;
+  const divRaw = document.getElementById('x_div').value.replace(/[^0-9]/g,'');
+  const jn = Math.max(2, Math.min(5, Number(document.getElementById('x_jn').value)||2));
+  const jsPct = Math.max(1, Math.min(99, Number(document.getElementById('x_js').value)||50));
+
+  // ① 개인 단독
+  const S = bizIncomeTax(margin);
+  const soloNational = S.national, soloTax = soloNational*1.1;
+  const soloHI = margin*HI_RATE*(1+LTC_RATIO);
+  const soloTotal = soloTax + soloHI, soloAfter = margin - soloTotal;
+
+  // ② 개인 공동 (대표 지분 jsPct%, 나머지 균등) — 구성원별 과세 후 합산
+  const shares = [jsPct/100].concat(Array(jn-1).fill((1-jsPct/100)/(jn-1)));
+  const J = shares.map(s=> bizIncomeTax(margin*s));
+  const jNational = J.reduce((a,x)=>a+x.national,0), jTax = jNational*1.1;
+  const jHI = margin*HI_RATE*(1+LTC_RATIO);          // 구성원 지역 소득분 합계 (선형이라 단독과 동일)
+  const jTotal = jTax + jHI, jAfter = margin - jTotal;
+
+  // ③ 법인 급여만
+  const CB = rental?CORP_BRACKETS_RENTAL:CORP_BRACKETS;
+  const corpBase = Math.max(margin - salary, 0);
+  const corpNational = calcProgressive(corpBase, CB);
+  const corpTax = corpNational*1.1;
+  const sal = calcSalaryTax(salary);
+  const ceoHI = salary*HI_RATE*(1+LTC_RATIO);
+  const bTotal = corpTax + sal.total + ceoHI;
+  const corpRetain = Math.max(corpBase - corpTax,0);
+  const ceoNet = salary - sal.total - ceoHI;
+
+  // ④ 일부 배당 / ⑤ 전액 배당
+  const partWant = divRaw==='' ? FIN_THRESHOLD : Number(divRaw);
+  const C = divScenario(salary, Math.min(partWant, corpRetain), sal, corpTax, ceoHI, corpRetain);
+  const D = divScenario(salary, corpRetain, sal, corpTax, ceoHI, corpRetain);
+
+  const overpay = salary>margin;
+  const totals = [soloTotal, jTotal, bTotal, C.total, D.total];
+  const best = Math.min(...totals);
+  const w = (v)=> v===best ? ' class="win"' : '';
+  const dash = '<td class="dim">—</td>';
+  const pct = (t)=> margin>0 ? (t/margin*100).toFixed(1)+'%' : '0.0%';
+  const sm = (t)=> `<br><span style="font-size:10.5px;">${t}</span>`;
+  const brInfo = (base, brackets)=>{ if(base<=0) return {rate:brackets[0].rate, deduct:0}; for(const b of brackets){ if(base<=b.limit) return b; } };
+  const fmla = (base, brackets)=>{ const b = brInfo(base, brackets); return `${wonShort(Math.round(base))} × ${(b.rate*100).toLocaleString('ko-KR')}%${b.deduct?` − ${won(b.deduct)}`:''}`; };
+  const fk = (n)=> Math.abs(n)>=100000000 ? (n/100000000).toFixed(2).replace(/\.?0+$/,'')+'억' : Math.round(n/10000).toLocaleString('ko-KR')+'만';
+  const r = (b)=> (b.rate*100).toLocaleString('ko-KR')+'%';
+  const soloBr = brInfo(S.base, INCOME_BRACKETS);
+  const corpBr = brInfo(corpBase, CB);
+  const salBr = brInfo(sal.base, INCOME_BRACKETS);
+  const shareTxt = shares.map(s=>Math.round(s*1000)/10).join(' : ');
+  const names = ['① 개인 단독','② 개인 공동','③ 법인 급여만','④ 법인 일부배당','⑤ 법인 전액배당'];
+  const subs  = ['대표 1인 종합소득세',`${jn}인 · 지분 ${shareTxt}`,'이익은 법인에',`급여 + 배당 ${fk(C.div)}원`,`급여 + 배당 ${fk(D.div)}원`];
+
+  const modeTxt = (s)=> s.dv.mode==='none'?'배당 없음':s.dv.mode==='sep'?'<b>분리과세</b>'+sm('2천만 이하 · 15.4%로 종결'):'<b>종합과세</b>'+sm('2천만 초과 · 근로소득과 합산');
+  const comp = (s, fn)=> s.dv.mode==='comp' ? `<td>${fn(s)}</td>` : dash;
+  const anyComp = C.dv.mode==='comp' || D.dv.mode==='comp';
+  const compRows = !anyComp ? '' : [
+    ['배당가산액 (Gross-up 10%)', s=>`+${won(s.dv.G)}`+sm('(배당 − 2천만) × 10%')],
+    ['종합소득 과세표준', s=>won(s.dv.T)+sm(`근로 ${fk(s.dv.E)} + 배당 ${fk(s.div)} + 가산 ${fk(s.dv.G)} − 150만`)],
+    ['① 일반산출 (§62 1호)', s=>won(s.dv.genTax)+sm('2천만×14% + (과표−2천만) 기본세율')],
+    ['② 비교산출 (§62 2호)', s=>won(s.dv.cmpTax)+sm('배당×14% + 근로분 기본세율')],
+    ['산출세액 = max(①,②)', s=>`${won(s.dv.calc)} · 한계 ${r(brInfo(s.dv.T,INCOME_BRACKETS))}`],
+    ['배당세액공제 (§56)', s=>`−${won(s.dv.divCredit)}`+sm('min(가산액, 산출−비교산출)')],
+    ['근로소득세액공제 (안분)', s=>`−${won(s.dv.earnCredit)}`],
+    ['표준세액공제 (근로자)', s=>`−${won(s.dv.stdCredit)}`],
+    ['종소세 결정세액 (국세)', s=>won(s.dv.national)],
+    ['기납부: 연말정산 + 배당 원천 14%', s=>`−${won(s.dv.sal.national)} − ${won(s.div*0.14)}`],
+    ['<b>5월 종소세 추가납부 (+지방)</b>', s=>`<b>${won(Math.max(s.dv.national - s.dv.sal.national - s.div*0.14,0)*1.1)}</b>`],
+  ].map(([lab,fn])=>`<tr class="sub"><td>${lab}</td>${dash}${dash}${dash}${comp(C,fn)}${comp(D,fn)}</tr>`).join('');
+  const hiCell = (s)=> s.divHI>0 ? won(s.divHI)+sm(`(${fk(s.div)} − 2천만) × 7.19% × 1.1314`) : '0원'+sm('보수외소득 2천만 이하');
+  const keepTxt = (rt)=> rt>0 ? `<div class="t-keep">+ 법인 보관 ${fk(rt)}원<br>(대표 임의 사용 불가)</div>` : `<div class="t-keep">법인 보관 0원<br>(전액 활용)</div>`;
+  const leftPct = (s)=> s.div>0 ? ((s.net-ceoNet)/s.div*100).toFixed(1) : '0.0';
+  const jMemb = J.map((x,i)=>`${i===0?'대표':'구성원'+(i)} ${fk(x.inc)}`).join(' / ');
+
+  document.getElementById('x_result').innerHTML = `
+    <div class="biglabel">총부담 비교 — 개인 단독 · 개인 공동 · 법인 (세금 + 건강보험료, 국민연금 제외)</div>
+    ${(()=>{
+      const maxT = Math.max(...totals) || 1;
+      const tile = (key, i, total, net, netLab, isBase, suffix, extra)=>{
+        const d = total - soloTotal;
+        const diffHtml = isBase ? '<span class="t-diff base">비교 기준</span>'
+          : (Math.round(d)===0 ? '<span class="t-diff base">단독과 동일</span>' : `<span class="t-diff ${d>0?'worse':''}"><span class="t-dl">단독 대비</span><b class="red">${fk(Math.abs(d))}원 ${d<0?'유리':'불리'}</b></span>`);
+        return `<div class="tile t-${key}${total===best?' best':''}">
+          <div class="t-name">${names[i]}</div><div class="t-sub">${subs[i]}</div>
+          <div class="t-lab">총 부담</div><div class="t-big">${fk(total)}원${suffix?`<span style="font-size:11px;"> ${suffix}</span>`:''}</div>
+          <div class="bar"><i style="width:${Math.max(total/maxT*100,3).toFixed(1)}%"></i></div>
+          <div class="t-lab">${netLab}</div><div class="t-net">${fk(net)}원${suffix==='이상'?' 이하':''}</div>
+          ${extra||''}
+          ${diffHtml}</div>`;
+      };
+      return `<div class="vs vs5">
+        ${tile('a', 0, soloTotal, soloAfter, '대표자 활용 금액', true, '이상', '<div class="t-keep">&nbsp;<br>&nbsp;</div>')}
+        ${tile('j', 1, jTotal, jAfter, '대표자 활용 금액', false, '이상', `<div class="t-keep">구성원 합산 기준<br>대표 몫 ${fk(J[0].inc - J[0].national*1.1 - J[0].inc*HI_RATE*(1+LTC_RATIO))}원</div>`)}
+        ${tile('b', 2, bTotal, ceoNet, '대표자 활용 금액', false, '', keepTxt(corpRetain))}
+        ${tile('c', 3, C.total, C.net, '대표자 활용 금액', false, '', keepTxt(C.retain))}
+        ${tile('d', 4, D.total, D.net, '대표자 활용 금액', false, '', keepTxt(D.retain))}
+      </div>`;
+    })()}
+    ${(()=>{
+      const L = [];
+      const bestIdx = totals.indexOf(best);
+      if(bestIdx===2) L.push(`<b>최적 구조: 법인 + 급여만 수령</b> → 대표는 급여만 받고 나머지 이익은 법인에 두면 법인세 ${r(corpBr)} 구간으로 끝나 세금이 가장 적습니다 (단독 대비 <b class="red">${fk(soloTotal-bTotal)}원</b> 절감). 법인 돈은 대표가 마음대로 쓸 수 없지만 재투자·운영자금으로 쓰기엔 가장 유리합니다.`);
+      else L.push(`<b>최적 구조: ${names[bestIdx]}</b> → 이 마진·급여 조건에서 총부담이 가장 적습니다.`);
+      L.push(`<b>개인 공동사업 (${jn}인, ${shareTxt})</b> → 소득이 나뉘어 각자 낮은 세율 구간을 쓰므로 단독보다 <b class="red">${fk(soloTotal-jTotal)}원</b> 절감됩니다. 이익을 전부 꺼내 쓰는 기준으로는 법인 전액배당보다 ${jAfter>=D.net?`<b class="red">${fk(jAfter-D.net)}원</b> 더 남습니다`:`<b class="red">${fk(D.net-jAfter)}원</b> 덜 남습니다`} (구성원 합산). 단, 구성원이 실제 출자·경영에 참여해야 하며, 가족 간 손익분배비율이 사실과 다르면 주된 공동사업자에게 합산과세됩니다.`);
+      if(C.div>0 && C.div<D.div) L.push(`<b>법인에서 일부만 꺼내 쓴다면 (${fk(C.div)}원)</b> → 꺼내는 비용은 ${fk(C.total-bTotal)}원뿐입니다 (꺼낸 돈의 ${leftPct(C)}%가 손에 남음).${C.dv.mode==='sep'?' 2천만원 이하라 15.4% 분리과세로 끝나고 보수외 건보료도 없습니다.':''}`);
+      L.push(`<b>법인에서 전부 꺼내 쓴다면 (${fk(D.div)}원)</b> → 대표 활용 금액이 단독보다 <b class="red">${fk(Math.abs(D.net-soloAfter))}원 ${D.net>=soloAfter?'많지만':'적고'}</b>, 꺼내는 순간 종합과세·건보료로 <b class="red">${fk(D.total-bTotal)}원</b>이 추가됩니다 (꺼낸 돈의 ${leftPct(D)}%만 손에 남음).`);
+      if(D.div>FIN_THRESHOLD) L.push(`<b>꺼낼 때 팁</b> → 배당을 해마다 <b>2천만원 이하</b>로 나눠 받으면 15.4% 분리과세로 끝나고 종합과세 합산·보수외 건보료가 붙지 않습니다.`);
+      return `<div class="verdict"><div class="v-title">💡 어떤 구조가 유리한가</div><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+    })()}
+    <table class="adv">
+      <tr><th>구조</th><th>내용</th><th>총 부담</th><th>단독 대비</th></tr>
+      ${[0,1,2,3,4].map(i=>`<tr${totals[i]===best?' class="b"':''}><td>${names[i]}</td><td>${subs[i]}</td><td>${won(totals[i])}${i<2?' 이상':''}</td><td>${i===0?'<span class="dim">비교 기준</span>':`<b class="red">${won(Math.abs(soloTotal-totals[i]))} ${soloTotal>=totals[i]?'유리':'불리'}</b>`}</td></tr>`).join('')}
+    </table>
+    <div class="excl">
+      <div class="ex-title">⚠ 이 비교에 반영하지 않은 항목</div>
+      <div class="ex-lead">아래 감면·공제 등은 적용하지 않았습니다. 대표님 상황에 따라 실제 세금은 <b>더 줄어들 수 있으며</b>, 개인·법인 중 어느 쪽에 더 유리하게 작용하는지도 달라집니다.</div>
+      <ul>
+        <li><b>소득공제</b> — <b class="ex-hl">노란우산공제</b>, <b class="ex-hl">인적공제(배우자·부양가족)</b>, 국민연금보험료 공제, 신용카드 등 소득공제 <span class="ex-s">(본인 기본공제 150만원만 반영)</span></li>
+        <li><b>세액감면</b> — 중소기업 특별세액감면, 창업중소기업 세액감면 등</li>
+        <li><b>세액공제</b> — 통합고용세액공제, 통합투자세액공제, 연구·인력개발비 세액공제, 자녀·의료비·교육비·기부금·연금계좌 세액공제 등 <span class="ex-s">(표준세액공제만 반영)</span></li>
+        <li><b>법인 세무조정</b> — 최저한세, 이월결손금, 업무용승용차·접대비 한도 등</li>
+        <li><b>그 밖의 비용</b> — 국민연금, 지역 건강보험료 재산·자동차분, 성실신고확인 비용, 법인 설립·기장·조정 수수료, 퇴직금</li>
+      </ul>
+      <div class="ex-s">2026년 세율·보험료율 기준 추정치입니다. 정확한 판단은 원제우세무사사무소 상담을 통해 확인하세요.</div>
+    </div>
+    <div class="staffonly" style="font-size:11px;color:var(--sub);margin:0 0 6px;">회색 들여쓴 계산 상세행과 하단 법령 안내는 <b>사무소 확인용</b>이며 PDF(고객용)에는 표시되지 않습니다.</div>
+    <div class="cmpwrap"><table class="cmp cmp6">
+      <tr><th style="text-align:left;">구분</th>${names.map((n,i)=>`<th><span class="thn">${n}</span><span class="ths">${subs[i]}</span></th>`).join('')}</tr>
+      <tr><td>마진</td>${'<td>'+won(margin)+'</td>'.repeat(1)}<td>${won(margin)}</td><td>${won(margin)}</td><td>${won(margin)}</td><td>${won(margin)}</td></tr>
+      <tr class="sub"><td>소득 분배</td><td>대표 100%</td><td>${jMemb}</td><td colspan="3" style="text-align:center;">법인 귀속 → 대표는 급여·배당으로 수령</td></tr>
+      <tr><td>대표자 연봉 (손금)</td>${dash}${dash}<td>${won(salary)}</td><td>${won(salary)}</td><td>${won(salary)}</td></tr>
+      <tr class="sub"><td>근로소득공제 / 기본공제</td><td>— / −150만</td><td>— / 1인당 −150만</td><td>−${won(sal.eid)} / −150만</td><td>동일</td><td>동일</td></tr>
+      <tr><td>과세표준</td><td>${won(S.base)}</td><td>${J.map((x,i)=>`${i===0?'대표':'구성원'+i} ${won(x.base)}`).join('<br>')}</td><td>법인 ${won(corpBase)}<br>근로 ${won(sal.base)}</td>${[C,D].map(s=>`<td>법인 ${won(corpBase)}<br>${s.dv.mode==='comp'?`종합 ${won(s.dv.T)}`:`근로 ${won(sal.base)}`}</td>`).join('')}</tr>
+      <tr><td>적용 한계세율</td><td>종소 ${r(soloBr)}</td><td>${J.map((x,i)=>`${i===0?'대표':'구성원'+i} ${r(brInfo(x.base,INCOME_BRACKETS))}`).join('<br>')}</td><td>법인 ${r(corpBr)} · 근로 ${r(salBr)}</td>${[C,D].map(s=>`<td>법인 ${r(corpBr)} · ${s.dv.mode==='comp'?`종합 ${r(brInfo(s.dv.T,INCOME_BRACKETS))}`:`근로 ${r(salBr)}`}</td>`).join('')}</tr>
+      <tr class="sub"><td>산출 산식</td><td>${fmla(S.base, INCOME_BRACKETS)}</td><td>${J.map((x,i)=>`${i===0?'대표':'구성원'+i}: ${fmla(x.base, INCOME_BRACKETS)}`).join('<br>')}</td><td>법인: ${fmla(corpBase, CB)}<br>근로: ${fmla(sal.base, INCOME_BRACKETS)}</td><td>법인: 동일</td><td>법인: 동일</td></tr>
+      <tr class="sub"><td>표준세액공제</td><td>−7만${sm('사업자 (성실사업자 12만)')}</td><td>−7만 × ${jn}인${sm('구성원별 적용')}</td><td>−${wonShort(sal.std)}${sm('근로자 13만')}</td><td>−13만${sm('근로자')}</td><td>−13만${sm('근로자')}</td></tr>
+      <tr><td>법인 세후 이익 → 배당</td>${dash}${dash}<td class="dim">배당 없음</td><td>${won(C.div)}</td><td>${won(D.div)}</td></tr>
+      <tr class="sub"><td>배당 과세방식</td>${dash}${dash}${dash}<td>${modeTxt(C)}</td><td>${modeTxt(D)}</td></tr>
+      ${compRows}
+      <tr class="taxhead"><td colspan="6">세목별 세액 — 국세 / 지방세</td></tr>
+      <tr><td>종합소득세 <span class="tag">국세</span>${sm('개인사업자 5월 신고')}</td><td>${won(soloNational)}</td><td>${won(jNational)}${sm(J.map((x,i)=>`${i===0?'대표':'구성원'+i} ${fk(x.national)}`).join(' · '))}</td>${dash}${dash}${dash}</tr>
+      <tr><td>법인세 <span class="tag">국세</span>${rental?sm('임대법인 20%~'):''}</td>${dash}${dash}<td>${won(corpNational)}</td><td>${won(corpNational)}</td><td>${won(corpNational)}</td></tr>
+      <tr><td>근로소득세 <span class="tag">국세</span>${sm('대표 급여 · 연말정산')}</td>${dash}${dash}<td>${won(sal.national)}</td><td>${won(sal.national)}</td><td>${won(sal.national)}</td></tr>
+      <tr><td>배당소득세 <span class="tag">국세</span>${sm('배당 지급 시 원천징수 14%')}</td>${dash}${dash}${dash}<td>${C.div>0?won(C.div*0.14):'<span class="dim">—</span>'}${C.dv.mode==='sep'?sm('분리과세로 종결'):''}</td><td>${D.div>0?won(D.div*0.14):'<span class="dim">—</span>'}${D.dv.mode==='sep'?sm('분리과세로 종결'):''}</td></tr>
+      <tr><td>종합소득세 추가납부 <span class="tag">국세</span>${sm('배당 2천만 초과 → 5월 근로+배당 합산')}</td>${dash}${dash}${dash}${[C,D].map(s=>s.dv.mode==='comp'?`<td>${won(s.dv.national - s.dv.sal.national - s.div*0.14)}${sm('결정세액 − 기납부')}</td>`:dash).join('')}</tr>
+      <tr class="subtot"><td>국세 소계</td><td>${won(soloNational)}</td><td>${won(jNational)}</td><td>${won(corpNational+sal.national)}</td><td>${won(corpNational+C.nat)}</td><td>${won(corpNational+D.nat)}</td></tr>
+      <tr><td>개인지방소득세 <span class="tag loc">지방</span>${sm('위 개인 소득세의 10%')}</td><td>${won(soloNational*0.1)}</td><td>${won(jNational*0.1)}</td><td>${won(sal.national*0.1)}</td><td>${won(C.nat*0.1)}</td><td>${won(D.nat*0.1)}</td></tr>
+      <tr><td>법인지방소득세 <span class="tag loc">지방</span></td>${dash}${dash}<td>${won(corpNational*0.1)}</td><td>${won(corpNational*0.1)}</td><td>${won(corpNational*0.1)}</td></tr>
+      <tr class="subtot"><td>지방세 소계</td><td>${won(soloNational*0.1)}</td><td>${won(jNational*0.1)}</td><td>${won((corpNational+sal.national)*0.1)}</td><td>${won((corpNational+C.nat)*0.1)}</td><td>${won((corpNational+D.nat)*0.1)}</td></tr>
+      <tr class="subtot"><td><b>세금 합계</b> (국세+지방)</td><td><b>${won(soloTax)}</b></td><td><b>${won(jTax)}</b></td><td><b>${won(corpTax+sal.total)}</b></td><td><b>${won(corpTax+C.dv.total)}</b></td><td><b>${won(corpTax+D.dv.total)}</b></td></tr>
+      <tr><td>건강보험료+장기요양 (보수분)</td><td><span class="nw">${won(soloHI)}</span><span class="qual">이상</span>${sm('지역 — 소득분만, 재산·자동차분 확인 불가')}</td><td><span class="nw">${won(jHI)}</span><span class="qual">이상</span>${sm(`구성원 ${jn}인 지역 소득분 합계`)}</td><td>${won(ceoHI)}${sm('직장 — 보수 × 7.19% × 1.1314')}</td><td>${won(ceoHI)}</td><td>${won(ceoHI)}</td></tr>
+      <tr><td>보수외소득 건보료 (배당 2천만 초과분)</td>${dash}${dash}${dash}<td>${hiCell(C)}</td><td>${hiCell(D)}</td></tr>
+      <tr class="total"><td>총 부담</td><td${w(soloTotal)}><span class="nw">${won(soloTotal)}</span><span class="qual">이상</span></td><td${w(jTotal)}><span class="nw">${won(jTotal)}</span><span class="qual">이상</span></td><td${w(bTotal)}>${won(bTotal)}</td><td${w(C.total)}>${won(C.total)}</td><td${w(D.total)}>${won(D.total)}</td></tr>
+      <tr><td>실효부담률 (마진 대비)</td><td><span class="nw">${pct(soloTotal)}</span><span class="qual">이상</span></td><td><span class="nw">${pct(jTotal)}</span><span class="qual">이상</span></td><td>${pct(bTotal)}</td><td>${pct(C.total)}</td><td>${pct(D.total)}</td></tr>
+      <tr class="subtot"><td><b>대표자 활용 금액</b>${sm('개인적으로 쓸 수 있는 돈 (공동은 구성원 합산)')}</td><td><span class="nw"><b>${won(soloAfter)}</b></span><span class="qual">이하</span></td><td><span class="nw"><b>${won(jAfter)}</b></span><span class="qual">이하</span>${sm('구성원 합산')}</td><td><b>${won(ceoNet)}</b>${sm('급여 − 세금·건보')}</td><td><b>${won(C.net)}</b>${sm('급여+배당 − 세금·건보')}</td><td><b>${won(D.net)}</b>${sm('급여+배당 − 세금·건보')}</td></tr>
+      <tr><td>법인 보관금${sm('대표 임의 사용 불가')}</td>${dash}${dash}<td>${won(corpRetain)}</td><td>${won(C.retain)}</td><td>${won(D.retain)}</td></tr>
+      <tr><td>법인 돈 꺼내는 비용${sm('③ 대비 추가 세금·건보')}</td>${dash}${dash}${dash}<td><b class="red">${won(C.total-bTotal)}</b>${sm(`꺼낸 돈의 ${leftPct(C)}% 손에 남음`)}</td><td><b class="red">${won(D.total-bTotal)}</b>${sm(`꺼낸 돈의 ${leftPct(D)}% 손에 남음`)}</td></tr>
+    </table></div>
+    ${overpay?'<div class="note keep" style="color:var(--warn)">⚠ 연봉이 마진을 초과 — 법인은 결손(과표 0) 처리했으나, 과다보수는 부당행위계산 부인(법인세법 §52) 리스크 검토 필요.</div>':''}
+    <div class="note"><b>② 공동사업</b>: 공동사업장 소득금액을 손익분배비율에 따라 구성원별로 나눠 각자 종합소득세를 계산합니다(소득세법 §43). 구성원마다 본인 기본공제 150만·표준세액공제 7만을 반영했습니다. 특수관계인과의 공동사업에서 손익분배비율을 거짓으로 정하는 등 조세회피 목적이 인정되면 주된 공동사업자의 소득으로 합산과세될 수 있습니다(§43③). 구성원의 실제 출자·근무 사실, 공동사업 약정서가 필요합니다. 구성원 각자가 대표 외 가족이면 기본공제대상자에서 빠지는 점, 건강보험이 구성원별로 부과되는 점도 함께 검토하세요.</div>
+    <div class="note"><b>④·⑤ 배당 과세</b>: 금융소득(이자+배당) 2천만원 이하는 14%(지방 포함 15.4%) 원천징수로 분리과세 종결(소득세법 §14③). 2천만원 초과 시 근로소득과 합산 종합과세 — 2천만 초과분에 배당가산액 10% 가산(§17③, 2024.1.1 이후 지급분; 2027 지급분 11% 개정안 있음), 산출세액은 일반산출과 비교산출 중 큰 금액(§62), 배당세액공제는 가산액과 (산출−비교산출) 중 작은 금액(§56). 다른 이자·배당소득이 있으면 2천만 판정에 합산되므로 결과가 달라집니다.</div>
+    <div class="note"><b>보수외소득 건보료</b>: 직장가입자의 이자·배당소득 합계가 1천만원을 초과하면 전액 보수외소득에 포함되고, 보수외소득 합계가 2천만원을 초과하면 초과분 × 7.19%(본인 전액 부담) + 장기요양 13.14%가 부과됩니다(국민건강보험법 §71①, 시행령 §41). 배당받은 해의 다음 해 11월부터 1년간 부과. 배당가산액 포함 여부는 공단 산정 기준 확인 필요(여기서는 배당 총수입 기준).</div>
+    <div class="note">한계세율 = 과세표준이 속한 구간의 세율, 세액 = 과표 × 한계세율 − 누진공제. <b>국민연금은 연령·가입이력에 따라 달라 제외</b>. 개인사업자(단독·공동) 건보는 지역가입자 소득분만 반영한 최소치(재산·자동차분 확인 불가 → 실제 부담은 더 큼). 법인 대표 직장 건보는 본인+회사분 합계(회사분 손금 효과 미반영). 배당은 이익잉여금·상법상 배당가능이익 범위 내에서만 가능하며 법인 운영자금·차입금 상환 수요는 미반영. 개인 소득공제·감면, 성실신고확인비용, 노란우산공제 미반영.</div>
+  `;
+}
+attachComma('x_margin', renderCompare);
+attachComma('x_div', renderCompare);
+['x_jn','x_js'].forEach(id=>{ const e=document.getElementById(id); e.addEventListener('input', renderCompare); e.addEventListener('change', renderCompare); });
+attachComma('x_salary', renderCompare);
+document.getElementById('x_rental').addEventListener('change', renderCompare);
+
+// ===================== 세율 참고표 (각 탭 하단) =====================
+function marginalRate(base, brackets){
+  if(base<=0) return brackets[0].rate;
+  for(const b of brackets){ if(base<=b.limit) return b.rate; }
+}
+function wonShort(n){
+  if(n>=100000000) return (n/100000000).toLocaleString('ko-KR').replace(/\.0$/,'')+'억';
+  return (n/10000).toLocaleString('ko-KR')+'만';
+}
+function bracketRowsHTML(brackets){
+  let prev = 0;
+  return brackets.map(b=>{
+    const label = b.limit===Infinity ? wonShort(prev)+' 초과'
+      : (prev===0 ? wonShort(b.limit)+' 이하' : wonShort(prev)+' 초과 ~ '+wonShort(b.limit)+' 이하');
+    prev = b.limit;
+    return `<tr><td>${label}</td><td>${(b.rate*100).toLocaleString('ko-KR')}%</td><td>${b.deduct?won(b.deduct):'—'}</td></tr>`;
+  }).join('');
+}
+function rateTable(titleOrNull, rowsHTML, cols){
+  cols = cols || ['과세표준','세율','누진공제'];
+  return `${titleOrNull?`<div class="rt-title">${titleOrNull}</div>`:''}
+    <table class="rt"><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${rowsHTML}</table>`;
+}
+function rateBox(panelId, summaryLabel, innerHTML, note){
+  document.getElementById('panel-'+panelId).insertAdjacentHTML('beforeend',
+    `<div class="ratebox"><details><summary>${summaryLabel}</summary>${innerHTML}${note?`<div class="rt-note">${note}</div>`:''}</details></div>`);
+}
+
+const HTML_INCOME_TABLE = rateTable('종합소득세 기본세율 (소득세법 §55①)', bracketRowsHTML(INCOME_BRACKETS));
+const HTML_GIFT_TABLE = rateTable('상속·증여세율 (상증법 §26)', bracketRowsHTML(GIFT_BRACKETS));
+
+// 양도세: 기본세율 + 단기·특수 세율
+rateBox('transfer','과표·세율표 보기',
+  HTML_INCOME_TABLE +
+  rateTable('단기양도·특수 세율 (소득세법 §104)', `
+    <tr><td>주택·입주권 보유 1년 미만</td><td>70%</td><td>—</td></tr>
+    <tr><td>주택·입주권 1년 이상 2년 미만</td><td>60%</td><td>—</td></tr>
+    <tr><td>분양권 보유 1년 미만</td><td>70%</td><td>—</td></tr>
+    <tr><td>분양권 1년 이상</td><td>60%</td><td>보유기간 불문</td></tr>
+    <tr><td>일반부동산 보유 1년 미만</td><td>50%</td><td>—</td></tr>
+    <tr><td>일반부동산 1년 이상 2년 미만</td><td>40%</td><td>—</td></tr>
+    <tr><td>미등기 양도</td><td>70%</td><td>—</td></tr>`, ['구분','세율','비고']),
+  '지방소득세 10% 별도. 조정대상지역 다주택 중과(+20/30%p)는 한시 배제 연장 여부를 양도 시점 기준으로 확인 필요.');
+
+// 종합소득세
+rateBox('income','과표·세율표 보기', HTML_INCOME_TABLE, '지방소득세 10% 별도. 성실신고·세액공제 미반영 기준.');
+
+// 증여세: 세율 + 증여재산공제
+rateBox('gift','과표·세율표 보기',
+  HTML_GIFT_TABLE +
+  rateTable('증여재산공제 (10년 합산, 상증법 §53)', `
+    <tr><td>배우자</td><td colspan="2">6억원</td></tr>
+    <tr><td>직계비속 (성년)</td><td colspan="2">5,000만원</td></tr>
+    <tr><td>직계비속 (미성년)</td><td colspan="2">2,000만원</td></tr>
+    <tr><td>직계존속</td><td colspan="2">5,000만원</td></tr>
+    <tr><td>기타친족 (6촌 이내 혈족 등)</td><td colspan="2">1,000만원</td></tr>
+    <tr><td>혼인·출산 공제 (별도)</td><td colspan="2">1억원</td></tr>`, ['수증자 구분','공제액','']) +
+  rateTable('창업자금 과세특례 vs 일반 증여 (조특법 §30의5)', `
+    <tr><td>공제액</td><td>5억원</td><td>5,000만원 (성년 자녀)</td></tr>
+    <tr><td>세율</td><td>10% 단일</td><td>10~50% 누진</td></tr>
+    <tr><td>한도</td><td>50억 (10명+ 고용 100억)</td><td>없음</td></tr>
+    <tr><td>신고세액공제</td><td>배제</td><td>3%</td></tr>
+    <tr><td>상속 시 합산</td><td>기간 무관 합산 (정산)</td><td>10년 내 증여만</td></tr>`, ['구분','창업자금 특례','일반 증여']),
+  '세대생략 증여(손자녀 등)는 산출세액의 30%(미성년·20억 초과 40%) 할증. 창업자금 특례: 60세 이상 부모 → 18세 이상 자녀, 현금 등 양도세 비과세대상 재산, 2년 내 창업·4년 내 사용, 위반 시 이자상당액 가산 추징.');
+
+// 상속세
+rateBox('inherit','과표·세율표 보기',
+  HTML_GIFT_TABLE +
+  rateTable('금융재산 상속공제 (상증법 §22, 시행령 §19)', `
+    <tr><td>순금융재산 2,000만원 이하</td><td colspan="2">전액 공제</td></tr>
+    <tr><td>2,000만원 초과 ~ 1억원 이하</td><td colspan="2">2,000만원</td></tr>
+    <tr><td>1억원 초과 ~ 10억원 이하</td><td colspan="2">순금융재산×20%</td></tr>
+    <tr><td>10억원 초과</td><td colspan="2">2억원 (한도)</td></tr>`, ['구간','공제액','']) +
+  rateTable('세대를 건너뛴 상속 할증과세 (상증법 §27)', `
+    <tr><td>일반 (상속인이 자녀 아닌 직계비속)</td><td>30%</td><td>산출세액×해당분 비율</td></tr>
+    <tr><td>미성년 상속인 + 상속재산 20억 초과</td><td>40%</td><td>대습상속은 적용 배제</td></tr>`, ['구분','할증률','비고']),
+  '일괄공제 5억(기초공제+인적공제와 선택), 배우자공제 최소 5억~최대 30억(법정지분 한도). 동거주택상속공제(상증법§23의2)는 10년 이상 동거·1세대1주택 요건 충족 시 주택가액의 100%(최대 6억) 별도 공제. 상속공제 총합계는 사전증여재산 등을 차감한 공제적용한도액을 초과할 수 없음(상증법§24).');
+
+// 취득세 (주택)
+rateBox('acq','과표·세율표 보기',
+  rateTable('주택 유상취득 세율 (지방세법 §11·§13의2)', `
+    <tr><td>1주택 · 6억 이하</td><td>1%</td><td>—</td></tr>
+    <tr><td>1주택 · 6억 초과 ~ 9억 이하</td><td>1~3%</td><td>사잇값 산식</td></tr>
+    <tr><td>1주택 · 9억 초과</td><td>3%</td><td>—</td></tr>
+    <tr><td>2주택 (조정지역)</td><td>8%</td><td>비조정은 일반세율</td></tr>
+    <tr><td>3주택 (비조정)</td><td>8%</td><td>—</td></tr>
+    <tr><td>3주택 (조정) · 4주택+ · 법인</td><td>12%</td><td>—</td></tr>`, ['구분','취득세율','비고']) +
+  rateTable('무상취득·주택 외 — 합계세율 (취득세+교육세+농특세)', `
+    <tr><td>주택 증여 (일반)</td><td>3.5%</td><td>85㎡ 이하 3.8% / 초과 4.0%</td></tr>
+    <tr><td>주택 증여 (조정 3억↑ 중과)</td><td>12%</td><td>85㎡ 이하 12.4% / 초과 13.4%</td></tr>
+    <tr><td>주택 상속 (무주택 특례)</td><td>0.8%</td><td>0.96% (면적 무관)</td></tr>
+    <tr><td>주택 상속 (일반)</td><td>2.8%</td><td>85㎡ 이하 2.96% / 초과 3.16%</td></tr>
+    <tr><td>토지·상가 등 증여</td><td>3.5%</td><td>4.0%</td></tr>
+    <tr><td>토지·상가 등 상속</td><td>2.8%</td><td>3.16% (농지 2.56%)</td></tr>
+    <tr><td>토지·상가 등 매매</td><td>4%</td><td>4.6%</td></tr>`, ['구분','취득세율','합계 (부가세 포함)']),
+  '지방교육세 = (표준세율 − 2%) × 20% [유상주택 세율×10%, 중과 0.4%] (지방세법 §151①1). 농특세 = 0.2% [중과 8%→0.6%, 12%→1.0%], 85㎡ 이하 주택 비과세 (농특세법 §4 11호·§5①6). 생애최초 감면 등 미반영.');
+
+// 부담부증여: 두 세목 결합
+rateBox('burden','과표·세율표 보기', HTML_GIFT_TABLE + HTML_INCOME_TABLE,
+  '채무 인수분은 양도(유상), 나머지는 증여로 이원 과세. 양도분 취득세는 유상세율, 증여분은 무상세율 각각 적용.');
+
+// 재산세
+rateBox('prop','과표·세율표 보기',
+  rateTable('주택 재산세율 (지방세법 §111·§111의2)', `
+    <tr><td>6,000만 이하</td><td>0.1% / 0.05%</td><td>— / —</td></tr>
+    <tr><td>6,000만 초과 ~ 1.5억 이하</td><td>0.15% / 0.1%</td><td>3만 / 3만</td></tr>
+    <tr><td>1.5억 초과 ~ 3억 이하</td><td>0.25% / 0.2%</td><td>18만 / 18만</td></tr>
+    <tr><td>3억 초과</td><td>0.4% / 0.35%</td><td>63만 / 63만</td></tr>`, ['과세표준','표준 / 1주택특례','누진공제']) +
+  rateTable('토지 재산세율', `
+    <tr><td>종합합산 (나대지 등)</td><td>0.2~0.5%</td><td>3구간 누진</td></tr>
+    <tr><td>별도합산 (상가 부속토지)</td><td>0.2~0.4%</td><td>3구간 누진</td></tr>
+    <tr><td>건축물 (일반)</td><td>0.25%</td><td>단일세율</td></tr>`, ['구분','세율','비고']),
+  '1주택 특례세율은 공시 9억 이하만 적용. 공정시장가액비율: 주택 60%(1주택 43~45%), 토지·건축물 70% — 2026년 시행령 기준.');
+
+
+// 법인세: 세율표 + 토지등 양도 추가과세표
+rateBox('corp','과표·세율표 보기',
+  rateTable('법인세율 — 2026.1.1 이후 개시 사업연도 (법인세법 §55①, 영리·비영리법인)', bracketRowsHTML(CORP_BRACKETS)) +
+  rateTable('조합법인 등 당기순이익과세 특례 (조특법 §72①, 2026.1.1 이후 개시 사업연도)', `
+    <tr><td>20억원 이하</td><td>9%</td><td>—</td></tr>
+    <tr><td>20억원 초과</td><td>15%</td><td>120,000,000</td></tr>`, ['과세표준','세율','누진공제']) +
+  rateTable('토지등 양도소득 추가과세 (법인세법 §55의2)', `
+    <tr><td>주택 (부수토지 포함) · 별장</td><td>20%</td><td>미등기 40%</td></tr>
+    <tr><td>조합원입주권 · 분양권</td><td>20%</td><td>—</td></tr>
+    <tr><td>비사업용 토지</td><td>10%</td><td>미등기 40%</td></tr>`, ['양도 자산','추가세율','비고']),
+  '성실신고확인대상 소규모 법인은 최저구간 배제(20%~). 추가과세는 일반 법인세와 합산 납부, 지방소득세 10% 별도. 조합법인 특례세율은 신협·새마을금고·농협 등 조특법§72① 각호 법인 대상이며, 2025년 세법개정으로 20억 초과분 세율이 12%→15%로 상향(적용기한 ~2028.12.31).');
+
+// 단독vs공동: 종소세율
+rateBox('joint','과표·세율표 보기', HTML_INCOME_TABLE, '지방소득세 10% 별도. 구성원별로 각자 누진세율 적용.');
+
+// 개인vs법인: 종소세율 + 법인세율
+rateBox('compare','과표·세율표 보기',
+  HTML_INCOME_TABLE +
+  rateTable('법인세율 — 2026.1.1 이후 개시 사업연도 (법인세법 §55①)', bracketRowsHTML(CORP_BRACKETS)),
+  '성실신고확인대상 소규모 법인(부동산임대업 등)은 최저구간(10%) 배제, 200억 이하 20%. 각 세목에 지방소득세 10% 별도.');
+
+// initial render
+renderTransfer(); renderIncome(); renderGift(); renderInherit(); renderAcq(); renderBurden(); renderProp(); renderCorp(); renderJoint(); renderCompare();
+// ===================== PDF 저장 / 맨위로 =====================
+// PDF 저장 — 파일명을 자동으로 붙여 바로 다운로드 (인쇄 대화상자 없음). 실패하면 기존 인쇄 방식으로 대체.
+let _h2pLoading = null;
+function loadH2P(){
+  if(window.html2pdf) return Promise.resolve();
+  if(!_h2pLoading) _h2pLoading = new Promise((res, rej)=>{
+    const sc = document.createElement('script'); sc.src = 'lib/html2pdf.bundle.min.js';
+    sc.onload = res; sc.onerror = ()=>{ _h2pLoading = null; rej(new Error('pdf lib load failed')); };
+    document.head.appendChild(sc);
+  });
+  return _h2pLoading;
+}
+// @media print 규칙을 화면에도 임시 적용 (고객용 PDF 모양 그대로)
+function applyPrintRules(){
+  let css = '';
+  for(const sh of document.styleSheets){
+    let rules; try{ rules = sh.cssRules; }catch(e){ continue; }
+    for(const r of rules){
+      if(r.type===CSSRule.MEDIA_RULE && r.media.mediaText.trim()==='print'){ for(const x of r.cssRules) css += x.cssText+'\n'; }
+    }
+  }
+  css += 'main{ width:720px !important; max-width:720px !important; margin:0 !important; padding:0 !important; }\n.printhead{ display:flex !important; align-items:baseline; flex-wrap:wrap; gap:4px 8px; }\n.printhead span{ float:none !important; }\n.printhead #printdate{ margin-left:auto; }\n';
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  return st;
+}
+function printPdf(name, ymd){
+  const prev = document.title;
+  document.title = name+'_'+ymd;          // 저장 파일명
+  window.print();                         // 인쇄 대화상자 → "PDF로 저장" 선택
+  setTimeout(()=>{ document.title = prev; }, 1000);
+}
+// 페이지 나눔: 표·박스·줄이 페이지 경계에 걸리면 그 앞에 빈 공간을 넣어 다음 페이지로 넘김 (본문 1페이지 = 1035px)
+const PDF_PAGE_PX = 1035;
+const PDF_KEEP = '#jt_capcard .caprow, #jt_capcard .capsum, .keepblk, #panel-joint .cmpwrap, .vs, .verdict, .excl, .purpose, .note, .biglabel, .printhead, .field, .cmp tr, table.adv tr, .card > h2';
+// PDF 공란 채움: 페이지 나눔으로 생긴 큰 빈 공간에 성장 막대 그림 + 한 줄 문구
+const PDF_FILL_TEXTS = [
+  ['숫자를 알면 결정이 쉬워집니다.', '세금과 건강보험료, 미리 계산해 보고 정하세요.'],
+  ['좋은 동업은 좋은 약속에서 시작됩니다.', '지분·역할·정산 방법을 처음에 글로 남겨 두세요.'],
+  ['미리 준비한 계획이 가장 큰 절세입니다.', '사업 형태를 바꾸기 전에 먼저 상담하세요.'],
+  ['사업은 대표님이, 세금은 저희가.', '대표님의 성장 과정을 함께 살피겠습니다.'],
+];
+function pdfFillerHtml(i){
+  const t = PDF_FILL_TEXTS[i % PDF_FILL_TEXTS.length];
+  const bars = [22,34,30,48,62,84].map((h,k)=>`<span style="display:inline-block;width:20px;height:${h}px;margin:0 5px;border-radius:5px 5px 0 0;background:#0f6656;opacity:${(0.28+k*0.14).toFixed(2)};vertical-align:bottom;"></span>`).join('');
+  return `<div style="text-align:center;">
+    <div style="display:inline-block;border-bottom:2px solid #0f6656;padding:0 14px;line-height:0;">${bars}</div>
+    <div style="margin-top:16px;font-size:17px;font-weight:800;color:#0d2b2a;letter-spacing:-0.01em;">${t[0]}</div>
+    <div style="margin-top:6px;font-size:12px;color:#5b6b67;">${t[1]}</div>
+    <div style="margin-top:14px;font-size:11px;font-weight:700;color:#0f6656;">원제우세무사사무소 · 032-321-4521 · taxmancall.com</div>
+  </div>`;
+}
+function paginateForPdf(root){
+  const pads = [], D = root.ownerDocument;
+  const top0 = ()=> root.getBoundingClientRect().top;
+  root.querySelectorAll(PDF_KEEP).forEach(el=>{
+    const r = el.getBoundingClientRect();
+    if(r.height<=0 || r.height>PDF_PAGE_PX) return;
+    const t = r.top - top0(), b = r.bottom - top0();
+    if(Math.floor(t/PDF_PAGE_PX) === Math.floor((b-0.5)/PDF_PAGE_PX)) return;
+    const h = PDF_PAGE_PX - (t % PDF_PAGE_PX) + 1;
+    let pad, at = el;
+    if(el.tagName==='TR' && !el.previousElementSibling){ at = el.closest('table'); }   // 표의 첫 줄이면 표 전체를 다음 페이지로
+    if(at.tagName==='TR'){
+      pad = D.createElement('tr');
+      const td = D.createElement('td'); td.colSpan = [...el.cells].reduce((a,c)=>a+(c.colSpan||1),0) || 1;
+      td.style.cssText = 'height:'+h+'px;padding:0;border:0;background:transparent;';
+      pad.appendChild(td);
+    }else{
+      pad = D.createElement('div'); pad.style.cssText = 'display:block;height:'+h+'px;margin:0;padding:0;';
+      if(h >= 190){ pad.style.cssText = 'display:flex;align-items:center;justify-content:center;height:'+h+'px;margin:0;padding:0;box-sizing:border-box;'; pad.innerHTML = pdfFillerHtml(pads.length); }
+    }
+    pad.className = 'pdfpad';
+    at.parentNode.insertBefore(pad, at); pads.push(pad);
+  });
+  // 마지막 내용 아래의 여백(카드 안쪽 여백 등)만 다음 페이지로 넘어가면 빈 페이지가 생기므로 잘라냄
+  let lastBottom = 0;
+  root.querySelectorAll(PDF_KEEP).forEach(el=>{ const r = el.getBoundingClientRect(); if(r.height>0) lastBottom = Math.max(lastBottom, r.bottom - top0()); });
+  const need = Math.ceil((lastBottom+2)/PDF_PAGE_PX)*PDF_PAGE_PX;
+  if(lastBottom>0 && root.getBoundingClientRect().height > need){ root.style.setProperty('height', need+'px', 'important'); root.style.setProperty('overflow', 'hidden', 'important'); }
+  // 마지막 페이지 아래쪽이 많이 비면 같은 방식으로 채움
+  const tail = need - root.getBoundingClientRect().height;
+  if(lastBottom>0 && tail >= 190){
+    const f = D.createElement('div'); f.className = 'pdfpad';
+    f.style.cssText = 'display:flex;align-items:center;justify-content:center;height:'+(tail-30)+'px;margin:0;padding:0;box-sizing:border-box;';
+    f.innerHTML = pdfFillerHtml(pads.length); root.appendChild(f); pads.push(f);
+  }
+  if(lastBottom>0){ root.style.setProperty('height', need+'px', 'important'); root.style.setProperty('overflow', 'hidden', 'important'); }
+  return pads;
+}
+let _pdfBusy = false;
+async function savePdf(name, marginId){
+  if(_pdfBusy) return;
+  // 파일명에 마진 표시 — 예: 마진1억, 마진1.5억, 마진8000만
+  const mg = marginId ? numVal(marginId) : 0;
+  const mgTxt = mg>=100000000 ? (mg/100000000).toFixed(2).replace(/\.?0+$/,'')+'억' : mg>0 ? Math.round(mg/10000)+'만' : '';
+  if(mgTxt) name += '_마진'+mgTxt;
+  const d = new Date();
+  const ymd = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  document.getElementById('printdate').textContent = (mgTxt?'마진 '+mgTxt+'원 · ':'')+'작성일 '+ymd+' · 간이 추정 계산 (정식 신고 전 재검토 필요)';
+  _pdfBusy = true;
+  const btns = [...document.querySelectorAll('.pdfbtn')], labels = btns.map(b=>b.innerHTML);
+  btns.forEach(b=>{ b.disabled = true; b.textContent = 'PDF 만드는 중…'; });
+  const sx = window.scrollX, sy = window.scrollY;
+  let st = null, ok = false;
+  try{
+    await loadH2P();
+    st = applyPrintRules();
+    window.scrollTo(0,0);
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    await html2pdf().set({
+      // 페이지 크기·여백은 인치 단위의 2진 분수로 맞춤(A4와 거의 동일) — 본문 7.5in×10.78125in = 720px×1035px 로 정확히 떨어져야 페이지 경계 계산이 어긋나지 않음
+      margin:[0.4375, 0.375, 0.46875, 0.375], filename: name+'_'+ymd+'.pdf',
+      image:{type:'jpeg', quality:0.92},
+      html2canvas:{scale:3, useCORS:true, scrollX:0, scrollY:0, backgroundColor:'#ffffff',
+        // 실제로 그려지는 복제본에서 페이지 경계를 계산해야 위치가 정확함
+        onclone:(doc)=>{ const ms = doc.querySelectorAll('main'); const m = ms[ms.length-1];
+          m.querySelectorAll('#jt_capcard .caprow input[type=text]').forEach(i=>{ if(!i.value){ i.placeholder=''; i.style.setProperty('border-color','transparent','important'); i.style.setProperty('background','transparent','important'); } });
+          const n = paginateForPdf(m).length; window._pdfDbg = {pads:n, h:m.getBoundingClientRect().height, w:m.getBoundingClientRect().width, mains:ms.length}; }},
+      jsPDF:{unit:'in', format:[8.25, 11.6875], orientation:'portrait'},
+      pagebreak:{mode:[]}
+    }).from(document.querySelector('main')).toPdf().get('pdf').then(pdf=>{
+      // 쪽 번호: 하단 가운데 "1 / 3"
+      const total = pdf.internal.getNumberOfPages(), pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+      pdf.setFont('helvetica', 'normal'); pdf.setFontSize(9); pdf.setTextColor(110, 122, 118);
+      for(let i=1;i<=total;i++){ pdf.setPage(i); pdf.text(i+' / '+total, pw/2, ph-0.2, {align:'center'}); }
+    }).save();
+    ok = true;
+  }catch(e){ console.warn('PDF 직접 저장 실패 — 인쇄 방식으로 대체', e); }
+  finally{
+    if(st) st.remove();
+    btns.forEach((b,i)=>{ b.disabled = false; b.innerHTML = labels[i]; });
+    window.scrollTo(sx, sy);
+    _pdfBusy = false;
+  }
+  if(!ok) printPdf(name, ymd);
+}
+(function(){
+  const b = document.createElement('button');
+  b.id='toTop'; b.type='button'; b.setAttribute('aria-label','맨 위로'); b.innerHTML='▲<br>TOP';
+  b.onclick = ()=> window.scrollTo({top:0, behavior:'smooth'});
+  document.body.appendChild(b);
+  const onScroll = ()=> b.classList.toggle('show', window.scrollY > 300);
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>
