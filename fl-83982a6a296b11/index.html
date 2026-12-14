@@ -38,7 +38,7 @@ header p{margin:0;max-width:760px;opacity:.92}
 <div class="brand">원제우세무사</div>
 <h1>2026년 소득이 달라지면,<br>세금과 보험료는 얼마나 달라질까</h1>
 <p>2025년 종합소득세 신고서(프리랜서) 또는 연말정산 원천징수영수증(근로자)을 올리고 2026년 예상 마진이나 추가 상여를 넣으면, 소득세·지방소득세가 얼마나 달라지는지 계산합니다. 근로자는 4대보험 본인 부담도 함께 봅니다.</p>
-<span class="ver">v1.20 · 2026.12.14. 기준</span>
+<span class="ver">v1.21 · 2026.12.14. 기준</span>
 </div></header>
 
 <style>
@@ -310,7 +310,8 @@ function calcE(g,E,P){
 function pickEmp(lines,fuzzy){
   const A=[];lines.forEach(l=>amts(l).forEach(v=>A.push(v)));
   const r={_ok:{}};
-  for(let i=0;i<A.length&&r.g==null;i++){const t=A[i]-ewd(A[i]);if(A.slice(i+1,i+4).some(v=>Math.abs(v-t)<=1)){r.g=A[i];r.inc=t;r._ok.g=1}}
+  for(let i=0;i<A.length&&r.g==null;i++){const t=A[i]-ewd(A[i]);if(A[i]>=1e6&&A.slice(i+1,i+4).some(v=>Math.abs(v-t)<=1)){r.g=A[i];r.inc=t;r._ok.g=1}}
+  if(r.g==null){const S0=new Set(A);const g=A.filter(v=>v>=5e6&&[-1,0,1].some(d=>S0.has(v-ewd(v)+d))).sort((x,y)=>y-x)[0];if(g!=null){r.g=g;r.inc=g-ewd(g);r._ok.g=1}}
   const lab=(names)=>{for(const n of names){const re=new RegExp(n.split('').map(c=>c.replace(/[()]/g,'\\$&')).join('[^\\d가-힣]{0,3}'));for(const ln of lines){const m=ln.match(re);if(!m)continue;const v=amts(ln.slice(m.index+m[0].length));if(v.length)return v[0]}}return null};
   if(r.g==null){const g=lab(['총급여']);if(g!=null)r.g=g}
   for(let i=0;i<A.length;i++){const b=A[i];if(r.inc!=null&&b>r.inc)continue;const o=itax(b);if(o>0&&A.slice(i+1,i+5).some(v=>Math.abs(v-o)<=1)){r.base=b;r.out=o;r._ok.base=r._ok.out=1;
@@ -595,7 +596,7 @@ async function ocr(){
     };
     const full=r=>C.ok(r)&&Object.keys(r._ok||{}).length>=3;
     let lines=await recog('11',''),res=C.pick(lines,true);
-    if(!full(res)){const l2=await recog('6',' (2차)');const r2=C.pick(l2.concat(lines),true),r3=C.pick(l2,true);const cnt=r=>Object.keys(r).filter(k=>k!=='_ok'&&r[k]!=null).length+Object.keys(r._ok||{}).length;lines=lines.concat(['────── 2차 ──────'],l2);res=[res,r2,r3].sort((x,y)=>cnt(y)-cnt(x))[0]}
+    if(!full(res)){const l2=await recog('6',' (2차)');const r2=C.pick(l2.concat(lines),true),r3=C.pick(l2,true);const cnt=r=>Object.keys(r).filter(k=>k!=='_ok'&&r[k]!=null).length+Object.keys(r._ok||{}).length;lines=lines.concat(['────── 2차 ──────'],l2);const all=[res,r2,r3].sort((x,y)=>cnt(y)-cnt(x)),m={_ok:{}};for(const r of all)for(const k of Object.keys(r)){if(k==='_ok'||r[k]==null)continue;const v=(r._ok||{})[k]?1:0;if(m[k]==null||(v&&!m._ok[k])){m[k]=r[k];if(v)m._ok[k]=1}}res=m}
     window._lines=lines;const hit=C.apply(res);
     $(C.f).insertAdjacentHTML('beforeend','<details><summary style="cursor:pointer;font-size:13px;min-height:36px">읽은 글자 보기 (안 맞을 때 확인용)</summary><pre style="font-size:11px;max-height:240px;overflow:auto;white-space:pre-wrap"></pre></details>');
     $(C.f).querySelector('pre').textContent=lines.join('\n');
