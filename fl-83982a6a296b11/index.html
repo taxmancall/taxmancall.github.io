@@ -179,7 +179,8 @@ tr.key td,tr.key td.dn,tr.key td.up{font-weight:900;color:var(--up);font-size:15
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <section class="card res" aria-live="polite">
-<div class="btns np" style="justify-content:flex-end;margin:0 0 8px"><button id="pdfsave">PDF 저장</button></div>
+<div class="btns np wbar" style="justify-content:flex-end;margin:0 0 8px;flex-wrap:wrap;gap:8px;align-items:center"><input id="wname" placeholder="고객명 (작업 파일 이름)" aria-label="고객명 (작업 파일 이름)" style="max-width:220px"><button class="o" id="wsave">작업 파일 저장(엑셀)</button><label class="o wl" for="wload">작업 파일 불러오기</label><input type="file" id="wload" accept=".xlsx,.json" hidden><button id="pdfsave">PDF 저장</button></div>
+<style>.wl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--g,#0d6b43);color:var(--g,#0d6b43);font-weight:700;cursor:pointer}</style>
 <p class="note np" id="pdfsaveMsg"></p>
 <div class="topnote"><b>2026년 개인 종합소득세는 이자·배당·사업·근로·연금·기타소득을 합산해 계산합니다 (이자·배당은 연 2,000만원을 넘는 경우 합산).</b><br>지금 안내되는 세금 외에 다른 소득이 추가로 생기면 종합소득세가 달라집니다.</div>
 <h2 id="headline">계산 중…</h2>
@@ -269,7 +270,7 @@ th,td{padding:4px 6px;font-size:11px}.kpi .v{font-size:18px}h2{font-size:16px}.b
 <p style="margin-top:14px;font-weight:700;color:var(--gd)">이 자료는 2026년 소득이 달라질 때 세금이 어느 정도 될지 미리 준비하실 수 있도록 드리는 예상 안내입니다. 실제 세액은 신고할 때의 소득과 공제에 따라 확정됩니다.</p>
 </section>
 <button id="top" class="np" aria-label="맨 위로" hidden>↑ 맨 위로</button>
-<footer><div class="w">원제우세무사 · 부천시 소향로 135, 3층 · 032-321-4521 · taxmancall.com <span style="opacity:.6;font-size:12px">· v1.41</span></div></footer>
+<footer><div class="w">원제우세무사 · 부천시 소향로 135, 3층 · 032-321-4521 · taxmancall.com <span style="opacity:.6;font-size:12px">· v1.42</span></div></footer>
 
 <script>
 {
@@ -680,6 +681,48 @@ const bindDrop=(inp,dz,ctx)=>{
 };
 bindDrop('pdf','drop',CTX.fl);bindDrop('pdfE','dropE',CTX.emp);
 $('ocr').addEventListener('click',()=>{C=CTX.fl;ocr()});$('ocrE').addEventListener('click',()=>{C=CTX.emp;ocr()});
+
+/* ---------- 작업 파일 저장·불러오기 (엑셀) ---------- */
+const XLSXU=ONSITE?new URL('../mask/vendor/xlsx.full.min.js',location.href).href:'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+const wIds=()=>[...document.querySelectorAll('input[id],textarea[id],select[id]')].filter(e=>e.type!=='file'&&!['wname'].includes(e.id));
+const labOf=e=>{const l=document.querySelector(`label[for="${e.id}"]`)||e.closest('label');return l?(l.childNodes[0]&&l.childNodes[0].textContent||l.textContent).trim().replace(/\s+/g,' ').slice(0,40):e.id};
+const today8=()=>{const t=new Date();return ''+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')};
+$('wsave').addEventListener('click',async()=>{
+  const m=$('pdfsaveMsg');
+  try{await load(XLSXU)}catch(e){m.textContent='엑셀 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.';return}
+  const vals={};wIds().forEach(e=>vals[e.id]=e.type==='checkbox'?e.checked:e.value);
+  const st={app:'income-change',ver:'1.42',saved:new Date().toLocaleString('ko-KR'),mode,msgDirty,name:$('wname').value,vals};
+  const wb=XLSX.utils.book_new();
+  const rows=[['항목','값','칸 (고치지 마세요)'],...wIds().filter(e=>e.id!=='msg'&&e.offsetParent!==null||['hr','lr','pr','pmax','pmin','hmin','hmax','er','lt'].includes(e.id)).map(e=>[labOf(e),e.type==='checkbox'?(e.checked?'예':'아니오'):e.value,e.id])];
+  const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:30},{wch:18},{wch:12}];XLSX.utils.book_append_sheet(wb,ws,'입력값');
+  const w2=XLSX.utils.aoa_to_sheet([['고객 안내문'],...$('msg').value.split('\n').map(l=>[l])]);w2['!cols']=[{wch:90}];XLSX.utils.book_append_sheet(wb,w2,'안내문');
+  const js=JSON.stringify(st),ch=[['income-change','1.42','앱이 다시 불러올 때 쓰는 자료입니다. 고치지 마세요.']];for(let i=0;i<js.length;i+=30000)ch.push([js.slice(i,i+30000)]);
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(ch),'_작업');wb.Workbook={Sheets:[{},{},{Hidden:1}]};
+  const nm=('소득변동_예상세금_'+(st.name?st.name+'_':'')+(mode==='emp'?'근로자_':'프리랜서_')+today8()).replace(/[^가-힣A-Za-z0-9 _.-]/g,'')+'_작업.xlsx';
+  const blob=new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})]);
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  m.textContent=`${nm} 내려받기를 시작했습니다. 나중에 '작업 파일 불러오기'로 이 상태 그대로 다시 열 수 있습니다.`;
+});
+$('wload').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;const m=$('pdfsaveMsg');
+  try{
+    let st,over={};
+    if(/\.json$/i.test(f.name))st=JSON.parse(await f.text());
+    else{await load(XLSXU);const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const aoa=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:''}):null;
+      const w=aoa('_작업');if(!w||w[0][0]!=='income-change')throw 0;st=JSON.parse(w.slice(1).map(r=>r[0]).join(''));
+      (aoa('입력값')||[]).slice(1).forEach(r=>{if(r[2])over[r[2]]=r[1]})}
+    if(st.app!=='income-change')throw 0;
+    setMode(st.mode||'fl');
+    const all=Object.assign({},st.vals);for(const k in over)if(k in all&&typeof all[k]!=='boolean')all[k]=over[k];else if(typeof all[k]==='boolean')all[k]=over[k]==='예';
+    for(const [k,v] of Object.entries(all)){const el=$(k);if(!el||el.type==='file')continue;if(el.type==='checkbox')el.checked=!!v;else el.value=v}
+    $('wname').value=st.name||'';
+    if(st.mode==='emp')tabE('man');else tab('man');
+    msgDirty=false;render();
+    if(st.msgDirty){$('msg').value=st.vals.msg;msgDirty=true}
+    m.textContent=`${f.name} 작업을 불러왔습니다 (${st.saved||''} 저장분${Object.keys(over).length?', 엑셀에서 고친 값 포함':''}).`;
+  }catch(err){m.textContent='이 도구에서 저장한 작업 파일(엑셀)이 아닙니다.'}
+});
+
 $('pdfsave').addEventListener('click',()=>{const t=document.title;try{document.title='원제우세무사_'+(mode==='emp'?'상여_예상세금':'2026마진별_예상세금');window.print()}catch(e){}document.title=t;if(!ONSITE)$('pdfsaveMsg').innerHTML='이 화면에서는 인쇄가 막혀 있을 수 있습니다. <a href="https://taxmancall.com/fl-83982a6a296b11/">사무소 사이트 주소</a>에서 ‘PDF 저장’을 눌러 인쇄 창의 ‘PDF로 저장’을 선택해 주세요.'});
 const topB=$('top');addEventListener('scroll',()=>{topB.hidden=scrollY<500},{passive:true});topB.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
 $('recalc').addEventListener('click',()=>{moneyIds.forEach(i=>{const el=$(i);if(el.value.trim()!=='')el.value=won(num(i))});msgDirty=false;render();const d=new Date();$('recalcMsg').textContent='올린 자료 그대로 다시 계산했습니다 ('+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')+').';document.querySelector('.res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
