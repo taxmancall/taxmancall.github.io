@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>원제우세무사 | 프리랜서 소득 변동 예상 세금·보험료</title>
+<meta name="claude:search" content="프리랜서의 직전 종합소득세 신고서 PDF를 올리거나 직접 입력하고, 다음 해 예상 마진과 그보다 적거나 큰 다섯 가지 경우에 소득세, 지방소득세, 지역 건강보험료, 장기요양보험료, 국민연금 보험료가 얼마나 달라지는지 계산하는 상담용 계산기입니다. 작년과 올해 예상을 나란히 비교하고 다섯 가지 경우 표와 고객 안내문을 만들어 줍니다. 초록 톤의 세무 사무소 도구 화면입니다.">
+<meta property="og:title" content="원제우세무사 | 프리랜서 소득 변동 예상 세금·보험료">
+<meta property="og:description" content="원제우세무사 — 소득금액이 바뀌면 세금·건강보험료·국민연금이 얼마나 달라지는지 안내드립니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f7f4,#0f1a14);--panel:light-dark(#fff,#16241b);--ink:light-dark(#13241a,#e6f0e9);--mute:light-dark(#5b6f62,#9db3a5);--line:light-dark(#d6e3da,#2a3d31);--g:#1f7a4a;--gd:light-dark(#145c36,#7fd3a3);--gl:light-dark(#e3f2e8,#1c3326);--acc:#d9822b;--up:light-dark(#b3261e,#ff8a80);--dn:light-dark(#1f6fb3,#8cc4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+h2{font-size:22px;margin:0 0 12px;line-height:1.25}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;text-align:right;min-height:44px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--g);background:var(--g);color:#fff;padding:8px 16px;font-weight:700}
+button.o{background:transparent;color:var(--gd)}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--g);color:#fff;padding:22px 0 26px}
+header .brand{font-weight:700;opacity:.9;font-size:15px}
+header h1{font-size:clamp(28px,4.4vw,44px);line-height:1.08;margin:6px 0 8px;font-weight:900}
+header p{margin:0;max-width:760px;opacity:.92}
+.ver{display:inline-block;margin-top:10px;font-size:13px;background:rgba(255,255,255,.16);border-radius:20px;padding:3px 12px}
+</style>
+<header><div class="w">
+<div class="brand">원제우세무사</div>
+<h1>2026년 마진이 달라지면,<br>세금과 보험료는 얼마나 달라질까</h1>
+<p>2025년 귀속 종합소득세 신고서(PDF 또는 직접 입력)를 기준으로, 소득공제·세액공제는 그대로 두고 2026년 예상 마진과 그보다 적거나 큰 경우로 바꿔 소득세·지방소득세, 지역 건강보험료(장기요양 포함), 국민연금 보험료를 다시 계산합니다.</p>
+<span class="ver">v1.1 · 2026.12.14. 기준</span>
+</div></header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;margin-top:-14px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.sec{font-weight:700;color:var(--gd);margin:16px 0 8px;font-size:15px}
+.sec:first-child{margin-top:0}
+.f{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px}
+.f label{font-size:14px;line-height:1.35}
+.f small{display:block;color:var(--mute);font-size:13px}
+.ro{font-variant-numeric:tabular-nums;text-align:right;padding:9px 10px;background:var(--gl);border-radius:8px;font-weight:700}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:6px 0 10px}
+.chk input{width:22px;min-height:22px;height:22px;flex:none;margin-top:1px}
+.note{font-size:13px;color:var(--mute);margin:4px 0 0}
+.warn{font-size:13px;color:var(--up);margin:6px 0 0}
+.big{border:2px solid var(--g);background:var(--gl)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;background:transparent;color:var(--gd)}.tabs button[aria-selected=true]{background:var(--g);color:#fff}
+.drop{display:grid;gap:4px;border:2px dashed var(--g);border-radius:12px;padding:18px;text-align:center;cursor:pointer;background:var(--gl)}.drop.on{background:var(--panel)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop b{color:var(--gd);font-size:17px}.drop span{font-size:13px;color:var(--mute)}
+#found table td,#found table th{font-size:13px;padding:5px 6px}.miss{color:var(--up)}
+</style>
+<div class="w main">
+<section class="card" aria-label="입력">
+<div class="sec">① 2025년 귀속 신고 자료 올리기</div>
+<div class="tabs" role="tablist"><button role="tab" id="tPdf" aria-selected="true">신고서 PDF 올리기</button><button role="tab" id="tMan" aria-selected="false">직접 입력</button></div>
+<div id="pPdf">
+<label class="drop" id="drop"><input type="file" id="pdf" accept="application/pdf"><b>종합소득세 신고서 PDF 선택</b><span>홈택스에서 출력한 2025년 귀속 신고서(접수증 제외). 파일은 이 브라우저 안에서만 읽습니다.</span></label>
+<p class="note" id="pdfmsg"></p>
+<div id="found"></div>
+<div class="btns" id="ocrbox" hidden><button class="o" id="ocr">글자 인식(OCR)으로 다시 읽기</button></div>
+<p class="note">읽은 값은 아래 칸에 자동으로 들어갑니다. 틀린 값은 ‘직접 입력’ 탭에서 고치세요.</p>
+</div>
+<div id="fields">
+<div class="f"><label for="rev">총수입금액<small>3.3% 지급액 합계</small></label><input id="rev" inputmode="numeric" value="60,000,000"></div>
+<div class="f"><label for="inc">종합소득금액<small>사업소득금액 (필요경비 차감 후)</small></label><input id="inc" inputmode="numeric" value="21,000,000"></div>
+<div class="f"><label for="ded">소득공제 합계<small>인적·연금보험료·노란우산 등</small></label><input id="ded" inputmode="numeric" value="3,900,000"></div>
+<div class="f"><label for="cred">세액공제·감면 합계<small>표준·자녀·기장 등</small></label><input id="cred" inputmode="numeric" value="70,000"></div>
+<div class="f"><label for="pre">기납부세액<small>원천징수 3% + 중간예납 (소득세분)</small></label><input id="pre" inputmode="numeric" value="1,800,000"></div>
+<div class="f"><label for="act">신고서 결정세액<small>검증용 (비워도 됨)</small></label><input id="act" inputmode="numeric" value=""></div>
+<p class="note" id="chkmsg"></p>
+<p class="note">입력된 금액은 예시입니다. 실제 신고서 값으로 바꿔 주세요.</p>
+
+</div>
+<div class="sec">② 2026년 예상 마진</div>
+<div class="f big" style="padding:10px;border-radius:10px"><label for="ninc"><b>2026년 예상 마진</b><small>예상 소득금액 = 수입 − 경비</small></label><input id="ninc" inputmode="numeric" value="30,000,000"></div>
+<div class="f"><label for="step">시나리오 간격<small>예상 마진보다 적은 경우·큰 경우</small></label><select id="step"><option value="10">±10%씩</option><option value="20" selected>±20%씩</option><option value="30">±30%씩</option><option value="50">±50%씩</option></select></div>
+<label class="chk"><input type="checkbox" id="scale" checked><span>수입금액도 같은 소득률로 변동 → 기납부세액(3%)을 비례해 다시 계산<br><span class="note" id="scalemsg"></span></span></label>
+
+<div class="sec">③ 지역 건강보험료 · 국민연금 기준</div>
+<div class="f"><label for="prop">재산분 건강보험료 (월)<small>고지서 재산 점수 × 211.5원</small></label><input id="prop" inputmode="numeric" value="0"></div>
+<div class="f"><label for="oth">세대 기타 반영소득 (연)<small>근로·연금은 50% 적용 후 금액</small></label><input id="oth" inputmode="numeric" value="0"></div>
+<label class="chk"><input type="checkbox" id="np" checked><span>국민연금 지역가입자 (만 60세 미만, 납부예외 아님)</span></label>
+
+<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;color:var(--gd);min-height:44px;display:flex;align-items:center">적용 요율·상하한 (직접 수정 가능)</summary>
+<div class="f"><label for="hr">건강보험료율 (%)<small>2026·2027 7.19%</small></label><input id="hr" value="7.19"></div>
+<div class="f"><label for="lr">장기요양 (건보료 대비 %)<small>2026 13.14% · 2027 13.90%</small></label><input id="lr" value="13.90"></div>
+<div class="f"><label for="hmin">지역 월 보험료 하한<small>2026 고시</small></label><input id="hmin" inputmode="numeric" value="20,160"></div>
+<div class="f"><label for="hmax">지역 월 보험료 상한<small>2026 고시</small></label><input id="hmax" inputmode="numeric" value="4,591,740"></div>
+<div class="f"><label for="pr">국민연금 보험료율 (%)<small>2026 9.5% · 2027 10%</small></label><input id="pr" value="10.0"></div>
+<div class="f"><label for="pmin">기준소득월액 하한<small>2026.7.~2027.6.</small></label><input id="pmin" inputmode="numeric" value="410,000"></div>
+<div class="f"><label for="pmax">기준소득월액 상한<small>2026.7.~2027.6.</small></label><input id="pmax" inputmode="numeric" value="6,590,000"></div>
+<div class="f"><label for="lt">지방소득세 (소득세의 %)</label><input id="lt" value="10"></div>
+<p class="note">기본값은 2027년에 적용되는 요율입니다(건보 7.19% 동결, 장기요양 13.90%, 연금 10%). 소득 변화만 보기 위해 현재·변경 후 양쪽에 같은 요율을 씁니다.</p>
+</details>
+</section>
+
+<style>
+.res h2{margin-bottom:4px}
+.lead{color:var(--mute);margin:0 0 14px;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media(max-width:560px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.kpi{background:var(--gl);border-radius:12px;padding:12px 14px}
+.kpi .t{font-size:13px;color:var(--mute)}
+.kpi .v{font-size:26px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:14px;font-weight:700}
+.kpi.tot{background:var(--g);color:#fff}.kpi.tot .t,.kpi.tot .d{color:#e5f6ec}
+.up{color:var(--up)}.dn{color:var(--dn)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;font-size:14px}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--mute);font-weight:500;font-size:13px}
+tr.sum td{font-weight:900;border-top:2px solid var(--g)}
+tr.hl td{background:var(--gl);font-weight:700}
+.bars{margin-top:14px;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 7.5em;gap:8px;align-items:center;font-size:13px}
+.bar .tr{background:var(--line);border-radius:6px;height:22px;display:flex;overflow:hidden}
+.bar .tr i{display:block;height:100%}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin-top:6px}
+.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--c)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="card res" aria-live="polite">
+<h2 id="headline">계산 중…</h2>
+<p class="lead" id="sublead"></p>
+<div class="kpis" id="kpis"></div>
+<table class="stack" id="cmp"></table>
+<div class="bars" id="bars"></div>
+<div class="lg"><span style="--c:#1f7a4a">소득세+지방세</span><span style="--c:#62b587">건강+장기요양</span><span style="--c:#d9822b">국민연금</span></div>
+</section>
+</div>
+
+<style>
+.band{margin-top:22px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+textarea{width:100%;min-height:300px;font:14px/1.6 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.scen{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
+@media(max-width:700px){.scen{grid-template-columns:minmax(0,1fr)}}
+.sc{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.sc.mid{border:2px solid var(--g);background:var(--gl)}
+.sc .n{font-size:13px;color:var(--mute)}.sc .m{font-weight:900;font-size:18px}.sc .t{font-weight:700;font-size:15px;margin-top:4px}.sc .s{font-size:12.5px;color:var(--mute);line-height:1.45}
+</style>
+<div class="w band two">
+<section class="card">
+<h2>2026년 예상 마진 기준 5가지 경우</h2>
+<p class="lead">예상 마진보다 적게 남는 경우 2가지, 예상대로, 더 남는 경우 2가지입니다. 진한 줄이 예상 마진이고, 차이는 2025년 신고 대비입니다.</p>
+<div class="scen" id="scen"></div>
+<div class="scroll"><table id="sens"></table></div>
+</section>
+<section class="card">
+<h2>고객 안내문</h2>
+<p class="lead">카톡·문자로 보낼 수 있는 문장입니다. 고쳐서 쓰셔도 됩니다.</p>
+<textarea id="msg" aria-label="고객 안내문"></textarea>
+<div class="btns"><button id="copy">안내문 복사</button><button class="o" id="reset">예시값으로 되돌리기</button></div>
+<p class="note" id="copied"></p>
+</section>
+</div>
+
+<style>
+.basis{margin:22px auto 40px}
+.basis ol{padding-left:20px;margin:0}
+.basis li{margin-bottom:8px;font-size:15px}
+.basis .k{font-weight:700;color:var(--gd)}
+.when{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media(max-width:700px){.when{grid-template-columns:minmax(0,1fr)}}
+.when div{border-left:4px solid var(--g);padding:6px 12px;background:var(--gl);border-radius:0 10px 10px 0;font-size:14px}
+.when b{display:block;font-size:15px}
+footer{background:var(--g);color:#e5f6ec;padding:18px 0;font-size:14px}
+</style>
+<section class="w basis card">
+<h2>언제 반영되나요</h2>
+<div class="when">
+<div><b>종합소득세</b>해당 연도 소득을 다음 해 5월에 신고·납부합니다. 3.3% 원천징수액은 기납부세액으로 정산됩니다.</div>
+<div><b>지역 건강보험료</b>국세청 소득자료가 10월 중 공단에 넘어가 11월분부터 다음 해 10월분까지 1년간 적용됩니다.</div>
+<div><b>국민연금 (지역)</b>기준소득월액은 가입자 신고·공단의 소득 확인으로 정해지고, 변경 신청 시 신청일이 속한 달의 다음 달부터 적용됩니다. 적용 시점은 공단 고지로 확인합니다.</div>
+</div>
+<h2>계산 기준</h2>
+<ol>
+<li><span class="k">소득세</span> 과세표준 = 종합소득금액 − 소득공제(2025 신고값 유지). 산출세액은 소득세법 제55조 제1항 기본세율(6~45%, 8구간). 결정세액 = 산출세액 − 세액공제·감면(신고값, 산출세액 한도). 지방소득세는 결정세액의 10%.</li>
+<li><span class="k">지역 건강보험료</span> (사업소득금액 + 세대 기타 반영소득) ÷ 12 × 건강보험료율 + 재산분. 사업·이자·배당·기타소득 100%, 근로·연금소득 50% 반영(국민건강보험법 시행령 제41조). 월 보험료 상·하한은 「월별 건강보험료액의 상한과 하한에 관한 고시」(2026.1.1. 시행) 금액. 장기요양보험료 = 건강보험료 × 건보료 대비 요율. 10원 미만 절사.</li>
+<li><span class="k">국민연금</span> 기준소득월액 = 사업소득금액 ÷ 12 (천원 미만 절사, 하한 41만원·상한 659만원) × 보험료율. 지역가입자는 전액 본인 부담. 이자·배당·기타소득은 연금 소득에 들어가지 않습니다.</li>
+<li><span class="k">가정</span> 소득공제·세액공제는 2025년 금액 그대로입니다. 산출세액에 비례하는 공제(기장세액공제 등)나 소득 한도가 있는 공제는 실제로 달라질 수 있습니다. 재산·세대원 변동, 경감·감면, 피부양자 자격 변화는 반영하지 않습니다.</li>
+</ol>
+<p class="note" style="margin-top:12px">이 결과는 상담용 예상치이며 실제 고지·결정세액과 다를 수 있습니다. 세무사 최종 검토 필요.</p>
+</section>
+<footer><div class="w">원제우세무사 · 부천시 소향로 135, 3층 · 032-321-4521 · taxmancall.com</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const num=id=>{const v=String($(id).value).replace(/[^0-9.\-]/g,'');return v===''?0:Number(v)};
+const won=n=>Math.round(n).toLocaleString('ko-KR');
+const man=n=>{const a=Math.abs(n);return (n<0?'-':'')+(a>=1e8?(a/1e8).toFixed(2).replace(/\.?0+$/,'')+'억':Math.round(a/1e4).toLocaleString('ko-KR')+'만')+'원'};
+const sgn=n=>(n>0?'+':n<0?'−':'±')+won(Math.abs(n));
+const f10=n=>Math.floor(n/10)*10;
+const BR=[[14e6,.06,0],[50e6,.15,126e4],[88e6,.24,576e4],[150e6,.35,1544e4],[300e6,.38,1994e4],[500e6,.40,2594e4],[1e9,.42,3594e4],[Infinity,.45,6594e4]];
+const itax=b=>{if(b<=0)return 0;for(const [lim,r,d] of BR)if(b<=lim)return Math.floor(b*r-d);return 0};
+const mrate=b=>{for(const [lim,r] of BR)if(b<=lim)return r;return .45};
+const ids=['rev','inc','ded','cred','pre','act','ninc','step','prop','oth','hr','lr','hmin','hmax','pr','pmin','pmax','lt'];
+const moneyIds=['rev','inc','ded','cred','pre','act','ninc','prop','oth','hmin','hmax','pmin','pmax'];
+const DEF={};ids.forEach(i=>DEF[i]=$(i).value);
+const KEY='wjw-freelancer-change-v1';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]});['scale','np'].forEach(i=>{if(s[i]!=null)$(i).checked=s[i]})}}catch(e){}
+
+function calc(inc,P){
+  const base=Math.max(0,inc-P.ded);
+  const out=itax(base);
+  const dec=Math.max(0,out-Math.min(P.cred,out));
+  const loc=Math.floor(dec*P.lt/100);
+  const ratio=P.inc>0?inc/P.inc:1;
+  const pre=P.scale?Math.floor(P.pre*ratio):P.pre;
+  const pay=dec-pre;
+  const hInc=f10((Math.max(0,inc)+P.oth)/12*P.hr/100);
+  let h=hInc+P.prop;h=Math.min(P.hmax,Math.max(P.hmin,h));
+  const ltc=f10(h*P.lr/100);
+  let pb=0,pm=0;
+  if(P.np){pb=Math.floor(Math.max(0,inc)/12/1000)*1000;pb=Math.min(P.pmax,Math.max(P.pmin,pb));pm=f10(pb*P.pr/100)}
+  const taxY=dec+loc, insY=(h+ltc)*12, penY=pm*12;
+  return {base,out,dec,loc,pre,pay,h,ltc,pb,pm,taxY,insY,penY,tot:taxY+insY+penY,rev:P.rev*ratio};
+}
+function params(){return {rev:num('rev'),inc:num('inc'),ded:num('ded'),cred:num('cred'),pre:num('pre'),prop:num('prop'),oth:num('oth'),hr:num('hr'),lr:num('lr'),hmin:num('hmin'),hmax:num('hmax'),pr:num('pr'),pmin:num('pmin'),pmax:num('pmax'),lt:num('lt'),scale:$('scale').checked,np:$('np').checked}}
+
+function render(){
+  const P=params(), ni=num('ninc');
+  const A=calc(P.inc,P), B=calc(ni,P);
+  const act=num('act');
+  $('chkmsg').textContent=act?(Math.abs(act-A.dec)<=10?'✓ 계산 결정세액이 신고서와 일치합니다 ('+won(A.dec)+'원).':'계산 결정세액 '+won(A.dec)+'원 ≠ 신고서 '+won(act)+'원 — 소득공제·세액공제 입력을 확인해 주세요.'):'과세표준 '+won(A.base)+'원 · 산출세액 '+won(A.out)+'원 · 결정세액 '+won(A.dec)+'원';
+  $('chkmsg').className=act&&Math.abs(act-A.dec)>10?'warn':'note';
+  $('scalemsg').textContent=P.scale&&P.inc>0?'2026 예상 수입금액 '+man(B.rev)+' · 기납부세액 '+won(B.pre)+'원':'';
+  const dI=ni-P.inc, dT=B.tot-A.tot;
+  $('headline').textContent='2026년 마진이 '+man(ni)+'이면 연간 부담은 '+(dT>=0?man(dT)+' 늘어납니다':man(-dT)+' 줄어듭니다');
+  $('sublead').textContent='2025년 소득금액 '+man(P.inc)+' 대비'+(dI?' · 늘어난 소득 대비 추가 부담률 '+(dT/dI*100).toFixed(1)+'%':'')+' · 소득세 한계세율 '+(mrate(B.base)*100)+'% (지방세 포함 '+(mrate(B.base)*110).toFixed(1)+'%)';
+  const k=(t,a,b,cls='')=>`<div class="kpi ${cls}"><div class="t">${t}</div><div class="v">${won(b)}원</div><div class="d ${b-a>0?'up':b-a<0?'dn':''}">2025년 ${won(a)}원 · ${sgn(b-a)}</div></div>`;
+  $('kpis').innerHTML=k('소득세+지방소득세 (연)',A.taxY,B.taxY)+k('건강+장기요양 (월)',A.h+A.ltc,B.h+B.ltc)+k('국민연금 (월)',A.pm,B.pm);
+  const R=[['과세표준',A.base,B.base],['산출세액',A.out,B.out],['결정세액 (소득세)',A.dec,B.dec],['지방소득세',A.loc,B.loc],['기납부세액',A.pre,B.pre],['5월 납부(−환급)',A.pay,B.pay],['건강보험료 (월)',A.h,B.h],['장기요양보험료 (월)',A.ltc,B.ltc],['국민연금 기준소득월액',A.pb,B.pb],['국민연금 보험료 (월)',A.pm,B.pm],['건강+장기요양 (연)',A.insY,B.insY],['국민연금 (연)',A.penY,B.penY]];
+  $('cmp').innerHTML='<thead><tr><th>항목</th><th>2025 신고</th><th>2026 예상</th><th>차이</th></tr></thead><tbody>'+R.map(r=>`<tr><td>${r[0]}</td><td>${won(r[1])}</td><td>${won(r[2])}</td><td class="${r[2]-r[1]>0?'up':r[2]-r[1]<0?'dn':''}">${sgn(r[2]-r[1])}</td></tr>`).join('')+`<tr class="sum"><td>연간 총부담<br><span class="note">세금+건보+연금</span></td><td>${won(A.tot)}</td><td>${won(B.tot)}</td><td class="${dT>0?'up':dT<0?'dn':''}">${sgn(dT)}</td></tr></tbody>`;
+  const st=num('step')/100;
+  const SC=[[1-2*st,'많이 적은 경우'],[1-st,'조금 적은 경우'],[1,'예상대로'],[1+st,'조금 큰 경우'],[1+2*st,'많이 큰 경우']].map(([m,n])=>{const v=Math.max(0,Math.round(ni*m/10000)*10000);return {n,m,v,C:calc(v,P)}});
+  const mx=Math.max(A.tot,...SC.map(x=>x.C.tot),1);
+  const bar=(t,X)=>`<div class="bar"><span>${t}</span><div class="tr"><i style="width:${X.taxY/mx*100}%;background:#1f7a4a"></i><i style="width:${X.insY/mx*100}%;background:#62b587"></i><i style="width:${X.penY/mx*100}%;background:#d9822b"></i></div><b>${man(X.tot)}</b></div>`;
+  $('bars').innerHTML=bar('2025 신고',A)+bar('2026 예상',B);
+  const pct=m=>m===1?'예상 마진':(m<1?'−':'+')+Math.round(Math.abs(1-m)*100)+'%';
+  $('scen').innerHTML=SC.map(x=>`<div class="sc ${x.m===1?'mid':''}"><div class="n">${x.n} · ${pct(x.m)}</div><div class="m">${man(x.v)}</div><div class="t">연 ${man(x.C.tot)}</div><div class="s">세금 ${man(x.C.taxY)}<br>건보 월 ${won(x.C.h+x.C.ltc)}원<br>연금 월 ${won(x.C.pm)}원<br><span class="${x.C.tot-A.tot>0?'up':'dn'}">2025 대비 ${sgn(x.C.tot-A.tot)}</span></div></div>`).join('');
+  const row=(lab,v,C,cls)=>`<tr class="${cls}"><td>${lab}</td><td>${won(v)}</td><td>${won(C.taxY)}</td><td>${won(C.pay)}</td><td>${won(C.h+C.ltc)}</td><td>${won(C.pm)}</td><td>${won(C.tot)}</td><td>${v>0?(C.tot/v*100).toFixed(1)+'%':'-'}</td></tr>`;
+  $('sens').innerHTML='<thead><tr><th>경우</th><th>마진(소득금액)</th><th>소득세+지방세</th><th>5월 납부</th><th>건보+장기 월</th><th>연금 월</th><th>연 총부담</th><th>마진 대비</th></tr></thead><tbody>'+row('2025 신고',P.inc,A,'')+SC.map(x=>row(x.n+' ('+pct(x.m)+')',x.v,x.C,x.m===1?'hl':'')).join('')+'</tbody>';
+  if(!msgDirty)$('msg').value=
+`[원제우세무사] 2026년 마진별 예상 세금·보험료 안내
+
+대표님, 2025년 귀속 종합소득세 신고 결과(소득금액 ${man(P.inc)}, 세금 ${man(A.taxY)}, 건강보험 월 ${won(A.h+A.ltc)}원${P.np?', 국민연금 월 '+won(A.pm)+'원':''})를 기준으로 2026년 예상 마진 ${man(ni)}과 그보다 적거나 큰 경우를 계산해 드립니다. (소득공제·세액공제는 작년과 같다고 가정)
+
+${SC.map((x,i)=>`${i+1}. ${x.n}(${pct(x.m)}) — 마진 ${man(x.v)}
+   · 소득세+지방소득세 ${won(x.C.taxY)}원 (5월 ${x.C.pay>=0?'납부':'환급'} 약 ${won(Math.abs(x.C.pay)*1.1)}원)
+   · 건강보험 월 ${won(x.C.h+x.C.ltc)}원${P.np?` · 국민연금 월 ${won(x.C.pm)}원`:''}
+   · 연간 총부담 ${man(x.C.tot)} (2025년 대비 ${x.C.tot-A.tot>=0?'+':'−'}${man(Math.abs(x.C.tot-A.tot))})`).join('\n\n')}
+
+■ 반영 시기
+- 종합소득세: 2027년 5월 신고·납부 (3.3% 원천징수액 정산)
+- 지역 건강보험료: 2027년 11월분부터 1년간
+${P.np?'- 국민연금: 공단 소득 반영(또는 변경 신청) 시점부터\n':''}
+※ 건강보험 ${P.hr}%, 장기요양 건보료의 ${P.lr}%, 국민연금 ${P.pr}% 기준 예상치이며, 재산·세대원·공제 변동에 따라 실제 금액은 달라질 수 있습니다.
+원제우세무사 032-321-4521`;
+  try{const s={};ids.forEach(i=>s[i]=$(i).value);s.scale=$('scale').checked;s.np=$('np').checked;localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+}
+let msgDirty=false;
+$('msg').addEventListener('input',()=>{msgDirty=true});
+moneyIds.forEach(i=>{const el=$(i);el.addEventListener('blur',()=>{if(el.value.trim()!=='')el.value=won(num(i))})});
+ids.forEach(i=>$(i).addEventListener('input',()=>{msgDirty=false;render()}));
+['scale','np'].forEach(i=>$(i).addEventListener('change',()=>{msgDirty=false;render()}));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('msg').value);$('copied').textContent='복사했습니다.'}catch(e){$('msg').select();$('copied').textContent='복사가 막혀 있습니다. 선택된 글을 Ctrl+C로 복사해 주세요.'}});
+$('reset').addEventListener('click',()=>{ids.forEach(i=>$(i).value=DEF[i]);$('found').innerHTML='';$('pdfmsg').textContent='';$('scale').checked=true;$('np').checked=true;msgDirty=false;render()});
+const tab=t=>{const pdf=t==='pdf';$('tPdf').setAttribute('aria-selected',pdf);$('tMan').setAttribute('aria-selected',!pdf);$('pPdf').hidden=!pdf;$('fields').hidden=pdf};
+$('tPdf').addEventListener('click',()=>tab('pdf'));$('tMan').addEventListener('click',()=>tab('man'));
+tab('pdf');
+const load=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('라이브러리를 불러오지 못했습니다'));document.head.appendChild(s)});
+const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/';
+const FL=[['rev','총수입금액'],['inc','종합소득금액'],['ded','소득공제'],['base','과세표준'],['out','산출세액'],['red','세액감면'],['cr','세액공제'],['dec','결정세액'],['pre','기납부세액']].map(([k,n])=>[k,n,new RegExp(n.split('').join('\\s*'))]);
+function pick(lines){
+  const r={};
+  for(const [k,,re] of FL){
+    for(const ln of lines){
+      const m=ln.match(re);if(!m)continue;
+      const tail=ln.slice(m.index+m[0].length).replace(/(\d)\s+(?=,\d)|,\s+(?=\d{3})/g,(a,b)=>b?b:',');
+      const nums=(tail.match(/-?\d{1,3}(?:,\d{3})+|-?\d{4,}|(?<![\d,])0(?![\d,])/g)||[]).map(x=>Number(x.replace(/,/g,'')));
+      if(nums.length){r[k]=nums[0];break}
+    }
+  }
+  if(r.ded==null&&r.inc!=null&&r.base!=null)r.ded=r.inc-r.base;
+  return r;
+}
+let pdfDoc=null;
+function apply(r){
+  const set=(id,v)=>{if(v!=null)$(id).value=won(v)};
+  set('rev',r.rev);set('inc',r.inc);set('ded',r.ded);
+  if(r.red!=null||r.cr!=null)set('cred',(r.red||0)+(r.cr||0));
+  set('pre',r.pre);set('act',r.dec);
+  const hit=FL.filter(([k])=>r[k]!=null).length;
+  $('found').innerHTML='<table><thead><tr><th>항목</th><th>읽은 값</th></tr></thead><tbody>'+FL.map(([k,n])=>`<tr><td>${n}</td><td class="${r[k]==null?'miss':''}">${r[k]==null?'못 찾음':won(r[k])}</td></tr>`).join('')+'</tbody></table>';
+  msgDirty=false;render();
+  return hit;
+}
+async function readPdf(file){
+  $('pdfmsg').textContent='읽는 중…';$('found').innerHTML='';$('ocrbox').hidden=true;
+  try{
+    await load(PJ+'build/pdf.min.js');
+    pdfjsLib.GlobalWorkerOptions.workerSrc=PJ+'build/pdf.worker.min.js';
+    pdfDoc=await pdfjsLib.getDocument({data:await file.arrayBuffer(),cMapUrl:PJ+'cmaps/',cMapPacked:true}).promise;
+    const lines=[];
+    for(let p=1;p<=pdfDoc.numPages;p++){
+      const tc=await (await pdfDoc.getPage(p)).getTextContent();
+      const rows=[];
+      for(const it of tc.items){if(!it.str.trim())continue;const y=it.transform[5],x=it.transform[4];let row=rows.find(r=>Math.abs(r.y-y)<3);if(!row){row={y,c:[]};rows.push(row)}row.c.push([x,it.str])}
+      rows.sort((a,b)=>b.y-a.y).forEach(r=>lines.push(r.c.sort((a,b)=>a[0]-b[0]).map(c=>c[1]).join(' ')));
+    }
+    const r=pick(lines),hit=apply(r);
+    $('ocrbox').hidden=false;
+    $('pdfmsg').textContent=hit>=4?`${pdfDoc.numPages}쪽에서 ${hit}개 항목을 읽었습니다. 결정세액 일치 여부를 아래에서 확인하세요.`:`글자를 거의 읽지 못했습니다(${hit}개). 홈택스 PDF는 글자 정보가 깨진 경우가 있어 OCR로 다시 읽어 주세요.`;
+    $('pdfmsg').className=hit>=4?'note':'warn';
+  }catch(e){$('pdfmsg').textContent='PDF를 읽지 못했습니다: '+e.message+' — 직접 입력 탭을 써 주세요.';$('pdfmsg').className='warn'}
+}
+async function ocr(){
+  if(!pdfDoc)return;
+  $('pdfmsg').textContent='OCR 준비 중… (처음에는 한글 인식 데이터를 받느라 시간이 걸립니다)';$('pdfmsg').className='note';
+  try{
+    await load('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+    const w=await Tesseract.createWorker('kor');
+    const lines=[];
+    for(let p=1;p<=pdfDoc.numPages;p++){
+      $('pdfmsg').textContent=`OCR ${p}/${pdfDoc.numPages}쪽 읽는 중…`;
+      const pg=await pdfDoc.getPage(p),vp=pg.getViewport({scale:2.2}),cv=document.createElement('canvas');
+      cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+      const {data}=await w.recognize(cv);data.text.split('\n').forEach(l=>lines.push(l.replace(/[.](?=\d{3})/g,',')));
+    }
+    await w.terminate();
+    const hit=apply(pick(lines));
+    $('pdfmsg').textContent=`OCR로 ${hit}개 항목을 읽었습니다. 숫자는 꼭 신고서와 대조해 주세요.`;
+  }catch(e){$('pdfmsg').textContent='OCR을 실행하지 못했습니다: '+e.message+' — 직접 입력 탭을 써 주세요.';$('pdfmsg').className='warn'}
+}
+$('pdf').addEventListener('change',e=>{const f=e.target.files[0];if(f)readPdf(f)});
+const dz=$('drop');['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,()=>dz.classList.remove('on')));
+dz.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f)readPdf(f)});
+$('ocr').addEventListener('click',ocr);
+render();
+}
+</script>
+</body>
+</html>
