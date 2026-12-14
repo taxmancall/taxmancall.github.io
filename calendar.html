@@ -3,8 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026년 세무 일정 | 원제우 세무사 사무소</title>
-<meta name="description" content="2026년 연간 세무 신고·납부 일정. 부가세, 법인세, 소득세, 원천세, 4대보험 기한을 한눈에 확인하세요.">
+<title>2027년 세무 일정 | 원제우세무사</title>
+<meta name="description" content="원제우세무사 — 2027년 세무 신고·납부 일정. 부가세·법인세·소득세·원천세·4대보험 기한을 공휴일 연장까지 반영해 정리했습니다.">
+<meta property="og:title" content="원제우세무사 | 2027년 세무 신고·납부 일정">
+<meta property="og:description" content="부가세·법인세·소득세·원천세·4대보험 기한 — 주말·공휴일 연장 반영">
+<meta property="og:url" content="https://taxmancall.com/calendar.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="원제우세무사">
+<meta property="og:image" content="https://taxmancall.com/og-main.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
@@ -110,6 +117,20 @@ nav { background: var(--green); border-bottom: 1px solid rgba(200,232,74,0.15); 
   .month-summary {  }
   .item-row { flex-wrap: wrap; gap: 8px; }
 }
+
+.item-moved { font-size: 10px; font-weight: 400; color: var(--text2); opacity: 0.75; margin-top: 2px; }
+.item-date { min-width: 74px; }
+.filter-wrap { max-width: 1100px; margin: 0 auto; padding: 16px 24px 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+.fbtn { font-family: inherit; font-size: 12px; padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); background: #fff; color: var(--text2); cursor: pointer; }
+.fbtn.on { background: var(--green); color: #fff; border-color: var(--green); }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.info-box { background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--green3); border-radius: var(--radius-lg); padding: 18px 22px; }
+.info-box h3 { font-size: 13px; font-weight: 500; color: var(--green); margin-bottom: 8px; }
+.info-box ul { list-style: none; font-size: 12px; color: var(--text2); line-height: 1.8; }
+.info-box li::before { content: '· '; color: var(--green3); }
+.info-box b { color: var(--text); font-weight: 500; }
+.month-block.empty { display: none; }
+@media (max-width: 640px) { .info-grid { grid-template-columns: 1fr; } .page-title { font-size: 22px; } }
 </style>
 </head>
 <body>
@@ -118,7 +139,7 @@ nav { background: var(--green); border-bottom: 1px solid rgba(200,232,74,0.15); 
   <div class="nav-inner">
     <a href="index.html" class="nav-logo">
       <div class="nav-logo-mark">원</div>
-      <span class="nav-logo-text">원제우 세무사 사무소</span>
+      <span class="nav-logo-text">원제우세무사</span>
     </a>
     <a href="index.html" class="nav-back">← 홈으로</a>
   </div>
@@ -126,500 +147,677 @@ nav { background: var(--green); border-bottom: 1px solid rgba(200,232,74,0.15); 
 
 <div class="page-header">
   <div class="page-header-inner">
-    <div class="page-eyebrow">Tax Calendar</div>
-    <h1 class="page-title">2026년 세무 신고·납부 일정</h1>
-    <p class="page-sub">부가세·법인세·소득세·원천세·4대보험 기한을 한눈에 확인하세요.</p>
-    <div class="page-notice">⚠ 법정기한이 공휴일·토요일인 경우 다음 영업일로 자동 연장됩니다 (국세기본법 §5)</div>
+    <div class="page-eyebrow">Tax Calendar 2027</div>
+    <h1 class="page-title">2027년 세무 신고·납부 일정</h1>
+    <p class="page-sub">부가세·법인세·소득세·원천세·4대보험 기한을 한눈에 확인하세요. 날짜는 주말·공휴일 연장을 반영한 실제 마감일입니다.</p>
+    <div class="page-notice">⚠ 기한이 토요일·일요일·공휴일·대체공휴일·노동절이면 다음 날로 연장 (국세기본법 §5)</div>
   </div>
 </div>
 
-<!-- 범례 -->
-<div class="legend-wrap">
-  <div class="legend-item"><div class="legend-dot" style="background:var(--c-vat);"></div>부가가치세</div>
-  <div class="legend-item"><div class="legend-dot" style="background:var(--c-corp);"></div>법인세</div>
-  <div class="legend-item"><div class="legend-dot" style="background:var(--c-income);"></div>소득세</div>
-  <div class="legend-item"><div class="legend-dot" style="background:var(--c-wht);"></div>원천세</div>
-  <div class="legend-item"><div class="legend-dot" style="background:var(--c-ins);"></div>4대보험</div>
-  <div class="legend-item"><div class="legend-dot" style="background:var(--c-etc);"></div>기타</div>
+<div class="filter-wrap" id="filters">
+  <button class="fbtn on" data-f="all">전체</button>
+  <button class="fbtn" data-f="vat">부가세</button>
+  <button class="fbtn" data-f="corp">법인세</button>
+  <button class="fbtn" data-f="income">소득세</button>
+  <button class="fbtn" data-f="wht">원천세·지급명세서</button>
+  <button class="fbtn" data-f="ins">4대보험</button>
+  <button class="fbtn" data-f="local">지방세</button>
+  <button class="fbtn" data-f="etc">기타</button>
 </div>
 
-<div class="main">
+<div class="main" style="padding-top:12px;">
 
-  <!-- 분기별 핵심 요약 -->
   <div class="qsummary">
-    <div class="qs-title">2026년 부가세 신고 일정 요약</div>
+    <div class="qs-title">2027년 부가세 신고 일정 요약</div>
     <div class="qs-grid">
-      <div class="qs-item">
-        <div class="qs-q">1기 예정</div>
-        <div class="qs-main">1월~3월<br>실적 신고</div>
-        <div class="qs-date">4월 25일까지</div>
-      </div>
-      <div class="qs-item">
-        <div class="qs-q">1기 확정</div>
-        <div class="qs-main">1월~6월<br>실적 신고</div>
-        <div class="qs-date">7월 25일까지</div>
-      </div>
-      <div class="qs-item">
-        <div class="qs-q">2기 예정</div>
-        <div class="qs-main">7월~9월<br>실적 신고</div>
-        <div class="qs-date">10월 25일까지</div>
-      </div>
-      <div class="qs-item">
-        <div class="qs-q">2기 확정</div>
-        <div class="qs-main">7월~12월<br>실적 신고</div>
-        <div class="qs-date">내년 1월 25일까지</div>
-      </div>
+      <div class="qs-item"><div class="qs-q">1기 예정</div><div class="qs-main">1월~3월<br>실적 신고</div><div class="qs-date">4/26(월)까지</div></div>
+      <div class="qs-item"><div class="qs-q">1기 확정</div><div class="qs-main">1월~6월<br>실적 신고</div><div class="qs-date">7/26(월)까지</div></div>
+      <div class="qs-item"><div class="qs-q">2기 예정</div><div class="qs-main">7월~9월<br>실적 신고</div><div class="qs-date">10/25(월)까지</div></div>
+      <div class="qs-item"><div class="qs-q">2기 확정</div><div class="qs-main">7월~12월<br>실적 신고</div><div class="qs-date">2028년 1/25(화)까지</div></div>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-box">
+      <h3>2027년 달라지는 점</h3>
+      <ul>
+        <li><b>상용근로소득 간이지급명세서 매월 제출</b> — 2027년 1월 지급분부터, 지급한 달의 다음 달 말일까지</li>
+        <li><b>노동절(5/1)·제헌절(7/17) 공휴일</b> — 2027년은 둘 다 토요일이라 5/3·7/19 대체공휴일</li>
+        <li>설 연휴 2/6~2/9, 추석 연휴 9/14~9/16</li>
+      </ul>
+    </div>
+    <div class="info-box">
+      <h3>매달 반복되는 일정</h3>
+      <ul>
+        <li><b>10일</b> 원천세 신고·납부 · 4대보험료 납부</li>
+        <li><b>15일</b> 국민연금·고용·산재 전월 입·퇴사자 취득·상실 신고 (건강보험은 사유 발생일부터 14일 이내)</li>
+        <li><b>말일</b> 간이지급명세서(근로·사업·기타) · 일용근로 지급명세서 제출</li>
+      </ul>
     </div>
   </div>
 
   <div class="months-grid">
 
     <!-- 1월 -->
-    <div class="month-block">
-      <div class="month-header" >
+    <div class="month-block" id="m1">
+      <div class="month-header">
         <div class="month-num">01</div>
         <div class="month-name">1월</div>
         <div class="month-summary">
-          <span class="msummary-tag" style="background:var(--c-vat-bg);color:var(--c-vat);">부가세</span>
           <span class="msummary-tag" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</span>
-          <span class="msummary-tag" style="background:var(--c-ins-bg);color:var(--c-ins);">4대보험</span>
+          <span class="msummary-tag" style="background:var(--c-vat-bg);color:var(--c-vat);">부가세</span>
         </div>
-        <div 
       </div>
-      <div class="month-body" style="display:block">
+      <div class="month-body">
         <div class="items-list">
-          <div class="item-row">
-            <div class="item-date deadline">1/12</div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date deadline">1/11(월)<div class="item-moved">법정 1/10(일) → 연장</div></div>
             <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
             <div class="item-content">
-              <div class="item-title">12월 귀속 원천세 납부</div>
-              <div class="item-desc">근로소득·사업소득·기타소득 원천징수세액 납부</div>
+              <div class="item-title">2026년 12월분 원천세 신고·납부 / 반기납부자 하반기분</div>
+              <div class="item-desc">매월 납부자 12월분, 반기별 납부자 2026년 7~12월분</div>
               <div class="item-law">소득세법 §128</div>
             </div>
           </div>
-          <div class="item-row">
-            <div class="item-date deadline">1/25</div>
+          <div class="item-row" data-cat="vat">
+            <div class="item-date deadline">1/25(월)</div>
             <div class="item-badge" style="background:var(--c-vat-bg);color:var(--c-vat);">부가세</div>
             <div class="item-content">
-              <div class="item-title">부가세 2기 확정신고 및 납부 (전년 7~12월)</div>
-              <div class="item-desc">법인·개인 일반과세자 부가가치세 확정신고</div>
-              <div class="item-law">부가가치세법 §49</div>
-            </div>
-          </div>
-          <div class="item-row">
-            <div class="item-date">1/31</div>
-            <div class="item-badge" style="background:var(--c-ins-bg);color:var(--c-ins);">4대보험</div>
-            <div class="item-content">
-              <div class="item-title">12월 입·퇴사자 4대보험 취득·상실 신고</div>
-              <div class="item-desc">전월 취득·상실 신고 마감</div>
-            </div>
-          </div>
-          <div class="item-row">
-            <div class="item-date">1/31</div>
-            <div class="item-badge" style="background:var(--c-etc-bg);color:var(--c-etc);">기타</div>
-            <div class="item-content">
-              <div class="item-title">사업장 현황 신고 (면세사업자)</div>
-              <div class="item-desc">전년도 수입금액 등 현황 신고</div>
-              <div class="item-law">소득세법 §78</div>
+              <div class="item-title">부가세 2기 확정신고·납부 (2026년 7~12월)</div>
+              <div class="item-desc">법인·개인 일반과세자 / 간이과세자는 2026년 1~12월분 확정신고</div>
+              <div class="item-law">부가가치세법 §49, §67</div>
             </div>
           </div>
         </div>
       </div>
     </div>
-
     <!-- 2월 -->
-    <div class="month-block">
-      <div class="month-header" >
+    <div class="month-block" id="m2">
+      <div class="month-header">
         <div class="month-num">02</div>
         <div class="month-name">2월</div>
         <div class="month-summary">
-          <span class="msummary-tag" style="background:var(--c-income-bg);color:var(--c-income);">연말정산</span>
           <span class="msummary-tag" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</span>
-          <span class="msummary-tag" style="background:var(--c-ins-bg);color:var(--c-ins);">4대보험</span>
+          <span class="msummary-tag" style="background:var(--c-etc-bg);color:var(--c-etc);">기타</span>
         </div>
-        <div 
       </div>
-      <div class="month-body" style="display:block">
+      <div class="month-body">
         <div class="items-list">
-          <div class="item-row">
-            <div class="item-date deadline">2/10</div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date">2/1(월)<div class="item-moved">법정 1/31(일) → 연장</div></div>
             <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
             <div class="item-content">
-              <div class="item-title">1월 귀속 원천세 납부</div>
-              <div class="item-desc">근로소득·사업소득·기타소득 원천징수세액 납부</div>
+              <div class="item-title">간이지급명세서 제출 — 근로 2026년 하반기분, 사업·기타 12월 지급분</div>
+              <div class="item-desc">일용근로소득 지급명세서(12월 지급분)도 같은 날 마감</div>
+              <div class="item-law">소득세법 §164, §164의3</div>
             </div>
           </div>
-          <div class="item-row">
-            <div class="item-date deadline">2/28</div>
-            <div class="item-badge" style="background:var(--c-income-bg);color:var(--c-income);">연말정산</div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date deadline">2/10(수)</div>
+            <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
             <div class="item-content">
-              <div class="item-title">연말정산 납부 및 환급</div>
-              <div class="item-desc">근로소득 연말정산 세액 납부·환급, 원천징수영수증 발급</div>
+              <div class="item-title">2027년 1월분 원천세 신고·납부</div>
+              <div class="item-desc">근로·사업·기타소득 원천징수세액</div>
+              <div class="item-law">소득세법 §128</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="etc">
+            <div class="item-date deadline">2/10(수)</div>
+            <div class="item-badge" style="background:var(--c-etc-bg);color:var(--c-etc);">기타</div>
+            <div class="item-content">
+              <div class="item-title">면세사업자 사업장현황신고 (2026년 귀속)</div>
+              <div class="item-desc">병·의원, 학원, 주택임대 등 부가세 면세 개인사업자 수입금액 신고</div>
+              <div class="item-law">소득세법 §78</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date">2월 급여일</div>
+            <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
+            <div class="item-content">
+              <div class="item-title">근로소득 연말정산 (2월분 급여 지급 시)</div>
+              <div class="item-desc">2026년 귀속 연말정산 — 정산세액은 3월 10일 원천세 신고 때 납부·환급</div>
               <div class="item-law">소득세법 §137</div>
             </div>
           </div>
-          <div class="item-row">
-            <div class="item-date">2/28</div>
-            <div class="item-badge" style="background:var(--c-ins-bg);color:var(--c-ins);">4대보험</div>
-            <div class="item-content">
-              <div class="item-title">건강보험료 연말정산</div>
-              <div class="item-desc">전년도 보수총액 신고 및 건강보험료 정산</div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
-
     <!-- 3월 -->
-    <div class="month-block">
-      <div class="month-header" >
+    <div class="month-block" id="m3">
+      <div class="month-header">
         <div class="month-num">03</div>
         <div class="month-name">3월</div>
         <div class="month-summary">
-          <span class="msummary-tag" style="background:var(--c-corp-bg);color:var(--c-corp);">법인세</span>
           <span class="msummary-tag" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</span>
           <span class="msummary-tag" style="background:var(--c-ins-bg);color:var(--c-ins);">4대보험</span>
+          <span class="msummary-tag" style="background:var(--c-corp-bg);color:var(--c-corp);">법인세</span>
         </div>
-        <div 
       </div>
-      <div class="month-body" style="display:block">
+      <div class="month-body">
         <div class="items-list">
-          <div class="item-row">
-            <div class="item-date deadline">3/10</div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date deadline">3/2(화)<div class="item-moved">법정 2/28(일) → 연장</div></div>
             <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
             <div class="item-content">
-              <div class="item-title">2월 귀속 원천세 납부</div>
-              <div class="item-desc">근로소득·사업소득·기타소득 원천징수세액 납부</div>
+              <div class="item-title">간이지급명세서 제출 — 1월 지급분 (근로 월별 제출 첫 회)</div>
+              <div class="item-desc">2027년 1월 지급분부터 상용근로소득도 매월 제출 / 사업·기타·일용 1월 지급분</div>
+              <div class="item-law">소득세법 §164의3</div>
             </div>
           </div>
-          <div class="item-row">
-            <div class="item-date deadline">3/31</div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date">3/2(화)<div class="item-moved">법정 2/28(일) → 연장</div></div>
+            <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
+            <div class="item-content">
+              <div class="item-title">이자·배당·기타소득 지급명세서 제출 (2026년 지급분)</div>
+              <div class="item-desc">근로·퇴직·사업·종교인소득은 3월 10일</div>
+              <div class="item-law">소득세법 §164</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date deadline">3/10(수)</div>
+            <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
+            <div class="item-content">
+              <div class="item-title">2월분 원천세 + 연말정산분 신고·납부, 연말정산 환급신청</div>
+              <div class="item-desc">반기별 납부자도 연말정산분은 이 날 신고</div>
+              <div class="item-law">소득세법 §128, §137</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date deadline">3/10(수)</div>
+            <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
+            <div class="item-content">
+              <div class="item-title">근로·퇴직·사업·종교인소득 지급명세서 제출 (2026년 지급분)</div>
+              <div class="item-desc">연말정산 결과 지급명세서</div>
+              <div class="item-law">소득세법 §164</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="ins">
+            <div class="item-date">3/10(수)</div>
+            <div class="item-badge" style="background:var(--c-ins-bg);color:var(--c-ins);">4대보험</div>
+            <div class="item-content">
+              <div class="item-title">건강보험 직장가입자 보수총액 신고</div>
+              <div class="item-desc">2026년 보수총액 신고 → 4월분 보험료에서 정산</div>
+              <div class="item-law">국민건강보험공단</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="ins">
+            <div class="item-date">3/15(월)</div>
+            <div class="item-badge" style="background:var(--c-ins-bg);color:var(--c-ins);">4대보험</div>
+            <div class="item-content">
+              <div class="item-title">고용·산재보험 보수총액 신고</div>
+              <div class="item-desc">2026년 보수총액 신고 (부과고지 사업장)</div>
+              <div class="item-law">근로복지공단</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="corp">
+            <div class="item-date deadline">3/31(수)</div>
             <div class="item-badge" style="background:var(--c-corp-bg);color:var(--c-corp);">법인세</div>
             <div class="item-content">
-              <div class="item-title">법인세 신고 및 납부 (12월 결산법인)</div>
-              <div class="item-desc">전년도 법인세 과세표준 및 세액 신고·납부</div>
+              <div class="item-title">법인세 신고·납부 (12월 결산법인)</div>
+              <div class="item-desc">2026 사업연도 과세표준·세액 신고</div>
               <div class="item-law">법인세법 §60</div>
             </div>
           </div>
-          <div class="item-row">
-            <div class="item-date">3/31</div>
-            <div class="item-badge" style="background:var(--c-ins-bg);color:var(--c-ins);">4대보험</div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date">3/31(수)</div>
+            <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
             <div class="item-content">
-              <div class="item-title">국민연금·고용보험 보수총액 신고</div>
-              <div class="item-desc">전년도 보수총액 신고 및 보험료 정산</div>
+              <div class="item-title">간이지급명세서 제출 — 2월 지급분</div>
+              <div class="item-desc">근로·사업·기타·일용</div>
+              <div class="item-law">소득세법 §164의3</div>
             </div>
           </div>
         </div>
       </div>
     </div>
-
     <!-- 4월 -->
-    <div class="month-block">
-      <div class="month-header" >
+    <div class="month-block" id="m4">
+      <div class="month-header">
         <div class="month-num">04</div>
         <div class="month-name">4월</div>
         <div class="month-summary">
-          <span class="msummary-tag" style="background:var(--c-vat-bg);color:var(--c-vat);">부가세 예정</span>
           <span class="msummary-tag" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</span>
+          <span class="msummary-tag" style="background:var(--c-vat-bg);color:var(--c-vat);">부가세</span>
+          <span class="msummary-tag" style="background:var(--c-corp-bg);color:var(--c-corp);">법인세</span>
+          <span class="msummary-tag" style="background:var(--c-etc-bg);color:var(--c-etc);">지방세</span>
         </div>
-        <div 
       </div>
-      <div class="month-body" style="display:block">
+      <div class="month-body">
         <div class="items-list">
-          <div class="item-row">
-            <div class="item-date deadline">4/10</div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date deadline">4/12(월)<div class="item-moved">법정 4/10(토) → 연장</div></div>
             <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
             <div class="item-content">
-              <div class="item-title">3월 귀속 원천세 납부</div>
+              <div class="item-title">3월분 원천세 신고·납부</div>
+              <div class="item-law">소득세법 §128</div>
             </div>
           </div>
-          <div class="item-row">
-            <div class="item-date deadline">4/25</div>
+          <div class="item-row" data-cat="vat">
+            <div class="item-date deadline">4/26(월)<div class="item-moved">법정 4/25(일) → 연장</div></div>
             <div class="item-badge" style="background:var(--c-vat-bg);color:var(--c-vat);">부가세</div>
             <div class="item-content">
-              <div class="item-title">부가세 1기 예정신고 및 납부 (1~3월)</div>
-              <div class="item-desc">법인사업자 의무 신고 / 개인 일반과세자는 고지납부 원칙 (직접신고 선택 가능)</div>
+              <div class="item-title">부가세 1기 예정신고·납부 (1~3월)</div>
+              <div class="item-desc">법인 의무 신고 / 개인 일반과세자는 고지납부 원칙(예정신고 선택 가능)</div>
               <div class="item-law">부가가치세법 §48</div>
             </div>
           </div>
+          <div class="item-row" data-cat="corp">
+            <div class="item-date">4/30(금)</div>
+            <div class="item-badge" style="background:var(--c-corp-bg);color:var(--c-corp);">법인세</div>
+            <div class="item-content">
+              <div class="item-title">성실신고확인 대상 법인 법인세 신고 (12월 결산)</div>
+              <div class="item-desc">성실신고확인서 제출 법인은 1개월 연장</div>
+              <div class="item-law">법인세법 §60의2</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="local">
+            <div class="item-date">4/30(금)</div>
+            <div class="item-badge" style="background:var(--c-etc-bg);color:var(--c-etc);">지방세</div>
+            <div class="item-content">
+              <div class="item-title">법인지방소득세 신고·납부 (12월 결산법인)</div>
+              <div class="item-desc">위택스 신고</div>
+              <div class="item-law">지방세법 §103의23</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date">4/30(금)</div>
+            <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
+            <div class="item-content">
+              <div class="item-title">간이지급명세서 제출 — 3월 지급분</div>
+              <div class="item-law">소득세법 §164의3</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-
     <!-- 5월 -->
-    <div class="month-block">
-      <div class="month-header" >
+    <div class="month-block" id="m5">
+      <div class="month-header">
         <div class="month-num">05</div>
         <div class="month-name">5월</div>
         <div class="month-summary">
-          <span class="msummary-tag" style="background:var(--c-income-bg);color:var(--c-income);">종합소득세</span>
           <span class="msummary-tag" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</span>
+          <span class="msummary-tag" style="background:var(--c-income-bg);color:var(--c-income);">소득세</span>
+          <span class="msummary-tag" style="background:var(--c-etc-bg);color:var(--c-etc);">지방세</span>
+          <span class="msummary-tag" style="background:var(--c-etc-bg);color:var(--c-etc);">기타</span>
         </div>
-        <div 
       </div>
-      <div class="month-body" style="display:block">
+      <div class="month-body">
         <div class="items-list">
-          <div class="item-row">
-            <div class="item-date deadline">5/11</div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date deadline">5/10(월)</div>
             <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
             <div class="item-content">
-              <div class="item-title">4월 귀속 원천세 납부</div>
+              <div class="item-title">4월분 원천세 신고·납부</div>
+              <div class="item-law">소득세법 §128</div>
             </div>
           </div>
-          <div class="item-row">
-            <div class="item-date deadline">5/31</div>
+          <div class="item-row" data-cat="income">
+            <div class="item-date deadline">5/31(월)</div>
             <div class="item-badge" style="background:var(--c-income-bg);color:var(--c-income);">소득세</div>
             <div class="item-content">
-              <div class="item-title">종합소득세 신고 및 납부 (전년도 귀속)</div>
-              <div class="item-desc">사업소득·부동산임대소득·금융소득 등 종합소득 신고</div>
+              <div class="item-title">종합소득세 신고·납부 (2026년 귀속)</div>
+              <div class="item-desc">사업·임대·금융·기타소득 등 종합소득 확정신고</div>
               <div class="item-law">소득세법 §70</div>
             </div>
           </div>
-          <div class="item-row">
-            <div class="item-date">5/31</div>
-            <div class="item-badge" style="background:var(--c-income-bg);color:var(--c-income);">소득세</div>
+          <div class="item-row" data-cat="local">
+            <div class="item-date">5/31(월)</div>
+            <div class="item-badge" style="background:var(--c-etc-bg);color:var(--c-etc);">지방세</div>
             <div class="item-content">
-              <div class="item-title">개인지방소득세 신고 (위택스)</div>
-              <div class="item-desc">종합소득세 신고 시 동시 신고 가능</div>
-              <div class="item-law">지방세법 §91</div>
+              <div class="item-title">개인지방소득세 신고·납부</div>
+              <div class="item-desc">종합소득세 신고 시 함께 신고</div>
+              <div class="item-law">지방세법 §95</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="etc">
+            <div class="item-date">5/31(월)</div>
+            <div class="item-badge" style="background:var(--c-etc-bg);color:var(--c-etc);">기타</div>
+            <div class="item-content">
+              <div class="item-title">근로·자녀장려금 정기신청</div>
+              <div class="item-desc">2026년 소득분 정기신청 마감</div>
+              <div class="item-law">조세특례제한법 §100의7</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date">5/31(월)</div>
+            <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
+            <div class="item-content">
+              <div class="item-title">간이지급명세서 제출 — 4월 지급분</div>
+              <div class="item-law">소득세법 §164의3</div>
             </div>
           </div>
         </div>
       </div>
     </div>
-
     <!-- 6월 -->
-    <div class="month-block">
-      <div class="month-header" >
+    <div class="month-block" id="m6">
+      <div class="month-header">
         <div class="month-num">06</div>
         <div class="month-name">6월</div>
         <div class="month-summary">
-          <span class="msummary-tag" style="background:var(--c-income-bg);color:var(--c-income);">성실신고</span>
           <span class="msummary-tag" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</span>
+          <span class="msummary-tag" style="background:var(--c-income-bg);color:var(--c-income);">소득세</span>
+          <span class="msummary-tag" style="background:var(--c-etc-bg);color:var(--c-etc);">기타</span>
+          <span class="msummary-tag" style="background:var(--c-etc-bg);color:var(--c-etc);">지방세</span>
         </div>
-        <div 
       </div>
-      <div class="month-body" style="display:block">
+      <div class="month-body">
         <div class="items-list">
-          <div class="item-row">
-            <div class="item-date deadline">6/10</div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date deadline">6/10(목)</div>
             <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
             <div class="item-content">
-              <div class="item-title">5월 귀속 원천세 납부</div>
+              <div class="item-title">5월분 원천세 신고·납부</div>
+              <div class="item-law">소득세법 §128</div>
             </div>
           </div>
-          <div class="item-row">
-            <div class="item-date deadline">6/30</div>
+          <div class="item-row" data-cat="income">
+            <div class="item-date deadline">6/30(수)</div>
             <div class="item-badge" style="background:var(--c-income-bg);color:var(--c-income);">소득세</div>
             <div class="item-content">
-              <div class="item-title">성실신고확인 대상자 종합소득세 신고</div>
-              <div class="item-desc">일정 수입금액 이상 사업자 — 세무사 확인 후 신고 (1개월 연장)</div>
+              <div class="item-title">성실신고확인 대상자 종합소득세 신고·납부</div>
+              <div class="item-desc">성실신고확인서 제출 시 신고기한 6월 30일</div>
               <div class="item-law">소득세법 §70의2</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="etc">
+            <div class="item-date">6/30(수)</div>
+            <div class="item-badge" style="background:var(--c-etc-bg);color:var(--c-etc);">기타</div>
+            <div class="item-content">
+              <div class="item-title">해외금융계좌 신고 (2026년 매월 말일 잔액 합계 5억원 초과)</div>
+              <div class="item-law">국제조세조정에 관한 법률 §53</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="local">
+            <div class="item-date">6/30(수)</div>
+            <div class="item-badge" style="background:var(--c-etc-bg);color:var(--c-etc);">지방세</div>
+            <div class="item-content">
+              <div class="item-title">자동차세 1기분 납부</div>
+              <div class="item-law">지방세법 §128</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date">6/30(수)</div>
+            <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
+            <div class="item-content">
+              <div class="item-title">간이지급명세서 제출 — 5월 지급분</div>
+              <div class="item-law">소득세법 §164의3</div>
             </div>
           </div>
         </div>
       </div>
     </div>
-
     <!-- 7월 -->
-    <div class="month-block">
-      <div class="month-header" >
+    <div class="month-block" id="m7">
+      <div class="month-header">
         <div class="month-num">07</div>
         <div class="month-name">7월</div>
         <div class="month-summary">
-          <span class="msummary-tag" style="background:var(--c-vat-bg);color:var(--c-vat);">부가세 확정</span>
           <span class="msummary-tag" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</span>
+          <span class="msummary-tag" style="background:var(--c-vat-bg);color:var(--c-vat);">부가세</span>
         </div>
-        <div 
       </div>
-      <div class="month-body" style="display:block">
+      <div class="month-body">
         <div class="items-list">
-          <div class="item-row">
-            <div class="item-date deadline">7/10</div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date deadline">7/12(월)<div class="item-moved">법정 7/10(토) → 연장</div></div>
             <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
             <div class="item-content">
-              <div class="item-title">6월 귀속 원천세 납부</div>
+              <div class="item-title">6월분 원천세 + 반기납부자 상반기분 신고·납부</div>
+              <div class="item-desc">반기별 납부자 2027년 1~6월분</div>
+              <div class="item-law">소득세법 §128</div>
             </div>
           </div>
-          <div class="item-row">
-            <div class="item-date deadline">7/25</div>
+          <div class="item-row" data-cat="vat">
+            <div class="item-date deadline">7/26(월)<div class="item-moved">법정 7/25(일) → 연장</div></div>
             <div class="item-badge" style="background:var(--c-vat-bg);color:var(--c-vat);">부가세</div>
             <div class="item-content">
-              <div class="item-title">부가세 1기 확정신고 및 납부 (1~6월)</div>
-              <div class="item-desc">법인·개인 일반과세자 부가가치세 확정신고 납부</div>
+              <div class="item-title">부가세 1기 확정신고·납부 (1~6월)</div>
+              <div class="item-desc">법인·개인 일반과세자</div>
               <div class="item-law">부가가치세법 §49</div>
             </div>
           </div>
         </div>
       </div>
     </div>
-
     <!-- 8월 -->
-    <div class="month-block">
-      <div class="month-header" >
+    <div class="month-block" id="m8">
+      <div class="month-header">
         <div class="month-num">08</div>
         <div class="month-name">8월</div>
         <div class="month-summary">
-          <span class="msummary-tag" style="background:var(--c-corp-bg);color:var(--c-corp);">법인세 중간예납</span>
+          <span class="msummary-tag" style="background:var(--c-etc-bg);color:var(--c-etc);">지방세</span>
           <span class="msummary-tag" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</span>
+          <span class="msummary-tag" style="background:var(--c-corp-bg);color:var(--c-corp);">법인세</span>
         </div>
-        <div 
       </div>
-      <div class="month-body" style="display:block">
+      <div class="month-body">
         <div class="items-list">
-          <div class="item-row">
-            <div class="item-date deadline">8/10</div>
-            <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
+          <div class="item-row" data-cat="local">
+            <div class="item-date">8/2(월)<div class="item-moved">법정 7/31(토) → 연장</div></div>
+            <div class="item-badge" style="background:var(--c-etc-bg);color:var(--c-etc);">지방세</div>
             <div class="item-content">
-              <div class="item-title">7월 귀속 원천세 납부</div>
+              <div class="item-title">재산세 1기분 납부 (주택 1/2·건축물)</div>
+              <div class="item-law">지방세법 §115</div>
             </div>
           </div>
-          <div class="item-row">
-            <div class="item-date deadline">8/31</div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date">8/2(월)<div class="item-moved">법정 7/31(토) → 연장</div></div>
+            <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
+            <div class="item-content">
+              <div class="item-title">간이지급명세서 제출 — 6월 지급분</div>
+              <div class="item-law">소득세법 §164의3</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date deadline">8/10(화)</div>
+            <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
+            <div class="item-content">
+              <div class="item-title">7월분 원천세 신고·납부</div>
+              <div class="item-law">소득세법 §128</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="corp">
+            <div class="item-date deadline">8/31(화)</div>
             <div class="item-badge" style="background:var(--c-corp-bg);color:var(--c-corp);">법인세</div>
             <div class="item-content">
               <div class="item-title">법인세 중간예납 (12월 결산법인)</div>
-              <div class="item-desc">직전 사업연도 산출세액의 50% 납부 또는 상반기 실적 기준 신고납부</div>
+              <div class="item-desc">직전 사업연도 실적 기준 또는 상반기 가결산 기준</div>
               <div class="item-law">법인세법 §63</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="local">
+            <div class="item-date">8/31(화)</div>
+            <div class="item-badge" style="background:var(--c-etc-bg);color:var(--c-etc);">지방세</div>
+            <div class="item-content">
+              <div class="item-title">주민세 사업소분 신고·납부</div>
+              <div class="item-desc">7월 1일 기준 사업소</div>
+              <div class="item-law">지방세법 §83</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date">8/31(화)</div>
+            <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
+            <div class="item-content">
+              <div class="item-title">간이지급명세서 제출 — 7월 지급분</div>
+              <div class="item-law">소득세법 §164의3</div>
             </div>
           </div>
         </div>
       </div>
     </div>
-
     <!-- 9월 -->
-    <div class="month-block">
-      <div class="month-header" >
+    <div class="month-block" id="m9">
+      <div class="month-header">
         <div class="month-num">09</div>
         <div class="month-name">9월</div>
         <div class="month-summary">
           <span class="msummary-tag" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</span>
-          <span class="msummary-tag" style="background:var(--c-etc-bg);color:var(--c-etc);">재산세</span>
+          <span class="msummary-tag" style="background:var(--c-etc-bg);color:var(--c-etc);">지방세</span>
         </div>
-        <div 
       </div>
-      <div class="month-body" style="display:block">
+      <div class="month-body">
         <div class="items-list">
-          <div class="item-row">
-            <div class="item-date deadline">9/10</div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date deadline">9/10(금)</div>
             <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
             <div class="item-content">
-              <div class="item-title">8월 귀속 원천세 납부</div>
+              <div class="item-title">8월분 원천세 신고·납부</div>
+              <div class="item-law">소득세법 §128</div>
             </div>
           </div>
-          <div class="item-row">
-            <div class="item-date">9/30</div>
+          <div class="item-row" data-cat="local">
+            <div class="item-date">9/30(목)</div>
             <div class="item-badge" style="background:var(--c-etc-bg);color:var(--c-etc);">지방세</div>
             <div class="item-content">
-              <div class="item-title">재산세 2기분 납부 (건축물·토지)</div>
-              <div class="item-desc">토지분 재산세 납부 기한</div>
+              <div class="item-title">재산세 2기분 납부 (토지·주택 1/2)</div>
               <div class="item-law">지방세법 §115</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date">9/30(목)</div>
+            <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
+            <div class="item-content">
+              <div class="item-title">간이지급명세서 제출 — 8월 지급분</div>
+              <div class="item-law">소득세법 §164의3</div>
             </div>
           </div>
         </div>
       </div>
     </div>
-
     <!-- 10월 -->
-    <div class="month-block">
-      <div class="month-header" >
+    <div class="month-block" id="m10">
+      <div class="month-header">
         <div class="month-num">10</div>
         <div class="month-name">10월</div>
         <div class="month-summary">
-          <span class="msummary-tag" style="background:var(--c-vat-bg);color:var(--c-vat);">부가세 예정</span>
           <span class="msummary-tag" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</span>
+          <span class="msummary-tag" style="background:var(--c-vat-bg);color:var(--c-vat);">부가세</span>
         </div>
-        <div 
       </div>
-      <div class="month-body" style="display:block">
+      <div class="month-body">
         <div class="items-list">
-          <div class="item-row">
-            <div class="item-date deadline">10/12</div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date deadline">10/12(화)<div class="item-moved">법정 10/10(일) → 연장</div></div>
             <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
             <div class="item-content">
-              <div class="item-title">9월 귀속 원천세 납부</div>
+              <div class="item-title">9월분 원천세 신고·납부</div>
+              <div class="item-law">소득세법 §128</div>
             </div>
           </div>
-          <div class="item-row">
-            <div class="item-date deadline">10/25</div>
+          <div class="item-row" data-cat="vat">
+            <div class="item-date deadline">10/25(월)</div>
             <div class="item-badge" style="background:var(--c-vat-bg);color:var(--c-vat);">부가세</div>
             <div class="item-content">
-              <div class="item-title">부가세 2기 예정신고 및 납부 (7~9월)</div>
-              <div class="item-desc">법인사업자 의무 신고 / 개인 일반과세자는 고지납부 원칙</div>
+              <div class="item-title">부가세 2기 예정신고·납부 (7~9월)</div>
+              <div class="item-desc">법인 의무 신고 / 개인 일반과세자는 고지납부 원칙</div>
               <div class="item-law">부가가치세법 §48</div>
             </div>
           </div>
         </div>
       </div>
     </div>
-
     <!-- 11월 -->
-    <div class="month-block">
-      <div class="month-header" >
+    <div class="month-block" id="m11">
+      <div class="month-header">
         <div class="month-num">11</div>
         <div class="month-name">11월</div>
         <div class="month-summary">
-          <span class="msummary-tag" style="background:var(--c-income-bg);color:var(--c-income);">소득세 중간예납</span>
           <span class="msummary-tag" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</span>
+          <span class="msummary-tag" style="background:var(--c-income-bg);color:var(--c-income);">소득세</span>
         </div>
-        <div 
       </div>
-      <div class="month-body" style="display:block">
+      <div class="month-body">
         <div class="items-list">
-          <div class="item-row">
-            <div class="item-date deadline">11/10</div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date">11/1(월)<div class="item-moved">법정 10/31(일) → 연장</div></div>
             <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
             <div class="item-content">
-              <div class="item-title">10월 귀속 원천세 납부</div>
+              <div class="item-title">간이지급명세서 제출 — 9월 지급분</div>
+              <div class="item-law">소득세법 §164의3</div>
             </div>
           </div>
-          <div class="item-row">
-            <div class="item-date deadline">11/30</div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date deadline">11/10(수)</div>
+            <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
+            <div class="item-content">
+              <div class="item-title">10월분 원천세 신고·납부</div>
+              <div class="item-law">소득세법 §128</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="income">
+            <div class="item-date deadline">11/30(화)</div>
             <div class="item-badge" style="background:var(--c-income-bg);color:var(--c-income);">소득세</div>
             <div class="item-content">
-              <div class="item-title">소득세 중간예납 납부</div>
-              <div class="item-desc">직전 연도 산출세액의 50% 납부 (고지납부 원칙, 실적 기준 신고 선택 가능)</div>
+              <div class="item-title">종합소득세 중간예납 납부</div>
+              <div class="item-desc">직전 연도 납부세액의 1/2 고지 (추계액 신고 선택 가능)</div>
               <div class="item-law">소득세법 §65</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date">11/30(화)</div>
+            <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
+            <div class="item-content">
+              <div class="item-title">간이지급명세서 제출 — 10월 지급분</div>
+              <div class="item-law">소득세법 §164의3</div>
             </div>
           </div>
         </div>
       </div>
     </div>
-
     <!-- 12월 -->
-    <div class="month-block">
-      <div class="month-header" >
+    <div class="month-block" id="m12">
+      <div class="month-header">
         <div class="month-num">12</div>
         <div class="month-name">12월</div>
         <div class="month-summary">
-          <span class="msummary-tag" style="background:var(--c-income-bg);color:var(--c-income);">연말정산 준비</span>
           <span class="msummary-tag" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</span>
+          <span class="msummary-tag" style="background:var(--c-etc-bg);color:var(--c-etc);">기타</span>
+          <span class="msummary-tag" style="background:var(--c-etc-bg);color:var(--c-etc);">지방세</span>
         </div>
-        <div 
       </div>
-      <div class="month-body" style="display:block">
+      <div class="month-body">
         <div class="items-list">
-          <div class="item-row">
-            <div class="item-date deadline">12/10</div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date deadline">12/10(금)</div>
             <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
             <div class="item-content">
-              <div class="item-title">11월 귀속 원천세 납부</div>
+              <div class="item-title">11월분 원천세 신고·납부</div>
+              <div class="item-law">소득세법 §128</div>
             </div>
           </div>
-          <div class="item-row">
-            <div class="item-date">12월 중</div>
-            <div class="item-badge" style="background:var(--c-income-bg);color:var(--c-income);">연말정산</div>
+          <div class="item-row" data-cat="etc">
+            <div class="item-date deadline">12/15(수)</div>
+            <div class="item-badge" style="background:var(--c-etc-bg);color:var(--c-etc);">기타</div>
             <div class="item-content">
-              <div class="item-title">연말정산 자료 수집 및 간소화 서비스 준비</div>
-              <div class="item-desc">직원 공제 자료 수집, 연말정산 일정 안내 (1월 홈택스 간소화 서비스 오픈 전 준비)</div>
+              <div class="item-title">종합부동산세 납부 (12월 1일~15일)</div>
+              <div class="item-desc">고지 또는 신고납부</div>
+              <div class="item-law">종합부동산세법 §16</div>
             </div>
           </div>
-          <div class="item-row">
-            <div class="item-date">12/31</div>
+          <div class="item-row" data-cat="local">
+            <div class="item-date">12/31(금)</div>
+            <div class="item-badge" style="background:var(--c-etc-bg);color:var(--c-etc);">지방세</div>
+            <div class="item-content">
+              <div class="item-title">자동차세 2기분 납부</div>
+              <div class="item-law">지방세법 §128</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="wht">
+            <div class="item-date">12/31(금)</div>
+            <div class="item-badge" style="background:var(--c-wht-bg);color:var(--c-wht);">원천세</div>
+            <div class="item-content">
+              <div class="item-title">간이지급명세서 제출 — 11월 지급분</div>
+              <div class="item-law">소득세법 §164의3</div>
+            </div>
+          </div>
+          <div class="item-row" data-cat="etc">
+            <div class="item-date">12/31(금)</div>
             <div class="item-badge" style="background:var(--c-etc-bg);color:var(--c-etc);">기타</div>
             <div class="item-content">
               <div class="item-title">사업연도 종료 — 결산 준비</div>
-              <div class="item-desc">12월 결산법인 사업연도 종료, 재고조사·가지급금 정리 등 결산 준비</div>
+              <div class="item-desc">12월 결산법인 재고조사·가지급금 정리, 직원 연말정산 자료 안내</div>
             </div>
           </div>
         </div>
@@ -628,25 +826,36 @@ nav { background: var(--green); border-bottom: 1px solid rgba(200,232,74,0.15); 
 
   </div>
 
-  <p class="source-note">※ 출처: 국세청 (nts.go.kr), 법령 기준 2026년 / 공휴일·토요일의 경우 다음 영업일로 연장 (국세기본법 §5)</p>
+  <p class="source-note">※ 출처: 국세청(nts.go.kr)·홈택스 신고 안내, 관련 법령, 우주항공청 「2027년 월력요항」(공휴일) / 표시 날짜는 국세기본법 §5 연장 반영<br>지방세 납기는 지방자치단체 고지서 기준으로 확인하세요. 최종 업데이트 2026.12.14 · v2.0</p>
 
 </div>
 
 <footer style="background:var(--green); border-top:1px solid rgba(200,232,74,0.15); padding:20px 24px;">
   <div style="max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-    <div style="font-size:12px; color:rgba(255,255,255,0.3);">© 2026 원제우 세무사 사무소 · taxmancall.com · 032-321-4521</div>
-    <a href="index.html" style="font-size:12px; color:rgba(255,255,255,0.3); text-decoration:none;">← 홈으로</a>
+    <div style="font-size:12px; color:rgba(255,255,255,0.45);">© 2027 원제우세무사 · taxmancall.com · 032-321-4521</div>
   </div>
 </footer>
 
 <script>
-function toggle(header) {
-  const body = header.nextElementSibling;
-  const arrow = header.querySelector('.month-toggle');
-  const isOpen = body.classList.contains('open');
-  body.classList.toggle('open', !isOpen);
-  arrow.classList.toggle('open', !isOpen);
-}
+(function(){
+  var btns = document.querySelectorAll('.fbtn');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      var f = b.getAttribute('data-f');
+      document.querySelectorAll('.month-block').forEach(function(mb){
+        var shown = 0;
+        mb.querySelectorAll('.item-row').forEach(function(r){
+          var ok = f === 'all' || r.getAttribute('data-cat') === f;
+          r.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        mb.classList.toggle('empty', shown === 0);
+      });
+    });
+  });
+})();
 </script>
 </body>
 </html>
