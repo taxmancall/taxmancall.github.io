@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* v1.20 — 분류(그룹)별 구분색: 탭 점·제목 막대·소분류 띠·카드 왼쪽 선을 그룹 색으로. 머리·로그인·배지는 그린 유지 · 바로가기 맨 위 '메일·일정'(Gmail·구글 캘린더) 추가
+/* v1.21 — '일정·할 일' 탭: 직원 본인 구글 계정 로그인 → 구글 캘린더 입력·수정·삭제, 구글 할 일 기한·완료 관리
+   v1.20 — 분류(그룹)별 구분색: 탭 점·제목 막대·소분류 띠·카드 왼쪽 선을 그룹 색으로. 머리·로그인·배지는 그린 유지 · 바로가기 맨 위 '메일·일정'(Gmail·구글 캘린더) 추가
    v1.19 — 맨 끝 '~2026년 귀속' 탭 추가 (보관본 비교용)
    v1.18 — 상담 안내 자료·시가 계산기 추가 (EXTRA)
    v1.17 — 전체 그린톤 통일: 글꼴 1종(Noto Sans KR), 글자 크기 5단계, 모서리 3단계, 분류별 무지개색 제거 */
@@ -55,10 +56,14 @@ header{background:var(--g800);color:#fff;position:sticky;top:0;z-index:5;box-sha
 .tab.fee:hover{background:#fff;border-color:#fff}
 .tab.all{background:transparent;border-color:rgba(255,255,255,.4)}
 body.fee-mode .tab.fee{box-shadow:0 0 0 2px #fff}
-body:not(.fee-mode) .tab.all{display:none}
+body:not(.fee-mode):not(.cal-mode) .tab.all{display:none}
 .tab.arc{background:transparent;border-style:dashed;color:rgba(255,255,255,.85)}
 body:not(.fee-mode) #fee{display:none}
 body.fee-mode #main section:not(#fee),body.fee-mode .quick{display:none!important}
+body:not(.cal-mode) #cal{display:none}
+body.cal-mode #main section:not(#cal),body.cal-mode .quick,body.cal-mode .legend,body.cal-mode #none{display:none!important}
+.tab.cal{background:#fff;color:var(--g800);font-weight:700;border-color:#fff}
+body.cal-mode .tab.cal{box-shadow:0 0 0 2px var(--lime)}
 
 /* 본문 */
 main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
@@ -111,6 +116,64 @@ section .sub h3 span{color:var(--c,var(--g700));background:color-mix(in srgb,var
 section .grid .app{border-left-color:var(--c,var(--g600))}
 section .app:hover b{color:var(--c,var(--g700))}
 .tab[style]::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+/* v1.21 일정·할 일 */
+.calhead{display:flex;align-items:center;gap:10px;margin:-6px 2px 10px;min-height:22px}
+.sp{flex:1}
+.calwho{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--text2)}
+.calhint{font-size:var(--fs-sm);color:var(--text2);margin:8px 2px 0}
+.cbtn{font:inherit;font-size:var(--fs-md);font-weight:500;padding:8px 14px;border-radius:var(--r-md);border:1px solid var(--line);background:#fff;color:var(--g800);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.cbtn:hover{background:var(--g50)}
+.cbtn.sm{font-size:var(--fs-sm);padding:5px 11px}
+.cbtn.pri{background:var(--g800);border-color:var(--g800);color:#fff;font-weight:700}
+.cbtn.pri:hover{background:var(--g700)}
+.cbtn.danger{color:#b3261e;border-color:#f0c9c6}
+.cbtn.ghost{border-color:transparent;background:transparent}
+.calsetup{background:var(--g50);border:1px dashed var(--g500);border-radius:var(--r-md);padding:22px;text-align:center}
+.calsetup b{display:block;font-size:var(--fs-lg);color:var(--g800);margin-bottom:6px}
+.calsetup p{font-size:var(--fs-sm);color:var(--text2);margin:0 auto 14px;max-width:560px}
+.calwrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+@media(max-width:900px){.calwrap{grid-template-columns:1fr}}
+.calbar{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.calbar b{font-size:var(--fs-lg);color:var(--g800);padding:0 6px}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--line);gap:1px}
+.wd{background:var(--g50);font-size:var(--fs-xs);font-weight:700;text-align:center;padding:5px 0;color:var(--text2)}
+.wd.sun,.day.sun .dn{color:#c0392b}.wd.sat,.day.sat .dn{color:#2b6cb0}
+.day{background:#fff;min-height:92px;padding:4px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}
+.day:hover{background:var(--g50)}
+.day.oth{background:#fafcfa}.day.oth .dn{opacity:.4}
+.day.today{box-shadow:inset 0 0 0 2px var(--g600)}
+.dn{font-size:var(--fs-xs);font-weight:700;padding:1px 3px}
+.chip{font:inherit;font-size:11.5px;text-align:left;border:0;border-radius:4px;padding:1px 5px;background:var(--g100);color:var(--g900);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.chip em{font-style:normal;font-weight:700;margin-right:3px}
+.chip.task{background:#fff6dc;color:#7a5a00}
+.chip.task.late{background:#fde4e2;color:#b3261e}
+.more{font-size:11px;color:var(--text2);padding-left:4px}
+.todo{background:var(--g50);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px}
+.todo .cnt{font-size:var(--fs-xs);color:var(--text2)}
+.tadd{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tadd input{font:inherit;font-size:var(--fs-sm);padding:6px 9px;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff}
+.tadd #ttitle{flex:1 1 100%}
+.tadd input[type=date]{flex:1}
+.tg h4{display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--text2);margin:10px 2px 3px}
+.tg h4 span{font-weight:400}
+.tg.late h4{color:#b3261e}.tg.tod h4{color:#a06a00}
+.trow{display:flex;align-items:flex-start;gap:7px;padding:5px 2px;border-bottom:1px solid var(--line)}
+.trow input{margin-top:4px;accent-color:var(--g700)}
+.tt{font:inherit;text-align:left;border:0;background:none;padding:0;cursor:pointer;flex:1;min-width:0;color:var(--text)}
+.tt b{display:block;font-size:var(--fs-sm);font-weight:500;word-break:break-all}
+.tt i{font-style:normal;font-size:var(--fs-xs);color:var(--text2)}
+.tg.late .tt i{color:#b3261e;font-weight:700}
+.trow.done b{text-decoration:line-through;color:var(--text2)}
+#tdone{margin-top:8px}
+#calmodal{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+#calmodal .mbg{position:absolute;inset:0;background:rgba(10,30,15,.45)}
+.mbox{position:relative;background:#fff;border-radius:var(--r-lg);padding:20px;width:100%;max-width:440px;max-height:90vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.mbox h3{margin:0 0 12px;font-size:var(--fs-lg);color:var(--g800)}
+.mbox label{margin:0 0 10px;font-size:var(--fs-xs)}
+.mbox input:not([type=checkbox]),.mbox textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:var(--fs-md);padding:8px 10px;border:1.5px solid var(--line);border-radius:var(--r-sm);color:var(--text)}
+.mbox .ck{display:flex;align-items:center;gap:6px;font-size:var(--fs-sm)}
+.mbox .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mact{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -286,6 +349,9 @@ function feeSection(data) {
     <p class="feenote">기장 수수료·조정료, 상속·증여·양도 신고 수수료 도구만 모았습니다. 고객 안내 전 금액 기준(부가세 별도/포함)을 꼭 확인하세요.</p>${inner}</section>`;
 }
 function feeMode(on) {
+  const cal = location.hash === '#cal';
+  document.body.classList.toggle('cal-mode', cal);
+  if (cal) { loadGis().catch(() => {}); calPaint(); if (live() && !CAL.events.length && !CAL.tasks.length) calLoad(); }
   document.body.classList.toggle('fee-mode', on);
   if (on) window.scrollTo(0, 0);
   $('q').dispatchEvent(new Event('input'));
@@ -321,24 +387,302 @@ function addExtra(data) {
     g.apps.push(usesSub && e[5] ? e.slice(1) : e.slice(1, 5));
   });
 }
+/* v1.21 — '일정·할 일' 탭: 직원 본인 구글 계정으로 로그인 → 구글 캘린더(본인 기본 캘린더) 보기·입력·수정·삭제
+   + 구글 할 일(Tasks) 기한 설정·완료 체크·기한 지남 표시. 서버 없음, 데이터는 직원 구글 계정에만 저장됩니다.
+   설정: Google Cloud 콘솔 OAuth 클라이언트 ID(웹, 승인된 출처 https://taxmancall.com)를 아래 clientId 에 넣으면 작동 */
+const GCAL = {
+  clientId: '',
+  scope: 'openid email https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/tasks',
+  tz: 'Asia/Seoul'
+};
+const CAL = { token: null, exp: 0, email: '', tc: null, y: 0, m: 0, events: [], tasks: [], showDone: false, gis: null };
+const pad2 = n => String(n).padStart(2, '0');
+const dkey = d => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+const addDays = (k, n) => { const d = new Date(k + 'T00:00:00'); d.setDate(d.getDate() + n); return dkey(d); };
+const todayKey = () => dkey(new Date());
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+const kdate = k => { const d = new Date(k + 'T00:00:00'); return (d.getMonth() + 1) + '.' + d.getDate() + '.(' + WD[d.getDay()] + ')'; };
+
+(function restore() {
+  try {
+    const s = JSON.parse(sessionStorage.getItem('tmc_gcal') || 'null');
+    if (s && s.exp > Date.now()) Object.assign(CAL, { token: s.token, exp: s.exp, email: s.email });
+    CAL.email = CAL.email || localStorage.getItem('tmc_gcal_email') || '';
+  } catch (e) {}
+  const n = new Date(); CAL.y = n.getFullYear(); CAL.m = n.getMonth();
+})();
+function calSave() {
+  try {
+    sessionStorage.setItem('tmc_gcal', JSON.stringify({ token: CAL.token, exp: CAL.exp, email: CAL.email }));
+    if (CAL.email) localStorage.setItem('tmc_gcal_email', CAL.email);
+  } catch (e) {}
+}
+function loadGis() {
+  if (window.google && google.accounts && google.accounts.oauth2) return Promise.resolve();
+  if (CAL.gis) return CAL.gis;
+  return CAL.gis = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+    s.onload = res; s.onerror = () => { CAL.gis = null; rej(new Error('구글 로그인 모듈을 불러오지 못했습니다')); };
+    document.head.appendChild(s);
+  });
+}
+/* 버튼 클릭 안에서 바로 불러야 팝업이 막히지 않음 */
+function calLogin(prompt) {
+  if (!(window.google && google.accounts && google.accounts.oauth2)) { calMsg('구글 로그인 준비 중입니다. 잠시 후 다시 눌러 주세요.'); loadGis().then(calPaint); return; }
+  CAL.tc = google.accounts.oauth2.initTokenClient({
+    client_id: GCAL.clientId, scope: GCAL.scope, login_hint: CAL.email || undefined, prompt: prompt,
+    callback: async r => {
+      if (r.error) { calMsg('로그인하지 못했습니다: ' + r.error); return; }
+      CAL.token = r.access_token; CAL.exp = Date.now() + (Number(r.expires_in || 3600) - 60) * 1000;
+      try {
+        const u = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + CAL.token } }).then(x => x.json());
+        if (u.email) CAL.email = u.email;
+      } catch (e) {}
+      calSave(); calLoad();
+    },
+    error_callback: e => calMsg(e && e.type === 'popup_closed' ? '로그인 창이 닫혔습니다.' : '로그인 창을 열지 못했습니다. 팝업 차단을 확인하세요.')
+  });
+  CAL.tc.requestAccessToken();
+}
+function calLogout() {
+  try { if (CAL.token && window.google) google.accounts.oauth2.revoke(CAL.token, () => {}); } catch (e) {}
+  CAL.token = null; CAL.exp = 0; CAL.events = []; CAL.tasks = [];
+  try { sessionStorage.removeItem('tmc_gcal'); localStorage.removeItem('tmc_gcal_email'); } catch (e) {}
+  CAL.email = ''; calPaint();
+}
+const live = () => CAL.token && Date.now() < CAL.exp;
+async function gfetch(url, method, body) {
+  if (!live()) { CAL.token = null; calPaint(); throw new Error('reauth'); }
+  const r = await fetch(url, {
+    method: method || 'GET',
+    headers: Object.assign({ Authorization: 'Bearer ' + CAL.token }, body ? { 'Content-Type': 'application/json' } : {}),
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (r.status === 401) { CAL.token = null; calPaint(); throw new Error('reauth'); }
+  if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error((j.error && j.error.message) || ('오류 ' + r.status)); }
+  return r.status === 204 ? null : r.json().catch(() => null);
+}
+const EV = 'https://www.googleapis.com/calendar/v3/calendars/primary/events';
+const TK = 'https://tasks.googleapis.com/tasks/v1/lists/@default/tasks';
+
+function gridStart() { const d = new Date(CAL.y, CAL.m, 1); d.setDate(1 - d.getDay()); return d; }
+async function calLoad() {
+  if (!live()) { calPaint(); return; }
+  calMsg('불러오는 중…');
+  try {
+    const s = gridStart(), e = new Date(s); e.setDate(e.getDate() + 42);
+    const q = new URLSearchParams({ timeMin: s.toISOString(), timeMax: e.toISOString(), singleEvents: 'true', orderBy: 'startTime', maxResults: '500' });
+    const [ev, tk] = await Promise.all([
+      gfetch(EV + '?' + q),
+      gfetch(TK + '?' + new URLSearchParams({ showCompleted: 'true', showHidden: 'true', maxResults: '100' }))
+    ]);
+    CAL.events = (ev && ev.items) || [];
+    CAL.tasks = ((tk && tk.items) || []).filter(t => t.title || t.notes);
+    calMsg('');
+  } catch (e) { if (e.message !== 'reauth') calMsg('불러오지 못했습니다: ' + e.message); }
+  calPaint();
+}
+function calMsg(t) { const el = document.getElementById('calmsg'); if (el) el.textContent = t; }
+
+/* 일정이 걸친 날짜들 */
+function evDays(ev) {
+  if (ev.start.date) { const out = []; for (let k = ev.start.date; k < ev.end.date && out.length < 60; k = addDays(k, 1)) out.push(k); return out; }
+  return [kday(ev.start.dateTime)];
+}
+const KST = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+const kparts = s => Object.fromEntries(KST.formatToParts(new Date(s)).map(p => [p.type, p.value]));
+const hm = s => { const p = kparts(s); return p.hour + ':' + p.minute; };
+const kday = s => { const p = kparts(s); return p.year + '-' + p.month + '-' + p.day; };
+const taskDue = t => t.due ? t.due.slice(0, 10) : '';
+
+function calPaint() {
+  const box = document.getElementById('calbody'); if (!box) return;
+  const who = document.getElementById('calwho');
+  if (!GCAL.clientId) {
+    who.innerHTML = '';
+    box.innerHTML = `<div class="calsetup"><b>관리자 설정이 한 번 필요합니다</b>
+      <p>구글 계정 연결용 'OAuth 클라이언트 ID'가 아직 없습니다. 원제우 세무사가 Google Cloud 콘솔에서 발급해 넣으면 직원 모두 각자 구글 아이디로 로그인해 본인 캘린더·할 일을 여기서 쓰게 됩니다.</p></div>`;
+    return;
+  }
+  if (!live()) {
+    who.innerHTML = '';
+    box.innerHTML = `<div class="calsetup"><b>${CAL.email ? esc(CAL.email) + ' 연결이 만료되었습니다' : '본인 구글 계정으로 연결하세요'}</b>
+      <p>연결하면 본인 구글 캘린더 일정과 할 일(기한)을 여기서 보고 넣고 고칠 수 있습니다. 다른 직원에게는 보이지 않습니다.</p>
+      <button class="cbtn pri" type="button" id="calgo">구글 계정으로 연결</button></div>`;
+    document.getElementById('calgo').onclick = () => calLogin(CAL.email ? '' : 'consent');
+    return;
+  }
+  who.innerHTML = `<span>${esc(CAL.email || '연결됨')}</span><button type="button" class="cbtn sm" id="calout">연결 끊기</button>`;
+  document.getElementById('calout').onclick = calLogout;
+
+  const s = gridStart(), tk = todayKey(), byDay = {};
+  CAL.events.forEach(ev => evDays(ev).forEach(k => (byDay[k] = byDay[k] || []).push({ t: 'e', ev })));
+  CAL.tasks.forEach(t => { const k = taskDue(t); if (k && t.status !== 'completed') (byDay[k] = byDay[k] || []).push({ t: 't', tk: t }); });
+  let cells = '';
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(s); d.setDate(s.getDate() + i); const k = dkey(d);
+    const items = byDay[k] || [];
+    const chips = items.slice(0, 4).map(x => x.t === 'e'
+      ? `<button type="button" class="chip" data-ev="${esc(x.ev.id)}" title="${esc(x.ev.summary || '')}">${x.ev.start.dateTime ? '<em>' + hm(x.ev.start.dateTime) + '</em>' : ''}${esc(x.ev.summary || '(제목 없음)')}</button>`
+      : `<button type="button" class="chip task${k < tk ? ' late' : ''}" data-tk="${esc(x.tk.id)}" title="할 일 기한">☐ ${esc(x.tk.title || '(제목 없음)')}</button>`).join('');
+    cells += `<div class="day${d.getMonth() !== CAL.m ? ' oth' : ''}${k === tk ? ' today' : ''}${d.getDay() === 0 ? ' sun' : d.getDay() === 6 ? ' sat' : ''}" data-day="${k}">
+      <span class="dn">${d.getDate()}</span>${chips}${items.length > 4 ? `<span class="more">+${items.length - 4}</span>` : ''}</div>`;
+  }
+  box.innerHTML = `<div class="calwrap">
+    <div class="calmain">
+      <div class="calbar"><button type="button" class="cbtn sm" data-nav="-1">‹</button><b>${CAL.y}년 ${CAL.m + 1}월</b><button type="button" class="cbtn sm" data-nav="1">›</button>
+        <button type="button" class="cbtn sm" data-nav="0">오늘</button><span class="sp"></span>
+        <button type="button" class="cbtn sm" id="calre">새로고침</button><button type="button" class="cbtn pri sm" id="calnew">+ 새 일정</button></div>
+      <div class="grid7">${WD.map((w, i) => `<div class="wd${i === 0 ? ' sun' : i === 6 ? ' sat' : ''}">${w}</div>`).join('')}${cells}</div>
+      <p class="calhint">빈 칸을 누르면 그날 일정 추가, 일정을 누르면 수정·삭제. ☐ 표시는 기한이 그날인 할 일입니다.</p>
+    </div>
+    <aside class="todo">${todoHtml()}</aside></div>`;
+  box.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => {
+    const n = +b.dataset.nav;
+    if (!n) { const t = new Date(); CAL.y = t.getFullYear(); CAL.m = t.getMonth(); }
+    else { const t = new Date(CAL.y, CAL.m + n, 1); CAL.y = t.getFullYear(); CAL.m = t.getMonth(); }
+    calLoad();
+  });
+  document.getElementById('calre').onclick = calLoad;
+  document.getElementById('calnew').onclick = () => evForm(null, todayKey());
+  box.querySelectorAll('.day').forEach(c => c.onclick = e => { if (!e.target.closest('.chip')) evForm(null, c.dataset.day); });
+  box.querySelectorAll('[data-ev]').forEach(b => b.onclick = () => evForm(CAL.events.find(x => x.id === b.dataset.ev)));
+  box.querySelectorAll('[data-tk]').forEach(b => b.onclick = () => tkForm(CAL.tasks.find(x => x.id === b.dataset.tk)));
+  bindTodo(box);
+}
+
+/* 할 일 목록: 기한 지남 / 오늘 / 7일 안 / 나중 / 기한 없음 / 완료 */
+function todoHtml() {
+  const tk = todayKey(), wk = addDays(tk, 7), open = CAL.tasks.filter(t => t.status !== 'completed');
+  const done = CAL.tasks.filter(t => t.status === 'completed').sort((a, b) => (b.completed || '').localeCompare(a.completed || ''));
+  const g = [['기한 지남', 'late', t => taskDue(t) && taskDue(t) < tk], ['오늘', 'tod', t => taskDue(t) === tk],
+    ['7일 안', 'wk', t => taskDue(t) > tk && taskDue(t) <= wk], ['나중', '', t => taskDue(t) > wk], ['기한 없음', '', t => !taskDue(t)]];
+  const row = t => `<div class="trow${t.status === 'completed' ? ' done' : ''}"><input type="checkbox" data-chk="${esc(t.id)}"${t.status === 'completed' ? ' checked' : ''} aria-label="완료">
+    <button type="button" class="tt" data-tk="${esc(t.id)}"><b>${esc(t.title || '(제목 없음)')}</b>${taskDue(t) ? `<i>${kdate(taskDue(t))}</i>` : ''}</button></div>`;
+  let h = `<div class="calbar"><b>할 일</b><span class="sp"></span><span class="cnt">${open.length}건</span></div>
+    <form class="tadd" id="tadd"><input id="ttitle" placeholder="할 일 입력 후 Enter" maxlength="200" required>
+    <input type="date" id="tdue" value="${tk}" title="기한"><button class="cbtn pri sm" type="submit">추가</button></form>`;
+  g.forEach(([name, cls, f]) => {
+    const list = open.filter(f).sort((a, b) => taskDue(a).localeCompare(taskDue(b)));
+    if (list.length) h += `<div class="tg ${cls}"><h4>${name}<span>${list.length}</span></h4>${list.map(row).join('')}</div>`;
+  });
+  if (!open.length) h += '<p class="calhint">남은 할 일이 없습니다.</p>';
+  if (done.length) h += `<button type="button" class="cbtn sm ghost" id="tdone">완료 ${done.length}건 ${CAL.showDone ? '접기' : '보기'}</button>` +
+    (CAL.showDone ? `<div class="tg">${done.slice(0, 30).map(row).join('')}</div>` : '');
+  return h;
+}
+function bindTodo(box) {
+  box.querySelector('#tadd').onsubmit = async e => {
+    e.preventDefault();
+    const title = box.querySelector('#ttitle').value.trim(), due = box.querySelector('#tdue').value;
+    if (!title) return;
+    try { await gfetch(TK, 'POST', Object.assign({ title }, due ? { due: due + 'T00:00:00.000Z' } : {})); calLoad(); }
+    catch (x) { if (x.message !== 'reauth') calMsg('추가하지 못했습니다: ' + x.message); }
+  };
+  box.querySelectorAll('[data-chk]').forEach(c => c.onchange = async () => {
+    try { await gfetch(TK + '/' + encodeURIComponent(c.dataset.chk), 'PATCH', c.checked ? { status: 'completed' } : { status: 'needsAction', completed: null }); calLoad(); }
+    catch (x) { if (x.message !== 'reauth') calMsg('바꾸지 못했습니다: ' + x.message); }
+  });
+  const d = box.querySelector('#tdone'); if (d) d.onclick = () => { CAL.showDone = !CAL.showDone; calPaint(); };
+}
+
+/* 입력·수정 창 */
+function modal(html) {
+  let m = document.getElementById('calmodal');
+  if (!m) { m = document.createElement('div'); m.id = 'calmodal'; document.body.appendChild(m); }
+  m.innerHTML = `<div class="mbg"></div><form class="mbox">${html}</form>`; m.hidden = false;
+  m.querySelector('.mbg').onclick = () => (m.hidden = true);
+  m.querySelectorAll('[data-close]').forEach(b => b.onclick = () => (m.hidden = true));
+  return m;
+}
+function evForm(ev, day) {
+  const allDay = ev ? !!ev.start.date : false;
+  const sd = ev ? (ev.start.date || kday(ev.start.dateTime)) : day;
+  const ed = ev ? (ev.start.date ? addDays(ev.end.date, -1) : kday(ev.end.dateTime)) : day;
+  const st = ev && ev.start.dateTime ? hm(ev.start.dateTime) : '10:00', et = ev && ev.end.dateTime ? hm(ev.end.dateTime) : '11:00';
+  const m = modal(`<h3>${ev ? '일정 수정' : '새 일정'}</h3>
+    <label>제목<input name="t" required maxlength="200" value="${esc(ev ? ev.summary || '' : '')}"></label>
+    <label class="ck"><input type="checkbox" name="ad"${allDay ? ' checked' : ''}> 종일</label>
+    <div class="r2"><label>시작<input type="date" name="sd" value="${sd}" required></label><label class="tm">시간<input type="time" name="st" value="${st}"></label></div>
+    <div class="r2"><label>종료<input type="date" name="ed" value="${ed}" required></label><label class="tm">시간<input type="time" name="et" value="${et}"></label></div>
+    <label>장소<input name="loc" maxlength="200" value="${esc(ev ? ev.location || '' : '')}"></label>
+    <label>메모<textarea name="memo" rows="3">${esc(ev ? ev.description || '' : '')}</textarea></label>
+    <div class="err" id="merr"></div>
+    <div class="mact">${ev ? '<button type="button" class="cbtn danger" id="mdel">삭제</button>' : ''}${ev && ev.htmlLink ? `<a class="cbtn ghost" href="${esc(ev.htmlLink)}" target="_blank" rel="noopener">구글에서 열기</a>` : ''}
+      <span class="sp"></span><button type="button" class="cbtn" data-close>닫기</button><button class="cbtn pri" type="submit">저장</button></div>`);
+  const f = m.querySelector('form'), tmv = () => m.querySelectorAll('.tm').forEach(x => (x.style.visibility = f.ad.checked ? 'hidden' : ''));
+  f.ad.onchange = tmv; tmv();
+  f.onsubmit = async e => {
+    e.preventDefault();
+    if (f.ed.value < f.sd.value) { m.querySelector('#merr').textContent = '종료일이 시작일보다 빠릅니다.'; return; }
+    const b = { summary: f.t.value.trim(), location: f.loc.value.trim(), description: f.memo.value };
+    if (f.ad.checked) { b.start = { date: f.sd.value, dateTime: null, timeZone: null }; b.end = { date: addDays(f.ed.value, 1), dateTime: null, timeZone: null }; }
+    else {
+      if (f.ed.value + f.et.value <= f.sd.value + f.st.value) { m.querySelector('#merr').textContent = '종료 시각이 시작 시각보다 늦어야 합니다.'; return; }
+      b.start = { dateTime: f.sd.value + 'T' + f.st.value + ':00', timeZone: GCAL.tz, date: null };
+      b.end = { dateTime: f.ed.value + 'T' + f.et.value + ':00', timeZone: GCAL.tz, date: null };
+    }
+    if (!ev) { [b.start, b.end].forEach(o => Object.keys(o).forEach(k => o[k] === null && delete o[k])); }
+    try { await gfetch(ev ? EV + '/' + encodeURIComponent(ev.id) : EV, ev ? 'PATCH' : 'POST', b); m.hidden = true; calLoad(); }
+    catch (x) { m.querySelector('#merr').textContent = x.message === 'reauth' ? '연결이 만료되었습니다. 다시 연결하세요.' : '저장하지 못했습니다: ' + x.message; }
+  };
+  const del = m.querySelector('#mdel');
+  if (del) del.onclick = async () => {
+    if (!confirm('이 일정을 삭제할까요?' + (ev.recurringEventId ? '\n(반복 일정은 이 날짜 1건만 삭제됩니다)' : ''))) return;
+    try { await gfetch(EV + '/' + encodeURIComponent(ev.id), 'DELETE'); m.hidden = true; calLoad(); }
+    catch (x) { m.querySelector('#merr').textContent = '삭제하지 못했습니다: ' + x.message; }
+  };
+}
+function tkForm(t) {
+  if (!t) return;
+  const m = modal(`<h3>할 일 수정</h3>
+    <label>제목<input name="t" required maxlength="200" value="${esc(t.title || '')}"></label>
+    <label>기한<input type="date" name="due" value="${taskDue(t)}"></label>
+    <label>메모<textarea name="memo" rows="3">${esc(t.notes || '')}</textarea></label>
+    <label class="ck"><input type="checkbox" name="done"${t.status === 'completed' ? ' checked' : ''}> 완료</label>
+    <div class="err" id="merr"></div>
+    <div class="mact"><button type="button" class="cbtn danger" id="mdel">삭제</button><span class="sp"></span>
+      <button type="button" class="cbtn" data-close>닫기</button><button class="cbtn pri" type="submit">저장</button></div>`);
+  const f = m.querySelector('form');
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const b = { title: f.t.value.trim(), notes: f.memo.value, due: f.due.value ? f.due.value + 'T00:00:00.000Z' : null,
+      status: f.done.checked ? 'completed' : 'needsAction' };
+    if (!f.done.checked) b.completed = null;
+    try { await gfetch(TK + '/' + encodeURIComponent(t.id), 'PATCH', b); m.hidden = true; calLoad(); }
+    catch (x) { m.querySelector('#merr').textContent = '저장하지 못했습니다: ' + x.message; }
+  };
+  m.querySelector('#mdel').onclick = async () => {
+    if (!confirm('이 할 일을 삭제할까요?')) return;
+    try { await gfetch(TK + '/' + encodeURIComponent(t.id), 'DELETE'); m.hidden = true; calLoad(); }
+    catch (x) { m.querySelector('#merr').textContent = '삭제하지 못했습니다: ' + x.message; }
+  };
+}
+function calSection() {
+  return `<section id="cal" style="--c:var(--g700)"><h2>일정 · 할 일<span>본인 구글 계정</span></h2>
+    <div class="calhead"><span id="calmsg" class="calhint"></span><span class="sp"></span><span id="calwho" class="calwho"></span></div>
+    <div id="calbody"></div></section>`;
+}
+
 function render(data) {
   addExtra(data);
-  $('ver').textContent = data.version + ' · ' + data.updated + ' · 화면 v1.20';
-  $('tabs').innerHTML = '<a class="tab fee" href="#fee">수수료</a><a class="tab all" href="#">← 전체 보기</a>' +
+  $('ver').textContent = data.version + ' · ' + data.updated + ' · 화면 v1.21';
+  $('tabs').innerHTML = '<a class="tab cal" href="#cal">일정·할 일</a><a class="tab fee" href="#fee">수수료</a><a class="tab all" href="#">← 전체 보기</a>' +
     data.groups.map((g, i) => `<a class="tab${g.name === ARCHIVE.name ? ' arc' : ''}" href="#g${i}" style="--c:${gcolor(g.name, i)}">${esc(g.name)}</a>`).join('');
   $('main').innerHTML = '<div class="legend"><span><span class="tag in">내부</span>직원 전용 도구</span><span><span class="tag cu">고객</span>고객에게 링크로 보내는 페이지</span></div>' +
-    feeSection(data) +
+    calSection() + feeSection(data) +
     data.groups.map((g, i) => `
     <section id="g${i}" style="--c:${gcolor(g.name, i)}"><h2>${esc(g.name)}<span>${g.apps.length}개</span></h2>${body(g.apps, g.subs)}</section>`).join('') + '<div class="none" id="none" hidden>찾는 도구가 없습니다.</div>';
   $('login').hidden = true; $('dash').hidden = false;
-  document.querySelectorAll('#tabs .tab:not(.fee):not(.all)').forEach(t => t.addEventListener('click', () => document.body.classList.remove('fee-mode')));
+  document.querySelectorAll('#tabs .tab:not(.fee):not(.all):not(.cal)').forEach(t => t.addEventListener('click', () => document.body.classList.remove('fee-mode', 'cal-mode')));
   feeMode(location.hash === '#fee');
 }
 $('q').addEventListener('input', e => {
   const q = e.target.value.trim().toLowerCase(); let any = false;
   const fm = document.body.classList.contains('fee-mode');
   document.querySelectorAll('#main section').forEach(sec => {
-    if (fm !== (sec.id === 'fee')) return;
+    if (sec.id === 'cal' || fm !== (sec.id === 'fee')) return;
     let n = 0;
     sec.querySelectorAll('.app').forEach(a => { const ok = !q || a.dataset.k.includes(q); a.hidden = !ok; if (ok) n++; });
     sec.querySelectorAll('.sub').forEach(d => { d.hidden = ![...d.querySelectorAll('.app')].some(a => !a.hidden); });
