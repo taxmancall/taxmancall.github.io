@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/staff/gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>주주명부 통일 양식 변환기 v1.5</title>
+<title>주주명부 통일 양식 변환기 v1.6</title>
 <meta name="claude:search" content="예전 주주명부와 주식등변동상황명세서(엑셀, 워드, 한글 hwpx, PDF, 스캔 사진)를 읽어 주주별 성명·등록번호·주소·주식수를 뽑아내고, 지정한 기준일 현재의 통일 양식 주주명부를 Word(.docx) 파일로 만들어 주는 도구입니다. 회사 정보와 주주 표를 고칠 수 있고, 오른쪽에 A4 미리보기가 나옵니다. 초록색 사무용 화면입니다.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +38,7 @@ input,textarea,select{width:100%;min-height:44px;padding:8px 10px;border:1px sol
 .org{font-size:14px;color:#a9d8bf;margin-bottom:6px}
 </style>
 <header class="top"><div>
-<div class="org">원제우세무사사무소 · 내부 업무용 v1.5</div>
+<div class="org">원제우세무사사무소 · 내부 업무용 v1.6</div>
 <h1>주주명부 통일 양식 변환기</h1>
 <p>예전 주주명부 파일을 넣고 기준일을 정하면, 같은 양식의 Word 주주명부가 나옵니다. 파일은 이 브라우저 안에서만 읽고 어디에도 보내지 않습니다.</p>
 <div class="steps"><span>① 옛 명부·변동명세서 넣기</span><span>② 회사 정보·기준일 확인</span><span>③ 주주 표 확인</span><span>④ Word·작업 파일 저장</span></div>
@@ -132,7 +132,7 @@ pre.raw{white-space:pre-wrap;font-size:13px;max-height:240px;overflow:auto;backg
 <label>자본금(원)<input id="cap" readonly tabindex="-1"></label>
 </div>
 <p class="opt" style="margin-bottom:0"><b>Word 서식</b></p>
-<label class="opt"><input type="radio" name="form" value="std" checked> 사무소 기본 서식 (주주명·주민등록번호·소유주식의 종류·수, 직인란)</label>
+<label class="opt"><input type="radio" name="form" value="std" checked> 사무소 양식 (한글 주주명부 서식 그대로 — 노란 머리줄, [직인])</label>
 <label class="opt"><input type="radio" name="form" value="detail"> 상세 서식 (회사정보·주소·지분율·비고 포함)</label>
 <label class="opt"><input type="checkbox" id="o_mask"> 주민등록번호 뒷자리 가리기 (800101-1******)</label>
 <label class="opt"><input type="checkbox" id="o_note" checked> 비고 열 넣기 (상세 서식)</label>
@@ -169,7 +169,7 @@ table.ed button{min-height:40px;padding:0 10px;border-color:var(--ln);color:var(
 .paper th,.paper .h{background:#e8f3ec;font-weight:700}
 .paper .l{text-align:left}.paper .n{text-align:right}
 .paper .foot{text-align:center;margin-top:16px}
-.paper .std h3{font-family:"Gulim",sans-serif;font-size:24px;letter-spacing:.3em;margin:10px 0 40px}.paper .std table{width:88%;margin:0 auto 14px}.paper .std td{border:1px solid #333;height:30px;font-size:12px}.paper .m{margin:6px 6%}
+.paper .std h3{font-family:"Gulim",sans-serif;font-size:24px;letter-spacing:.3em;margin:10px 0 40px}.paper .std table{width:88%;margin:0 auto 14px}.paper .std td{border:1px solid #000;height:30px;font-size:12px;font-family:"GulimChe","Gulim",monospace}.paper .std tr.hd td{background:#fafabf}.paper .m{margin:6px 6%;font-family:"GulimChe","Gulim",monospace}.paper .rco{text-align:right;margin:22px 6% 8px;font-size:15px;font-family:"Malgun Gothic",sans-serif}.paper .rce{text-align:right;margin:0 6%;font-family:"GulimChe","Gulim",monospace}.paper .seal{color:#ffa45f}
 .paper .sign{text-align:right;margin-top:12px;line-height:1.9}
 .save{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
 .btnl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--g);color:var(--g);font-weight:700;cursor:pointer;background:var(--pn)}
@@ -195,7 +195,7 @@ const maskId=s=>String(s).replace(/^(\d{6})-?(\d)[\d*]{6}$/,'$1-$2******');
 const blank=()=>({name:'',id:'',addr:'',kind:'보통주',shares:'',note:''});
 const clone=o=>JSON.parse(JSON.stringify(o));
 const KEY='jumin-register-v1';
-const VER='1.5';
+const VER='1.4';
 
 const fresh=()=>({form:'std',co:{name:'',bizno:'',corpno:'',addr:'',ceo:'',par:'',total:''},base:today(),made:'',mask:false,note:true,cnote:true,rows:[blank()],reg:null,chg:null});
 let S=fresh();
@@ -747,12 +747,12 @@ function previewStd(c){
   const co=S.co,idf=v=>S.mask?maskId(v):v;
   $('#pv').innerHTML=`<div class="std"><h3>주 주 명 부</h3>
 <table><colgroup><col style="width:20.6%"><col style="width:31.6%"><col style="width:22%"><col style="width:25.8%"></colgroup>
-<tr><td>주 주 명</td><td>주민등록번호</td><td>소유주식의 종류</td><td>소유주식의 수</td></tr>
+<tr class="hd"><td>주 주 명</td><td>주민등록번호</td><td>소유주식의 종류</td><td>소유주식의 수</td></tr>
 ${c.rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(idf(r.id))}</td><td>${esc(kindTxt(r.kind))}</td><td>${fmt(num(r.shares))}주</td></tr>`).join('')}
 <tr><td>계</td><td></td><td></td><td>${fmt(c.sum)}주</td></tr></table>
 <p class="m">1주의 금액:${c.par?fmt(c.par)+'원':''}</p><p class="m">위는 당회사의 주주명부임이 틀림없음.</p>
 <p class="foot" style="margin-top:28px">${esc(kd(S.made||S.base))}</p>
-<p class="foot">${esc(co.name)}</p><p class="foot">대표이사&nbsp;&nbsp;&nbsp;&nbsp;${esc(co.ceo)}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[직인]</p></div>`;
+<p class="rco">${esc(co.name)}</p><p class="rce">대표이사&nbsp;&nbsp;&nbsp;&nbsp;${esc(co.ceo)}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="seal">[직인]</span></p></div>`;
 }
 // ---------- Word 만들기 ----------
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
@@ -770,24 +770,25 @@ function zip(files){
 }
 const X=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
-const run=(t,o={})=>`<w:r><w:rPr>${o.f?`<w:rFonts w:ascii="${o.f}" w:eastAsia="${o.f}" w:hAnsi="${o.f}"/>`:''}${o.b?'<w:b/>':''}${o.sp?`<w:spacing w:val="${o.sp}"/>`:''}<w:sz w:val="${o.sz||20}"/><w:szCs w:val="${o.sz||20}"/></w:rPr><w:t xml:space="preserve">${X(t)}</w:t></w:r>`;
+const run=(t,o={})=>`<w:r><w:rPr>${o.f?`<w:rFonts w:ascii="${o.f}" w:eastAsia="${o.f}" w:hAnsi="${o.f}"/>`:''}${o.b?'<w:b/>':''}${o.c?`<w:color w:val="${o.c}"/>`:''}${o.sp?`<w:spacing w:val="${o.sp}"/>`:''}<w:sz w:val="${o.sz||20}"/><w:szCs w:val="${o.sz||20}"/></w:rPr><w:t xml:space="preserve">${X(t)}</w:t></w:r>`;
 const par=(runs,o={})=>`<w:p><w:pPr><w:spacing w:before="${o.before||0}" w:after="${o.after||0}"/>${o.jc?`<w:jc w:val="${o.jc}"/>`:''}</w:pPr>${runs}</w:p>`;
-const cell=(t,w,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.span?`<w:gridSpan w:val="${o.span}"/>`:''}${o.fill?`<w:shd w:val="clear" w:color="auto" w:fill="E8F3EC"/>`:''}<w:vAlign w:val="center"/></w:tcPr>${par(run(t,{b:o.b,sz:o.sz||18,f:o.f}),{jc:o.jc||'center',before:30,after:30})}</w:tc>`;
+const cell=(t,w,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.span?`<w:gridSpan w:val="${o.span}"/>`:''}${o.fill?`<w:shd w:val="clear" w:color="auto" w:fill="${typeof o.fill==='string'?o.fill:'E8F3EC'}"/>`:''}<w:vAlign w:val="center"/></w:tcPr>${par(run(t,{b:o.b,sz:o.sz||18,f:o.f}),{jc:o.jc||'center',before:30,after:30})}</w:tc>`;
 const trow=(cells,h,ht)=>`<w:tr><w:trPr><w:trHeight w:val="${ht||420}"/>${h?'<w:tblHeader/>':''}</w:trPr>${cells}</w:tr>`;
 const bd=['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="4" w:space="0" w:color="333333"/>`).join('');
 const table=(grid,rows)=>`<w:tbl><w:tblPr><w:tblW w:w="${grid.reduce((a,b)=>a+b,0)}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="60" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${grid.map(g=>`<w:gridCol w:w="${g}"/>`).join('')}</w:tblGrid>${rows.join('')}</w:tbl>`;
 function bodyStd(){
-  const c=calc(),co=S.co,idf=v=>S.mask?maskId(v):v,G='굴림체',B='바탕';
+  // 사무소 양식 — 한글 주주명부 서식(주식회사 메디프렌즈팜_주주명부_서식.hwp)과 같은 글꼴·크기·색·정렬
+  const c=calc(),co=S.co,idf=v=>S.mask?maskId(v):v,G='굴림체',M='맑은 고딕';
   const g=[1865,2852,1993,2330],o={f:G,sz:22};
-  const rows=[trow(['주 주 명','주민등록번호','소유주식의 종류','소유주식의 수'].map((h,i)=>cell(h,g[i],o)).join(''),true,556)];
+  const rows=[trow(['주 주 명','주민등록번호','소유주식의 종류','소유주식의 수'].map((h,i)=>cell(h,g[i],{...o,fill:'FAFABF'})).join(''),true,556)];
   c.rows.forEach(r=>rows.push(trow([r.name,idf(r.id),kindTxt(r.kind),fmt(num(r.shares))+'주'].map((x,i)=>cell(x,g[i],o)).join(''),false,556)));
-  rows.push(trow([ '계','','',fmt(c.sum)+'주'].map((x,i)=>cell(x,g[i],o)).join(''),false,556));
+  rows.push(trow(['계','','',fmt(c.sum)+'주'].map((x,i)=>cell(x,g[i],o)).join(''),false,556));
   return {body:par('',{after:200})+par(run('주  주   명  부',{b:1,sz:40,f:G}),{jc:'center',after:900})+table(g,rows)
-    +par(run(`1주의 금액:${c.par?fmt(c.par)+'원':''}`,{sz:20,f:B}),{before:300,after:120})
-    +par(run('위는 당회사의 주주명부임이 틀림없음.',{sz:20,f:B}),{after:900})
-    +par(run(kd(S.made||S.base),{sz:22,f:B}),{jc:'center',after:600})
-    +par(run(co.name,{sz:24,f:B}),{jc:'center',after:300})
-    +par(run(`대표이사    ${co.ceo}     [직인]`,{sz:22,f:B}),{jc:'center'}),
+    +par(run(`1주의 금액:${c.par?fmt(c.par)+'원':''}`,{sz:24,f:G}),{before:300,after:120})
+    +par(run('위는 당회사의 주주명부임이 틀림없음.',{sz:24,f:G}),{after:900})
+    +par(run(kd(S.made||S.base),{sz:22,f:G}),{jc:'center',after:600})
+    +par(run(co.name,{sz:28,f:M}),{jc:'right',after:300})
+    +par(run(`대표이사    ${co.ceo}     `,{sz:24,f:G})+run('[직인]',{sz:24,f:G,c:'FFA45F'}),{jc:'right'}),
     mar:'<w:pgMar w:top="1701" w:right="1417" w:bottom="1247" w:left="1417" w:header="851" w:footer="567" w:gutter="0"/>'};
 }
 function docx(){
