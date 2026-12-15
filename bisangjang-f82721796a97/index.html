@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>비상장주식 간편평가</title>
-<meta name="claude:search" content="비상장주식 1주당 가액을 상증법 보충적 평가방법으로 간편 계산하는 세무사 사무소 직원용 도구. 손익계산서·재무상태표 엑셀 파일을 올리면 숫자를 읽어 채우고, 순손익가치·순자산가치·가중평균과 저가·고가 양도 검토와 양도소득세 신고 입력 화면에 넣을 값까지 보여 준다. 세무조정은 반영하지 않는 장부 기준 계산기이며 초록 톤 화면이다.">
+<meta name="claude:search" content="비상장주식 1주당 가액을 상증법 보충적 평가방법으로 간편 계산하는 세무사 사무소 직원용 도구. 손익계산서·재무상태표 엑셀 파일을 올리면 숫자를 읽어 채우고, 순손익가치·순자산가치·가중평균과 저가·고가 양도 검토와 양도소득세 신고 입력 화면에 넣을 값까지 보여 준다. 아래에는 거래처에 설명할 주주 변경(주식 양도) 진행 안내가 단계별로 실려 있다. 세무조정은 반영하지 않는 장부 기준 계산기이며 초록 톤 화면이다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
 :root{ /* 레이아웃: 왼쪽 입력, 오른쪽 고정 결과 패널. 초록 단일 강조색 */
@@ -38,7 +38,7 @@ input,select,button{font:inherit;color:inherit}
 </style>
 <header class="top">
   <div>
-    <h1>비상장주식 간편평가<span class="ver">v1.3</span></h1>
+    <h1>비상장주식 간편평가<span class="ver">v1.4</span></h1>
     <p>원제우세무사사무소 직원용 · 상증법 보충적 평가 · 장부 기준(세무조정 미반영)</p>
   </div>
 </header>
@@ -222,6 +222,79 @@ input.num{text-align:right;font-variant-numeric:tabular-nums}
 </aside>
 </main>
 
+<style>
+.guideWrap{max-width:1180px;margin:0 auto;padding:0 20px 48px}
+.guide h2{font-size:19px}
+.guide .lead{color:var(--muted);font-size:13.5px;margin:4px 0 16px;max-width:65ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:st}
+.steps>li{counter-increment:st;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.steps>li::before{content:counter(st);width:28px;height:28px;border-radius:50%;background:var(--green);color:var(--panel);font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps h3{font-size:15px;font-weight:700;margin-bottom:3px}
+.steps p{margin:0 0 4px;font-size:13.5px;max-width:70ch}
+.who{font-size:11.5px;font-weight:650;color:var(--green);background:var(--green-soft);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.gcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px}
+.gbox{border:1px solid var(--line);border-radius:9px;padding:14px;min-width:0}
+.gbox h3{font-size:14.5px;font-weight:700;margin-bottom:8px}
+.gbox ol,.gbox ul{margin:0;padding-left:20px;font-size:13.5px}
+.gbox li{margin-bottom:4px}
+.gbox p{margin:0 0 6px;font-size:13.5px}
+.gtbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.gtbl th,.gtbl td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.gtbl th{color:var(--muted);font-weight:600;font-size:12.5px}
+.small{font-size:12.5px;color:var(--muted)}
+</style>
+<div class="guideWrap">
+<section class="card guide" id="guide">
+  <h2>주주 변경(주식 양도) 진행 안내</h2>
+  <p class="lead">기존 주주가 보유 주식을 다른 분께 넘길 때의 진행 순서입니다. 계약서 작성과 양도대금 지급이 모두 끝나야 주주명부가 바뀌고, 변경된 주주명부는 그 뒤에 확인할 수 있습니다.</p>
+  <ol class="steps">
+    <li><div><h3>양도가액 결정 (계약 전 상의)</h3>
+      <p>특수관계인(가족·임원 등) 간 거래이거나 시가보다 낮거나 높게 양도하면 증여세 문제가 생길 수 있습니다. 양도가액을 정하기 전에 사무소와 먼저 상의하고, 필요하면 주식 평가를 합니다.</p>
+      <p>정관에 주식 양도 시 이사회 승인 규정이 있으면 이사회 승인 의사록도 함께 준비합니다.</p></div></li>
+    <li><div><h3>주식양수도계약서 작성</h3>
+      <p>양도인·양수인, 주식 수, 1주당 양도가액, 총 양도가액, 양도일(대금 지급일)을 적고 양측이 날인합니다.</p>
+      <p>주주가 미성년자이면 법정대리인(친권자)이 대신 계약합니다. 부모가 혼인 중이면 부·모 두 사람 명의로 적고 날인하며, 미성년자 기준 기본증명서(상세)와 가족관계증명서(상세)를 준비합니다.</p></div></li>
+    <li><div><h3>양도대금 지급</h3>
+      <p>반드시 계좌이체로 지급하고 이체 내역을 보관합니다. 실제 거래였다는 증빙이 됩니다.</p>
+      <p>양수인이 가족에게서 받은 돈으로 대금을 내면 그 돈은 증여에 해당합니다. 양수인이 미성년자·배우자·자녀이면 대금 출처를 미리 알려 주세요.</p></div></li>
+    <li><div><h3>주주명부 변경</h3>
+      <p>대금 지급이 끝나면 바로 법인 주주명부를 새 주주 기준으로 수정합니다.</p>
+      <p>주주 변경은 법인등기 사항이 아니어서 따로 등기하지 않습니다. 임원이 함께 바뀌는 경우에만 변경등기를 합니다.</p></div></li>
+    <li><div><h3>증권거래세 신고·납부<span class="who">양도인</span></h3>
+      <p>양도가액의 0.35%이며, 손해를 보고 팔아도 납부 대상입니다.</p></div></li>
+    <li><div><h3>양도소득세 예정신고<span class="who">양도인</span></h3>
+      <p>증권거래세와 같은 기한에 신고합니다. 양도차익이 없어도 신고 대상입니다.</p>
+      <p>세율은 보유 지분율과 회사 규모에 따라 달라지므로 신고 전에 예상 세액을 계산해 안내합니다. 양도소득세의 10%가 지방소득세로 함께 부과됩니다.</p></div></li>
+    <li><div><h3>법인세 신고 시 반영<span class="who">사무소 처리</span></h3>
+      <p>다음 해 법인세 신고 때 주식등변동상황명세서에 변동 내역을 반영합니다.</p></div></li>
+  </ol>
+  <div class="gcols">
+    <div class="gbox">
+      <h3>신고·납부 기한</h3>
+      <table class="gtbl"><thead><tr><th>양도일(대금 지급일)</th><th>증권거래세·양도소득세 신고기한</th></tr></thead>
+      <tbody><tr><td>1월 ~ 6월</td><td>같은 해 8월 31일</td></tr><tr><td>7월 ~ 12월</td><td>다음 해 2월 말일</td></tr></tbody></table>
+      <p class="small" style="margin-top:8px">기한이 휴일이면 다음 영업일까지입니다.</p>
+    </div>
+    <div class="gbox">
+      <h3>준비할 서류</h3>
+      <ol>
+        <li>주식양수도계약서 사본</li>
+        <li>양도대금 이체 내역</li>
+        <li>양도인·양수인 인적사항 (성명, 주민등록번호, 주소)</li>
+        <li>계약서에 날인한 사람의 인감증명서 (미성년자 주주는 법정대리인)</li>
+        <li>미성년자 주주가 있으면 기본증명서(상세)·가족관계증명서(상세)</li>
+        <li>양도인의 주식 취득 당시 자료 (설립 시 주금 납입 내역, 이전 양수 계약서 등)</li>
+        <li>변경 후 주주명부 (해당 시 이사회 의사록)</li>
+      </ol>
+    </div>
+    <div class="gbox">
+      <h3>과점주주 취득세 확인</h3>
+      <p>양수 후 양수인과 특수관계인의 지분 합계가 50%를 넘게 되면 회사가 보유한 부동산·차량 등에 과점주주 취득세가 과세될 수 있습니다(60일 이내 신고). 계약 전에 지분율을 확인합니다.</p>
+    </div>
+  </div>
+</section>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 (function(){
@@ -382,7 +455,7 @@ function render(){
   if(gain<=0)note(fn,"ok","양도차익이 없어 세액은 0원이지만 예정신고는 해야 합니다.");
   note(fn,"warn","대주주는 지분율 4% 이상으로만 판정했습니다. 시가총액 기준과 판정 기준일(직전 사업연도 종료일)은 따로 확인하세요.");
   note(fn,"ok","첨부: 주식양도양수계약서, 대금 이체내역, 취득가액 증빙(주금납입·주주명부). 증권거래세는 별도 신고서로 같은 기한에 신고합니다.");
-  var head="[비상장주식 간편평가 v1.3] "+($("corp").value||"")+" / 평가기준일 "+($("basis").value||"-")+" / "+r.method;
+  var head="[비상장주식 간편평가 v1.4] "+($("corp").value||"")+" / 평가기준일 "+($("basis").value||"-")+" / "+r.method;
   lastText=head+"\n"+lines.join("\n")+"\n※ 장부 기준, 세무조정 미반영";
 }
 
