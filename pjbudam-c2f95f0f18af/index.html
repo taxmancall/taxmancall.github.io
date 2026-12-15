@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 추가 시 부담 시뮬레이터</h1>
-  <span class="ver">v1.47 · 2026.12.15</span>
+  <span class="ver">v1.48 · 2026.12.15</span>
 </div></header>
 
 <style>
@@ -269,7 +269,7 @@ table.pj td.m{text-align:right;white-space:nowrap;font-weight:600;padding-right:
 </section>
 
 <section class="card">
-  <h2>늘어난 마진은 어디로 가나</h2>
+  <h2 id="barH2">늘어난 마진은 어디로 가나</h2>
   <div class="bar" id="bar" role="img" aria-label="늘어난 마진의 구성"></div>
   <div class="lg" id="lg"></div>
   <div style="margin-top:12px" id="pills"></div>
@@ -352,7 +352,7 @@ table.r{min-width:0!important}
   <ul>
     <li>소득금액(마진 × 지분율)에서 1인당 소득공제(기본값: 본인 기본공제 150만원)를 뺀 금액이 과세표준입니다. 세액공제 기본값 7만원은 표준세액공제(소득세법 제59조의4 제9항)이고, 성실사업자는 12만원입니다. 다른 소득과 그 밖의 공제는 반영하지 않습니다.</li>
     <li>종합소득세율은 소득세법 제55조 제1항(시행 2026.7.1. 현행), 지방소득세는 종합소득세의 10%입니다. 표의 "적용 세율"은 1인 과세표준이 속한 구간의 최고세율(한계세율)이고, 공동사업자 지분이 다르면 사람별로 나눠 표시합니다.</li>
-    <li><b>건강보험·국민연금은 추정치입니다.</b> 지역가입자는 소득 외에 재산과 공단의 부과 시점에 따라 달라져서 정확한 금액을 미리 알 수 없습니다. 여기서는 소득금액에 요율만 곱했습니다. 지역가입자(직원 없는 대표자) 기준이고 전액 본인 부담입니다. 건강보험은 소득분만 계산합니다. 재산분은 프로젝트와 무관하게 같아서 증가액에는 영향이 없습니다. 2027년 월 상한은 고시 전이라 2026년 금액을 넣었습니다.</li>
+    <li><b>건강보험·국민연금은 추정치입니다.</b> 지역가입자는 소득 외에 재산과 공단의 부과 시점에 따라 달라져서 정확한 금액을 미리 알 수 없습니다. 여기서는 소득금액에 요율만 곱했습니다. 지역가입자(직원 없는 대표자) 기준이고 전액 본인 부담입니다. 건강보험은 소득분만 계산합니다. 재산분은 프로젝트와 무관하게 같아서 증가액에는 영향이 없습니다. 월 상한(2026년 고시 459만 1,740원, 2027년분은 고시 전)을 계산에 넣었지만, 1인 소득금액이 연 7.6억원을 넘어야 걸려서 이 검토 범위에서는 적용되지 않습니다.</li>
     <li>국민연금 기준소득월액 상한 659만원은 2026.7.~2027.6. 적용분입니다. 2027.7.에 다시 조정됩니다.</li>
     <li>지역가입자 건강보험료는 종합소득세 신고 소득이 다음 해 11월분부터 1년간 반영됩니다. 프로젝트가 끝나 소득이 줄면 조정 신청을 검토합니다.</li>
     <li class="int">추계 소득금액은 소득세법 시행령 제143조 제3항, 배율(복식 3.4배·간편 2.8배)은 시행규칙 제67조 기준입니다. 배율 비교는 2027년 귀속분까지 적용됩니다.</li>
@@ -430,10 +430,13 @@ function person(income,R,ded,opt,noSJ){
 const KEYS=[["inc","소득금액"],["tax","종합소득세"],["loc","지방소득세"],["hl","건강보험"],["ltc","장기요양"],["pen","국민연금"]];
 function tableHTML(a,b){
   let h="<thead><tr><th></th><th>평소</th><th>프로젝트 포함</th><th>증가</th></tr></thead><tbody>";
-  for(const [k,nm] of KEYS)h+=`<tr class="${k=="inc"?"inc":""}"><td>${nm}</td><td class="num">${fmt(a[k])}</td><td class="num">${fmt(b[k])}</td><td class="num up">${fmt(b[k]-a[k])}</td></tr>`;
-  h+=`<tr class="sum tot"><td>부담 합계</td><td class="num">${fmt(a.tot)}</td><td class="num">${fmt(b.tot)}</td><td class="num">${fmt(b.tot-a.tot)}</td></tr></tbody>`;
+  for(const [k,nm] of KEYS)h+=`<tr class="${k=="inc"?"inc":""}"><td>${nm}</td><td class="num">${fmt(a[k])}</td><td class="num">${fmt(b[k])}</td><td class="num up">${fmt(won()?b[k]-a[k]:R4(b[k])-R4(a[k]))}</td></tr>`;
+  const fa=foot([a.tax,a.loc,a.hl,a.ltc,a.pen],a.tot),fb=foot([b.tax,b.loc,b.hl,b.ltc,b.pen],b.tot);
+  h+=`<tr class="sum tot"><td>부담 합계</td><td class="num">${fmt(fa)}</td><td class="num">${fmt(fb)}</td><td class="num">${fmt(fb-fa)}</td></tr></tbody>`;
   return h;
 }
+const R4=v=>Math.round(v/1e4)*1e4, won=()=>$("wonUnit")&&$("wonUnit").checked;
+function foot(parts,exact){return won()?exact:parts.reduce((s,v)=>s+R4(v),0)}
 function sumP(list){const o={inc:0,tax:0,loc:0,hl:0,ltc:0,pen:0,sj:0,tot:0};for(const p of list)for(const k in o)o[k]+=p[k];return o}
 
 function drawProjects(){
@@ -482,12 +485,13 @@ function run(){
    for(const st of steps){cR+=st.r;cM+=st.m;cs.push({n:st.n,r:cR,m:cM,t:tot(cM)})}
    const sg=v=>`<span class="${v>0?"up-c":v<0?"dn-c":""}">${(v>0?"+":"")+fmt(v)}</span>`;
    const rw=(nm,f,cls)=>`<tr class="${cls||""}"><td>${nm}</td>`+cs.map((c,k)=>`<td class="num">${f(c,k)}</td>`).join("")+"</tr>";
+   cs.forEach(c=>c.ft=foot([c.t.tax+c.t.loc,c.t.hl+c.t.ltc,c.t.pen],c.t.tot));
    $("tStep").innerHTML="<thead><tr><th></th>"+cs.map((c,k)=>`<th>${k?"여기까지 반영<br>":""}${esc(c.n)}</th>`).join("")+"</tr></thead><tbody>"+
      rw("누적 매출",c=>r2(c.r)+"억","inc")+rw("누적 마진",c=>r2(c.m)+"억","inc")+
      rw("소득세+지방세",c=>fmt(c.t.tax+c.t.loc))+rw("건강·요양 (추정)",c=>fmt(c.t.hl+c.t.ltc))+rw("국민연금 (추정)",c=>fmt(c.t.pen))+
-     rw("부담 합계",c=>fmt(c.t.tot),"sum tot")+
-     rw("이 단계에서 늘어난 부담",(c,k)=>k?sg(c.t.tot-cs[k-1].t.tot):"–")+
-     rw("평소 대비 증가",(c,k)=>k?sg(c.t.tot-A.tot):"–","inc")+"</tbody>";}
+     rw("부담 합계",c=>fmt(c.ft),"sum tot")+
+     rw("이 단계에서 늘어난 부담",(c,k)=>k?sg(c.ft-cs[k-1].ft):"–")+
+     rw("평소 대비 증가",(c,k)=>k?sg(c.ft-cs[0].ft):"–","inc")+"</tbody>";}
   const pc=(b,m)=>m>0?(b/m*100).toFixed(1)+"%":"–";
   $("tExp").innerHTML=`<thead><tr><th></th><th>경비 반영 전</th><th>경비 반영 후</th><th>차이</th></tr></thead><tbody>
 <tr class="inc"><td>추가 경비</td><td class="num">–</td><td class="num">${fmt(exp*EOK)}</td><td class="num">${fmt(exp*EOK)}</td></tr>
@@ -497,6 +501,7 @@ function run(){
 <tr class="sum"><td>실제 남는 돈</td><td class="num">${fmt(dMar0-dBur0)}</td><td class="num">${fmt(dMar-dBur)}</td><td class="num">${fmt((dMar-dBur)-(dMar0-dBur0))}</td></tr></tbody>`;
   {const mp=expenses.some(x=>(x.pl==2||x.pl==3)&&x.a),tag=exp?(mp?"추가 경비 1안 반영 기준":"추가 경비 반영 후 기준"):"추가 경비 반영 전 기준";
    $("tileNote").textContent="요약 · 평소 대비 · "+tag;
+   $("barH2").textContent=`늘어난 마진은 어디로 가나 (평소 대비 증가분, ${tag.replace(" 기준","")})`;
    $("exH2").textContent=`추가 경비${mp?" 1안을":"를"} 넣으면 (평소 대비 증가분, 합산)`;}
   $("tMar").textContent=fmt(dMar);
   $("tBur").textContent=fmt(dBur);
@@ -521,7 +526,7 @@ function run(){
     const okR=isFinite(rS)&&isFinite(rG), mult=dbl?3.4:2.8, gE=dbl?rG/2:rG;
     const scen=(inc,est,rev)=>{const ps=shares.map(s=>person(inc*EOK*s/100,R,ded,opt,est&&dbl));const t=sumP(ps);let pen=0;
       if(est&&$("penOn").checked)ps.forEach((p,i)=>{pen+=Math.max(p.tax*.2,dbl?rev*EOK*shares[i]/100*7/10000:0)*1.1});
-      return{rev:rev*EOK,inc:inc*EOK,sj:t.sj,tx:t.tax+t.loc,pen,hl:t.hl+t.ltc,pn:t.pen,tot:t.tot+pen}};
+      return{rev:rev*EOK,inc:inc*EOK,sj:t.sj,tx:t.tax+t.loc,pen,hl:t.hl+t.ltc,pn:t.pen,tot:foot([t.tax+t.loc,pen,t.hl+t.ltc,t.pen],t.tot+pen)}};
     const estI=(rev,m)=>{const g=Math.max(0,rev-m-rev*gE/100),s2=rev*(1-rS/100)*mult;return g<=s2?[g,"기준경비율"]:[s2,"단순경비율×"+mult+"배"]};
     const e2=okR?estI(aRev,mainBase):null,e3=okR?estI(aRev,main):null;
     const P=scen(bMar,false,bRev), base=P.tot;
