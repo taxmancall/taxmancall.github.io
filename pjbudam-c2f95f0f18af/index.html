@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 추가 시 부담 시뮬레이터</h1>
-  <span class="ver">v1.46 · 2026.12.15</span>
+  <span class="ver">v1.47 · 2026.12.15</span>
 </div></header>
 
 <style>
@@ -351,7 +351,7 @@ table.r{min-width:0!important}
   <h2>전제와 근거</h2>
   <ul>
     <li>소득금액(마진 × 지분율)에서 1인당 소득공제(기본값: 본인 기본공제 150만원)를 뺀 금액이 과세표준입니다. 세액공제 기본값 7만원은 표준세액공제(소득세법 제59조의4 제9항)이고, 성실사업자는 12만원입니다. 다른 소득과 그 밖의 공제는 반영하지 않습니다.</li>
-    <li>종합소득세율은 소득세법 제55조 제1항(시행 2026.7.1. 현행), 지방소득세는 종합소득세의 10%입니다.</li>
+    <li>종합소득세율은 소득세법 제55조 제1항(시행 2026.7.1. 현행), 지방소득세는 종합소득세의 10%입니다. 표의 "적용 세율"은 1인 과세표준이 속한 구간의 최고세율(한계세율)이고, 공동사업자 지분이 다르면 사람별로 나눠 표시합니다.</li>
     <li><b>건강보험·국민연금은 추정치입니다.</b> 지역가입자는 소득 외에 재산과 공단의 부과 시점에 따라 달라져서 정확한 금액을 미리 알 수 없습니다. 여기서는 소득금액에 요율만 곱했습니다. 지역가입자(직원 없는 대표자) 기준이고 전액 본인 부담입니다. 건강보험은 소득분만 계산합니다. 재산분은 프로젝트와 무관하게 같아서 증가액에는 영향이 없습니다. 2027년 월 상한은 고시 전이라 2026년 금액을 넣었습니다.</li>
     <li>국민연금 기준소득월액 상한 659만원은 2026.7.~2027.6. 적용분입니다. 2027.7.에 다시 조정됩니다.</li>
     <li>지역가입자 건강보험료는 종합소득세 신고 소득이 다음 해 11월분부터 1년간 반영됩니다. 프로젝트가 끝나 소득이 줄면 조정 신청을 검토합니다.</li>
@@ -412,6 +412,7 @@ function drawExp(){
 }
 
 const r2=v=>Math.round(v*100)/100;
+function mRate(b){if(b<=0)return 0;for(const [hi,rt] of BR)if(b<=hi)return rt;return .45}
 function tax(b){b=Math.max(0,b);let lo=0;for(const [hi,rt,base] of BR){if(b<=hi)return base+(b-lo)*rt;lo=hi}return 0}
 function fmt(w){if($("wonUnit")&&$("wonUnit").checked){const v=Math.round(w);return (v<0?"−":"")+Math.abs(v).toLocaleString()+"원"}const neg=w<0;w=Math.round(Math.abs(w)/MAN);const e=Math.floor(w/1e4),m=w%1e4;let s=e?(e+"억"+(m?" "+m.toLocaleString()+"만":"")):(m.toLocaleString()+"만");return (neg?"−":"")+s}
 function num(id){const v=parseFloat($(id).value);return isFinite(v)?v:0}
@@ -530,7 +531,7 @@ function run(){
       const rw=(nm,f,cls)=>`<tr class="${cls||""}"><td>${nm}</td>`+cols.map((c,i)=>`<td class="num ${i==bi?"best":""}">${c[1]?f(c[1],i,c[2]):"–"}</td>`).join("")+"</tr>";
       const hasEx=cols.some(c=>c[2]&&c[2].ex);
       $(tid).innerHTML="<thead><tr><th></th>"+cols.map((c,i)=>`<th class="${i==bi?"best":""}">${c[0]}${i==bi?'<br><span class="badge">유리</span>':""}</th>`).join("")+"</tr></thead><tbody>"+
-        rw("매출",c=>fmt(c.rev))+rw("상품매입",(c,i,x)=>fmt(x.buy*EOK))+rw("판관비",(c,i,x)=>x.est?"경비율 "+fmt(x.sga*EOK):fmt(x.sga*EOK))+(hasEx?(items||[]).map(x=>`<tr class="exr"><td style="padding-left:18px">· ${esc(x.n)} <span>(${esc((projects.find(p=>p.id==x.p)||{n:"공통"}).n)})</span></td>${cols.map((c,k)=>`<td class="num">${x.inc[k]?fmt(x.a*EOK):"–"}</td>`).join("")}</tr>`).join("")+rw("추가 경비 계",(c,i,x)=>fmt((x.ex||0)*EOK),"exs"):"")+rw("마진 (소득금액)",c=>fmt(c.inc),"sum")+rw("마진율",c=>c.rev>0?(c.inc/c.rev*100).toFixed(1)+"%":"–","exs")+rw("중특 세액감면",c=>c.sj?`<span class="dn-c">−${fmt(c.sj)}</span>`:fmt(0),"inc")+rw("소득세+지방세 (감면 후)",c=>fmt(c.tx))+(cols.some(c=>c[1]&&c[1].pen)?rw("추계 가산세",c=>c.pen?`<span class="up-c">${fmt(c.pen)}</span>`:fmt(0)):"")+rw("건강·요양 (추정)",c=>fmt(c.hl))+rw("국민연금 (추정)",c=>fmt(c.pn))+rw("부담 합계",c=>fmt(c.tot),"sum tot")+
+        rw("매출",c=>fmt(c.rev))+rw("상품매입",(c,i,x)=>fmt(x.buy*EOK))+rw("판관비",(c,i,x)=>x.est?"경비율 "+fmt(x.sga*EOK):fmt(x.sga*EOK))+(hasEx?(items||[]).map(x=>`<tr class="exr"><td style="padding-left:18px">· ${esc(x.n)} <span>(${esc((projects.find(p=>p.id==x.p)||{n:"공통"}).n)})</span></td>${cols.map((c,k)=>`<td class="num">${x.inc[k]?fmt(x.a*EOK):"–"}</td>`).join("")}</tr>`).join("")+rw("추가 경비 계",(c,i,x)=>fmt((x.ex||0)*EOK),"exs"):"")+rw("마진 (소득금액)",c=>fmt(c.inc),"sum")+rw("마진율",c=>c.rev>0?(c.inc/c.rev*100).toFixed(1)+"%":"–","exs")+rw("적용 세율 (국세, 1인)",c=>{const rs=[...new Set(shares.map(sh=>Math.round(mRate(c.inc*sh/100-ded)*100)))];return `<b>${rs.map(r=>r+"%").join(" / ")}</b>`},"exs")+rw("중특 세액감면",c=>c.sj?`<span class="dn-c">−${fmt(c.sj)}</span>`:fmt(0),"inc")+rw("소득세+지방세 (감면 후)",c=>fmt(c.tx))+(cols.some(c=>c[1]&&c[1].pen)?rw("추계 가산세",c=>c.pen?`<span class="up-c">${fmt(c.pen)}</span>`:fmt(0)):"")+rw("건강·요양 (추정)",c=>fmt(c.hl))+rw("국민연금 (추정)",c=>fmt(c.pn))+rw("부담 합계",c=>fmt(c.tot),"sum tot")+
         rw("평소 대비 증가",(c,i)=>i==0&&!noBase?"–":sg(c.tot-base))+
         (ref?rw(refLabel||"반영 전 대비 (추가 경비 효과)",(c,i)=>i==0||!ref[i]?"–":sg(c.tot-ref[i].tot),"inc"):"")+"</tbody>"};
     const verdict=(bk,es)=>!es?"":(bk.tot<=es.tot?`장부가 유리합니다. 추계로 가면 ${fmt(es.tot-bk.tot)} 더 부담합니다.`:`추계가 유리합니다. 장부보다 ${fmt(bk.tot-es.tot)} 적습니다. 다만 세액공제·감면 배제 등 아래 불이익을 함께 봐야 합니다.`);
