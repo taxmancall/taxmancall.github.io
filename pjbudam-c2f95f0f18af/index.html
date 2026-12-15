@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="/staff/gate.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>원제우세무사 프로젝트 부담 시뮬레이터</title>
+<meta name="claude:search" content="개인 공동사업자의 매출과 마진이 프로젝트로 늘어날 때 종합소득세, 지방소득세, 건강보험료, 장기요양보험료, 국민연금이 얼마나 늘어나는지 계산하는 그린 톤 계산기. 평소 매출·마진, 프로젝트별 매출·원가, 지분율을 넣으면 1인당·합산 증가액과 부담률, 성실신고확인 대상 여부를 보여준다. 세금 시뮬레이터, 4대보험 계산기.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="원제우세무사">
+<meta property="og:title" content="원제우세무사 | 프로젝트 부담 시뮬레이터">
+<meta property="og:description" content="프로젝트로 매출·마진이 늘 때 세금·건강보험·국민연금 증감을 계산합니다.">
+<meta property="og:image" content="https://taxmancall.com/og-main.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 왼쪽 입력, 오른쪽 결과 2단. 좁은 화면에서는 1단. 사무소 그린 톤. */
+:root{--bg:#f3f7f4;--card:#ffffff;--ink:#16261d;--sub:#5b6e63;--line:#d5e2d9;--green:#2e7d4f;--green-d:#1f5c39;--green-l:#e3f1e8;--tax:#2e7d4f;--health:#c98a1b;--pension:#4a7fb5;--keep:#b9cdbf;--warn:#b4451f;--warn-l:#fbeae3;--font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101813;--card:#18231c;--ink:#e6efe9;--sub:#9db0a4;--line:#2b3a31;--green:#5cb884;--green-d:#8fd3ac;--green-l:#1f3327;--tax:#5cb884;--health:#e0a84a;--pension:#7fb0e0;--keep:#3a4d41;--warn:#f0906a;--warn-l:#3a221a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101813;--card:#18231c;--ink:#e6efe9;--sub:#9db0a4;--line:#2b3a31;--green:#5cb884;--green-d:#8fd3ac;--green-l:#1f3327;--tax:#5cb884;--health:#e0a84a;--pension:#7fb0e0;--keep:#3a4d41;--warn:#f0906a;--warn-l:#3a221a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55}
+h1,h2,h3{text-wrap:balance;margin:0}
+.num{font-variant-numeric:tabular-nums}
+input,select,button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--green);color:#fff;padding:18px 20px}
+.top .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.top .brand{font-weight:600;font-size:13px;opacity:.9}
+.top h1{font-size:21px;font-weight:700}
+.top .ver{margin-left:auto;font-size:12px;opacity:.85}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:18px;align-items:start}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h2{font-size:15px;font-weight:700;color:var(--green-d);margin-bottom:10px}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+</style>
+<header class="top"><div class="in">
+  <span class="brand">원제우세무사</span>
+  <h1>프로젝트 부담 시뮬레이터</h1>
+  <span class="ver">v1.3 · 2026.12.15</span>
+</div></header>
+
+<div class="wrap">
+<div class="col">
+
+<style>
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.f{display:flex;flex-direction:column;gap:3px;flex:1;min-width:110px}
+.f label{font-size:12px;color:var(--sub)}
+.f input,.f select{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:7px 9px;width:100%}
+.f input[type=number]{text-align:right}
+.hint{font-size:12px;color:var(--sub);margin-top:6px}
+table.pj{width:100%;border-collapse:collapse;margin-top:2px}
+table.pj th{white-space:nowrap;font-size:12px;color:var(--sub);font-weight:500;text-align:right;padding:2px 4px}
+table.pj th:first-child{text-align:left}
+table.pj td{padding:3px 2px}
+table.pj input{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 7px;width:100%;min-width:0}
+table.pj input[type=number]{text-align:right}
+table.pj td.m{text-align:right;white-space:nowrap;font-weight:600;padding-right:4px}
+.btn{border:1px solid var(--green);background:transparent;color:var(--green-d);border-radius:6px;padding:6px 12px;cursor:pointer;font-weight:600}
+.btn:hover{background:var(--green-l)}
+.btn.x{border-color:var(--line);color:var(--sub);padding:4px 8px;font-weight:400}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:10px}
+.sharewarn{color:var(--warn);font-size:12px;margin-top:6px}
+</style>
+<section class="card">
+  <div class="row siteonly" hidden style="margin-bottom:12px">
+    <button class="btn" id="save" type="button">파일로 저장</button>
+    <button class="btn" id="load" type="button">불러오기</button>
+    <input id="loadFile" type="file" accept=".json,application/json" hidden>
+    <span class="hint" id="ioMsg" style="margin:0;align-self:center"></span>
+  </div>
+  <div class="f" style="margin-bottom:12px"><label for="client">거래처 (저장 파일·PDF 이름에 들어갑니다)</label><input id="client" type="text" style="text-align:left" placeholder="예: ○○상사"></div>
+  <h2>1. 평소 (연간, 억원)</h2>
+  <div class="row">
+    <div class="f"><label for="baseRev">매출</label><input id="baseRev" type="number" step="0.1" value="7"></div>
+    <div class="f"><label for="baseMar">마진 (기본 경비 차감 후)</label><input id="baseMar" type="number" step="0.1" value="1"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>2. 프로젝트 (억원)</h2>
+  <table class="pj"><thead><tr><th>이름</th><th>매출</th><th>원가</th><th>마진</th><th></th></tr></thead><tbody id="pjBody"></tbody></table>
+  <div class="row" style="margin-top:8px"><button class="btn" id="addPj" type="button">+ 프로젝트 추가</button></div>
+</section>
+
+<section class="card">
+  <h2>3. 추가 경비 (억원)</h2>
+  <table class="pj"><thead><tr><th>반영</th><th style="text-align:left">항목</th><th>금액</th><th></th></tr></thead><tbody id="exBody"></tbody></table>
+  <div class="row" style="margin-top:8px"><button class="btn" id="addEx" type="button">+ 경비 추가</button></div>
+  <p class="hint">위 마진은 기본 경비만 뺀 상태입니다. 여기 넣은 경비는 프로젝트 포함 쪽에서만 더 뺍니다. 체크를 끄면 그 항목은 빼고 계산합니다. 기부금은 필요경비 한도가 있으니 한도 내 금액만 넣으세요.</p>
+</section>
+
+<section class="card">
+  <h2>4. 공동사업자</h2>
+  <div class="row">
+    <div class="f"><label for="nP">인원</label><select id="nP"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+    <div class="f"><label for="ded">1인당 소득공제 (만원)</label><input id="ded" type="number" step="50" value="0"></div>
+  </div>
+  <div class="row" id="shares" style="margin-top:8px"></div>
+  <div class="sharewarn" id="shareWarn" hidden></div>
+  <label class="chk"><input type="checkbox" id="optDed"> <span>세금 계산에서 건강보험료·국민연금을 차감 (근사치)</span></label>
+</section>
+
+<section class="card">
+  <h2>5. 기준</h2>
+  <div class="row">
+    <div class="f"><label for="yr">귀속연도 요율</label><select id="yr"><option value="2026">2026년</option><option value="2027" selected>2027년</option></select></div>
+    <div class="f"><label for="ind">업종 (성실신고 기준)</label><select id="ind"><option value="15">도소매 등 · 15억</option><option value="7.5">제조·건설·음식 등 · 7.5억</option><option value="5">서비스·임대 등 · 5억</option></select></div>
+  </div>
+  <details style="margin-top:10px"><summary style="cursor:pointer;font-size:13px;color:var(--green-d);font-weight:600">요율 직접 수정</summary>
+    <div class="row" style="margin-top:8px">
+      <div class="f"><label for="rH">건강보험 %</label><input id="rH" type="number" step="0.01"></div>
+      <div class="f"><label for="rL">장기요양 % (소득 대비)</label><input id="rL" type="number" step="0.0001"></div>
+      <div class="f"><label for="rHC">건보 월 상한 (원)</label><input id="rHC" type="number" step="10"></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <div class="f"><label for="rP">국민연금 %</label><input id="rP" type="number" step="0.1"></div>
+      <div class="f"><label for="rPL">기준소득 하한 (만원)</label><input id="rPL" type="number"></div>
+      <div class="f"><label for="rPH">기준소득 상한 (만원)</label><input id="rPH" type="number"></div>
+    </div>
+  </details>
+</section>
+</div>
+
+<div class="col">
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile .k{font-size:12px;color:var(--sub)}
+.tile .v{font-size:21px;font-weight:700;margin-top:2px;white-space:nowrap}
+.tile.main{background:var(--green);border-color:var(--green);color:#fff}
+.tile.main .k{color:#fff;opacity:.9}
+.bar{display:flex;height:30px;border-radius:6px;overflow:hidden;margin-top:4px;background:var(--keep)}
+.bar div{height:100%;min-width:0}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;margin:2px 6px 2px 0}
+.pill.ok{background:var(--green-l);color:var(--green-d)}
+.pill.hit{background:var(--warn-l);color:var(--warn)}
+</style>
+<div class="tiles">
+  <div class="tile"><div class="k">늘어나는 마진</div><div class="v num" id="tMar"></div></div>
+  <div class="tile main"><div class="k">늘어나는 부담 (합산)</div><div class="v num" id="tBur"></div></div>
+  <div class="tile"><div class="k">부담률</div><div class="v num" id="tRate"></div></div>
+  <div class="tile"><div class="k">실제 남는 돈</div><div class="v num" id="tKeep"></div></div>
+</div>
+
+<section class="card">
+  <h2>늘어난 마진은 어디로 가나</h2>
+  <div class="bar" id="bar" role="img" aria-label="늘어난 마진의 구성"></div>
+  <div class="lg" id="lg"></div>
+  <div style="margin-top:12px" id="pills"></div>
+</section>
+
+<section class="card">
+  <h2>추가 경비를 넣으면 (평소 대비 증가분, 합산)</h2>
+  <div class="tw"><table class="r" id="tExp"></table></div>
+</section>
+
+<style>
+.tw{overflow-x:auto}
+table.r{width:100%;border-collapse:collapse;min-width:420px}
+table.r th,table.r td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+table.r th{font-size:12px;color:var(--sub);font-weight:500}
+table.r th:first-child,table.r td:first-child{text-align:left}
+table.r tr.sum td{font-weight:700;border-top:2px solid var(--green);border-bottom:none;color:var(--green-d)}
+table.r tr.inc td{color:var(--sub);font-size:13px}
+table.r td.up{font-weight:600}
+.ptitle{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.ptitle span{font-size:12px;color:var(--sub)}
+</style>
+<section class="card">
+  <div class="ptitle"><h2 style="margin:0">합산 (공동사업자 전체, 연간)</h2><span style="display:flex;gap:6px"><button class="btn siteonly" id="pdf" type="button" hidden>PDF 저장</button><button class="btn" id="copy" type="button">결과 복사</button></span></div>
+  <div class="tw"><table class="r" id="tTot"></table></div>
+</section>
+<section class="card">
+  <h2>프로젝트를 하나씩 더할 때 (합산, 연간)</h2>
+  <div class="tw"><table class="r" id="tStep" style="min-width:640px"></table></div>
+  <p class="hint">위에서부터 순서대로 더한 기준이고, 각 줄은 그 프로젝트 때문에 늘어나는 금액입니다. 누진세율 때문에 같은 마진이라도 뒤에 더한 프로젝트의 세금이 더 큽니다.</p>
+</section>
+<div id="partners" class="col"></div>
+
+<style>
+.notes{font-size:13px;color:var(--sub)}
+.notes ul{margin:6px 0 0;padding-left:18px}
+.notes li{margin-bottom:4px}
+.foot{font-size:12px;color:var(--sub);text-align:center;padding:4px 0}
+@media print{
+html:root:root:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#16261d;--sub:#5b6e63;--line:#d5e2d9;--green:#2e7d4f;--green-d:#1f5c39;--green-l:#e3f1e8;--tax:#2e7d4f;--health:#c98a1b;--pension:#4a7fb5;--keep:#b9cdbf;--warn:#b4451f;--warn-l:#fbeae3}
+@page{size:A4;margin:12mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:11.5px}
+.wrap{display:block;padding:10px 0 0}
+.col{gap:10px}.col+.col{margin-top:10px}
+.card,.tile{break-inside:avoid}
+.btn,details,.chk,.hint,table.pj td:last-child,table.pj th:last-child{display:none!important}
+.f input,.f select,table.pj input{border:none;background:transparent;padding:2px 0}
+table.r{min-width:0!important}
+}
+</style>
+<section class="card notes">
+  <h2>전제와 근거</h2>
+  <ul>
+    <li>소득금액(마진 × 지분율)에서 입력한 소득공제만 뺀 금액을 과세표준으로 봅니다. 다른 소득, 세액공제·감면은 반영하지 않습니다.</li>
+    <li>종합소득세율은 소득세법 제55조 제1항(시행 2026.7.1. 현행), 지방소득세는 종합소득세의 10%입니다.</li>
+    <li>건강보험·국민연금은 지역가입자(직원 없는 대표자) 기준이고 전액 본인 부담입니다. 건강보험은 소득분만 계산합니다. 재산분은 프로젝트와 무관하게 같아서 증가액에는 영향이 없습니다. 2027년 월 상한은 고시 전이라 2026년 금액을 넣었습니다.</li>
+    <li>국민연금 기준소득월액 상한 659만원은 2026.7.~2027.6. 적용분입니다. 2027.7.에 다시 조정됩니다.</li>
+    <li>지역가입자 건강보험료는 종합소득세 신고 소득이 다음 해 11월분부터 1년간 반영됩니다. 프로젝트가 끝나 소득이 줄면 조정 신청을 검토합니다.</li>
+    <li>성실신고확인은 공동사업장 전체의 해당 연도 수입금액으로 판단합니다(소득세법 시행령 제133조).</li>
+  </ul>
+</section>
+<p class="foot">원제우세무사사무소 · 032-321-4521 · 내부 검토용 추정치이며 신고 세액과 다를 수 있습니다.</p>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const EOK=1e8, MAN=1e4;
+const RATES={2026:{h:7.19,l:0.9448,hc:4591740,p:9.5,pl:41,ph:659},2027:{h:7.19,l:0.9994,hc:4591740,p:10,pl:41,ph:659}};
+const BR=[[14e6,.06,0],[50e6,.15,84e4],[88e6,.24,624e4],[150e6,.35,1536e4],[300e6,.38,3706e4],[500e6,.40,9406e4],[1000e6,.42,17406e4],[Infinity,.45,38406e4]];
+let projects=[{n:"프로젝트 A",r:10,c:8},{n:"프로젝트 B",r:10,c:10},{n:"프로젝트 C",r:3,c:0}];
+let shares=[50,50];
+let expenses=["인건비","매입","세금과공과","기부금","기타"].map(n=>({n,a:0,on:true}));
+function drawExp(){
+  $("exBody").innerHTML=expenses.map((x,i)=>`<tr><td style="width:36px;text-align:center"><input id="eo${i}" type="checkbox" aria-label="반영" ${x.on?"checked":""} data-e="${i}" data-ek="on" style="width:auto"></td><td><input id="en${i}" aria-label="경비 항목" value="${esc(x.n)}" data-e="${i}" data-ek="n"></td><td><input id="ea${i}" aria-label="금액" type="number" step="0.1" value="${x.a}" data-e="${i}" data-ek="a"></td><td><button class="btn x" type="button" data-dele="${i}" aria-label="삭제">×</button></td></tr>`).join("");
+}
+
+function tax(b){b=Math.max(0,b);let lo=0;for(const [hi,rt,base] of BR){if(b<=hi)return base+(b-lo)*rt;lo=hi}return 0}
+function fmt(w){const neg=w<0;w=Math.round(Math.abs(w)/MAN);const e=Math.floor(w/1e4),m=w%1e4;let s=e?(e+"억"+(m?" "+m.toLocaleString()+"만":"")):(m.toLocaleString()+"만");return (neg?"−":"")+s}
+function num(id){const v=parseFloat($(id).value);return isFinite(v)?v:0}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function person(income,R,ded,opt){
+  if(income<=0)return{inc:income,tax:0,loc:0,hl:0,ltc:0,pen:0,tot:0};
+  const hl=Math.min(income/12*R.h/100,R.hc)*12, ltc=hl*(R.l/R.h);
+  const pen=Math.min(Math.max(income/12,R.pl*MAN),R.ph*MAN)*R.p/100*12;
+  const base=income-ded-(opt?hl+ltc+pen:0);
+  const t=tax(base), loc=t*.1;
+  return{inc:income,tax:t,loc,hl,ltc,pen,tot:t+loc+hl+ltc+pen};
+}
+const KEYS=[["inc","소득금액"],["tax","종합소득세"],["loc","지방소득세"],["hl","건강보험"],["ltc","장기요양"],["pen","국민연금"]];
+function tableHTML(a,b){
+  let h="<thead><tr><th></th><th>평소</th><th>프로젝트 포함</th><th>증가</th></tr></thead><tbody>";
+  for(const [k,nm] of KEYS)h+=`<tr class="${k=="inc"?"inc":""}"><td>${nm}</td><td class="num">${fmt(a[k])}</td><td class="num">${fmt(b[k])}</td><td class="num up">${fmt(b[k]-a[k])}</td></tr>`;
+  h+=`<tr class="sum"><td>부담 합계</td><td class="num">${fmt(a.tot)}</td><td class="num">${fmt(b.tot)}</td><td class="num">${fmt(b.tot-a.tot)}</td></tr></tbody>`;
+  return h;
+}
+function sumP(list){const o={inc:0,tax:0,loc:0,hl:0,ltc:0,pen:0,tot:0};for(const p of list)for(const k in o)o[k]+=p[k];return o}
+
+function drawProjects(){
+  $("pjBody").innerHTML=projects.map((p,i)=>`<tr><td><input id="pn${i}" aria-label="프로젝트 이름" value="${esc(p.n)}" data-i="${i}" data-k="n"></td><td><input id="pr${i}" aria-label="매출" type="number" step="0.1" value="${p.r}" data-i="${i}" data-k="r"></td><td><input id="pc${i}" aria-label="원가" type="number" step="0.1" value="${p.c}" data-i="${i}" data-k="c"></td><td class="m num" id="pm${i}"></td><td><button class="btn x" type="button" data-del="${i}" aria-label="삭제">×</button></td></tr>`).join("");
+}
+function drawShares(){
+  const n=+$("nP").value;
+  while(shares.length<n)shares.push(0);
+  if(shares.length>n){shares=shares.slice(0,n)}
+  $("shares").innerHTML=shares.map((s,i)=>`<div class="f"><label for="sh${i}">${i+1}번 지분 %</label><input id="sh${i}" type="number" step="1" value="${s}" data-sh="${i}"></div>`).join("");
+}
+function setRates(){const R=RATES[$("yr").value];$("rH").value=R.h;$("rL").value=R.l;$("rHC").value=R.hc;$("rP").value=R.p;$("rPL").value=R.pl;$("rPH").value=R.ph}
+
+let lastText="";
+function run(){
+  const R={h:num("rH"),l:num("rL"),hc:num("rHC"),p:num("rP"),pl:num("rPL"),ph:num("rPH")};
+  const ded=num("ded")*MAN, opt=$("optDed").checked;
+  const bRev=num("baseRev"), bMar=num("baseMar");
+  let pRev=0,pMar=0;
+  projects.forEach((p,i)=>{const m=(+p.r||0)-(+p.c||0);pRev+=(+p.r||0);pMar+=m;const el=$("pm"+i);if(el)el.textContent=(Math.round(m*100)/100)+"억"});
+  const exp=expenses.reduce((s,x)=>s+(x.on?(+x.a||0):0),0);
+  const aRev=bRev+pRev, aMar0=bMar+pMar, aMar=aMar0-exp;
+  const ssum=shares.reduce((x,y)=>x+(+y||0),0);
+  const w=$("shareWarn");
+  if(Math.abs(ssum-100)>0.01){w.hidden=false;w.textContent=`지분 합계가 ${ssum}%입니다. 100%로 맞춰 주세요.`}else w.hidden=true;
+  const before=shares.map(s=>person(bMar*EOK*s/100,R,ded,opt));
+  const after=shares.map(s=>person(aMar*EOK*s/100,R,ded,opt));
+  const A=sumP(before),B=sumP(after);
+  const B0=sumP(shares.map(s=>person(aMar0*EOK*s/100,R,ded,opt)));
+  const dMar=(aMar-bMar)*EOK, dBur=B.tot-A.tot;
+  const dMar0=(aMar0-bMar)*EOK, dBur0=B0.tot-A.tot;
+  const tot=m=>sumP(shares.map(s=>person(m*EOK*s/100,R,ded,opt)));
+  const r2=v=>Math.round(v*100)/100;
+  const steps=projects.map(p=>({n:"+ "+p.n,r:+p.r||0,m:(+p.r||0)-(+p.c||0)}));
+  if(exp)steps.push({n:"− 추가 경비",r:0,m:-exp});
+  let cR=bRev,cM=bMar,pv=A;
+  let sh=`<thead><tr><th>단계</th><th>누적 매출</th><th>누적 마진</th><th>세금</th><th>건강·요양</th><th>연금</th><th>부담 계</th><th>남는 돈</th></tr></thead><tbody><tr class="inc"><td>평소</td><td class="num">${r2(bRev)}억</td><td class="num">${r2(bMar)}억</td><td class="num">${fmt(A.tax+A.loc)}</td><td class="num">${fmt(A.hl+A.ltc)}</td><td class="num">${fmt(A.pen)}</td><td class="num">${fmt(A.tot)}</td><td class="num">–</td></tr>`;
+  for(const st of steps){cR+=st.r;cM+=st.m;const cur=tot(cM);const sg=v=>(v>0?"+":"")+fmt(v);
+    sh+=`<tr><td>${esc(st.n)}</td><td class="num">${r2(cR)}억</td><td class="num">${r2(cM)}억</td><td class="num">${sg((cur.tax+cur.loc)-(pv.tax+pv.loc))}</td><td class="num">${sg((cur.hl+cur.ltc)-(pv.hl+pv.ltc))}</td><td class="num">${sg(cur.pen-pv.pen)}</td><td class="num up">${sg(cur.tot-pv.tot)}</td><td class="num">${fmt(st.m*EOK-(cur.tot-pv.tot))}</td></tr>`;pv=cur}
+  sh+=`<tr class="sum"><td>평소 대비 합계</td><td class="num">${r2(cR)}억</td><td class="num">${r2(cM)}억</td><td class="num">${fmt((B.tax+B.loc)-(A.tax+A.loc))}</td><td class="num">${fmt((B.hl+B.ltc)-(A.hl+A.ltc))}</td><td class="num">${fmt(B.pen-A.pen)}</td><td class="num">${fmt(dBur)}</td><td class="num">${fmt(dMar-dBur)}</td></tr></tbody>`;
+  $("tStep").innerHTML=sh;
+  const pc=(b,m)=>m>0?(b/m*100).toFixed(1)+"%":"–";
+  $("tExp").innerHTML=`<thead><tr><th></th><th>경비 반영 전</th><th>경비 반영 후</th><th>차이</th></tr></thead><tbody>
+<tr class="inc"><td>추가 경비</td><td class="num">–</td><td class="num">${fmt(exp*EOK)}</td><td class="num">${fmt(exp*EOK)}</td></tr>
+<tr><td>늘어나는 마진</td><td class="num">${fmt(dMar0)}</td><td class="num">${fmt(dMar)}</td><td class="num up">${fmt(dMar-dMar0)}</td></tr>
+<tr><td>늘어나는 부담</td><td class="num">${fmt(dBur0)}</td><td class="num">${fmt(dBur)}</td><td class="num up">${fmt(dBur-dBur0)}</td></tr>
+<tr class="inc"><td>부담률</td><td class="num">${pc(dBur0,dMar0)}</td><td class="num">${pc(dBur,dMar)}</td><td></td></tr>
+<tr class="sum"><td>실제 남는 돈</td><td class="num">${fmt(dMar0-dBur0)}</td><td class="num">${fmt(dMar-dBur)}</td><td class="num">${fmt((dMar-dBur)-(dMar0-dBur0))}</td></tr></tbody>`;
+  $("tMar").textContent=fmt(dMar);
+  $("tBur").textContent=fmt(dBur);
+  $("tRate").textContent=dMar>0?(dBur/dMar*100).toFixed(1)+"%":"–";
+  $("tKeep").textContent=fmt(dMar-dBur);
+  const parts=[["세금 (소득세+지방세)",(B.tax+B.loc)-(A.tax+A.loc),"var(--tax)"],["건강보험+장기요양",(B.hl+B.ltc)-(A.hl+A.ltc),"var(--health)"],["국민연금",B.pen-A.pen,"var(--pension)"],["남는 돈",dMar-dBur,"var(--keep)"]];
+  $("bar").innerHTML=dMar>0?parts.map(p=>`<div style="width:${Math.max(0,p[1])/dMar*100}%;background:${p[2]}"></div>`).join(""):"";
+  $("lg").innerHTML=parts.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]} <b class="num">${fmt(p[1])}</b>${dMar>0?` (${(p[1]/dMar*100).toFixed(1)}%)`:""}</span>`).join("");
+  const th=+$("ind").value;
+  const pill=(lab,rev)=>`<span class="pill ${rev>=th?"hit":"ok"}">${lab} 매출 ${Math.round(rev*100)/100}억 · 성실신고 ${rev>=th?"대상":"대상 아님"}</span>`;
+  $("pills").innerHTML=pill("평소",bRev)+pill("프로젝트 포함",aRev);
+  $("tTot").innerHTML=tableHTML(A,B);
+  $("partners").innerHTML=shares.length>1?shares.map((s,i)=>`<section class="card"><div class="ptitle"><h2 style="margin:0">${i+1}번 공동사업자</h2><span>지분 ${s}%</span></div><div class="tw"><table class="r">${tableHTML(before[i],after[i])}</table></div></section>`).join(""):"";
+  lastText=`[프로젝트 부담 시뮬레이션] ${$("yr").value}년 요율\n매출 ${bRev}억 → ${Math.round(aRev*100)/100}억, 마진 ${bMar}억 → ${Math.round(aMar*100)/100}억 (지분 ${shares.join(":")})\n`+(exp?`추가 경비 ${Math.round(exp*100)/100}억 반영: `+expenses.filter(x=>x.on&&x.a).map(x=>`${x.n} ${x.a}억`).join(", ")+"\n":"")+
+    KEYS.slice(1).map(([k,nm])=>`${nm}: ${fmt(A[k])} → ${fmt(B[k])} (+${fmt(B[k]-A[k])})`).join("\n")+
+    `\n부담 합계: ${fmt(A.tot)} → ${fmt(B.tot)} (+${fmt(dBur)})\n늘어난 마진 ${fmt(dMar)} 중 부담 ${dMar>0?(dBur/dMar*100).toFixed(1):"-"}%, 남는 돈 ${fmt(dMar-dBur)}\n※ 추정치 · 원제우세무사`;
+}
+
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.k){const p=projects[+t.dataset.i];p[t.dataset.k]=t.dataset.k=="n"?t.value:parseFloat(t.value)||0}
+  if(t.dataset.ek){const x=expenses[+t.dataset.e],k=t.dataset.ek;x[k]=k=="on"?t.checked:k=="n"?t.value:parseFloat(t.value)||0}
+  if(t.dataset.sh!==undefined)shares[+t.dataset.sh]=parseFloat(t.value)||0;
+  if(t.id=="nP"){const n=+t.value;shares=Array(n).fill(0).map(()=>Math.round(10000/n)/100);drawShares()}
+  if(t.id=="yr")setRates();
+  run();
+});
+document.addEventListener("click",e=>{
+  const d=e.target.dataset.del;
+  if(d!==undefined){projects.splice(+d,1);drawProjects();run()}
+  const de=e.target.dataset.dele;
+  if(de!==undefined){expenses.splice(+de,1);drawExp();run()}
+});
+$("addEx").addEventListener("click",()=>{expenses.push({n:"경비 "+(expenses.length+1),a:0,on:true});drawExp();run()});
+$("addPj").addEventListener("click",()=>{projects.push({n:"프로젝트 "+String.fromCharCode(65+projects.length%26),r:0,c:0});drawProjects();run()});
+$("copy").addEventListener("click",async()=>{const b=$("copy");try{await navigator.clipboard.writeText(lastText);b.textContent="복사됨"}catch(_){b.textContent="복사 실패"}setTimeout(()=>b.textContent="결과 복사",1500)});
+const IDS=["client","baseRev","baseMar","ded","yr","ind","rH","rL","rHC","rP","rPL","rPH"];
+function getState(){const o={app:"pjbudam",v:1,saved:new Date().toISOString(),projects,expenses,shares,optDed:$("optDed").checked,f:{}};IDS.forEach(i=>o.f[i]=$(i).value);return o}
+function setState(o){
+  if(!o||o.app!=="pjbudam"||!Array.isArray(o.projects))throw new Error("형식");
+  projects=o.projects.map(p=>({n:String(p.n||""),r:+p.r||0,c:+p.c||0}));
+  expenses=(o.expenses||[]).map(x=>({n:String(x.n||""),a:+x.a||0,on:x.on!==false}));
+  shares=(o.shares&&o.shares.length?o.shares:[100]).slice(0,4).map(v=>+v||0);
+  $("nP").value=shares.length;$("optDed").checked=!!o.optDed;
+  IDS.forEach(i=>{if(o.f&&o.f[i]!==undefined)$(i).value=o.f[i]});
+  drawProjects();drawExp();drawShares();run();
+}
+function fname(ext){const c=$("client").value.trim().replace(/[^0-9A-Za-z가-힣 _-]/g,"");return "프로젝트부담_"+(c?c+"_":"")+new Date().toISOString().slice(0,10)+ext}
+if(/taxmancall\.com$|github\.io$/.test(location.hostname)||location.protocol=="file:"){
+  document.querySelectorAll(".siteonly").forEach(e=>e.hidden=false);
+  $("pdf").addEventListener("click",()=>{const t=document.title;document.title=fname("").replace("프로젝트부담_","프로젝트 부담 시뮬레이션_원제우세무사_");window.print();document.title=t});
+  $("save").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(getState(),null,1)],{type:"application/json"}));a.download=fname(".json");document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$("ioMsg").textContent="저장했습니다: "+a.download});
+  $("load").addEventListener("click",()=>$("loadFile").click());
+  $("loadFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{setState(JSON.parse(await f.text()));$("ioMsg").textContent="불러왔습니다: "+f.name}catch(_){$("ioMsg").textContent="이 앱에서 저장한 파일이 아닙니다. 다시 골라 주세요."}e.target.value=""});
+}
+drawProjects();drawExp();drawShares();setRates();run();
+</script>
+</body>
+</html>
