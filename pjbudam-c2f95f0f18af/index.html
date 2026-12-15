@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 부담 시뮬레이터</h1>
-  <span class="ver">v1.16 · 2026.12.15</span>
+  <span class="ver">v1.17 · 2026.12.15</span>
 </div></header>
 
 <div class="wrap">
@@ -109,7 +109,7 @@ table.pj td.m{text-align:right;white-space:nowrap;font-weight:600;padding-right:
   <h2>1. 평소 (연간, 억원)</h2>
   <div class="row row4">
     <div class="f"><label for="baseRev">매출</label><input id="baseRev" type="number" step="0.1" value="7"></div>
-    <div class="f"><label for="baseBuy">매입</label><input id="baseBuy" type="number" step="0.1" value="4.9"></div>
+    <div class="f"><label for="baseBuy">상품매입</label><input id="baseBuy" type="number" step="0.1" value="4.9"></div>
     <div class="f"><label for="baseSga">판관비</label><input id="baseSga" type="number" step="0.1" value="1.1"></div>
     <div class="f"><label for="baseMarV">마진</label><input id="baseMarV" type="text" readonly tabindex="-1" style="text-align:right;font-weight:700;color:var(--green-d);background:var(--green-l)"></div>
   </div>
@@ -118,9 +118,9 @@ table.pj td.m{text-align:right;white-space:nowrap;font-weight:600;padding-right:
 
 <section class="card">
   <h2>2. 프로젝트 (억원)</h2>
-  <table class="pj"><thead><tr><th>이름</th><th>매출</th><th>매입</th><th>판관비</th><th>마진</th><th></th></tr></thead><tbody id="pjBody"></tbody></table>
+  <table class="pj"><thead><tr><th>이름</th><th>매출</th><th>상품매입</th><th>판관비</th><th>마진</th><th></th></tr></thead><tbody id="pjBody"></tbody></table>
   <div class="row" style="margin-top:8px"><button class="btn" id="addPj" type="button">+ 프로젝트 추가</button></div>
-  <p class="hint">마진 = 매출 − 매입 − 판관비. 매입은 장부와 추계 모두에서 빼고, 판관비는 장부에서만 뺍니다.</p>
+  <p class="hint">마진 = 매출 − 상품매입 − 판관비. 상품매입은 장부와 추계 모두에서 빼고, 판관비는 장부에서만 뺍니다.</p>
 </section>
 
 <section class="card">
@@ -149,7 +149,7 @@ table.pj td.m{text-align:right;white-space:nowrap;font-weight:600;padding-right:
     <div class="f"><label for="mLab">인건비</label><input id="mLab" type="number" step="0.1" value="0"></div>
   </div>
   <p class="hint" id="bookExp"></p>
-  <p class="hint">추계에서는 매입 말고도 증빙 있는 임차료와 종업원 인건비를 뺄 수 있습니다. 위 판관비에 들어 있는 금액 중 해당분만 넣습니다. 매입은 1번·2번에 넣은 금액을 자동으로 씁니다.</p>
+  <p class="hint">추계에서는 상품매입 말고도 증빙 있는 임차료와 종업원 인건비를 뺄 수 있습니다. 위 판관비에 들어 있는 금액 중 해당분만 넣습니다. 상품매입은 1번·2번에 넣은 금액을 자동으로 씁니다.</p>
 </section>
 
 <section class="card">
@@ -311,7 +311,7 @@ let projects=[{id:1,n:"프로젝트 A",r:10,b:0,s:8},{id:2,n:"프로젝트 B",r:
 const bookC=p=>(+p.b||0)+(+p.s||0);   // 장부에서 빼는 경비 (매입+판관비)
 const mainC=p=>+p.b||0;               // 추계에서 빼는 주요경비 (매입만)
 let shares=[50,50];
-let expenses=["인건비","매입","세금과공과","기부금","기타"].map(n=>({n,a:0,on:true,p:0,mj:n=="인건비"||n=="매입"}));
+let expenses=["인건비","상품매입","세금과공과","기부금","기타"].map(n=>({n,a:0,on:true,p:0,mj:n=="인건비"||n=="상품매입"}));
 function drawExp(){
   $("exBody").innerHTML=expenses.map((x,i)=>`<tr><td style="width:36px;text-align:center"><input id="eo${i}" type="checkbox" aria-label="반영" ${x.on?"checked":""} data-e="${i}" data-ek="on" style="width:auto"></td><td style="width:22%"><select id="ep${i}" aria-label="프로젝트" data-e="${i}" data-ek="p" style="border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 4px;width:100%"><option value="0">공통</option>${projects.map(p=>`<option value="${p.id}" ${x.p==p.id?"selected":""}>${esc(p.n)}</option>`).join("")}</select></td><td style="width:22%"><input id="en${i}" aria-label="경비 항목" value="${esc(x.n)}" data-e="${i}" data-ek="n"></td><td><input id="ea${i}" aria-label="금액(원)" type="text" inputmode="numeric" style="text-align:right" placeholder="0" value="${x.a?Math.round(x.a*1e8).toLocaleString():""}" data-e="${i}" data-ek="w"></td><td style="width:30px;text-align:center"><input id="em${i}" type="checkbox" aria-label="주요경비" ${x.mj?"checked":""} data-e="${i}" data-ek="mj" style="width:auto"></td><td><button class="btn x" type="button" data-dele="${i}" aria-label="삭제">×</button></td></tr>`).join("");
 }
@@ -341,7 +341,7 @@ function tableHTML(a,b){
 function sumP(list){const o={inc:0,tax:0,loc:0,hl:0,ltc:0,pen:0,sj:0,tot:0};for(const p of list)for(const k in o)o[k]+=p[k];return o}
 
 function drawProjects(){
-  $("pjBody").innerHTML=projects.map((p,i)=>`<tr><td><input id="pn${i}" aria-label="프로젝트 이름" value="${esc(p.n)}" data-i="${i}" data-k="n"></td><td><input id="pr${i}" aria-label="매출" type="number" step="0.1" value="${p.r}" data-i="${i}" data-k="r"></td><td><input id="pb${i}" aria-label="매입" type="number" step="0.1" value="${p.b}" data-i="${i}" data-k="b"></td><td><input id="ps${i}" aria-label="판관비" type="number" step="0.1" value="${p.s}" data-i="${i}" data-k="s"></td><td class="m num" id="pm${i}"></td><td><button class="btn x" type="button" data-del="${i}" aria-label="삭제">×</button></td></tr>`).join("");
+  $("pjBody").innerHTML=projects.map((p,i)=>`<tr><td><input id="pn${i}" aria-label="프로젝트 이름" value="${esc(p.n)}" data-i="${i}" data-k="n"></td><td><input id="pr${i}" aria-label="매출" type="number" step="0.1" value="${p.r}" data-i="${i}" data-k="r"></td><td><input id="pb${i}" aria-label="상품매입" type="number" step="0.1" value="${p.b}" data-i="${i}" data-k="b"></td><td><input id="ps${i}" aria-label="판관비" type="number" step="0.1" value="${p.s}" data-i="${i}" data-k="s"></td><td class="m num" id="pm${i}"></td><td><button class="btn x" type="button" data-del="${i}" aria-label="삭제">×</button></td></tr>`).join("");
 }
 function drawShares(){
   const n=+$("nP").value;
@@ -362,7 +362,7 @@ function run(){
    $("sjMsg").innerHTML=ty=="n"?"중소기업 특별세액감면을 적용하지 않습니다.":rt?`<b style="color:var(--green-d)">중소기업 특별세액감면 ${rt}%</b> 적용 (1인당 한도 1억원). 복식부기의무자가 추계로 신고하는 칸에는 적용하지 않습니다.`:"이 조합(수도권 중기업)은 감면율이 0%입니다.";}
   const bRev=num("baseRev"), bBuy=num("baseBuy"), bSga=num("baseSga"), bMar=bRev-bBuy-bSga;
   $("baseMarV").value=r2(bMar);
-  $("baseMarMsg").textContent=`마진 = 매출 − 매입 − 판관비, 마진율 ${bRev>0?(bMar/bRev*100).toFixed(1):"–"}%`;
+  $("baseMarMsg").textContent=`마진 = 매출 − 상품매입 − 판관비, 마진율 ${bRev>0?(bMar/bRev*100).toFixed(1):"–"}%`;
   let pRev=0,pMar=0;
   projects.forEach((p,i)=>{const m=(+p.r||0)-bookC(p);pRev+=(+p.r||0);pMar+=m;const el=$("pm"+i);if(el)el.textContent=(Math.round(m*100)/100)+"억"});
   const exp=expenses.reduce((s,x)=>s+(x.on?(+x.a||0):0),0);
@@ -426,7 +426,7 @@ function run(){
       const rw=(nm,f,cls)=>`<tr class="${cls||""}"><td>${nm}</td>`+cols.map((c,i)=>`<td class="num">${c[1]?f(c[1],i,c[2]):"–"}</td>`).join("")+"</tr>";
       const hasEx=cols.some(c=>c[2]&&c[2].ex);
       $(tid).innerHTML="<thead><tr><th></th>"+cols.map(c=>`<th>${c[0]}</th>`).join("")+"</tr></thead><tbody>"+
-        rw("매출",c=>fmt(c.rev))+rw("매입",(c,i,x)=>fmt(x.buy*EOK))+rw("판관비",(c,i,x)=>x.est?"경비율 "+fmt(x.sga*EOK):fmt(x.sga*EOK))+(hasEx?rw("추가 경비",(c,i,x)=>fmt((x.ex||0)*EOK)):"")+rw("마진 (소득금액)",c=>fmt(c.inc),"sum")+rw("중특 세액감면",c=>c.sj?"−"+fmt(c.sj):"0만","inc")+rw("소득세+지방세 (감면 후)",c=>fmt(c.tx))+rw("추계 가산세",c=>fmt(c.pen))+rw("건강·요양",c=>fmt(c.hl))+rw("국민연금",c=>fmt(c.pn))+rw("부담 합계",c=>fmt(c.tot),"sum")+
+        rw("매출",c=>fmt(c.rev))+rw("상품매입",(c,i,x)=>fmt(x.buy*EOK))+rw("판관비",(c,i,x)=>x.est?"경비율 "+fmt(x.sga*EOK):fmt(x.sga*EOK))+(hasEx?rw("추가 경비",(c,i,x)=>fmt((x.ex||0)*EOK)):"")+rw("마진 (소득금액)",c=>fmt(c.inc),"sum")+rw("중특 세액감면",c=>c.sj?"−"+fmt(c.sj):"0만","inc")+rw("소득세+지방세 (감면 후)",c=>fmt(c.tx))+rw("추계 가산세",c=>fmt(c.pen))+rw("건강·요양",c=>fmt(c.hl))+rw("국민연금",c=>fmt(c.pn))+rw("부담 합계",c=>fmt(c.tot),"sum")+
         rw("평소 대비 증가",(c,i)=>i==0?"–":(c.tot-base>0?"+":"")+fmt(c.tot-base))+
         (ref?rw("1번 대비 (추가 경비 효과)",(c,i)=>i==0||!ref[i]?"–":(c.tot-ref[i].tot>0?"+":"")+fmt(c.tot-ref[i].tot),"inc"):"")+"</tbody>"};
     const verdict=(bk,es)=>!es?"":(bk.tot<=es.tot?`장부가 유리합니다. 추계로 가면 ${fmt(es.tot-bk.tot)} 더 부담합니다.`:`추계가 유리합니다. 장부보다 ${fmt(bk.tot-es.tot)} 적습니다. 다만 세액공제·감면 배제 등 아래 불이익을 함께 봐야 합니다.`);
@@ -438,7 +438,7 @@ function run(){
     const estX=(E,m,exMain)=>E&&{est:true,buy:bBuy+pBuy,sga:aRev-(bBuy+pBuy)-(exMain||0)-E.inc/EOK,ex:exMain||0};
     draw("tSum1",[["평소<br>장부",P,{buy:bBuy,sga:bSga}],["프로젝트 반영<br>장부",B2,{buy:bBuy+pBuy,sga:bSga+pSga}],["프로젝트 반영<br>추계",E2,estX(E2)]]);
     $("verd1").textContent=verdict(B2,E2);
-    $("sumNote1").textContent=detail(mainBase,e2,`평소 매입 ${r2(bBuy)}억 + 프로젝트 매입 ${r2(pjMain)}억 + 임차료 ${r2(num("mRent"))}억 + 인건비 ${r2(num("mLab"))}억`);
+    $("sumNote1").textContent=detail(mainBase,e2,`평소 상품매입 ${r2(bBuy)}억 + 프로젝트 상품매입 ${r2(pjMain)}억 + 임차료 ${r2(num("mRent"))}억 + 인건비 ${r2(num("mLab"))}억`);
     draw("tSum2",[["평소<br>장부",P,{buy:bBuy,sga:bSga}],["추가 경비 반영<br>장부",B3,{buy:bBuy+pBuy,sga:bSga+pSga,ex:exp}],["추가 경비 반영<br>추계",E3,estX(E3,0,majorExp)]],[null,B2,E2]);
     $("verd2").textContent=exp?verdict(B3,E3):"3번 추가 경비에 금액을 넣으면 위 표와 달라집니다. 지금은 추가 경비가 0원이라 위 표와 같습니다.";
     $("sumNote2").textContent=`추가 경비 합계 ${fmt(exp*EOK)}, 그중 주요경비 ${fmt(majorExp*EOK)}. 장부는 전액을 빼고, 추계는 주요경비로 체크한 금액만 뺍니다. `+(okR&&exp?detail(main,e3,`기본 ${r2(mainBase)}억 + 추가 ${fmt(majorExp*EOK)}`):"");
