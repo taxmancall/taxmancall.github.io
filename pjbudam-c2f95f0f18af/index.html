@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 추가 시 부담 시뮬레이터</h1>
-  <span class="ver">v1.33 · 2026.12.15</span>
+  <span class="ver">v1.34 · 2026.12.15</span>
 </div></header>
 
 <style>
@@ -205,6 +205,22 @@ table.pj td.m{text-align:right;white-space:nowrap;font-weight:600;padding-right:
 .pill.hit{background:var(--warn-l);color:var(--warn)}
 </style>
 <label class="chk" style="margin:0"><input type="checkbox" id="wonUnit"> <span>금액을 원 단위로 보기 (신고 프로그램과 대조할 때)</span></label>
+<style>
+#selCard{border:2px solid var(--green)}
+#selInline{display:flex;flex-wrap:wrap;gap:6px 8px}
+#selInline label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;background:var(--bg)}
+#selInline label:has(input:checked){background:var(--green-l);border-color:var(--green);color:var(--green-d);font-weight:600}
+@media print{#selCard{display:none!important}}
+</style>
+<section class="card" id="selCard">
+  <h2>거래처용 PDF에 넣을 내용 고르기</h2>
+  <div id="selInline"></div>
+  <div class="row" style="margin-top:10px;align-items:center">
+    <button class="btn siteonly" id="pdfC2" type="button" hidden style="background:var(--green);color:#fff">거래처용 PDF 만들기</button>
+    <button class="btn" id="selAll2" type="button">전체 선택</button>
+    <span class="hint" id="selHint" style="margin:0"></span>
+  </div>
+</section>
 <div class="tiles">
   <div class="tile"><div class="k">늘어나는 마진</div><div class="v num" id="tMar"></div></div>
   <div class="tile main"><div class="k">늘어나는 부담 (합산)</div><div class="v num" id="tBur"></div></div>
@@ -590,6 +606,12 @@ function setState(o){
   drawProjects();drawExp();drawShares();run();
   codeInfo();
 }
+const SECS=[[".tiles","요약",1],["#tSum1","1. 현재 (장부·추계)",1],["#tSum3","2. 프로젝트별 반영",1],["#tSum2","3. 추가 경비 반영 가정",1],["#bar","늘어난 마진 막대",0],["#tExp","추가 경비 효과 (전·후·차이)",0],["#tTot","합산 표",0],["#tStep","프로젝트 누적 표",0],[".notes","전제와 근거",1]];
+const secEl=q=>{const e=document.querySelector(q);return q==".tiles"||q==".notes"?e:e.closest(".card")};
+let pick=SECS.map(x=>!!x[2]);
+try{const v=JSON.parse(localStorage.getItem("pjbudam_pick2")||"null");if(Array.isArray(v)&&v.length==SECS.length)pick=v.map(Boolean)}catch(_){}
+function applyPick(){SECS.forEach((x,i)=>secEl(x[0]).classList.toggle("np",!pick[i]));try{localStorage.setItem("pjbudam_pick2",JSON.stringify(pick))}catch(_){}}
+function drawPick(){$("selInline").innerHTML=SECS.map((x,i)=>`<label><input type="checkbox" id="selI${i}" data-pick="${i}" ${pick[i]?"checked":""}> ${x[1]}</label>`).join("")}
 function fname(ext){const c=$("client").value.trim().replace(/[^0-9A-Za-z가-힣 _-]/g,"");return "프로젝트부담_"+(c?c+"_":"")+new Date().toISOString().slice(0,10)+ext}
 if(/taxmancall\.com$|github\.io$/.test(location.hostname)||location.protocol=="file:"){
   document.querySelectorAll(".siteonly").forEach(e=>e.hidden=false);
@@ -604,25 +626,17 @@ if(/taxmancall\.com$|github\.io$/.test(location.hostname)||location.protocol=="f
     window.print();document.title=t;setTimeout(()=>document.body.classList.remove("pc"),500)};
   window.addEventListener("afterprint",()=>document.body.classList.remove("pc"));
   $("pdf").addEventListener("click",()=>doPrint(false));
-  const SECS=[[".tiles","요약 (늘어나는 마진·부담·부담률·남는 돈)",1],["#tSum1","1. 현재 (장부·추계 비교)",1],["#tSum3","2. 프로젝트별 반영",1],["#tSum2","3. 추가 경비 반영 가정",1],["#bar","늘어난 마진은 어디로 가나 (막대)",0],["#tExp","추가 경비를 넣으면 (경비 반영 전·후·차이)",0],["#tTot","합산 표 (평소·프로젝트 포함·증가)",0],["#tStep","프로젝트를 하나씩 더할 때 (누적)",0],[".notes","전제와 근거",1]];
-  const secEl=q=>{const e=document.querySelector(q);return q==".tiles"||q==".notes"?e:e.closest(".card")};
-  let pick=SECS.map(x=>!!x[2]);
-  try{const v=JSON.parse(localStorage.getItem("pjbudam_pick")||"null");if(Array.isArray(v)&&v.length==SECS.length)pick=v.map(Boolean)}catch(_){}
-  const drawSel=()=>{$("selList").innerHTML=SECS.map((x,i)=>`<label><input type="checkbox" id="sel${i}" ${pick[i]?"checked":""}> <span>${x[1]}</span></label>`).join("")};
-  $("pdfC").addEventListener("click",()=>{drawSel();$("selBox").hidden=false;$("selGo").focus()});
-  $("selCancel").addEventListener("click",()=>$("selBox").hidden=true);
-  $("selBox").addEventListener("click",e=>{if(e.target.id=="selBox")$("selBox").hidden=true});
-  document.addEventListener("keydown",e=>{if(e.key=="Escape")$("selBox").hidden=true});
-  $("selAll").addEventListener("click",()=>SECS.forEach((x,i)=>$("sel"+i).checked=true));
-  $("selGo").addEventListener("click",()=>{pick=SECS.map((x,i)=>$("sel"+i).checked);
-    if(!pick.some(Boolean)){$("selTitle").textContent="하나 이상 골라 주세요";return}
-    try{localStorage.setItem("pjbudam_pick",JSON.stringify(pick))}catch(_){}
-    SECS.forEach((x,i)=>secEl(x[0]).classList.toggle("np",!pick[i]));
-    $("selBox").hidden=true;$("selTitle").textContent="거래처용 PDF에 넣을 내용";doPrint(true)});
+  const goC=()=>{if(!pick.some(Boolean)){$("selHint").textContent="하나 이상 골라 주세요.";$("selCard").scrollIntoView({block:"center"});return}applyPick();doPrint(true)};
+  $("pdfC").addEventListener("click",goC);$("pdfC2").addEventListener("click",goC);
+  $("selHint").textContent="체크한 것만 거래처용 PDF에 들어갑니다. 입력 칸은 들어가지 않습니다.";
   $("save").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(getState(),null,1)],{type:"application/json"}));a.download=fname(".json");document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$("ioMsg").textContent="저장했습니다: "+a.download});
   $("load").addEventListener("click",()=>$("loadFile").click());
   $("loadFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{setState(JSON.parse(await f.text()));$("ioMsg").textContent="불러왔습니다: "+f.name}catch(_){$("ioMsg").textContent="이 앱에서 저장한 파일이 아닙니다. 다시 골라 주세요."}e.target.value=""});
 }
+drawPick();applyPick();
+if(!$("selHint").textContent)$("selHint").innerHTML='이 화면에서는 인쇄가 막혀 있습니다. <a href="https://taxmancall.com/pjbudam-c2f95f0f18af/" style="color:var(--green-d);font-weight:600">taxmancall.com 주소</a>에서 열면 PDF 단추가 나옵니다.';
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.pick;if(k!==undefined){pick[+k]=e.target.checked;applyPick()}});
+$("selAll2").addEventListener("click",()=>{pick=pick.map(()=>true);drawPick();applyPick()});
 $("fabTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 $("fabPdf").addEventListener("click",()=>$("pdf").click());
 $("fabPdfC").addEventListener("click",()=>$("pdfC").click());
