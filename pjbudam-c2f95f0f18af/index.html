@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 부담 시뮬레이터</h1>
-  <span class="ver">v1.15 · 2026.12.15</span>
+  <span class="ver">v1.16 · 2026.12.15</span>
 </div></header>
 
 <div class="wrap">
@@ -291,6 +291,16 @@ table.r{min-width:0!important}
 </div>
 </div>
 
+<style>
+.fab{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:10}
+.fab button{border:none;border-radius:999px;background:var(--green);color:#fff;font-weight:600;padding:10px 14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.fab button:hover{background:var(--green-d)}
+@media print{.fab{display:none!important}}
+</style>
+<div class="fab">
+  <button id="fabPdf" class="siteonly" type="button" hidden>PDF 저장</button>
+  <button id="fabTop" type="button" aria-label="맨 위로 가기">▲ 맨 위로</button>
+</div>
 <script>
 const $=id=>document.getElementById(id);
 const EOK=1e8, MAN=1e4;
@@ -508,6 +518,8 @@ if(/taxmancall\.com$|github\.io$/.test(location.hostname)||location.protocol=="f
   $("load").addEventListener("click",()=>$("loadFile").click());
   $("loadFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{setState(JSON.parse(await f.text()));$("ioMsg").textContent="불러왔습니다: "+f.name}catch(_){$("ioMsg").textContent="이 앱에서 저장한 파일이 아닙니다. 다시 골라 주세요."}e.target.value=""});
 }
+$("fabTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+$("fabPdf").addEventListener("click",()=>$("pdf").click());
 drawProjects();drawExp();drawShares();setRates();lookup();run();
 </script>
 </body>
