@@ -9,7 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/staff/tmc-ui.css">
 <style>
-/* v1.22 — 연한 그린으로 한 단계 밝힘(가독성): 색은 공통 디자인 파일 /staff/tmc-ui.css 하나에서 가져옴 · 세전 급여 앱·보수 미수금 대사 추가
+/* v1.23 — 급여 자료 입구 v1.1 추가 · 세전 급여 앱 v2.3(표준 입력표 불러오기)
+   v1.22 — 연한 그린으로 한 단계 밝힘(가독성): 색은 공통 디자인 파일 /staff/tmc-ui.css 하나에서 가져옴 · 세전 급여 앱·보수 미수금 대사 추가
    v1.21 — '일정·할 일' 탭: 직원 본인 구글 계정 로그인 → 구글 캘린더 입력·수정·삭제, 구글 할 일 기한·완료 관리
    v1.20 — 분류(그룹)별 구분색: 탭 점·제목 막대·소분류 띠·카드 왼쪽 선을 그룹 색으로. 머리·로그인·배지는 그린 유지 · 바로가기 맨 위 '메일·일정'(Gmail·구글 캘린더) 추가
    v1.19 — 맨 끝 '~2026년 귀속' 탭 추가 (보관본 비교용)
@@ -370,7 +371,8 @@ const EXTRA = [
   [/노무|급여/, '4대보험 가입내역확인서 발급 방법 (카톡용)', '/an-dea2a65158a0/sabohum/gaein/', '"어디서 뽑아요?" 답변용 — 직원 본인 발급, 카톡 간편인증 가능', '고객', '4대보험'],
   [/노무|급여/, '4대보험 가입 증명 서류 안내', '/an-dea2a65158a0/sabohum/', '전체가입자 명부·개별가입자 증명서·직원 본인 발급, 확인용/제출용 구분 — 카톡 링크 발송', '고객', '4대보험'],
   [/부가세/, '사업용 계좌·카드 등록 안내', '/an-dea2a65158a0/saeop/', '개인사업자 — 계좌 미등록 감면 배제·가산세, 카드 미등록 공제 누락', '고객', ''],
-  [/노무|급여/, '세전 급여 계산·급여명세서 v2.1', '/sejeon-de9972870e22/', '결근·조퇴·연장 시간만 넣으면 세전 급여·임금명세서, 위하고 업로드 엑셀', '내부', '급여'],
+  [/노무|급여/, '급여 자료 입구 v1.1', '/ipgu-7e3bc9797121/', '카톡·문자·엑셀·한글로 온 급여 자료를 표준 입력표 한 장으로 → 세전 급여 앱으로 (브라우저 안에서만 처리)', '내부', '급여'],
+  [/노무|급여/, '세전 급여 계산·급여명세서 v2.3', '/sejeon-de9972870e22/', '결근·조퇴·연장 시간만 넣으면 세전 급여·임금명세서, 위하고 업로드 엑셀 · 표준 입력표 불러오기', '내부', '급여'],
   [/수임|사무소|운영/, '보수 미수금 대사 v1.2', '/misu-1a6116346dd1/', '세금계산서·더빌·통장 엑셀로 거래처별 미수, 15일 보고 문구 (브라우저 안에서만 계산)', '내부', '보수·미수']
 ];
 /* v1.19 — 맨 끝 '~2026년 귀속' 탭: 2027 개정 전 버전 보관본 (2026.12.14. 시점 복사). 비교용 */
@@ -671,7 +673,7 @@ function calSection() {
 
 function render(data) {
   addExtra(data);
-  $('ver').textContent = data.version + ' · ' + data.updated + ' · 화면 v1.22';
+  $('ver').textContent = data.version + ' · ' + data.updated + ' · 화면 v1.23';
   $('tabs').innerHTML = '<a class="tab cal" href="#cal">일정·할 일</a><a class="tab fee" href="#fee">수수료</a><a class="tab all" href="#">← 전체 보기</a>' +
     data.groups.map((g, i) => `<a class="tab${g.name === ARCHIVE.name ? ' arc' : ''}" href="#g${i}" style="--c:${gcolor(g.name, i)}">${esc(g.name)}</a>`).join('');
   $('main').innerHTML = '<div class="legend"><span><span class="tag in">내부</span>직원 전용 도구</span><span><span class="tag cu">고객</span>고객에게 링크로 보내는 페이지</span></div>' +

@@ -5,11 +5,11 @@
 <script src="/staff/gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>원제우세무사 · 세전 급여 계산·급여명세서 v2.1</title>
-<meta name="claude:search" content="세무사무소 직원용 세전 급여 계산 도구. 직원별 기본급·식대·자가운전보조금을 저장해 두고 매달 결근, 무급휴무, 조퇴, 연장·야간·휴일 시간과 입·퇴사일만 넣으면 기본급 차감액과 주휴수당을 계산해 산출근거가 적힌 임금명세서를 만들고, 위하고 급여자료 업로드용 엑셀로 내려받는다. 초록색 카드형 입력 화면.">
+<title>원제우세무사 · 세전 급여 계산·급여명세서 v2.3</title>
+<meta name="claude:search" content="세무사무소 직원용 세전 급여 계산 도구. 직원별 기본급·식대·자가운전보조금을 저장해 두고 매달 결근, 무급휴무, 조퇴, 연장·야간·휴일 시간과 입·퇴사일만 넣으면 기본급 차감액과 주휴수당을 계산해 산출근거가 적힌 임금명세서를 만들고, 위하고 급여자료 업로드용 엑셀로 내려받는다. 급여 자료 입구에서 만든 표준 입력표(엑셀 또는 복사한 표)를 불러와 직원별 이번 달 값을 한 번에 채운다. 초록색 카드형 입력 화면.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="원제우세무사">
-<meta property="og:title" content="원제우세무사 | 세전 급여 계산·급여명세서 v2.1">
+<meta property="og:title" content="원제우세무사 | 세전 급여 계산·급여명세서 v2.3">
 <meta property="og:image" content="https://taxmancall.com/og-main.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -101,7 +101,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <header class="tmc-head"><div class="tmc-in">
-  <a class="tmc-home" href="/staff/">직원 대시보드</a><h1>세전 급여 계산 · 급여명세서 · 위하고 업로드<span class="tmc-ver">v2.1</span></h1>
+  <a class="tmc-home" href="/staff/">직원 대시보드</a><h1>세전 급여 계산 · 급여명세서 · 위하고 업로드<span class="tmc-ver">v2.3</span></h1>
   <span class="tmc-office">원제우세무사사무소 · 직원용</span>
 </div></header>
 <div class="wrap">
@@ -123,6 +123,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
   <section id="t-input">
     <div class="tools">
       <label class="btn pri" style="display:inline-block">위하고 엑셀 불러오기<input id="file" type="file" accept=".xlsx" hidden></label>
+      <label class="btn" style="display:inline-block">표준 입력표 불러오기<input id="stdFile" type="file" accept=".xlsx" hidden></label>
+      <button class="btn" id="stdPaste">표 붙여넣기</button>
       <button class="btn" id="add">직원 추가</button>
       <button class="btn ghost" id="next">다음 달로 넘기기</button>
       <button class="btn ghost" id="sample">예시 보기</button>
@@ -199,6 +201,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
         <li><b>입·퇴사 달</b>: 입사일·퇴사일을 넣으면 회사 설정(달력일·30일·영업일)대로 기본급과 '일할'이 켜진 수당을 나눕니다. 월급에는 주휴가 들어 있어서, 일할 계산 안에 입·퇴사 주의 주휴도 비율대로 들어갑니다.</li>
         <li><b>비과세</b>: 식대·자가운전보조금은 월 20만원까지 비과세로 명세서에 따로 적어요. 위하고는 회사의 수당 설정(비과세 코드)대로 다시 나누니, 위하고 쪽 설정도 같은지 보세요.</li>
         <li><b>공제</b>: 4대보험·소득세는 직원마다 넣은 금액을 다음 달에도 그대로 씁니다. 지방소득세는 소득세의 10%(10원 미만 절사)로 자동 계산합니다.</li>
+        <li><b>표준 입력표 불러오기</b>(v2.2): 급여 자료 입구에서 만든 표를 엑셀이나 복사로 넣으면, 사원코드(없으면 이름)로 직원을 찾아 이번 달 칸을 표 값으로 바꾸고 빈칸은 0으로 봐요. 고정 금액은 표에 값이 있을 때만 바꾸고, 3.3%·일용직은 건너뛰어요. 적용 전에 미리보기로 바뀌는 값을 보여 줘요.</li>
         <li>모든 금액은 원 미만을 버립니다.</li>
       </ul>
     </div>
@@ -247,7 +250,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
       <p class="src">출처: 한국천문연구원 천문우주지식정보 '월력요항' 2026·2027 (astro.kasi.re.kr)</p>
 
       <p><b>최저임금</b>: 2026년 시간급 10,320원(월 209시간 환산 2,156,880원). 이 앱은 기본급만으로 비교해 경고만 띄워요. 산입되는 수당은 따로 확인하세요.</p>
-      <p class="src">기준일: 2026.12.15. 확인 (v2.0)</p>
+      <p class="src">기준일: 2026.12.15. 확인 (v2.3)</p>
     </div>
   </section>
 </div>
@@ -644,7 +647,91 @@ const Core = (() => {
     }
     return {tpl:{pay:pay.map(p=>p.name), ded:ded.length?ded.map(p=>p.name):DEF_DED.slice()}, emps};
   }
-  return {calc, effTpl, prorateInfo, colMeta, isCalcCol, buildXlsx, wehagoRows, readSheet, parseWehago, juhuHours, daysIn, num, has, won, hrs, DEF_PAY, DEF_DED, DEF_SET, DEF_HOL, OT_COLS};
+  // ---------- 표준 입력표(급여 자료 입구) 불러오기 v2.2 ----------
+  const STD = {'거래처':'co','귀속월':'ym','사원코드':'code','성명':'name','소득구분':'kind','급여형태':'ptype','기본급(월)':'base','시급':'wage','식대':'meal','자가운전보조금':'car','상여':'bonus','기타수당명':'etcName','기타수당액':'etc','세전총액':'total','결근(일)':'absDays','무급휴무(일)':'unpaidDays','조퇴·지각(시간)':'lateHours','연장(시간)':'otHours','야간(시간)':'nightHours','휴일(시간)':'holHours','근로시간(시급제)':'workHours','주소정근로시간':'weekHours','개근주(시급제)':'fullWeeks','입사일':'hireDate','퇴사일':'leaveDate','비고':'memo','확인필요':'check'};
+  const MON_STD = ['absDays','unpaidDays','lateHours','otHours','nightHours','holHours','workHours','fullWeeks'];
+  const STD_LBL = {absDays:'결근', unpaidDays:'무급휴무', lateHours:'조퇴·지각', otHours:'연장', nightHours:'야간', holHours:'휴일', workHours:'근로시간', fullWeeks:'개근주'};
+  function parseStd(grid){
+    const s = v => (v===undefined||v===null) ? '' : String(v).trim();
+    const hr = grid.findIndex(r => { const a = (r||[]).map(s); return a.includes('성명') && (a.includes('결근(일)') || a.includes('귀속월')); });
+    if (hr<0) throw new Error("표준 입력표 머리말(성명·귀속월·결근(일))을 찾지 못했어요. 급여 자료 입구에서 받은 파일인지 확인해 주세요.");
+    const idx = {}; (grid[hr]||[]).forEach((h,i) => { const k = STD[s(h)]; if (k && idx[k]===undefined) idx[k] = i; });
+    const rows = [];
+    for (let r=hr+1; r<grid.length; r++){
+      const row = grid[r]||[]; const o = {};
+      Object.keys(STD).forEach(h => o[STD[h]] = idx[STD[h]]===undefined ? '' : s(row[idx[STD[h]]]));
+      if (!o.name && !o.code) continue;
+      rows.push(o);
+    }
+    return rows;
+  }
+  function tsvGrid(text){ return String(text||'').replace(/\r/g,'').split('\n').filter(l => l.trim()).map(l => l.split('\t')); }
+  function stdDate(v){
+    const t = String(v||'').trim();
+    if (/^\d{5}(\.\d+)?$/.test(t)) return new Date(Date.UTC(1899,11,30) + Math.floor(Number(t))*86400000).toISOString().slice(0,10);
+    const m = /^(\d{4})[-.\/년\s]+(\d{1,2})[-.\/월\s]+(\d{1,2})/.exec(t);
+    return m ? `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}` : '';
+  }
+  // e를 표 한 줄(r)대로 고침. 반환: 바뀐 값·알림
+  function applyStd(e, r, tpl, meta){
+    const ch = [], nt = []; const T = tpl || {pay:DEF_PAY};
+    const blank = v => v===''||v===null||v===undefined;
+    if (/시급/.test(r.ptype||'')){ if (e.type!=='H') ch.push('시급제로'); e.type = 'H'; }
+    else if (/월급/.test(r.ptype||'')){ if (e.type==='H') ch.push('월급제로'); e.type = 'M'; }
+    if (r.code && !e.code) e.code = r.code;
+    if (r.code && e.name && r.name && e.name!==r.name) nt.push(`사원코드 ${r.code}의 이름이 앱에는 '${e.name}', 표에는 '${r.name}'이에요. 같은 사람인지 보세요.`);
+    const fix = (k, lbl, money) => { if (!has(r[k])) return; const v = num(r[k]); if (num(e[k])!==v || blank(e[k])) ch.push(`${lbl} ${money?won(v)+'원':hrs(v)}`); e[k] = v; };
+    fix('base','기본급',1); fix('wage','시급',1); fix('weekHours','주 소정근로시간');
+    e.pay = e.pay || {};
+    const putPay = (re, v, lbl, monthly) => {
+      const c = (T.pay||[]).find(x => re.test(x));
+      if (!c){ if (has(v) && num(v)) nt.push(`${lbl} ${won(num(v))}원: 수당 항목에 '${lbl}' 열이 없어 못 넣었어요. ④ 계산 기준에서 수당을 추가한 뒤 다시 불러오세요.`); return; }
+      if (!has(v) && !monthly) return;
+      const nv = has(v) ? num(v) : '';
+      if (String(e.pay[c]??'') !== String(nv) && !(nv==='' && !num(e.pay[c]))) ch.push(`${c} ${nv===''?'비움':won(nv)+'원'}`);
+      e.pay[c] = nv;
+    };
+    putPay(/식대|식비|식사/, r.meal, '식대');
+    putPay(/자가운전|차량/, r.car, '자가운전보조금');
+    putPay(/상여|보너스/, r.bonus, '상여', true);
+    if (has(r.etc) && num(r.etc)){
+      const c = r.etcName && (T.pay||[]).includes(r.etcName) ? r.etcName : '';
+      if (c){ e.pay[c] = num(r.etc); ch.push(`${c} ${won(num(r.etc))}원`); }
+      else nt.push(`${r.etcName||'기타수당'} ${won(num(r.etc))}원: 같은 이름의 수당 항목이 없어 못 넣었어요. ④ 계산 기준에서 추가한 뒤 다시 불러오세요.`);
+    }
+    MON_STD.forEach(k => {
+      const v = has(r[k]) ? num(r[k]) : '';
+      if (String(e[k]??'') !== String(v) && !(v==='' && !num(e[k]))) ch.push(`${STD_LBL[k]} ${v===''?'비움':hrs(v)}`);
+      e[k] = v;
+    });
+    e.lostWeeks = null; e.hol8Hours = ''; e.workDays = null;
+    ['hireDate','leaveDate'].forEach(k => { const d = stdDate(r[k]); if (d && d!==e[k]){ e[k] = d; ch.push(`${k==='hireDate'?'입사':'퇴사'} ${d}`); } });
+    if (has(r.total) && num(r.total) && !has(r.base) && !has(r.wage)){
+      const tot = num(r.total);
+      if (e.type==='H') nt.push(`세전총액 ${won(tot)}원: 시급제라 넣지 않았어요. 시급과 근로시간을 받아 주세요.`);
+      else {
+        const allow = (T.pay||[]).filter(c => c!=='기본급' && !OT_COLS.includes(c)).reduce((t,c) => t + num(e.pay[c]), 0);
+        const b = tot - allow;
+        if (b > 0){
+          e.base = b; ch.push(`기본급 ${won(b)}원 (세전총액 ${won(tot)}원 − 수당 ${won(allow)}원)`);
+          nt.push('업체가 세전총액만 줘서 수당을 뺀 나머지를 기본급으로 넣었어요. 결근 차감의 기준이 되니 약정 월급과 같은지 보세요.');
+          if (num(e.absDays)||num(e.unpaidDays)||num(e.lateHours)||e.hireDate||e.leaveDate) nt.push('세전총액이 결근이나 입·퇴사 일할을 이미 반영한 금액이면, 이 앱이 한 번 더 빼요. 업체에 약정 월급을 물어보거나 결근 칸을 비우세요.');
+        } else nt.push(`세전총액 ${won(tot)}원이 수당 합계보다 작아 기본급에 넣지 않았어요.`);
+      }
+    }
+    return {changes:ch, notes:nt};
+  }
+  function stdPlan(emps, tpl, rows, meta){
+    return rows.map(r => {
+      const unchecked = String(r.check||'').split(' / ').filter(x => x.trim() && !/^\[확인함\]/.test(x.trim())).length;
+      if (/3\.3|사업|일용/.test(r.kind||'')) return {r, act:'skip', why:`${r.kind}: 3.3%·일용직은 이 앱에서 계산하지 않아요. 3.3%·일용직 처리로 넘기세요.`, changes:[], notes:[], unchecked};
+      const e = (r.code && emps.find(x => String(x.code)===String(r.code))) || emps.find(x => x.name && x.name===r.name);
+      const tmp = JSON.parse(JSON.stringify(e || {type:'M', code:r.code||'', name:r.name, base:'', wage:'', weekHours:40, pay:{}, ded:{}}));
+      const res = applyStd(tmp, r, tpl, meta);
+      return {r, e:e||null, act:e?'upd':'new', changes:res.changes, notes:res.notes, unchecked};
+    });
+  }
+  return {parseStd, tsvGrid, applyStd, stdPlan, calc, effTpl, prorateInfo, colMeta, isCalcCol, buildXlsx, wehagoRows, readSheet, parseWehago, juhuHours, daysIn, num, has, won, hrs, DEF_PAY, DEF_DED, DEF_SET, DEF_HOL, OT_COLS};
 })();
 /*CORE-END*/
 
@@ -972,6 +1059,56 @@ $('#cmAdd').onclick = () => {
   $(sel).addEventListener('change', () => { const v = $(sel).value; S.settings[k] = isNum ? Core.num(v) : v; save(); });
 });
 [['#s_over5','over5'],['#s_bizHol','bizHol']].forEach(([sel,k]) => $(sel).addEventListener('change', () => { S.settings[k] = $(sel).value==='1'; save(); }));
+
+// ---------- 표준 입력표 불러오기 (급여 자료 입구에서 만든 표) v2.2 ----------
+async function stdImport(grid){
+  let rows; try { rows = Core.parseStd(grid); } catch(err){ toast(err.message, 6000); return; }
+  if (!rows.length){ toast('표에 직원 줄이 없어요.'); return; }
+  const co = rows.map(r=>r.co).find(Boolean)||'', ym = rows.map(r=>r.ym).find(Boolean)||'';
+  if (co && co !== curCo && await ask(`표의 거래처는 '${co}'이고, 지금 화면은 '${curCo||'(이름 없음)'}'이에요.\n'${co}'(으)로 바꿔서 불러올까요?`, '바꾸기', '지금 회사에 넣기')) load(co);
+  if (/^\d{4}-\d{2}$/.test(ym) && ym !== S.ym && await ask(`표의 귀속월은 ${ym}이고, 지금은 ${S.ym||'(비어 있음)'}이에요.\n귀속월을 ${ym}로 바꿀까요?`, '바꾸기', '그대로 두기')){ S.ym = ym; $('#ym').value = ym; save(); }
+  showStdPreview(Core.stdPlan(S.emps, S.tpl, rows, S.colMeta));
+}
+function showStdPreview(plan){
+  const cnt = a => plan.filter(p=>p.act===a).length;
+  const up = cnt('upd'), nw = cnt('new'), sk = cnt('skip'), unc = plan.filter(p=>p.unchecked).length;
+  const body = plan.map(p => `<tr><td>${esc(p.r.name)}${p.r.code?` <span class="hint">${esc(p.r.code)}</span>`:''}</td><td>${p.act==='upd'?'갱신':p.act==='new'?'<b>새 직원</b>':'건너뜀'}</td><td>${esc(p.act==='skip'?p.why:(p.changes.join(', ')||'바뀌는 값 없음'))}${p.notes.map(n=>`<div class="warn">${esc(n)}</div>`).join('')}${p.unchecked?`<div class="warn">입구에서 확인하지 않은 항목 ${p.unchecked}개: ${esc(p.r.check)}</div>`:''}</td></tr>`).join('');
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="box" style="max-width:880px;white-space:normal"><h3 style="margin:0 0 6px;color:var(--g-d)">표준 입력표 불러오기 미리보기</h3>
+    <div class="hint" style="margin-bottom:8px">갱신 ${up}명 · 새 직원 ${nw}명 · 건너뜀 ${sk}명. 표에 없는 직원은 그대로 둬요. 표에 있는 직원은 이번 달 칸(결근·무급휴무·조퇴·연장·야간·휴일·상여)을 표 값으로 바꾸고, 빈칸은 0으로 봐요. 기본급·식대 같은 고정 금액은 표에 값이 있을 때만 바꿔요.</div>
+    ${unc?`<div class="warn" style="margin-bottom:8px">확인필요가 남은 직원이 ${unc}명 있어요. 업체에 확인한 뒤 불러오는 게 안전해요.</div>`:''}
+    <div style="max-height:55vh;overflow:auto"><table><tr><th>직원</th><th>처리</th><th>바뀌는 값</th></tr>${body}</table></div>
+    <div class="acts"><button class="btn ghost" data-x="0">취소</button><button class="btn pri" data-x="1">적용하기</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector('[data-x="0"]').onclick = () => m.remove();
+  m.querySelector('[data-x="1"]').onclick = () => {
+    plan.forEach(p => {
+      if (p.act==='skip') return;
+      let e = p.e;
+      if (!e){ e = newEmp({code:p.r.code||'', name:p.r.name}); S.emps.push(e); }
+      Core.applyStd(e, p.r, S.tpl, S.colMeta);
+    });
+    m.remove(); save(); showTab('input');
+    toast(`${up}명 갱신, ${nw}명 새로 넣었어요.${sk?`\n건너뛴 ${sk}명은 3.3%·일용직이라 따로 처리하세요.`:''}${nw?'\n새 직원은 카드에서 공제 금액(4대보험·소득세)을 넣어 주세요.':''}`, 7000);
+  };
+  m.querySelector('[data-x="1"]').focus();
+}
+$('#stdFile').onchange = async ev => {
+  const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
+  try { stdImport(await Core.readSheet(await f.arrayBuffer(), t => new DOMParser().parseFromString(t,'application/xml'))); }
+  catch(err){ toast('불러오지 못했어요: '+err.message, 6000); }
+};
+$('#stdPaste').onclick = () => {
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="box" style="max-width:640px;white-space:normal"><h3 style="margin:0 0 6px;color:var(--g-d)">표준 입력표 붙여넣기</h3>
+    <div class="hint" style="margin-bottom:8px">급여 자료 입구에서 [표 복사]를 누른 뒤 여기에 붙여 넣으세요. 머리말 줄(거래처·귀속월·성명…)까지 함께 붙여야 해요.</div>
+    <textarea rows="10" aria-label="표준 입력표 붙여넣기"></textarea>
+    <div class="acts"><button class="btn ghost" data-x="0">취소</button><button class="btn pri" data-x="1">미리보기</button></div></div>`;
+  document.body.appendChild(m);
+  const ta = m.querySelector('textarea'); ta.focus();
+  m.querySelector('[data-x="0"]').onclick = () => m.remove();
+  m.querySelector('[data-x="1"]').onclick = () => { const g = Core.tsvGrid(ta.value); m.remove(); stdImport(g); };
+};
 
 // 시작
 load(localStorage.getItem(LS+'_last') || '');
