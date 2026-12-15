@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 부담 시뮬레이터</h1>
-  <span class="ver">v1.12 · 2026.12.15</span>
+  <span class="ver">v1.13 · 2026.12.15</span>
 </div></header>
 
 <div class="wrap">
@@ -57,7 +57,7 @@ input,select,button{font:inherit;color:inherit}
 .f label{font-size:12px;color:var(--sub)}
 .f input,.f select{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:7px 9px;width:100%}
 .f input[type=number]{text-align:right}
-.row4{flex-wrap:nowrap;gap:6px}.row4 .f{min-width:0}
+.row4{flex-wrap:nowrap;gap:6px}.row4 .f{min-width:0}.row4 select{padding-left:4px;padding-right:2px}
 .hint{font-size:12px;color:var(--sub);margin-top:6px}
 table.pj{width:100%;border-collapse:collapse;margin-top:2px}
 table.pj th{white-space:nowrap;font-size:12px;color:var(--sub);font-weight:500;text-align:right;padding:2px 4px}
@@ -95,6 +95,12 @@ table.pj td.m{text-align:right;white-space:nowrap;font-weight:600;padding-right:
     <div class="f"><label for="rG">기준경비율 %</label><input id="rG" type="number" step="0.1" placeholder="예: 12.0"></div>
   </div>
   <div class="hint" id="dutyMsg" style="margin:8px 0 0"></div>
+  <div class="row row4" style="margin-top:10px">
+    <div class="f"><label for="sjType">감면 업종</label><select id="sjType"><option value="w">도소매·의료</option><option value="g">그 밖의 감면업종</option><option value="n">대상 아님</option></select></div>
+    <div class="f"><label for="sjArea">지역</label><select id="sjArea"><option value="c">수도권</option><option value="r">수도권 외</option></select></div>
+    <div class="f"><label for="sjSize">규모</label><select id="sjSize"><option value="s">소기업</option><option value="m">중기업</option></select></div>
+  </div>
+  <div class="hint" id="sjMsg" style="margin:6px 0 0"></div>
   <label class="chk"><input type="checkbox" id="penOn" checked> <span>추계(경비율) 신고 시 가산세 적용</span></label>
   <div class="hint" id="penMsg" style="margin:4px 0 0"></div>
 </section>
@@ -272,6 +278,8 @@ table.r{min-width:0!important}
     <li>국민연금 기준소득월액 상한 659만원은 2026.7.~2027.6. 적용분입니다. 2027.7.에 다시 조정됩니다.</li>
     <li>지역가입자 건강보험료는 종합소득세 신고 소득이 다음 해 11월분부터 1년간 반영됩니다. 프로젝트가 끝나 소득이 줄면 조정 신청을 검토합니다.</li>
     <li>추계 소득금액은 소득세법 시행령 제143조 제3항, 배율(복식 3.4배·간편 2.8배)은 시행규칙 제67조 기준입니다. 배율 비교는 2027년 귀속분까지 적용됩니다.</li>
+    <li>중소기업 특별세액감면은 조세특례제한법 제7조 기준입니다(2028년 귀속분까지). 도소매·의료는 소기업 10%, 수도권 외 중기업 5%. 그 밖의 감면업종은 소기업 수도권 20%·수도권 외 30%, 수도권 외 중기업 15%. 한도는 1억원이고 상시근로자가 줄면 1명당 500만원씩 줄어드는데, 이 차감은 반영하지 않았습니다. 지방소득세도 같은 비율로 줄여 계산했습니다.</li>
+    <li>업종코드로는 도소매(50~52), 의료(851), 제조(15~37), 건설(45)만 감면 업종을 자동으로 맞춥니다. 다른 업종은 감면 대상인지 직접 고릅니다. 소기업·중기업 구분도 직접 고릅니다.</li>
     <li>추계 신고는 가산세 외에도 성실신고확인서 미제출 가산세, 세액공제·감면 배제, 결손금 이월공제 제한이 따를 수 있습니다. 표에는 넣지 않았으니 따로 검토합니다.</li>
     <li>공동사업자의 수입금액 기준 가산세는 지분율로 나눠 계산했습니다(가정).</li>
     <li>성실신고확인은 공동사업장 전체의 해당 연도 수입금액으로 판단합니다(소득세법 시행령 제133조).</li>
@@ -302,13 +310,14 @@ function fmt(w){const neg=w<0;w=Math.round(Math.abs(w)/MAN);const e=Math.floor(w
 function num(id){const v=parseFloat($(id).value);return isFinite(v)?v:0}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
-function person(income,R,ded,opt){
-  if(income<=0)return{inc:income,tax:0,loc:0,hl:0,ltc:0,pen:0,tot:0};
+let SJ=0; // 중소기업 특별세액감면율
+function person(income,R,ded,opt,noSJ){
+  if(income<=0)return{inc:income,tax:0,loc:0,hl:0,ltc:0,pen:0,sj:0,tot:0};
   const hl=Math.min(income/12*R.h/100,R.hc)*12, ltc=hl*(R.l/R.h);
   const pen=Math.min(Math.max(income/12,R.pl*MAN),R.ph*MAN)*R.p/100*12;
   const base=income-ded-(opt?hl+ltc+pen:0);
-  const t=tax(base), loc=t*.1;
-  return{inc:income,tax:t,loc,hl,ltc,pen,tot:t+loc+hl+ltc+pen};
+  const t0=tax(base), cut=noSJ?0:Math.min(t0*SJ,1e8), t=t0-cut, loc=t*.1;
+  return{inc:income,tax:t,loc,hl,ltc,pen,sj:cut*1.1,tot:t+loc+hl+ltc+pen};
 }
 const KEYS=[["inc","소득금액"],["tax","종합소득세"],["loc","지방소득세"],["hl","건강보험"],["ltc","장기요양"],["pen","국민연금"]];
 function tableHTML(a,b){
@@ -317,7 +326,7 @@ function tableHTML(a,b){
   h+=`<tr class="sum"><td>부담 합계</td><td class="num">${fmt(a.tot)}</td><td class="num">${fmt(b.tot)}</td><td class="num">${fmt(b.tot-a.tot)}</td></tr></tbody>`;
   return h;
 }
-function sumP(list){const o={inc:0,tax:0,loc:0,hl:0,ltc:0,pen:0,tot:0};for(const p of list)for(const k in o)o[k]+=p[k];return o}
+function sumP(list){const o={inc:0,tax:0,loc:0,hl:0,ltc:0,pen:0,sj:0,tot:0};for(const p of list)for(const k in o)o[k]+=p[k];return o}
 
 function drawProjects(){
   $("pjBody").innerHTML=projects.map((p,i)=>`<tr><td><input id="pn${i}" aria-label="프로젝트 이름" value="${esc(p.n)}" data-i="${i}" data-k="n"></td><td><input id="pr${i}" aria-label="매출" type="number" step="0.1" value="${p.r}" data-i="${i}" data-k="r"></td><td><input id="pb${i}" aria-label="매입" type="number" step="0.1" value="${p.b}" data-i="${i}" data-k="b"></td><td><input id="ps${i}" aria-label="판관비" type="number" step="0.1" value="${p.s}" data-i="${i}" data-k="s"></td><td class="m num" id="pm${i}"></td><td><button class="btn x" type="button" data-del="${i}" aria-label="삭제">×</button></td></tr>`).join("");
@@ -334,6 +343,10 @@ let lastText="";
 function run(){
   const R={h:num("rH"),l:num("rL"),hc:num("rHC"),p:num("rP"),pl:num("rPL"),ph:num("rPH")};
   const ded=num("ded")*MAN, opt=$("optDed").checked;
+  {const ty=$("sjType").value,ar=$("sjArea").value,sz=$("sjSize").value;
+   const rt=ty=="n"?0:ty=="w"?(sz=="s"?10:ar=="r"?5:0):(sz=="s"?(ar=="c"?20:30):(ar=="r"?15:0));
+   SJ=rt/100;
+   $("sjMsg").innerHTML=ty=="n"?"중소기업 특별세액감면을 적용하지 않습니다.":rt?`<b style="color:var(--green-d)">중소기업 특별세액감면 ${rt}%</b> 적용 (1인당 한도 1억원). 복식부기의무자가 추계로 신고하는 칸에는 적용하지 않습니다.`:"이 조합(수도권 중기업)은 감면율이 0%입니다.";}
   const bRev=num("baseRev"), bBuy=num("baseBuy"), bSga=num("baseSga"), bMar=bRev-bBuy-bSga;
   $("baseMarV").value=r2(bMar);
   $("baseMarMsg").textContent=`마진 = 매출 − 매입 − 판관비, 마진율 ${bRev>0?(bMar/bRev*100).toFixed(1):"–"}%`;
@@ -390,9 +403,9 @@ function run(){
   const main=mainBase+majorExp;
   {
     const okR=isFinite(rS)&&isFinite(rG), mult=dbl?3.4:2.8, gE=dbl?rG/2:rG;
-    const scen=(inc,est,rev)=>{const ps=shares.map(s=>person(inc*EOK*s/100,R,ded,opt));const t=sumP(ps);let pen=0;
+    const scen=(inc,est,rev)=>{const ps=shares.map(s=>person(inc*EOK*s/100,R,ded,opt,est&&dbl));const t=sumP(ps);let pen=0;
       if(est&&$("penOn").checked)ps.forEach((p,i)=>{pen+=Math.max(p.tax*.2,dbl?rev*EOK*shares[i]/100*7/10000:0)*1.1});
-      return{rev:rev*EOK,inc:inc*EOK,tx:t.tax+t.loc,pen,hl:t.hl+t.ltc,pn:t.pen,tot:t.tot+pen}};
+      return{rev:rev*EOK,inc:inc*EOK,sj:t.sj,tx:t.tax+t.loc,pen,hl:t.hl+t.ltc,pn:t.pen,tot:t.tot+pen}};
     const estI=(rev,m)=>{const g=Math.max(0,rev-m-rev*gE/100),s2=rev*(1-rS/100)*mult;return g<=s2?[g,"기준경비율"]:[s2,"단순경비율×"+mult+"배"]};
     const e2=okR?estI(aRev,mainBase):null,e3=okR?estI(aRev,main):null;
     const P=scen(bMar,false,bRev), base=P.tot;
@@ -400,7 +413,7 @@ function run(){
       const rw=(nm,f,cls)=>`<tr class="${cls||""}"><td>${nm}</td>`+cols.map((c,i)=>`<td class="num">${c[1]?f(c[1],i,c[2]):"–"}</td>`).join("")+"</tr>";
       const hasEx=cols.some(c=>c[2]&&c[2].ex);
       $(tid).innerHTML="<thead><tr><th></th>"+cols.map(c=>`<th>${c[0]}</th>`).join("")+"</tr></thead><tbody>"+
-        rw("매출",c=>fmt(c.rev))+rw("매입",(c,i,x)=>fmt(x.buy*EOK))+rw("판관비",(c,i,x)=>x.est?"경비율 "+fmt(x.sga*EOK):fmt(x.sga*EOK))+(hasEx?rw("추가 경비",(c,i,x)=>fmt((x.ex||0)*EOK)):"")+rw("마진 (소득금액)",c=>fmt(c.inc),"sum")+rw("소득세+지방세",c=>fmt(c.tx))+rw("추계 가산세",c=>fmt(c.pen))+rw("건강·요양",c=>fmt(c.hl))+rw("국민연금",c=>fmt(c.pn))+rw("부담 합계",c=>fmt(c.tot),"sum")+
+        rw("매출",c=>fmt(c.rev))+rw("매입",(c,i,x)=>fmt(x.buy*EOK))+rw("판관비",(c,i,x)=>x.est?"경비율 "+fmt(x.sga*EOK):fmt(x.sga*EOK))+(hasEx?rw("추가 경비",(c,i,x)=>fmt((x.ex||0)*EOK)):"")+rw("마진 (소득금액)",c=>fmt(c.inc),"sum")+rw("중특 세액감면",c=>c.sj?"−"+fmt(c.sj):"0만","inc")+rw("소득세+지방세 (감면 후)",c=>fmt(c.tx))+rw("추계 가산세",c=>fmt(c.pen))+rw("건강·요양",c=>fmt(c.hl))+rw("국민연금",c=>fmt(c.pn))+rw("부담 합계",c=>fmt(c.tot),"sum")+
         rw("평소 대비 증가",(c,i)=>i==0?"–":(c.tot-base>0?"+":"")+fmt(c.tot-base))+
         (ref?rw("1번 대비 (추가 경비 효과)",(c,i)=>i==0||!ref[i]?"–":(c.tot-ref[i].tot>0?"+":"")+fmt(c.tot-ref[i].tot),"inc"):"")+"</tbody>"};
     const verdict=(bk,es)=>!es?"":(bk.tot<=es.tot?`장부가 유리합니다. 추계로 가면 ${fmt(es.tot-bk.tot)} 더 부담합니다.`:`추계가 유리합니다. 장부보다 ${fmt(bk.tot-es.tot)} 적습니다. 다만 세액공제·감면 배제 등 아래 불이익을 함께 봐야 합니다.`);
@@ -423,7 +436,7 @@ function run(){
   if(ok){
     const mult=dbl?3.4:2.8, gEff=dbl?rG/2:rG;
     const incG=Math.max(0,aRev-main-aRev*gEff/100), incS=aRev*(1-rS/100)*mult;
-    const calc=(inc,est)=>{const ps=shares.map(s=>person(inc*EOK*s/100,R,ded,opt));const t=sumP(ps);
+    const calc=(inc,est)=>{const ps=shares.map(s=>person(inc*EOK*s/100,R,ded,opt,est&&dbl));const t=sumP(ps);
       let pen=0;if(est&&$("penOn").checked)ps.forEach((p,i)=>{const a=p.tax*.2,b=dbl?aRev*EOK*shares[i]/100*7/10000:0;pen+=Math.max(a,b)*1.1});
       return{inc:inc*EOK,tx:t.tax+t.loc,pen,hl:t.hl+t.ltc,pn:t.pen,tot:t.tot+pen}};
     const M=[["① 장부",calc(aMar,false)],["② 기준경비율",calc(incG,true)],["③ 단순경비율 × "+mult+"배",calc(incS,true)]];
@@ -464,10 +477,13 @@ $("addEx").addEventListener("click",()=>{expenses.push({n:"경비 "+(expenses.le
 $("addPj").addEventListener("click",()=>{projects.push({id:++pid,n:"프로젝트 "+String.fromCharCode(65+projects.length%26),r:0,b:0,s:0});drawProjects();drawExp();run()});
 $("copy").addEventListener("click",async()=>{const b=$("copy");try{await navigator.clipboard.writeText(lastText);b.textContent="복사됨"}catch(_){b.textContent="복사 실패"}setTimeout(()=>b.textContent="결과 복사",1500)});
 const RATE_TABLE={"515093":["도매 / 리어카, 휠체어",91.7,8.0],"515094":["도매 / 운송장비",91.7,8.0],"519111":["도매 / 직수출, 대행수출",94.0,5.3],"519112":["도매 / 종합(산업용재화)",88.4,5.3],"519113":["도매 / 종합(기타 물품)",85.2,6.8]}; // 업종코드: [업종명, 단순경비율(기본), 기준경비율] — 국세청 고시 표를 받으면 채움
+function sjAuto(c){if(c.length<2)return;const p2=+c.slice(0,2),p3=c.slice(0,3);
+  if((p2>=50&&p2<=52)||p3=="851")$("sjType").value="w";else if((p2>=15&&p2<=37)||p2==45)$("sjType").value="g"}
 function lookup(){const c=$("code").value.trim(),m=$("codeMsg");if(!c){m.textContent="";return}
+  sjAuto(c);
   const r=RATE_TABLE[c];if(r){$("rS").value=r[1];$("rG").value=r[2];m.innerHTML=`<b style="color:var(--green-d)">${esc(r[0])}</b> · 단순경비율 ${r[1]}% · 기준경비율 ${r[2]}% (2025년 귀속 고시)`}
   else m.textContent=Object.keys(RATE_TABLE).length?"아직 표에 넣지 않은 코드입니다. 홈택스에서 조회한 경비율을 아래에 직접 넣어 주세요.":""}
-const IDS=["code","duty","rS","rG","mRent","mLab","client","baseRev","baseBuy","baseSga","ded","yr","ind","rH","rL","rHC","rP","rPL","rPH"];
+const IDS=["sjType","sjArea","sjSize","code","duty","rS","rG","mRent","mLab","client","baseRev","baseBuy","baseSga","ded","yr","ind","rH","rL","rHC","rP","rPL","rPH"];
 function getState(){const o={app:"pjbudam",v:1,saved:new Date().toISOString(),projects,expenses,shares,optDed:$("optDed").checked,penOn:$("penOn").checked,f:{}};IDS.forEach(i=>o.f[i]=$(i).value);return o}
 function setState(o){
   if(!o||o.app!=="pjbudam"||!Array.isArray(o.projects))throw new Error("형식");
