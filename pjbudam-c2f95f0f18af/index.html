@@ -45,9 +45,24 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 부담 시뮬레이터</h1>
-  <span class="ver">v1.18 · 2026.12.15</span>
+  <span class="ver">v1.20 · 2026.12.15</span>
 </div></header>
 
+<style>
+#clientHead{display:none}
+#clientHead h2{font-size:17px;color:var(--green-d);margin:0 0 4px}
+#clientHead .meta{font-size:12px;color:var(--sub);margin-bottom:10px}
+#clientHead table{width:100%;border-collapse:collapse;margin-top:6px}
+#clientHead th,#clientHead td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right;font-size:12px}
+#clientHead th{color:var(--sub);font-weight:500}
+#clientHead th:first-child,#clientHead td:first-child{text-align:left}
+@media print{
+body.pc .wrap>.col:first-child,body.pc #cardCmp,body.pc .ver{display:none!important}
+body.pc #clientHead{display:block;padding:14px 0 0}
+body.pc .wrap{padding-top:6px}
+}
+</style>
+<div id="clientHead"></div>
 <div class="wrap">
 <div class="col">
 
@@ -200,14 +215,14 @@ table.pj td.m{text-align:right;white-space:nowrap;font-weight:600;padding-right:
 <section class="card">
   <h2>1. 현재 (합산, 연간)</h2>
   <div class="tw"><table class="r" id="tSum1" style="min-width:480px"></table></div>
-  <p id="verd1" style="margin:10px 0 0;font-weight:600;color:var(--green-d)"></p>
+  <p id="verd1" class="verd"></p>
   <p class="hint" id="sumNote1"></p>
 </section>
 
 <section class="card">
   <h2>2. 추가 경비 반영 가정 (합산, 연간)</h2>
   <div class="tw"><table class="r" id="tSum2" style="min-width:480px"></table></div>
-  <p id="verd2" style="margin:10px 0 0;font-weight:600;color:var(--green-d)"></p>
+  <p id="verd2" class="verd"></p>
   <p class="hint" id="sumNote2"></p>
 </section>
 
@@ -232,12 +247,24 @@ table.r th:first-child,table.r td:first-child{text-align:left}
 table.r tr.sum td{font-weight:700;border-top:2px solid var(--green);border-bottom:none;color:var(--green-d)}
 table.r tr.inc td{color:var(--sub);font-size:13px}
 table.r td.up{font-weight:600}
-table.r th.best,table.r td.best{background:var(--green-l)}
+table.r thead th{background:var(--green);color:#fff;font-weight:600;font-size:12.5px;border-bottom:none;vertical-align:bottom}
+table.r thead th:first-child{border-radius:6px 0 0 0}table.r thead th:last-child{border-radius:0 6px 0 0}
+table.r tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--green) 5%,transparent)}
+table.r tr.sum td{background:var(--green-l)}
+table.r td.best{background:color-mix(in srgb,var(--green) 13%,transparent)!important}
+table.r thead th.best{background:var(--green-d);color:var(--card)}
+.badge{display:inline-block;background:#fff;color:#1f5c39;border-radius:999px;padding:0 8px;font-size:11px;font-weight:700;margin-top:3px}
+.up-c{color:var(--warn);font-weight:600}.dn-c{color:var(--green-d);font-weight:600}
+.verd{margin:12px 0 0;font-weight:600;padding:10px 12px;border-radius:8px;border-left:5px solid var(--green);background:var(--green-l);color:var(--green-d)}
+.verd.alt{border-left-color:var(--health);background:color-mix(in srgb,var(--health) 14%,transparent);color:var(--ink)}
+.verd:empty{display:none}
+.card h2{border-left:4px solid var(--green);padding-left:8px}
+.tile:nth-child(1){border-top:4px solid var(--pension)}.tile:nth-child(3){border-top:4px solid var(--health)}.tile:nth-child(4){border-top:4px solid var(--green)}
 .ptitle{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
 .ptitle span{font-size:12px;color:var(--sub)}
 </style>
 <section class="card">
-  <div class="ptitle"><h2 style="margin:0">합산 (공동사업자 전체, 연간)</h2><span style="display:flex;gap:6px"><button class="btn siteonly" id="pdf" type="button" hidden>PDF 저장</button><button class="btn" id="copy" type="button">결과 복사</button></span></div>
+  <div class="ptitle"><h2 style="margin:0">합산 (공동사업자 전체, 연간)</h2><span style="display:flex;gap:6px"><button class="btn siteonly" id="pdfC" type="button" hidden>거래처용 PDF</button><button class="btn siteonly" id="pdf" type="button" hidden>내부용 PDF</button><button class="btn" id="copy" type="button">결과 복사</button></span></div>
   <div class="tw"><table class="r" id="tTot"></table></div>
 </section>
 <section class="card">
@@ -245,7 +272,7 @@ table.r th.best,table.r td.best{background:var(--green-l)}
   <div class="tw"><table class="r" id="tStep" style="min-width:640px"></table></div>
   <p class="hint">위에서부터 순서대로 더한 기준이고, 각 줄은 그 프로젝트 때문에 늘어나는 금액입니다. 누진세율 때문에 같은 마진이라도 뒤에 더한 프로젝트의 세금이 더 큽니다.</p>
 </section>
-<section class="card">
+<section class="card" id="cardCmp">
   <h2>추계 방식별 상세 (추가 경비 반영 후, 합산)</h2>
   <div id="cmpEmpty" class="hint" style="margin:0">왼쪽 5번에 단순경비율과 기준경비율을 넣으면 장부·기준경비율·단순경비율 세 가지를 비교합니다.</div>
   <div class="tw"><table class="r" id="tCmp" style="min-width:560px"></table></div>
@@ -287,7 +314,7 @@ table.r{min-width:0!important}
     <li>성실신고확인은 공동사업장 전체의 해당 연도 수입금액으로 판단합니다(소득세법 시행령 제133조).</li>
   </ul>
 </section>
-<p class="foot">원제우세무사사무소 · 032-321-4521 · 내부 검토용 추정치이며 신고 세액과 다를 수 있습니다.</p>
+<p class="foot">원제우세무사사무소 · 032-321-4521 · 추정치이며 실제 신고 세액과 다를 수 있습니다.</p>
 </div>
 </div>
 
@@ -298,7 +325,8 @@ table.r{min-width:0!important}
 @media print{.fab{display:none!important}}
 </style>
 <div class="fab">
-  <button id="fabPdf" class="siteonly" type="button" hidden>PDF 저장</button>
+  <button id="fabPdfC" class="siteonly" type="button" hidden>거래처용 PDF</button>
+  <button id="fabPdf" class="siteonly" type="button" hidden>내부용 PDF</button>
   <button id="fabTop" type="button" aria-label="맨 위로 가기">▲ 맨 위로</button>
 </div>
 <script>
@@ -423,12 +451,14 @@ function run(){
     const e2=okR?estI(aRev,mainBase):null,e3=okR?estI(aRev,main):null;
     const P=scen(bMar,false,bRev), base=P.tot;
     const draw=(tid,cols,ref,items)=>{
-      const rw=(nm,f,cls)=>`<tr class="${cls||""}"><td>${nm}</td>`+cols.map((c,i)=>`<td class="num">${c[1]?f(c[1],i,c[2]):"–"}</td>`).join("")+"</tr>";
+      const bi=cols[2][1]?(cols[1][1].tot<=cols[2][1].tot?1:2):-1;
+      const sg=v=>`<span class="${v>0?"up-c":v<0?"dn-c":""}">${(v>0?"+":"")+fmt(v)}</span>`;
+      const rw=(nm,f,cls)=>`<tr class="${cls||""}"><td>${nm}</td>`+cols.map((c,i)=>`<td class="num ${i==bi?"best":""}">${c[1]?f(c[1],i,c[2]):"–"}</td>`).join("")+"</tr>";
       const hasEx=cols.some(c=>c[2]&&c[2].ex);
-      $(tid).innerHTML="<thead><tr><th></th>"+cols.map(c=>`<th>${c[0]}</th>`).join("")+"</tr></thead><tbody>"+
-        rw("매출",c=>fmt(c.rev))+rw("상품매입",(c,i,x)=>fmt(x.buy*EOK))+rw("판관비",(c,i,x)=>x.est?"경비율 "+fmt(x.sga*EOK):fmt(x.sga*EOK))+(hasEx?(items||[]).map(x=>`<tr class="inc"><td style="padding-left:18px">· ${esc(x.n)} <span style="opacity:.75">(${esc((projects.find(p=>p.id==x.p)||{n:"공통"}).n)})</span></td><td class="num">–</td><td class="num">${fmt(x.a*EOK)}</td><td class="num">${cols[2][1]?(x.mj?fmt(x.a*EOK):"주요경비 아님"):"–"}</td></tr>`).join("")+rw("추가 경비 계",(c,i,x)=>fmt((x.ex||0)*EOK)):"")+rw("마진 (소득금액)",c=>fmt(c.inc),"sum")+rw("중특 세액감면",c=>c.sj?"−"+fmt(c.sj):"0만","inc")+rw("소득세+지방세 (감면 후)",c=>fmt(c.tx))+rw("추계 가산세",c=>fmt(c.pen))+rw("건강·요양",c=>fmt(c.hl))+rw("국민연금",c=>fmt(c.pn))+rw("부담 합계",c=>fmt(c.tot),"sum")+
-        rw("평소 대비 증가",(c,i)=>i==0?"–":(c.tot-base>0?"+":"")+fmt(c.tot-base))+
-        (ref?rw("1번 대비 (추가 경비 효과)",(c,i)=>i==0||!ref[i]?"–":(c.tot-ref[i].tot>0?"+":"")+fmt(c.tot-ref[i].tot),"inc"):"")+"</tbody>"};
+      $(tid).innerHTML="<thead><tr><th></th>"+cols.map((c,i)=>`<th class="${i==bi?"best":""}">${c[0]}${i==bi?'<br><span class="badge">유리</span>':""}</th>`).join("")+"</tr></thead><tbody>"+
+        rw("매출",c=>fmt(c.rev))+rw("상품매입",(c,i,x)=>fmt(x.buy*EOK))+rw("판관비",(c,i,x)=>x.est?"경비율 "+fmt(x.sga*EOK):fmt(x.sga*EOK))+(hasEx?(items||[]).map(x=>`<tr class="inc"><td style="padding-left:18px">· ${esc(x.n)} <span style="opacity:.75">(${esc((projects.find(p=>p.id==x.p)||{n:"공통"}).n)})</span></td><td class="num">–</td><td class="num">${fmt(x.a*EOK)}</td><td class="num">${cols[2][1]?(x.mj?fmt(x.a*EOK):"주요경비 아님"):"–"}</td></tr>`).join("")+rw("추가 경비 계",(c,i,x)=>fmt((x.ex||0)*EOK)):"")+rw("마진 (소득금액)",c=>fmt(c.inc),"sum")+rw("중특 세액감면",c=>c.sj?`<span class="dn-c">−${fmt(c.sj)}</span>`:fmt(0),"inc")+rw("소득세+지방세 (감면 후)",c=>fmt(c.tx))+rw("추계 가산세",c=>c.pen?`<span class="up-c">${fmt(c.pen)}</span>`:fmt(0))+rw("건강·요양",c=>fmt(c.hl))+rw("국민연금",c=>fmt(c.pn))+rw("부담 합계",c=>fmt(c.tot),"sum")+
+        rw("평소 대비 증가",(c,i)=>i==0?"–":sg(c.tot-base))+
+        (ref?rw("1번 대비 (추가 경비 효과)",(c,i)=>i==0||!ref[i]?"–":sg(c.tot-ref[i].tot),"inc"):"")+"</tbody>"};
     const verdict=(bk,es)=>!es?"":(bk.tot<=es.tot?`장부가 유리합니다. 추계로 가면 ${fmt(es.tot-bk.tot)} 더 부담합니다.`:`추계가 유리합니다. 장부보다 ${fmt(bk.tot-es.tot)} 적습니다. 다만 세액공제·감면 배제 등 아래 불이익을 함께 봐야 합니다.`);
     const detail=(m,e,sub)=>{if(!okR)return "추계 칸은 기본 요건에 단순·기준 경비율을 넣으면 채워집니다.";
       const g=Math.max(0,aRev-m-aRev*gE/100),s2=aRev*(1-rS/100)*mult;
@@ -437,10 +467,11 @@ function run(){
     const pBuy=projects.reduce((s,p)=>s+(+p.b||0),0),pSga=projects.reduce((s,p)=>s+(+p.s||0),0);
     const estX=(E,m,exMain)=>E&&{est:true,buy:bBuy+pBuy,sga:aRev-(bBuy+pBuy)-(exMain||0)-E.inc/EOK,ex:exMain||0};
     draw("tSum1",[["평소<br>장부",P,{buy:bBuy,sga:bSga}],["프로젝트 반영<br>장부",B2,{buy:bBuy+pBuy,sga:bSga+pSga}],["프로젝트 반영<br>추계",E2,estX(E2)]]);
-    $("verd1").textContent=verdict(B2,E2);
+    $("verd1").textContent=verdict(B2,E2);$("verd1").classList.toggle("alt",!!E2&&E2.tot<B2.tot);
     $("sumNote1").textContent=detail(mainBase,e2,`평소 상품매입 ${r2(bBuy)}억 + 프로젝트 상품매입 ${r2(pjMain)}억 + 임차료 ${r2(num("mRent"))}억 + 인건비 ${r2(num("mLab"))}억`);
     draw("tSum2",[["평소<br>장부",P,{buy:bBuy,sga:bSga}],["추가 경비 반영<br>장부",B3,{buy:bBuy+pBuy,sga:bSga+pSga,ex:exp}],["추가 경비 반영<br>추계",E3,estX(E3,0,majorExp)]],[null,B2,E2],expenses.filter(x=>x.on&&x.a));
     $("verd2").textContent=exp?verdict(B3,E3):"3번 추가 경비에 금액을 넣으면 위 표와 달라집니다. 지금은 추가 경비가 0원이라 위 표와 같습니다.";
+    $("verd2").classList.toggle("alt",!!(exp&&E3&&E3.tot<B3.tot));
     $("sumNote2").textContent=`추가 경비 합계 ${fmt(exp*EOK)}, 그중 주요경비 ${fmt(majorExp*EOK)}. 장부는 전액을 빼고, 추계는 주요경비로 체크한 금액만 뺍니다. `+(okR&&exp?detail(main,e3,`기본 ${r2(mainBase)}억 + 추가 ${fmt(majorExp*EOK)}`):"");
   }
   $("bookExp").textContent=`장부상 경비 합계 ${r2(aRev-aMar)}억 (매출 ${r2(aRev)}억 − 마진 ${r2(aMar)}억), 장부 소득률 ${aRev>0?(aMar/aRev*100).toFixed(1):"–"}%`;
@@ -513,13 +544,25 @@ function setState(o){
 function fname(ext){const c=$("client").value.trim().replace(/[^0-9A-Za-z가-힣 _-]/g,"");return "프로젝트부담_"+(c?c+"_":"")+new Date().toISOString().slice(0,10)+ext}
 if(/taxmancall\.com$|github\.io$/.test(location.hostname)||location.protocol=="file:"){
   document.querySelectorAll(".siteonly").forEach(e=>e.hidden=false);
-  $("pdf").addEventListener("click",()=>{const t=document.title;document.title=fname("").replace("프로젝트부담_","프로젝트 부담 시뮬레이션_원제우세무사_");window.print();document.title=t});
+  const doPrint=client=>{const t=document.title;
+    if(client){
+      const bR=num("baseRev"),bB=num("baseBuy"),bS=num("baseSga"),c=$("code").value.trim(),r=RATE_TABLE[c];
+      $("clientHead").innerHTML=`<div style="max-width:1180px;margin:0 auto;padding:0 16px"><div class="card"><h2>${esc($("client").value.trim()||"거래처")} 귀하 — ${$("yr").value}년 예상 세금·건강보험·국민연금 검토</h2>
+        <div class="meta" style="margin:0">작성일 ${new Date().toISOString().slice(0,10)} · 원제우세무사사무소 · 업종 ${esc(c)}${r?" "+esc(r[0]):""} · ${$("duty").selectedOptions[0].text} · 공동사업자 ${shares.length}인 (지분 ${shares.join(":")}) · ${$("sjMsg").textContent.split(" 적용")[0]}</div>
+</div></div>`;
+      document.body.classList.add("pc");document.title=fname("").replace("프로젝트부담_","원제우세무사_예상세금 검토_");
+    }else document.title=fname("").replace("프로젝트부담_","프로젝트 부담 시뮬레이션_내부용_");
+    window.print();document.title=t;setTimeout(()=>document.body.classList.remove("pc"),500)};
+  window.addEventListener("afterprint",()=>document.body.classList.remove("pc"));
+  $("pdf").addEventListener("click",()=>doPrint(false));
+  $("pdfC").addEventListener("click",()=>doPrint(true));
   $("save").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(getState(),null,1)],{type:"application/json"}));a.download=fname(".json");document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$("ioMsg").textContent="저장했습니다: "+a.download});
   $("load").addEventListener("click",()=>$("loadFile").click());
   $("loadFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{setState(JSON.parse(await f.text()));$("ioMsg").textContent="불러왔습니다: "+f.name}catch(_){$("ioMsg").textContent="이 앱에서 저장한 파일이 아닙니다. 다시 골라 주세요."}e.target.value=""});
 }
 $("fabTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 $("fabPdf").addEventListener("click",()=>$("pdf").click());
+$("fabPdfC").addEventListener("click",()=>$("pdfC").click());
 drawProjects();drawExp();drawShares();setRates();lookup();run();
 </script>
 </body>
