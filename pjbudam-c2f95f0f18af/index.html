@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 부담 시뮬레이터</h1>
-  <span class="ver">v1.10 · 2026.12.15</span>
+  <span class="ver">v1.11 · 2026.12.15</span>
 </div></header>
 
 <div class="wrap">
@@ -64,6 +64,7 @@ table.pj th:first-child{text-align:left}
 table.pj td{padding:3px 2px}
 table.pj input{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 7px;width:100%;min-width:0}
 table.pj input[type=number]{text-align:right}
+#pjBody td:nth-child(2),#pjBody td:nth-child(3){width:54px}
 table.pj td.m{text-align:right;white-space:nowrap;font-weight:600;padding-right:4px}
 .btn{border:1px solid var(--green);background:transparent;color:var(--green-d);border-radius:6px;padding:6px 12px;cursor:pointer;font-weight:600}
 .btn:hover{background:var(--green-l)}
@@ -107,8 +108,9 @@ table.pj td.m{text-align:right;white-space:nowrap;font-weight:600;padding-right:
 
 <section class="card">
   <h2>2. 프로젝트 (억원)</h2>
-  <table class="pj"><thead><tr><th>이름</th><th>매출</th><th>원가</th><th>마진</th><th></th></tr></thead><tbody id="pjBody"></tbody></table>
+  <table class="pj"><thead><tr><th>이름</th><th>매출</th><th>원가</th><th>원가 성격</th><th>마진</th><th></th></tr></thead><tbody id="pjBody"></tbody></table>
   <div class="row" style="margin-top:8px"><button class="btn" id="addPj" type="button">+ 프로젝트 추가</button></div>
+  <p class="hint">원가 성격 — 매입: 장부와 추계 모두에서 뺍니다. 기타: 장부에서만 뺍니다(추계 주요경비 아님). 무증빙: 장부에서도 빼지 않습니다.</p>
 </section>
 
 <section class="card">
@@ -132,13 +134,12 @@ table.pj td.m{text-align:right;white-space:nowrap;font-weight:600;padding-right:
 <section class="card">
   <h2>5. 주요경비 (경비율 신고 계산용, 억원)</h2>
   <div class="row">
-    <div class="f"><label for="mBuy">매입비용</label><input id="mBuy" type="number" step="0.1" value="22.9"></div>
+    <div class="f"><label for="mBuy">평소 매입비용</label><input id="mBuy" type="number" step="0.1" value="4.9"></div>
     <div class="f"><label for="mRent">임차료</label><input id="mRent" type="number" step="0.1" value="0.06"></div>
     <div class="f"><label for="mLab">인건비</label><input id="mLab" type="number" step="0.1" value="0"></div>
   </div>
-  <div class="row" style="margin-top:8px"><button class="btn" id="fillMain" type="button">장부 경비 전액을 매입비용에 넣기</button></div>
   <p class="hint" id="bookExp"></p>
-  <p class="hint">주요경비는 증빙이 있는 매입비용·임차료·인건비만 넣습니다. 프로젝트 포함 연도 전체 금액이고, 3번 추가 경비는 빼고 넣습니다.</p>
+  <p class="hint">평소 사업분의 증빙 있는 매입비용·임차료·인건비만 넣습니다. 프로젝트 원가는 2번에서 "매입"으로 고른 것만, 추가 경비는 "주요"로 체크한 것만 자동으로 더합니다.</p>
 </section>
 
 <section class="card">
@@ -283,7 +284,9 @@ const EOK=1e8, MAN=1e4;
 const RATES={2026:{h:7.19,l:0.9448,hc:4591740,p:9.5,pl:41,ph:659},2027:{h:7.19,l:0.9994,hc:4591740,p:10,pl:41,ph:659}};
 const BR=[[14e6,.06,0],[50e6,.15,84e4],[88e6,.24,624e4],[150e6,.35,1536e4],[300e6,.38,3706e4],[500e6,.40,9406e4],[1000e6,.42,17406e4],[Infinity,.45,38406e4]];
 let pid=3;
-let projects=[{id:1,n:"프로젝트 A",r:10,c:8},{id:2,n:"프로젝트 B",r:10,c:10},{id:3,n:"프로젝트 C",r:3,c:0}];
+let projects=[{id:1,n:"프로젝트 A",r:10,c:8,k:"o"},{id:2,n:"프로젝트 B",r:10,c:10,k:"o"},{id:3,n:"프로젝트 C",r:3,c:0,k:"o"}];
+const bookC=p=>p.k=="n"?0:(+p.c||0);   // 장부에서 빼는 원가 (무증빙이면 0)
+const mainC=p=>p.k=="m"?(+p.c||0):0;   // 추계 주요경비로 빼는 원가 (매입만)
 let shares=[50,50];
 let expenses=["인건비","매입","세금과공과","기부금","기타"].map(n=>({n,a:0,on:true,p:0,mj:n=="인건비"||n=="매입"}));
 function drawExp(){
@@ -313,7 +316,7 @@ function tableHTML(a,b){
 function sumP(list){const o={inc:0,tax:0,loc:0,hl:0,ltc:0,pen:0,tot:0};for(const p of list)for(const k in o)o[k]+=p[k];return o}
 
 function drawProjects(){
-  $("pjBody").innerHTML=projects.map((p,i)=>`<tr><td><input id="pn${i}" aria-label="프로젝트 이름" value="${esc(p.n)}" data-i="${i}" data-k="n"></td><td><input id="pr${i}" aria-label="매출" type="number" step="0.1" value="${p.r}" data-i="${i}" data-k="r"></td><td><input id="pc${i}" aria-label="원가" type="number" step="0.1" value="${p.c}" data-i="${i}" data-k="c"></td><td class="m num" id="pm${i}"></td><td><button class="btn x" type="button" data-del="${i}" aria-label="삭제">×</button></td></tr>`).join("");
+  $("pjBody").innerHTML=projects.map((p,i)=>`<tr><td><input id="pn${i}" aria-label="프로젝트 이름" value="${esc(p.n)}" data-i="${i}" data-k="n"></td><td><input id="pr${i}" aria-label="매출" type="number" step="0.1" value="${p.r}" data-i="${i}" data-k="r"></td><td><input id="pc${i}" aria-label="원가" type="number" step="0.1" value="${p.c}" data-i="${i}" data-k="c"></td><td style="width:70px"><select id="pk${i}" aria-label="원가 성격" data-i="${i}" data-k="k" style="border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 2px;width:100%"><option value="m" ${p.k=="m"?"selected":""}>매입</option><option value="o" ${p.k=="o"?"selected":""}>기타</option><option value="n" ${p.k=="n"?"selected":""}>무증빙</option></select></td><td class="m num" id="pm${i}"></td><td><button class="btn x" type="button" data-del="${i}" aria-label="삭제">×</button></td></tr>`).join("");
 }
 function drawShares(){
   const n=+$("nP").value;
@@ -329,7 +332,7 @@ function run(){
   const ded=num("ded")*MAN, opt=$("optDed").checked;
   const bRev=num("baseRev"), bMar=num("baseMar");
   let pRev=0,pMar=0;
-  projects.forEach((p,i)=>{const m=(+p.r||0)-(+p.c||0);pRev+=(+p.r||0);pMar+=m;const el=$("pm"+i);if(el)el.textContent=(Math.round(m*100)/100)+"억"});
+  projects.forEach((p,i)=>{const m=(+p.r||0)-bookC(p);pRev+=(+p.r||0);pMar+=m;const el=$("pm"+i);if(el)el.textContent=(Math.round(m*100)/100)+"억"});
   const exp=expenses.reduce((s,x)=>s+(x.on?(+x.a||0):0),0);
   const aRev=bRev+pRev, aMar0=bMar+pMar, aMar=aMar0-exp;
   const ssum=shares.reduce((x,y)=>x+(+y||0),0);
@@ -345,7 +348,7 @@ function run(){
   const r2=v=>Math.round(v*100)/100;
   const ids=projects.map(p=>p.id);
   const expOf=id=>expenses.reduce((s,x)=>s+(x.on&&x.p==id?(+x.a||0):0),0);
-  const steps=projects.map(p=>{const e=expOf(p.id);return{n:"+ "+p.n+(e?` (경비 ${fmt(e*EOK)} 반영)`:""),r:+p.r||0,m:(+p.r||0)-(+p.c||0)-e}});
+  const steps=projects.map(p=>{const e=expOf(p.id);return{n:"+ "+p.n+(e?` (경비 ${fmt(e*EOK)} 반영)`:""),r:+p.r||0,m:(+p.r||0)-bookC(p)-e}});
   const common=expenses.reduce((s,x)=>s+(x.on&&!ids.includes(x.p)?(+x.a||0):0),0);
   if(common)steps.push({n:"− 공통 경비",r:0,m:-common});
   let cR=bRev,cM=bMar,pv=A;
@@ -376,7 +379,8 @@ function run(){
   const rS=parseFloat($("rS").value), rG=parseFloat($("rG").value), dbl=$("duty").value=="d";
   $("dutyMsg").textContent=dbl?`복식부기의무자: 기준경비율은 절반${isFinite(rG)?"("+r2(rG/2)+"%)":""}만 적용, 단순경비율 비교 배율 3.4배`:`간편장부대상자: 기준경비율 전부${isFinite(rG)?"("+r2(rG)+"%)":""} 적용, 단순경비율 비교 배율 2.8배`;
   $("penMsg").textContent=dbl?"복식부기의무자가 추계 신고하면 산출세액의 20%와 수입금액의 0.07% 중 큰 금액을 가산세로 넣습니다(지방소득세분 10% 포함).":"간편장부대상자가 추계 신고하면 산출세액의 20%를 가산세로 넣습니다(지방소득세분 10% 포함). 신규 사업자와 직전 연도 수입 4,800만원 미만은 대상이 아니니 체크를 끄세요.";
-  const mainBase=num("mBuy")+num("mRent")+num("mLab");
+  const pjMain=projects.reduce((s,p)=>s+mainC(p),0);
+  const mainBase=num("mBuy")+pjMain+num("mRent")+num("mLab");
   const majorExp=expenses.reduce((s,x)=>s+(x.on&&x.mj?(+x.a||0):0),0);
   const main=mainBase+majorExp;
   {
@@ -400,7 +404,7 @@ function run(){
     const B2=scen(aMar0,false,aRev),E2=e2&&scen(e2[0],true,aRev),B3=scen(aMar,false,aRev),E3=e3&&scen(e3[0],true,aRev);
     draw("tSum1",[["평소<br>장부",P],["프로젝트 반영<br>장부",B2],["프로젝트 반영<br>추계",E2]]);
     $("verd1").textContent=verdict(B2,E2);
-    $("sumNote1").textContent=detail(mainBase,e2,`매입 ${r2(num("mBuy"))}억 + 임차료 ${r2(num("mRent"))}억 + 인건비 ${r2(num("mLab"))}억`);
+    $("sumNote1").textContent=detail(mainBase,e2,`평소 매입 ${r2(num("mBuy"))}억 + 프로젝트 매입 ${r2(pjMain)}억 + 임차료 ${r2(num("mRent"))}억 + 인건비 ${r2(num("mLab"))}억`);
     draw("tSum2",[["평소<br>장부",P],["추가 경비 반영<br>장부",B3],["추가 경비 반영<br>추계",E3]],[null,B2,E2]);
     $("verd2").textContent=exp?verdict(B3,E3):"3번 추가 경비에 금액을 넣으면 1번과 달라집니다. 지금은 추가 경비가 0원이라 1번과 같습니다.";
     $("sumNote2").textContent=`추가 경비 합계 ${fmt(exp*EOK)}, 그중 주요경비 ${fmt(majorExp*EOK)}. 장부는 전액을 빼고, 추계는 주요경비로 체크한 금액만 뺍니다. `+(okR&&exp?detail(main,e3,`기본 ${r2(mainBase)}억 + 추가 ${fmt(majorExp*EOK)}`):"");
@@ -432,7 +436,7 @@ function run(){
 
 document.addEventListener("input",e=>{
   const t=e.target;
-  if(t.dataset.k){const p=projects[+t.dataset.i];p[t.dataset.k]=t.dataset.k=="n"?t.value:parseFloat(t.value)||0}
+  if(t.dataset.k){const p=projects[+t.dataset.i];p[t.dataset.k]=(t.dataset.k=="n"||t.dataset.k=="k")?t.value:parseFloat(t.value)||0}
   if(t.dataset.ek){const x=expenses[+t.dataset.e],k=t.dataset.ek;if(k=="w"){const n=parseInt(t.value.replace(/[^0-9]/g,""))||0;x.a=n/1e8;t.value=n?n.toLocaleString():""}else x[k]=(k=="on"||k=="mj")?t.checked:k=="n"?t.value:k=="p"?+t.value:parseFloat(t.value)||0}
   if(t.dataset.k=="n"){projects.forEach(p=>document.querySelectorAll('#exBody option[value="'+p.id+'"]').forEach(o=>o.textContent=p.n))}
   if(t.dataset.sh!==undefined)shares[+t.dataset.sh]=parseFloat(t.value)||0;
@@ -447,10 +451,9 @@ document.addEventListener("click",e=>{
   const de=e.target.dataset.dele;
   if(de!==undefined){expenses.splice(+de,1);drawExp();run()}
 });
-$("fillMain").addEventListener("click",()=>{let pR=0,pM=0;projects.forEach(p=>{pR+=+p.r||0;pM+=(+p.r||0)-(+p.c||0)});const e=expenses.reduce((s,x)=>s+(x.on?(+x.a||0):0),0);$("mBuy").value=Math.round((num("baseRev")-num("baseMar")+pR-pM+e)*100)/100;run()});
 document.addEventListener("focusin",e=>{if(e.target.dataset&&e.target.dataset.ek=="w")e.target.select()});
 $("addEx").addEventListener("click",()=>{expenses.push({n:"경비 "+(expenses.length+1),a:0,on:true,p:0,mj:false});drawExp();run()});
-$("addPj").addEventListener("click",()=>{projects.push({id:++pid,n:"프로젝트 "+String.fromCharCode(65+projects.length%26),r:0,c:0});drawProjects();drawExp();run()});
+$("addPj").addEventListener("click",()=>{projects.push({id:++pid,n:"프로젝트 "+String.fromCharCode(65+projects.length%26),r:0,c:0,k:"o"});drawProjects();drawExp();run()});
 $("copy").addEventListener("click",async()=>{const b=$("copy");try{await navigator.clipboard.writeText(lastText);b.textContent="복사됨"}catch(_){b.textContent="복사 실패"}setTimeout(()=>b.textContent="결과 복사",1500)});
 const RATE_TABLE={"515093":["도매 / 리어카, 휠체어",91.7,8.0],"515094":["도매 / 운송장비",91.7,8.0],"519111":["도매 / 직수출, 대행수출",94.0,5.3],"519112":["도매 / 종합(산업용재화)",88.4,5.3],"519113":["도매 / 종합(기타 물품)",85.2,6.8]}; // 업종코드: [업종명, 단순경비율(기본), 기준경비율] — 국세청 고시 표를 받으면 채움
 function lookup(){const c=$("code").value.trim(),m=$("codeMsg");if(!c){m.textContent="";return}
@@ -460,7 +463,7 @@ const IDS=["code","duty","rS","rG","mBuy","mRent","mLab","client","baseRev","bas
 function getState(){const o={app:"pjbudam",v:1,saved:new Date().toISOString(),projects,expenses,shares,optDed:$("optDed").checked,penOn:$("penOn").checked,f:{}};IDS.forEach(i=>o.f[i]=$(i).value);return o}
 function setState(o){
   if(!o||o.app!=="pjbudam"||!Array.isArray(o.projects))throw new Error("형식");
-  projects=o.projects.map((p,i)=>({id:+p.id||i+1,n:String(p.n||""),r:+p.r||0,c:+p.c||0}));
+  projects=o.projects.map((p,i)=>({id:+p.id||i+1,n:String(p.n||""),r:+p.r||0,c:+p.c||0,k:["m","o","n"].includes(p.k)?p.k:"m"}));
   pid=Math.max(0,...projects.map(p=>p.id));
   expenses=(o.expenses||[]).map(x=>({n:String(x.n||""),a:+x.a||0,on:x.on!==false,p:+x.p||0,mj:!!x.mj}));
   shares=(o.shares&&o.shares.length?o.shares:[100]).slice(0,4).map(v=>+v||0);
