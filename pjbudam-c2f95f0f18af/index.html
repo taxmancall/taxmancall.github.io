@@ -45,24 +45,23 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 추가 시 부담 시뮬레이터</h1>
-  <span class="ver">v1.37 · 2026.12.15</span>
+  <span class="ver">v1.38 · 2026.12.15</span>
 </div></header>
 
 <style>
 #clientHead{display:none}
 #clientHead h2{font-size:17px;color:var(--green-d);margin:0 0 4px}
+#clientPre table.r th,#clientPre table.r td{padding:3px 8px;font-size:11.5px}
+#clientPre table.r tr.tot td{font-size:12.5px;border-top-width:2px;border-bottom-width:2px}
+@media print{body.pc .top{padding:10px 20px}body.pc .top h1{font-size:17px}body.pc .card{padding:11px 14px}body.pc table.r th,body.pc table.r td{padding-top:5px;padding-bottom:5px}body.pc .tile{padding:8px 12px}body.pc .tile .v{font-size:17px}}
 #clientHead .meta{font-size:12px;color:var(--sub);margin-bottom:10px}
-#clientHead table{width:100%;border-collapse:collapse;margin-top:6px}
-#clientHead th,#clientHead td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right;font-size:12px}
-#clientHead th{color:var(--sub);font-weight:500}
-#clientHead th:first-child,#clientHead td:first-child{text-align:left}
 @media print{
 body.pc .wrap>.col:first-child,body.pc #cardCmp,body.pc .ver{display:none!important}
 body.pc #clientHead{display:block;padding:14px 0 0}
 body.pc .wrap{padding-top:6px}
 }
 </style>
-<div id="clientHead"></div>
+<div id="clientHead"><div style="max-width:1180px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;gap:10px"><div class="card" id="clientTitle"></div><div class="card" id="clientPre"></div></div></div>
 <div class="wrap">
 <div class="col">
 
@@ -614,12 +613,12 @@ function setState(o){
   drawProjects();drawExp();drawShares();run();
   codeInfo();
 }
-const SECS=[[".tiles","요약",1],["#tSum1","1. 현재 (장부·추계)",1],["#tSum3","2. 프로젝트별 반영",1],["#tSum2","3. 추가 경비 반영 가정",1],["#bar","늘어난 마진 막대",0],["#tExp","추가 경비 효과 (전·후·차이)",0],["#tTot","합산 표",0],["#tStep","프로젝트 누적 표",0],[".notes","전제와 근거",1]];
-const secEl=q=>{const e=document.querySelector(q);return q==".tiles"||q==".notes"?e:e.closest(".card")};
+const SECS=[["#clientPre","검토 전제 (평소·프로젝트)",1],[".tiles","요약",1],["#tSum1","1. 현재 (장부·추계)",1],["#tSum3","2. 프로젝트별 반영",1],["#tSum2","3. 추가 경비 반영 가정",1],["#bar","늘어난 마진 막대",0],["#tExp","추가 경비 효과 (전·후·차이)",0],["#tTot","합산 표",0],["#tStep","프로젝트 누적 표",0],[".notes","전제와 근거",1]];
+const secEl=q=>{const e=document.querySelector(q);return q==".tiles"||q==".notes"||q=="#clientPre"?e:e.closest(".card")};
 let pick=SECS.map(x=>!!x[2]);
-try{const v=JSON.parse(localStorage.getItem("pjbudam_pick2")||"null");if(Array.isArray(v)&&v.length==SECS.length)pick=v.map(Boolean)}catch(_){}
-function applyPick(){SECS.forEach((x,i)=>secEl(x[0]).classList.toggle("np",!pick[i]));try{localStorage.setItem("pjbudam_pick2",JSON.stringify(pick))}catch(_){}}
-function renum(on){let n=0;SECS.forEach((x,i)=>{if(x[0]==".tiles"||x[0]==".notes")return;const h=secEl(x[0]).querySelector("h2");if(!h)return;
+try{const v=JSON.parse(localStorage.getItem("pjbudam_pick3")||"null");if(Array.isArray(v)&&v.length==SECS.length)pick=v.map(Boolean)}catch(_){}
+function applyPick(){SECS.forEach((x,i)=>secEl(x[0]).classList.toggle("np",!pick[i]));try{localStorage.setItem("pjbudam_pick3",JSON.stringify(pick))}catch(_){}}
+function renum(on){let n=0;SECS.forEach((x,i)=>{if(x[0]==".tiles"||x[0]==".notes"||x[0]=="#clientPre")return;const h=secEl(x[0]).querySelector("h2");if(!h)return;
   if(h.dataset.orig===undefined)h.dataset.orig=h.textContent;
   h.textContent=on?(pick[i]?(++n)+". "+h.dataset.orig.replace(/^\d+\.\s*/,""):h.dataset.orig):h.dataset.orig})}
 function drawPick(){$("selInline").innerHTML=SECS.map((x,i)=>`<label><input type="checkbox" id="selI${i}" data-pick="${i}" ${pick[i]?"checked":""}> ${x[1]}</label>`).join("")}
@@ -629,9 +628,11 @@ if(/taxmancall\.com$|github\.io$/.test(location.hostname)||location.protocol=="f
   const doPrint=client=>{const t=document.title;
     if(client){
       const bR=num("baseRev"),bB=num("baseBuy"),bS=num("baseSga"),c=$("code").value.trim(),r=RATE_TABLE[c];
-      $("clientHead").innerHTML=`<div style="max-width:1180px;margin:0 auto;padding:0 16px"><div class="card"><h2>${esc($("client").value.trim()||"거래처")} 귀하 — ${$("yr").value}년 예상 세금·건강보험·국민연금 검토</h2>
-        <div class="meta" style="margin:0">작성일 ${new Date().toISOString().slice(0,10)} · 원제우세무사사무소 · 업종 ${esc(c)}${r?" "+esc(r[0]):""} · ${$("duty").selectedOptions[0].text} · 공동사업자 ${shares.length}인 (지분 ${shares.join(":")}) · ${$("sjMsg").textContent.split(" 적용")[0]}</div>
-</div></div>`;
+      $("clientTitle").innerHTML=`<h2>${esc($("client").value.trim()||"거래처")} 귀하 — ${$("yr").value}년 예상 세금·건강보험·국민연금 검토</h2>
+        <div class="meta" style="margin:0">작성일 ${new Date().toISOString().slice(0,10)} · 원제우세무사사무소 · 업종 ${esc(c)}${CODES[c]?" "+esc(CODES[c][1]):""} · ${$("duty").selectedOptions[0].text} · 공동사업자 ${shares.length}인 (지분 ${shares.join(":")}) · ${$("sjMsg").textContent.split(" 적용")[0]}</div>`;
+      {const row=(n,a,b,d,cls)=>`<tr class="${cls||""}"><td>${esc(n)}</td><td class="num">${r2(a)}억</td><td class="num">${r2(b)}억</td><td class="num">${r2(d)}억</td><td class="num"><b>${r2(a-b-d)}억</b></td></tr>`;
+       let tR=bR,tB=bB,tS=bS;projects.forEach(p=>{tR+=+p.r||0;tB+=+p.b||0;tS+=+p.s||0});
+       $("clientPre").innerHTML=`<h2>검토 전제 (연간, 추가 경비 반영 전)</h2><table class="r"><thead><tr><th>구분</th><th>매출</th><th>상품매입</th><th>판관비</th><th>마진</th></tr></thead><tbody>${row("평소",bR,bB,bS)}${projects.map(p=>row(p.n,+p.r||0,+p.b||0,+p.s||0)).join("")}${row("합계",tR,tB,tS,"sum tot")}</tbody></table>`;}
       renum(true);
       document.body.classList.add("pc");document.title=fname("").replace("프로젝트부담_","원제우세무사_예상세금 검토_");
     }else document.title=fname("").replace("프로젝트부담_","프로젝트 부담 시뮬레이션_내부용_");
