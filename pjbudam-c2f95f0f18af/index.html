@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 부담 시뮬레이터</h1>
-  <span class="ver">v1.17 · 2026.12.15</span>
+  <span class="ver">v1.18 · 2026.12.15</span>
 </div></header>
 
 <div class="wrap">
@@ -422,11 +422,11 @@ function run(){
     const estI=(rev,m)=>{const g=Math.max(0,rev-m-rev*gE/100),s2=rev*(1-rS/100)*mult;return g<=s2?[g,"기준경비율"]:[s2,"단순경비율×"+mult+"배"]};
     const e2=okR?estI(aRev,mainBase):null,e3=okR?estI(aRev,main):null;
     const P=scen(bMar,false,bRev), base=P.tot;
-    const draw=(tid,cols,ref)=>{
+    const draw=(tid,cols,ref,items)=>{
       const rw=(nm,f,cls)=>`<tr class="${cls||""}"><td>${nm}</td>`+cols.map((c,i)=>`<td class="num">${c[1]?f(c[1],i,c[2]):"–"}</td>`).join("")+"</tr>";
       const hasEx=cols.some(c=>c[2]&&c[2].ex);
       $(tid).innerHTML="<thead><tr><th></th>"+cols.map(c=>`<th>${c[0]}</th>`).join("")+"</tr></thead><tbody>"+
-        rw("매출",c=>fmt(c.rev))+rw("상품매입",(c,i,x)=>fmt(x.buy*EOK))+rw("판관비",(c,i,x)=>x.est?"경비율 "+fmt(x.sga*EOK):fmt(x.sga*EOK))+(hasEx?rw("추가 경비",(c,i,x)=>fmt((x.ex||0)*EOK)):"")+rw("마진 (소득금액)",c=>fmt(c.inc),"sum")+rw("중특 세액감면",c=>c.sj?"−"+fmt(c.sj):"0만","inc")+rw("소득세+지방세 (감면 후)",c=>fmt(c.tx))+rw("추계 가산세",c=>fmt(c.pen))+rw("건강·요양",c=>fmt(c.hl))+rw("국민연금",c=>fmt(c.pn))+rw("부담 합계",c=>fmt(c.tot),"sum")+
+        rw("매출",c=>fmt(c.rev))+rw("상품매입",(c,i,x)=>fmt(x.buy*EOK))+rw("판관비",(c,i,x)=>x.est?"경비율 "+fmt(x.sga*EOK):fmt(x.sga*EOK))+(hasEx?(items||[]).map(x=>`<tr class="inc"><td style="padding-left:18px">· ${esc(x.n)} <span style="opacity:.75">(${esc((projects.find(p=>p.id==x.p)||{n:"공통"}).n)})</span></td><td class="num">–</td><td class="num">${fmt(x.a*EOK)}</td><td class="num">${cols[2][1]?(x.mj?fmt(x.a*EOK):"주요경비 아님"):"–"}</td></tr>`).join("")+rw("추가 경비 계",(c,i,x)=>fmt((x.ex||0)*EOK)):"")+rw("마진 (소득금액)",c=>fmt(c.inc),"sum")+rw("중특 세액감면",c=>c.sj?"−"+fmt(c.sj):"0만","inc")+rw("소득세+지방세 (감면 후)",c=>fmt(c.tx))+rw("추계 가산세",c=>fmt(c.pen))+rw("건강·요양",c=>fmt(c.hl))+rw("국민연금",c=>fmt(c.pn))+rw("부담 합계",c=>fmt(c.tot),"sum")+
         rw("평소 대비 증가",(c,i)=>i==0?"–":(c.tot-base>0?"+":"")+fmt(c.tot-base))+
         (ref?rw("1번 대비 (추가 경비 효과)",(c,i)=>i==0||!ref[i]?"–":(c.tot-ref[i].tot>0?"+":"")+fmt(c.tot-ref[i].tot),"inc"):"")+"</tbody>"};
     const verdict=(bk,es)=>!es?"":(bk.tot<=es.tot?`장부가 유리합니다. 추계로 가면 ${fmt(es.tot-bk.tot)} 더 부담합니다.`:`추계가 유리합니다. 장부보다 ${fmt(bk.tot-es.tot)} 적습니다. 다만 세액공제·감면 배제 등 아래 불이익을 함께 봐야 합니다.`);
@@ -439,7 +439,7 @@ function run(){
     draw("tSum1",[["평소<br>장부",P,{buy:bBuy,sga:bSga}],["프로젝트 반영<br>장부",B2,{buy:bBuy+pBuy,sga:bSga+pSga}],["프로젝트 반영<br>추계",E2,estX(E2)]]);
     $("verd1").textContent=verdict(B2,E2);
     $("sumNote1").textContent=detail(mainBase,e2,`평소 상품매입 ${r2(bBuy)}억 + 프로젝트 상품매입 ${r2(pjMain)}억 + 임차료 ${r2(num("mRent"))}억 + 인건비 ${r2(num("mLab"))}억`);
-    draw("tSum2",[["평소<br>장부",P,{buy:bBuy,sga:bSga}],["추가 경비 반영<br>장부",B3,{buy:bBuy+pBuy,sga:bSga+pSga,ex:exp}],["추가 경비 반영<br>추계",E3,estX(E3,0,majorExp)]],[null,B2,E2]);
+    draw("tSum2",[["평소<br>장부",P,{buy:bBuy,sga:bSga}],["추가 경비 반영<br>장부",B3,{buy:bBuy+pBuy,sga:bSga+pSga,ex:exp}],["추가 경비 반영<br>추계",E3,estX(E3,0,majorExp)]],[null,B2,E2],expenses.filter(x=>x.on&&x.a));
     $("verd2").textContent=exp?verdict(B3,E3):"3번 추가 경비에 금액을 넣으면 위 표와 달라집니다. 지금은 추가 경비가 0원이라 위 표와 같습니다.";
     $("sumNote2").textContent=`추가 경비 합계 ${fmt(exp*EOK)}, 그중 주요경비 ${fmt(majorExp*EOK)}. 장부는 전액을 빼고, 추계는 주요경비로 체크한 금액만 뺍니다. `+(okR&&exp?detail(main,e3,`기본 ${r2(mainBase)}억 + 추가 ${fmt(majorExp*EOK)}`):"");
   }
