@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 부담 시뮬레이터</h1>
-  <span class="ver">v1.6 · 2026.12.15</span>
+  <span class="ver">v1.7 · 2026.12.15</span>
 </div></header>
 
 <div class="wrap">
@@ -79,6 +79,25 @@ table.pj td.m{text-align:right;white-space:nowrap;font-weight:600;padding-right:
     <span class="hint" id="ioMsg" style="margin:0;align-self:center"></span>
   </div>
   <div class="f" style="margin-bottom:12px"><label for="client">거래처 (저장 파일·PDF 이름에 들어갑니다)</label><input id="client" type="text" style="text-align:left" placeholder="예: ○○상사"></div>
+</section>
+
+<section class="card">
+  <h2>기본 요건</h2>
+  <div class="row">
+    <div class="f"><label for="code">업종코드</label><input id="code" type="text" inputmode="numeric" maxlength="6" style="text-align:left" placeholder="6자리" value="519111"></div>
+    <div class="f"><label for="duty">기장의무</label><select id="duty"><option value="d">복식부기의무자</option><option value="s">간편장부대상자</option></select></div>
+  </div>
+  <div class="hint" id="codeMsg" style="margin:6px 0 0"></div>
+  <div class="row" style="margin-top:8px">
+    <div class="f"><label for="rS">단순경비율 %</label><input id="rS" type="number" step="0.1" placeholder="예: 85.0"></div>
+    <div class="f"><label for="rG">기준경비율 %</label><input id="rG" type="number" step="0.1" placeholder="예: 12.0"></div>
+  </div>
+  <div class="hint" id="dutyMsg" style="margin:8px 0 0"></div>
+  <label class="chk"><input type="checkbox" id="penOn" checked> <span>추계(경비율) 신고 시 가산세 적용</span></label>
+  <div class="hint" id="penMsg" style="margin:4px 0 0"></div>
+</section>
+
+<section class="card">
   <h2>1. 평소 (연간, 억원)</h2>
   <div class="row">
     <div class="f"><label for="baseRev">매출</label><input id="baseRev" type="number" step="0.1" value="7"></div>
@@ -111,20 +130,11 @@ table.pj td.m{text-align:right;white-space:nowrap;font-weight:600;padding-right:
 </section>
 
 <section class="card">
-  <h2>5. 신고 방식 비교 (프로젝트 포함 연도)</h2>
+  <h2>5. 주요경비 (경비율 신고 계산용, 억원)</h2>
   <div class="row">
-    <div class="f"><label for="code">업종코드</label><input id="code" type="text" inputmode="numeric" maxlength="6" style="text-align:left" placeholder="6자리" value="519111"></div>
-    <div class="f"><label for="duty">기장의무</label><select id="duty"><option value="d">복식부기의무자</option><option value="s">간편장부대상자</option></select></div>
-  </div>
-  <div class="hint" id="codeMsg" style="margin:6px 0 0"></div>
-  <div class="row" style="margin-top:8px">
-    <div class="f"><label for="rS">단순경비율 %</label><input id="rS" type="number" step="0.1" placeholder="예: 85.0"></div>
-    <div class="f"><label for="rG">기준경비율 %</label><input id="rG" type="number" step="0.1" placeholder="예: 12.0"></div>
-  </div>
-  <div class="row" style="margin-top:8px">
-    <div class="f"><label for="mBuy">매입비용 (억)</label><input id="mBuy" type="number" step="0.1" value="23.28"></div>
-    <div class="f"><label for="mRent">임차료 (억)</label><input id="mRent" type="number" step="0.1" value="0.06"></div>
-    <div class="f"><label for="mLab">인건비 (억)</label><input id="mLab" type="number" step="0.1" value="0"></div>
+    <div class="f"><label for="mBuy">매입비용</label><input id="mBuy" type="number" step="0.1" value="23.28"></div>
+    <div class="f"><label for="mRent">임차료</label><input id="mRent" type="number" step="0.1" value="0.06"></div>
+    <div class="f"><label for="mLab">인건비</label><input id="mLab" type="number" step="0.1" value="0"></div>
   </div>
   <div class="row" style="margin-top:8px"><button class="btn" id="fillMain" type="button">장부 경비 전액을 매입비용에 넣기</button></div>
   <p class="hint" id="bookExp"></p>
@@ -356,13 +366,15 @@ function run(){
   $("tTot").innerHTML=tableHTML(A,B);
   // 신고 방식 비교
   const rS=parseFloat($("rS").value), rG=parseFloat($("rG").value), dbl=$("duty").value=="d";
+  $("dutyMsg").textContent=dbl?`복식부기의무자: 기준경비율은 절반${isFinite(rG)?"("+r2(rG/2)+"%)":""}만 적용, 단순경비율 비교 배율 3.4배`:`간편장부대상자: 기준경비율 전부${isFinite(rG)?"("+r2(rG)+"%)":""} 적용, 단순경비율 비교 배율 2.8배`;
+  $("penMsg").textContent=dbl?"복식부기의무자가 추계 신고하면 산출세액의 20%와 수입금액의 0.07% 중 큰 금액을 가산세로 넣습니다(지방소득세분 10% 포함).":"간편장부대상자가 추계 신고하면 산출세액의 20%를 가산세로 넣습니다(지방소득세분 10% 포함). 신규 사업자와 직전 연도 수입 4,800만원 미만은 대상이 아니니 체크를 끄세요.";
   const mainBase=num("mBuy")+num("mRent")+num("mLab");
   const majorExp=expenses.reduce((s,x)=>s+(x.on&&x.mj?(+x.a||0):0),0);
   const main=mainBase+majorExp;
   {
     const okR=isFinite(rS)&&isFinite(rG), mult=dbl?3.4:2.8, gE=dbl?rG/2:rG;
     const scen=(inc,est,rev)=>{const ps=shares.map(s=>person(inc*EOK*s/100,R,ded,opt));const t=sumP(ps);let pen=0;
-      if(est)ps.forEach((p,i)=>{pen+=Math.max(p.tax*.2,dbl?rev*EOK*shares[i]/100*7/10000:0)*1.1});
+      if(est&&$("penOn").checked)ps.forEach((p,i)=>{pen+=Math.max(p.tax*.2,dbl?rev*EOK*shares[i]/100*7/10000:0)*1.1});
       return{rev:rev*EOK,inc:inc*EOK,tx:t.tax+t.loc,pen,hl:t.hl+t.ltc,pn:t.pen,tot:t.tot+pen}};
     const estI=(rev,m)=>{const g=Math.max(0,rev-m-rev*gE/100),s2=rev*(1-rS/100)*mult;return g<=s2?[g,"기준경비율"]:[s2,"단순경비율×"+mult+"배"]};
     const e2=okR?estI(aRev,mainBase):null,e3=okR?estI(aRev,main):null;
@@ -381,7 +393,7 @@ function run(){
     const mult=dbl?3.4:2.8, gEff=dbl?rG/2:rG;
     const incG=Math.max(0,aRev-main-aRev*gEff/100), incS=aRev*(1-rS/100)*mult;
     const calc=(inc,est)=>{const ps=shares.map(s=>person(inc*EOK*s/100,R,ded,opt));const t=sumP(ps);
-      let pen=0;if(est)ps.forEach((p,i)=>{const a=p.tax*.2,b=dbl?aRev*EOK*shares[i]/100*7/10000:0;pen+=Math.max(a,b)*1.1});
+      let pen=0;if(est&&$("penOn").checked)ps.forEach((p,i)=>{const a=p.tax*.2,b=dbl?aRev*EOK*shares[i]/100*7/10000:0;pen+=Math.max(a,b)*1.1});
       return{inc:inc*EOK,tx:t.tax+t.loc,pen,hl:t.hl+t.ltc,pn:t.pen,tot:t.tot+pen}};
     const M=[["① 장부",calc(aMar,false)],["② 기준경비율",calc(incG,true)],["③ 단순경비율 × "+mult+"배",calc(incS,true)]];
     const bi=M.reduce((b,m,i)=>m[1].tot<M[b][1].tot?i:b,0);
@@ -425,14 +437,14 @@ function lookup(){const c=$("code").value.trim(),m=$("codeMsg");if(!c){m.textCon
   const r=RATE_TABLE[c];if(r){$("rS").value=r[1];$("rG").value=r[2];m.innerHTML=`<b style="color:var(--green-d)">${esc(r[0])}</b> · 단순경비율 ${r[1]}% · 기준경비율 ${r[2]}% (2025년 귀속 고시)`}
   else m.textContent=Object.keys(RATE_TABLE).length?"아직 표에 넣지 않은 코드입니다. 홈택스에서 조회한 경비율을 아래에 직접 넣어 주세요.":""}
 const IDS=["code","duty","rS","rG","mBuy","mRent","mLab","client","baseRev","baseMar","ded","yr","ind","rH","rL","rHC","rP","rPL","rPH"];
-function getState(){const o={app:"pjbudam",v:1,saved:new Date().toISOString(),projects,expenses,shares,optDed:$("optDed").checked,f:{}};IDS.forEach(i=>o.f[i]=$(i).value);return o}
+function getState(){const o={app:"pjbudam",v:1,saved:new Date().toISOString(),projects,expenses,shares,optDed:$("optDed").checked,penOn:$("penOn").checked,f:{}};IDS.forEach(i=>o.f[i]=$(i).value);return o}
 function setState(o){
   if(!o||o.app!=="pjbudam"||!Array.isArray(o.projects))throw new Error("형식");
   projects=o.projects.map((p,i)=>({id:+p.id||i+1,n:String(p.n||""),r:+p.r||0,c:+p.c||0}));
   pid=Math.max(0,...projects.map(p=>p.id));
   expenses=(o.expenses||[]).map(x=>({n:String(x.n||""),a:+x.a||0,on:x.on!==false,p:+x.p||0,mj:!!x.mj}));
   shares=(o.shares&&o.shares.length?o.shares:[100]).slice(0,4).map(v=>+v||0);
-  $("nP").value=shares.length;$("optDed").checked=!!o.optDed;
+  $("nP").value=shares.length;$("optDed").checked=!!o.optDed;$("penOn").checked=o.penOn!==false;
   IDS.forEach(i=>{if(o.f&&o.f[i]!==undefined)$(i).value=o.f[i]});
   drawProjects();drawExp();drawShares();run();
   {const c=$("code").value.trim(),r=RATE_TABLE[c];if(r)$("codeMsg").innerHTML=`<b style="color:var(--green-d)">${esc(r[0])}</b> · 단순경비율 ${r[1]}% · 기준경비율 ${r[2]}% (2025년 귀속 고시)`}
