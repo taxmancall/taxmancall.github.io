@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 추가 시 부담 시뮬레이터</h1>
-  <span class="ver">v1.45 · 2026.12.15</span>
+  <span class="ver">v1.46 · 2026.12.15</span>
 </div></header>
 
 <style>
@@ -53,6 +53,26 @@ input,select,button{font:inherit;color:inherit}
 #clientHead h2{font-size:17px;color:var(--green-d);margin:0 0 4px}
 #clientPre table.r th,#clientPre table.r td{padding:3px 8px;font-size:11.5px}
 #clientPre table.r tr.tot td{font-size:12.5px;border-top-width:2px;border-bottom-width:2px}
+@media print{
+body.pc{font-size:10.5px}
+body.pc .col{gap:7px}body.pc .col+.col{margin-top:7px}body.pc #clientHead{padding-top:6px}body.pc #clientHead>div{gap:7px!important}
+body.pc .card h2{font-size:13px;margin-bottom:6px}
+body.pc table.r th,body.pc table.r td{padding:3px 8px!important;font-size:11px}
+body.pc table.r thead th{font-size:10.5px}
+body.pc table.r tr.tot td{font-size:13px}
+body.pc .verd{margin-top:6px;padding:6px 10px;font-size:11px}
+body.pc .hint,body.pc .notes li{font-size:10px;margin-bottom:2px}
+body.pc .bar{height:18px}body.pc .lg{margin-top:6px;font-size:11px}
+body.pc .tiles{gap:7px}body.pc #tileNote{margin-bottom:-2px}
+body.pc .card{break-inside:avoid}
+body.pc h2{break-after:avoid}
+body.pc .notes{break-inside:auto}body.pc .notes li{break-inside:avoid}
+body.pc table.r th,body.pc table.r td{padding:2px 8px!important;font-size:10.5px}body.pc table.r tr.tot td{font-size:12px}
+body.pc .card{padding:9px 12px}body.pc .top{padding:7px 16px}body.pc .top h1{font-size:15px}
+body.pc #clientTitle h2{font-size:14px}body.pc #clientPre div{font-size:10.5px!important;padding:5px 9px!important;line-height:1.45!important}
+body.pc table.r tr.inc td,body.pc table.r tr.exr td,body.pc table.r tr.exs td{font-size:10.5px!important}
+body.pc .tile{padding:6px 10px}body.pc .tile .v{font-size:15px}body.pc .tile .k{font-size:10.5px}
+}
 @media print{body.pc .top{padding:10px 20px}body.pc .top h1{font-size:17px}body.pc .card{padding:11px 14px}body.pc table.r th,body.pc table.r td{padding-top:5px;padding-bottom:5px}body.pc .tile{padding:8px 12px}body.pc .tile .v{font-size:17px}}
 #clientHead .meta{font-size:12px;color:var(--sub);margin-bottom:10px}
 @media print{
