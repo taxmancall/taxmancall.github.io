@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 추가 시 부담 시뮬레이터</h1>
-  <span class="ver">v1.43 · 2026.12.15</span>
+  <span class="ver">v1.44 · 2026.12.15</span>
 </div></header>
 
 <style>
@@ -639,7 +639,9 @@ if(/taxmancall\.com$|github\.io$/.test(location.hostname)||location.protocol=="f
         <div class="meta" style="margin:0">작성일 ${new Date().toISOString().slice(0,10)} · 원제우세무사사무소 · 업종 ${esc(c)}${CODES[c]?" "+esc(CODES[c][1]):""} · ${$("duty").selectedOptions[0].text} · 공동사업자 ${shares.length}인 (지분 ${shares.join(":")}) · ${$("sjMsg").textContent.split(" 적용")[0]}</div>`;
       {const row=(n,a,b,d,cls)=>`<tr class="${cls||""}"><td>${esc(n)}</td><td class="num">${r2(a)}억</td><td class="num">${r2(b)}억</td><td class="num">${r2(d)}억</td><td class="num"><b>${r2(a-b-d)}억</b></td><td class="num">${a>0?((a-b-d)/a*100).toFixed(1)+"%":"–"}</td></tr>`;
        let tR=bR,tB=bB,tS=bS;projects.forEach(p=>{tR+=+p.r||0;tB+=+p.b||0;tS+=+p.s||0});
-       $("clientPre").innerHTML=`<h2>검토 전제 (연간, 추가 경비 반영 전)</h2><table class="r"><thead><tr><th>구분</th><th>매출</th><th>상품매입</th><th>판관비</th><th>마진</th><th>마진율</th></tr></thead><tbody>${row("평소",bR,bB,bS)}${projects.map(p=>row(p.n,+p.r||0,+p.b||0,+p.s||0)).join("")}${row("합계",tR,tB,tS,"sum tot")}</tbody></table>`;}
+       $("clientPre").innerHTML=`<h2>검토 전제 (연간, 추가 경비 반영 전)</h2><table class="r"><thead><tr><th>구분</th><th>매출</th><th>상품매입</th><th>판관비</th><th>마진</th><th>마진율</th></tr></thead><tbody>${row("평소",bR,bB,bS)}${projects.map(p=>row(p.n,+p.r||0,+p.b||0,+p.s||0)).join("")}${row("합계",tR,tB,tS,"sum tot")}</tbody></table>
+         <div style="margin-top:8px;padding:8px 10px;border-left:4px solid var(--health);background:color-mix(in srgb,var(--health) 12%,transparent);border-radius:6px;font-size:12px;line-height:1.55">
+         <b>건강보험·국민연금 안내</b> — 대표자 두 분은 직원이 없어 <b>지역가입자</b>입니다. 지역가입자 보험료는 소득 외에 재산과 공단의 부과 시점에 따라 달라져 미리 정확히 알 수 없으므로, 아래 표의 건강보험·국민연금은 소득금액에 요율만 곱한 <b>추정치</b>입니다. 종합소득세·지방소득세는 신고 기준으로 계산했습니다.</div>`;}
       renum(true);
       document.body.classList.add("pc");document.title=fname("").replace("프로젝트부담_","원제우세무사_예상세금 검토_");
     }else document.title=fname("").replace("프로젝트부담_","프로젝트 부담 시뮬레이션_내부용_");
