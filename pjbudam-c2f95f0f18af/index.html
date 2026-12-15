@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 부담 시뮬레이터</h1>
-  <span class="ver">v1.13 · 2026.12.15</span>
+  <span class="ver">v1.14 · 2026.12.15</span>
 </div></header>
 
 <div class="wrap">
@@ -134,7 +134,8 @@ table.pj td.m{text-align:right;white-space:nowrap;font-weight:600;padding-right:
   <h2>4. 공동사업자</h2>
   <div class="row">
     <div class="f"><label for="nP">인원</label><select id="nP"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
-    <div class="f"><label for="ded">1인당 소득공제 (만원)</label><input id="ded" type="number" step="50" value="0"></div>
+    <div class="f"><label for="ded">1인당 소득공제 (만원)</label><input id="ded" type="number" step="50" value="150"></div>
+    <div class="f"><label for="crd">1인당 세액공제 (만원)</label><input id="crd" type="number" step="1" value="7"></div>
   </div>
   <div class="row" id="shares" style="margin-top:8px"></div>
   <div class="sharewarn" id="shareWarn" hidden></div>
@@ -272,7 +273,7 @@ table.r{min-width:0!important}
 <section class="card notes">
   <h2>전제와 근거</h2>
   <ul>
-    <li>소득금액(마진 × 지분율)에서 입력한 소득공제만 뺀 금액을 과세표준으로 봅니다. 다른 소득, 세액공제·감면은 반영하지 않습니다.</li>
+    <li>소득금액(마진 × 지분율)에서 1인당 소득공제(기본값: 본인 기본공제 150만원)를 뺀 금액이 과세표준입니다. 세액공제 기본값 7만원은 표준세액공제(소득세법 제59조의4 제9항)이고, 성실사업자는 12만원입니다. 다른 소득과 그 밖의 공제는 반영하지 않습니다.</li>
     <li>종합소득세율은 소득세법 제55조 제1항(시행 2026.7.1. 현행), 지방소득세는 종합소득세의 10%입니다.</li>
     <li>건강보험·국민연금은 지역가입자(직원 없는 대표자) 기준이고 전액 본인 부담입니다. 건강보험은 소득분만 계산합니다. 재산분은 프로젝트와 무관하게 같아서 증가액에는 영향이 없습니다. 2027년 월 상한은 고시 전이라 2026년 금액을 넣었습니다.</li>
     <li>국민연금 기준소득월액 상한 659만원은 2026.7.~2027.6. 적용분입니다. 2027.7.에 다시 조정됩니다.</li>
@@ -310,13 +311,13 @@ function fmt(w){const neg=w<0;w=Math.round(Math.abs(w)/MAN);const e=Math.floor(w
 function num(id){const v=parseFloat($(id).value);return isFinite(v)?v:0}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
-let SJ=0; // 중소기업 특별세액감면율
+let SJ=0, CR=0; // 중소기업 특별세액감면율, 1인당 세액공제(원)
 function person(income,R,ded,opt,noSJ){
   if(income<=0)return{inc:income,tax:0,loc:0,hl:0,ltc:0,pen:0,sj:0,tot:0};
   const hl=Math.min(income/12*R.h/100,R.hc)*12, ltc=hl*(R.l/R.h);
   const pen=Math.min(Math.max(income/12,R.pl*MAN),R.ph*MAN)*R.p/100*12;
   const base=income-ded-(opt?hl+ltc+pen:0);
-  const t0=tax(base), cut=noSJ?0:Math.min(t0*SJ,1e8), t=t0-cut, loc=t*.1;
+  const t0=tax(base), cut=noSJ?0:Math.min(t0*SJ,1e8), t=Math.max(0,t0-cut-CR), loc=t*.1;
   return{inc:income,tax:t,loc,hl,ltc,pen,sj:cut*1.1,tot:t+loc+hl+ltc+pen};
 }
 const KEYS=[["inc","소득금액"],["tax","종합소득세"],["loc","지방소득세"],["hl","건강보험"],["ltc","장기요양"],["pen","국민연금"]];
@@ -343,6 +344,7 @@ let lastText="";
 function run(){
   const R={h:num("rH"),l:num("rL"),hc:num("rHC"),p:num("rP"),pl:num("rPL"),ph:num("rPH")};
   const ded=num("ded")*MAN, opt=$("optDed").checked;
+  CR=num("crd")*MAN;
   {const ty=$("sjType").value,ar=$("sjArea").value,sz=$("sjSize").value;
    const rt=ty=="n"?0:ty=="w"?(sz=="s"?10:ar=="r"?5:0):(sz=="s"?(ar=="c"?20:30):(ar=="r"?15:0));
    SJ=rt/100;
@@ -483,7 +485,7 @@ function lookup(){const c=$("code").value.trim(),m=$("codeMsg");if(!c){m.textCon
   sjAuto(c);
   const r=RATE_TABLE[c];if(r){$("rS").value=r[1];$("rG").value=r[2];m.innerHTML=`<b style="color:var(--green-d)">${esc(r[0])}</b> · 단순경비율 ${r[1]}% · 기준경비율 ${r[2]}% (2025년 귀속 고시)`}
   else m.textContent=Object.keys(RATE_TABLE).length?"아직 표에 넣지 않은 코드입니다. 홈택스에서 조회한 경비율을 아래에 직접 넣어 주세요.":""}
-const IDS=["sjType","sjArea","sjSize","code","duty","rS","rG","mRent","mLab","client","baseRev","baseBuy","baseSga","ded","yr","ind","rH","rL","rHC","rP","rPL","rPH"];
+const IDS=["sjType","sjArea","sjSize","code","duty","rS","rG","mRent","mLab","client","baseRev","baseBuy","baseSga","ded","crd","yr","ind","rH","rL","rHC","rP","rPL","rPH"];
 function getState(){const o={app:"pjbudam",v:1,saved:new Date().toISOString(),projects,expenses,shares,optDed:$("optDed").checked,penOn:$("penOn").checked,f:{}};IDS.forEach(i=>o.f[i]=$(i).value);return o}
 function setState(o){
   if(!o||o.app!=="pjbudam"||!Array.isArray(o.projects))throw new Error("형식");
