@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 부담 시뮬레이터</h1>
-  <span class="ver">v1.3 · 2026.12.15</span>
+  <span class="ver">v1.4 · 2026.12.15</span>
 </div></header>
 
 <div class="wrap">
@@ -94,9 +94,9 @@ table.pj td.m{text-align:right;white-space:nowrap;font-weight:600;padding-right:
 
 <section class="card">
   <h2>3. 추가 경비 (억원)</h2>
-  <table class="pj"><thead><tr><th>반영</th><th style="text-align:left">항목</th><th>금액</th><th></th></tr></thead><tbody id="exBody"></tbody></table>
+  <table class="pj"><thead><tr><th>반영</th><th style="text-align:left">프로젝트</th><th style="text-align:left">항목</th><th>금액</th><th></th></tr></thead><tbody id="exBody"></tbody></table>
   <div class="row" style="margin-top:8px"><button class="btn" id="addEx" type="button">+ 경비 추가</button></div>
-  <p class="hint">위 마진은 기본 경비만 뺀 상태입니다. 여기 넣은 경비는 프로젝트 포함 쪽에서만 더 뺍니다. 체크를 끄면 그 항목은 빼고 계산합니다. 기부금은 필요경비 한도가 있으니 한도 내 금액만 넣으세요.</p>
+  <p class="hint">위 마진은 기본 경비만 뺀 상태입니다. 여기 넣은 경비는 고른 프로젝트의 마진에서 더 뺍니다. 공통은 프로젝트 전체에서 뺍니다. 체크를 끄면 그 항목은 빼고 계산합니다. 기부금은 필요경비 한도가 있으니 한도 내 금액만 넣으세요.</p>
 </section>
 
 <section class="card">
@@ -227,11 +227,12 @@ const $=id=>document.getElementById(id);
 const EOK=1e8, MAN=1e4;
 const RATES={2026:{h:7.19,l:0.9448,hc:4591740,p:9.5,pl:41,ph:659},2027:{h:7.19,l:0.9994,hc:4591740,p:10,pl:41,ph:659}};
 const BR=[[14e6,.06,0],[50e6,.15,84e4],[88e6,.24,624e4],[150e6,.35,1536e4],[300e6,.38,3706e4],[500e6,.40,9406e4],[1000e6,.42,17406e4],[Infinity,.45,38406e4]];
-let projects=[{n:"프로젝트 A",r:10,c:8},{n:"프로젝트 B",r:10,c:10},{n:"프로젝트 C",r:3,c:0}];
+let pid=3;
+let projects=[{id:1,n:"프로젝트 A",r:10,c:8},{id:2,n:"프로젝트 B",r:10,c:10},{id:3,n:"프로젝트 C",r:3,c:0}];
 let shares=[50,50];
-let expenses=["인건비","매입","세금과공과","기부금","기타"].map(n=>({n,a:0,on:true}));
+let expenses=["인건비","매입","세금과공과","기부금","기타"].map(n=>({n,a:0,on:true,p:0}));
 function drawExp(){
-  $("exBody").innerHTML=expenses.map((x,i)=>`<tr><td style="width:36px;text-align:center"><input id="eo${i}" type="checkbox" aria-label="반영" ${x.on?"checked":""} data-e="${i}" data-ek="on" style="width:auto"></td><td><input id="en${i}" aria-label="경비 항목" value="${esc(x.n)}" data-e="${i}" data-ek="n"></td><td><input id="ea${i}" aria-label="금액" type="number" step="0.1" value="${x.a}" data-e="${i}" data-ek="a"></td><td><button class="btn x" type="button" data-dele="${i}" aria-label="삭제">×</button></td></tr>`).join("");
+  $("exBody").innerHTML=expenses.map((x,i)=>`<tr><td style="width:36px;text-align:center"><input id="eo${i}" type="checkbox" aria-label="반영" ${x.on?"checked":""} data-e="${i}" data-ek="on" style="width:auto"></td><td style="width:30%"><select id="ep${i}" aria-label="프로젝트" data-e="${i}" data-ek="p" style="border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 4px;width:100%"><option value="0">공통</option>${projects.map(p=>`<option value="${p.id}" ${x.p==p.id?"selected":""}>${esc(p.n)}</option>`).join("")}</select></td><td><input id="en${i}" aria-label="경비 항목" value="${esc(x.n)}" data-e="${i}" data-ek="n"></td><td><input id="ea${i}" aria-label="금액" type="number" step="0.1" value="${x.a}" data-e="${i}" data-ek="a"></td><td><button class="btn x" type="button" data-dele="${i}" aria-label="삭제">×</button></td></tr>`).join("");
 }
 
 function tax(b){b=Math.max(0,b);let lo=0;for(const [hi,rt,base] of BR){if(b<=hi)return base+(b-lo)*rt;lo=hi}return 0}
@@ -287,8 +288,11 @@ function run(){
   const dMar0=(aMar0-bMar)*EOK, dBur0=B0.tot-A.tot;
   const tot=m=>sumP(shares.map(s=>person(m*EOK*s/100,R,ded,opt)));
   const r2=v=>Math.round(v*100)/100;
-  const steps=projects.map(p=>({n:"+ "+p.n,r:+p.r||0,m:(+p.r||0)-(+p.c||0)}));
-  if(exp)steps.push({n:"− 추가 경비",r:0,m:-exp});
+  const ids=projects.map(p=>p.id);
+  const expOf=id=>expenses.reduce((s,x)=>s+(x.on&&x.p==id?(+x.a||0):0),0);
+  const steps=projects.map(p=>{const e=expOf(p.id);return{n:"+ "+p.n+(e?` (경비 ${r2(e)}억 반영)`:""),r:+p.r||0,m:(+p.r||0)-(+p.c||0)-e}});
+  const common=expenses.reduce((s,x)=>s+(x.on&&!ids.includes(x.p)?(+x.a||0):0),0);
+  if(common)steps.push({n:"− 공통 경비",r:0,m:-common});
   let cR=bRev,cM=bMar,pv=A;
   let sh=`<thead><tr><th>단계</th><th>누적 매출</th><th>누적 마진</th><th>세금</th><th>건강·요양</th><th>연금</th><th>부담 계</th><th>남는 돈</th></tr></thead><tbody><tr class="inc"><td>평소</td><td class="num">${r2(bRev)}억</td><td class="num">${r2(bMar)}억</td><td class="num">${fmt(A.tax+A.loc)}</td><td class="num">${fmt(A.hl+A.ltc)}</td><td class="num">${fmt(A.pen)}</td><td class="num">${fmt(A.tot)}</td><td class="num">–</td></tr>`;
   for(const st of steps){cR+=st.r;cM+=st.m;const cur=tot(cM);const sg=v=>(v>0?"+":"")+fmt(v);
@@ -314,7 +318,7 @@ function run(){
   $("pills").innerHTML=pill("평소",bRev)+pill("프로젝트 포함",aRev);
   $("tTot").innerHTML=tableHTML(A,B);
   $("partners").innerHTML=shares.length>1?shares.map((s,i)=>`<section class="card"><div class="ptitle"><h2 style="margin:0">${i+1}번 공동사업자</h2><span>지분 ${s}%</span></div><div class="tw"><table class="r">${tableHTML(before[i],after[i])}</table></div></section>`).join(""):"";
-  lastText=`[프로젝트 부담 시뮬레이션] ${$("yr").value}년 요율\n매출 ${bRev}억 → ${Math.round(aRev*100)/100}억, 마진 ${bMar}억 → ${Math.round(aMar*100)/100}억 (지분 ${shares.join(":")})\n`+(exp?`추가 경비 ${Math.round(exp*100)/100}억 반영: `+expenses.filter(x=>x.on&&x.a).map(x=>`${x.n} ${x.a}억`).join(", ")+"\n":"")+
+  lastText=`[프로젝트 부담 시뮬레이션] ${$("yr").value}년 요율\n매출 ${bRev}억 → ${Math.round(aRev*100)/100}억, 마진 ${bMar}억 → ${Math.round(aMar*100)/100}억 (지분 ${shares.join(":")})\n`+(exp?`추가 경비 ${Math.round(exp*100)/100}억 반영: `+expenses.filter(x=>x.on&&x.a).map(x=>`${x.n} ${x.a}억(${(projects.find(p=>p.id==x.p)||{n:"공통"}).n})`).join(", ")+"\n":"")+
     KEYS.slice(1).map(([k,nm])=>`${nm}: ${fmt(A[k])} → ${fmt(B[k])} (+${fmt(B[k]-A[k])})`).join("\n")+
     `\n부담 합계: ${fmt(A.tot)} → ${fmt(B.tot)} (+${fmt(dBur)})\n늘어난 마진 ${fmt(dMar)} 중 부담 ${dMar>0?(dBur/dMar*100).toFixed(1):"-"}%, 남는 돈 ${fmt(dMar-dBur)}\n※ 추정치 · 원제우세무사`;
 }
@@ -322,7 +326,8 @@ function run(){
 document.addEventListener("input",e=>{
   const t=e.target;
   if(t.dataset.k){const p=projects[+t.dataset.i];p[t.dataset.k]=t.dataset.k=="n"?t.value:parseFloat(t.value)||0}
-  if(t.dataset.ek){const x=expenses[+t.dataset.e],k=t.dataset.ek;x[k]=k=="on"?t.checked:k=="n"?t.value:parseFloat(t.value)||0}
+  if(t.dataset.ek){const x=expenses[+t.dataset.e],k=t.dataset.ek;x[k]=k=="on"?t.checked:k=="n"?t.value:k=="p"?+t.value:parseFloat(t.value)||0}
+  if(t.dataset.k=="n"){projects.forEach(p=>document.querySelectorAll('#exBody option[value="'+p.id+'"]').forEach(o=>o.textContent=p.n))}
   if(t.dataset.sh!==undefined)shares[+t.dataset.sh]=parseFloat(t.value)||0;
   if(t.id=="nP"){const n=+t.value;shares=Array(n).fill(0).map(()=>Math.round(10000/n)/100);drawShares()}
   if(t.id=="yr")setRates();
@@ -330,19 +335,20 @@ document.addEventListener("input",e=>{
 });
 document.addEventListener("click",e=>{
   const d=e.target.dataset.del;
-  if(d!==undefined){projects.splice(+d,1);drawProjects();run()}
+  if(d!==undefined){const gone=projects.splice(+d,1)[0];expenses.forEach(x=>{if(x.p==gone.id)x.p=0});drawProjects();drawExp();run()}
   const de=e.target.dataset.dele;
   if(de!==undefined){expenses.splice(+de,1);drawExp();run()}
 });
-$("addEx").addEventListener("click",()=>{expenses.push({n:"경비 "+(expenses.length+1),a:0,on:true});drawExp();run()});
-$("addPj").addEventListener("click",()=>{projects.push({n:"프로젝트 "+String.fromCharCode(65+projects.length%26),r:0,c:0});drawProjects();run()});
+$("addEx").addEventListener("click",()=>{expenses.push({n:"경비 "+(expenses.length+1),a:0,on:true,p:0});drawExp();run()});
+$("addPj").addEventListener("click",()=>{projects.push({id:++pid,n:"프로젝트 "+String.fromCharCode(65+projects.length%26),r:0,c:0});drawProjects();drawExp();run()});
 $("copy").addEventListener("click",async()=>{const b=$("copy");try{await navigator.clipboard.writeText(lastText);b.textContent="복사됨"}catch(_){b.textContent="복사 실패"}setTimeout(()=>b.textContent="결과 복사",1500)});
 const IDS=["client","baseRev","baseMar","ded","yr","ind","rH","rL","rHC","rP","rPL","rPH"];
 function getState(){const o={app:"pjbudam",v:1,saved:new Date().toISOString(),projects,expenses,shares,optDed:$("optDed").checked,f:{}};IDS.forEach(i=>o.f[i]=$(i).value);return o}
 function setState(o){
   if(!o||o.app!=="pjbudam"||!Array.isArray(o.projects))throw new Error("형식");
-  projects=o.projects.map(p=>({n:String(p.n||""),r:+p.r||0,c:+p.c||0}));
-  expenses=(o.expenses||[]).map(x=>({n:String(x.n||""),a:+x.a||0,on:x.on!==false}));
+  projects=o.projects.map((p,i)=>({id:+p.id||i+1,n:String(p.n||""),r:+p.r||0,c:+p.c||0}));
+  pid=Math.max(0,...projects.map(p=>p.id));
+  expenses=(o.expenses||[]).map(x=>({n:String(x.n||""),a:+x.a||0,on:x.on!==false,p:+x.p||0}));
   shares=(o.shares&&o.shares.length?o.shares:[100]).slice(0,4).map(v=>+v||0);
   $("nP").value=shares.length;$("optDed").checked=!!o.optDed;
   IDS.forEach(i=>{if(o.f&&o.f[i]!==undefined)$(i).value=o.f[i]});
