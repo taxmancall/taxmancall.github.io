@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 추가 시 부담 시뮬레이터</h1>
-  <span class="ver">v1.48 · 2026.12.15</span>
+  <span class="ver">v1.49 · 2026.12.15</span>
 </div></header>
 
 <style>
@@ -354,6 +354,7 @@ table.r{min-width:0!important}
     <li>종합소득세율은 소득세법 제55조 제1항(시행 2026.7.1. 현행), 지방소득세는 종합소득세의 10%입니다. 표의 "적용 세율"은 1인 과세표준이 속한 구간의 최고세율(한계세율)이고, 공동사업자 지분이 다르면 사람별로 나눠 표시합니다.</li>
     <li><b>건강보험·국민연금은 추정치입니다.</b> 지역가입자는 소득 외에 재산과 공단의 부과 시점에 따라 달라져서 정확한 금액을 미리 알 수 없습니다. 여기서는 소득금액에 요율만 곱했습니다. 지역가입자(직원 없는 대표자) 기준이고 전액 본인 부담입니다. 건강보험은 소득분만 계산합니다. 재산분은 프로젝트와 무관하게 같아서 증가액에는 영향이 없습니다. 월 상한(2026년 고시 459만 1,740원, 2027년분은 고시 전)을 계산에 넣었지만, 1인 소득금액이 연 7.6억원을 넘어야 걸려서 이 검토 범위에서는 적용되지 않습니다.</li>
     <li>국민연금 기준소득월액 상한 659만원은 2026.7.~2027.6. 적용분입니다. 2027.7.에 다시 조정됩니다.</li>
+    <li>추가 경비의 인건비는 사업소득(3.3%) 지급분으로 봅니다. 4대보험 가입 직원을 채용하면 대표자가 직장가입자로 바뀌어 건강보험·국민연금 계산이 달라집니다.</li>
     <li>지역가입자 건강보험료는 종합소득세 신고 소득이 다음 해 11월분부터 1년간 반영됩니다. 프로젝트가 끝나 소득이 줄면 조정 신청을 검토합니다.</li>
     <li class="int">추계 소득금액은 소득세법 시행령 제143조 제3항, 배율(복식 3.4배·간편 2.8배)은 시행규칙 제67조 기준입니다. 배율 비교는 2027년 귀속분까지 적용됩니다.</li>
     <li>중소기업 특별세액감면은 조세특례제한법 제7조 기준입니다(2028년 귀속분까지). 도소매·의료는 소기업 10%, 수도권 외 중기업 5%. 그 밖의 감면업종은 소기업 수도권 20%·수도권 외 30%, 수도권 외 중기업 15%. 한도는 1억원이고 상시근로자가 줄면 1명당 500만원씩 줄어드는데, 이 차감은 반영하지 않았습니다. 지방소득세도 같은 비율로 줄여 계산했습니다.</li>
@@ -667,7 +668,7 @@ if(/taxmancall\.com$|github\.io$/.test(location.hostname)||location.protocol=="f
        let tR=bR,tB=bB,tS=bS;projects.forEach(p=>{tR+=+p.r||0;tB+=+p.b||0;tS+=+p.s||0});
        $("clientPre").innerHTML=`<h2>검토 전제 (연간, 추가 경비 반영 전)</h2><table class="r"><thead><tr><th>구분</th><th>매출</th><th>상품매입</th><th>판관비</th><th>마진</th><th>마진율</th></tr></thead><tbody>${row("평소",bR,bB,bS)}${projects.map(p=>row(p.n,+p.r||0,+p.b||0,+p.s||0)).join("")}${row("합계",tR,tB,tS,"sum tot")}</tbody></table>
          <div style="margin-top:8px;padding:8px 10px;border-left:4px solid var(--health);background:color-mix(in srgb,var(--health) 12%,transparent);border-radius:6px;font-size:12px;line-height:1.55">
-         <b>건강보험·국민연금 안내</b> — 대표자 두 분은 직원이 없어 <b>지역가입자</b>입니다. 지역가입자 보험료는 소득 외에 재산과 공단의 부과 시점에 따라 달라져 미리 정확히 알 수 없으므로, 아래 표의 건강보험·국민연금은 소득금액에 요율만 곱한 <b>추정치</b>입니다. 종합소득세·지방소득세는 신고 기준으로 계산했습니다.</div>
+         <b>건강보험·국민연금 안내</b> — 대표자 두 분은 직원이 없어 <b>지역가입자</b>입니다. 지역가입자 보험료는 소득 외에 재산과 공단의 부과 시점에 따라 달라져 미리 정확히 알 수 없으므로, 아래 표의 건강보험·국민연금은 소득금액에 요율만 곱한 <b>추정치</b>입니다. 종합소득세·지방소득세는 신고 기준으로 계산했습니다.${expenses.some(x=>x.pl&&x.a&&/인건비/.test(x.n))?" 추가 경비의 인건비는 직원 급여가 아닌 <b>사업소득(3.3%) 지급분</b>으로 보아, 대표자는 계속 지역가입자로 계산했습니다.":""}</div>
          ${tR>=+$("ind").value?`<div style="margin-top:6px;padding:8px 10px;border-left:4px solid var(--pension);background:color-mix(in srgb,var(--pension) 12%,transparent);border-radius:6px;font-size:12px;line-height:1.55"><b>성실신고확인 안내</b> — 프로젝트를 포함한 공동사업장 매출이 ${r2(tR)}억으로 ${esc($("ind").selectedOptions[0].text.split(" · ")[0])} 기준 ${$("ind").value}억 이상이어서 <b>성실신고확인 대상</b>입니다. 성실신고확인비용 세액공제는 <b>반영하지 않았습니다</b>.</div>`:""}`;}
       renum(true);
       document.body.classList.add("pc");document.title=fname("").replace("프로젝트부담_","원제우세무사_예상세금 검토_");
