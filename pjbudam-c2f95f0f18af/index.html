@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 추가 시 부담 시뮬레이터</h1>
-  <span class="ver">v1.27 · 2026.12.15</span>
+  <span class="ver">v1.28 · 2026.12.15</span>
 </div></header>
 
 <style>
@@ -278,11 +278,11 @@ table.r tbody tr:last-child td.best{border-bottom:3px solid var(--green-d)}
   <div class="tw"><table class="r" id="tTot"></table></div>
 </section>
 <section class="card">
-  <h2>프로젝트를 하나씩 더할 때 (합산, 연간)</h2>
-  <div class="tw"><table class="r" id="tStep" style="min-width:640px"></table></div>
-  <p class="hint">위에서부터 순서대로 더한 기준이고, 각 줄은 그 프로젝트 때문에 늘어나는 금액입니다. 누진세율 때문에 같은 마진이라도 뒤에 더한 프로젝트의 세금이 더 큽니다.</p>
+  <h2>프로젝트를 하나씩 더할 때 (누적, 합산, 연간)</h2>
+  <div class="tw"><table class="r" id="tStep" style="min-width:520px"></table></div>
+  <p class="hint">왼쪽부터 프로젝트를 순서대로 하나씩 더한 누적 금액입니다. 누진세율 때문에 같은 마진이라도 뒤에 더한 프로젝트에서 부담이 더 크게 늡니다.</p>
 </section>
-<section class="card" id="cardCmp">
+<section class="card" id="cardCmp" hidden style="display:none">
   <h2>추계 방식별 상세 (추가 경비 반영 후, 합산)</h2>
   <div id="cmpEmpty" class="hint" style="margin:0">왼쪽 5번에 단순경비율과 기준경비율을 넣으면 장부·기준경비율·단순경비율 세 가지를 비교합니다.</div>
   <div class="tw"><table class="r" id="tCmp" style="min-width:560px"></table></div>
@@ -420,12 +420,16 @@ function run(){
   const steps=projects.map(p=>{const e=expOf(p.id);return{n:"+ "+p.n+(e?` (경비 ${fmt(e*EOK)} 반영)`:""),r:+p.r||0,m:(+p.r||0)-bookC(p)-e}});
   const common=expenses.reduce((s,x)=>s+(x.on&&!ids.includes(x.p)?(+x.a||0):0),0);
   if(common)steps.push({n:"− 공통 경비",r:0,m:-common});
-  let cR=bRev,cM=bMar,pv=A;
-  let sh=`<thead><tr><th>단계</th><th>누적 매출</th><th>누적 마진</th><th>세금</th><th>건강·요양</th><th>연금</th><th>부담 계</th><th>남는 돈</th></tr></thead><tbody><tr class="inc"><td>평소</td><td class="num">${r2(bRev)}억</td><td class="num">${r2(bMar)}억</td><td class="num">${fmt(A.tax+A.loc)}</td><td class="num">${fmt(A.hl+A.ltc)}</td><td class="num">${fmt(A.pen)}</td><td class="num">${fmt(A.tot)}</td><td class="num">–</td></tr>`;
-  for(const st of steps){cR+=st.r;cM+=st.m;const cur=tot(cM);const sg=v=>(v>0?"+":"")+fmt(v);
-    sh+=`<tr><td>${esc(st.n)}</td><td class="num">${r2(cR)}억</td><td class="num">${r2(cM)}억</td><td class="num">${sg((cur.tax+cur.loc)-(pv.tax+pv.loc))}</td><td class="num">${sg((cur.hl+cur.ltc)-(pv.hl+pv.ltc))}</td><td class="num">${sg(cur.pen-pv.pen)}</td><td class="num up">${sg(cur.tot-pv.tot)}</td><td class="num">${fmt(st.m*EOK-(cur.tot-pv.tot))}</td></tr>`;pv=cur}
-  sh+=`<tr class="sum"><td>평소 대비 합계</td><td class="num">${r2(cR)}억</td><td class="num">${r2(cM)}억</td><td class="num">${fmt((B.tax+B.loc)-(A.tax+A.loc))}</td><td class="num">${fmt((B.hl+B.ltc)-(A.hl+A.ltc))}</td><td class="num">${fmt(B.pen-A.pen)}</td><td class="num">${fmt(dBur)}</td><td class="num">${fmt(dMar-dBur)}</td></tr></tbody>`;
-  $("tStep").innerHTML=sh;
+  {let cR=bRev,cM=bMar;const cs=[{n:"평소",r:cR,m:cM,t:A}];
+   for(const st of steps){cR+=st.r;cM+=st.m;cs.push({n:st.n,r:cR,m:cM,t:tot(cM)})}
+   const sg=v=>`<span class="${v>0?"up-c":v<0?"dn-c":""}">${(v>0?"+":"")+fmt(v)}</span>`;
+   const rw=(nm,f,cls)=>`<tr class="${cls||""}"><td>${nm}</td>`+cs.map((c,k)=>`<td class="num">${f(c,k)}</td>`).join("")+"</tr>";
+   $("tStep").innerHTML="<thead><tr><th></th>"+cs.map((c,k)=>`<th>${k?"여기까지 반영<br>":""}${esc(c.n)}</th>`).join("")+"</tr></thead><tbody>"+
+     rw("누적 매출",c=>r2(c.r)+"억","inc")+rw("누적 마진",c=>r2(c.m)+"억","inc")+
+     rw("소득세+지방세",c=>fmt(c.t.tax+c.t.loc))+rw("건강·요양",c=>fmt(c.t.hl+c.t.ltc))+rw("국민연금",c=>fmt(c.t.pen))+
+     rw("부담 합계",c=>fmt(c.t.tot),"sum tot")+
+     rw("이 단계에서 늘어난 부담",(c,k)=>k?sg(c.t.tot-cs[k-1].t.tot):"–")+
+     rw("평소 대비 증가",(c,k)=>k?sg(c.t.tot-A.tot):"–","inc")+"</tbody>";}
   const pc=(b,m)=>m>0?(b/m*100).toFixed(1)+"%":"–";
   $("tExp").innerHTML=`<thead><tr><th></th><th>경비 반영 전</th><th>경비 반영 후</th><th>차이</th></tr></thead><tbody>
 <tr class="inc"><td>추가 경비</td><td class="num">–</td><td class="num">${fmt(exp*EOK)}</td><td class="num">${fmt(exp*EOK)}</td></tr>
