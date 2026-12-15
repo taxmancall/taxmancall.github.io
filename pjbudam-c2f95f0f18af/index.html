@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 추가 시 부담 시뮬레이터</h1>
-  <span class="ver">v1.38 · 2026.12.15</span>
+  <span class="ver">v1.39 · 2026.12.15</span>
 </div></header>
 
 <style>
@@ -272,6 +272,9 @@ table.r thead th{background:var(--green);color:#fff;font-weight:600;font-size:12
 table.r thead th:first-child{border-radius:6px 0 0 0}table.r thead th:last-child{border-radius:0 6px 0 0}
 table.r tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--green) 5%,transparent)}
 table.r tr.sum td{background:var(--green-l)}
+table.r tr.exr td{color:var(--ink);font-size:13.5px;font-weight:500}
+table.r tr.exr td.num{font-weight:700;color:var(--green-d)}
+table.r tr.exs td{font-weight:700}
 table.r tr.tot td{font-size:16.5px;font-weight:800;background:color-mix(in srgb,var(--green) 22%,transparent);border-top:3px solid var(--green);border-bottom:3px solid var(--green)}
 table.r td.best{background:color-mix(in srgb,var(--green) 13%,transparent)!important}
 table.r thead th.best{background:var(--green-d);color:var(--card)}
@@ -503,7 +506,7 @@ function run(){
       const rw=(nm,f,cls)=>`<tr class="${cls||""}"><td>${nm}</td>`+cols.map((c,i)=>`<td class="num ${i==bi?"best":""}">${c[1]?f(c[1],i,c[2]):"–"}</td>`).join("")+"</tr>";
       const hasEx=cols.some(c=>c[2]&&c[2].ex);
       $(tid).innerHTML="<thead><tr><th></th>"+cols.map((c,i)=>`<th class="${i==bi?"best":""}">${c[0]}${i==bi?'<br><span class="badge">유리</span>':""}</th>`).join("")+"</tr></thead><tbody>"+
-        rw("매출",c=>fmt(c.rev))+rw("상품매입",(c,i,x)=>fmt(x.buy*EOK))+rw("판관비",(c,i,x)=>x.est?"경비율 "+fmt(x.sga*EOK):fmt(x.sga*EOK))+(hasEx?(items||[]).map(x=>`<tr class="inc"><td style="padding-left:18px">· ${esc(x.n)} <span style="opacity:.75">(${esc((projects.find(p=>p.id==x.p)||{n:"공통"}).n)})</span></td>${cols.map((c,k)=>`<td class="num">${x.inc[k]?fmt(x.a*EOK):"–"}</td>`).join("")}</tr>`).join("")+rw("추가 경비 계",(c,i,x)=>fmt((x.ex||0)*EOK)):"")+rw("마진 (소득금액)",c=>fmt(c.inc),"sum")+rw("중특 세액감면",c=>c.sj?`<span class="dn-c">−${fmt(c.sj)}</span>`:fmt(0),"inc")+rw("소득세+지방세 (감면 후)",c=>fmt(c.tx))+rw("추계 가산세",c=>c.pen?`<span class="up-c">${fmt(c.pen)}</span>`:fmt(0))+rw("건강·요양",c=>fmt(c.hl))+rw("국민연금",c=>fmt(c.pn))+rw("부담 합계",c=>fmt(c.tot),"sum tot")+
+        rw("매출",c=>fmt(c.rev))+rw("상품매입",(c,i,x)=>fmt(x.buy*EOK))+rw("판관비",(c,i,x)=>x.est?"경비율 "+fmt(x.sga*EOK):fmt(x.sga*EOK))+(hasEx?(items||[]).map(x=>`<tr class="exr"><td style="padding-left:18px">· ${esc(x.n)} <span>(${esc((projects.find(p=>p.id==x.p)||{n:"공통"}).n)})</span></td>${cols.map((c,k)=>`<td class="num">${x.inc[k]?fmt(x.a*EOK):"–"}</td>`).join("")}</tr>`).join("")+rw("추가 경비 계",(c,i,x)=>fmt((x.ex||0)*EOK),"exs"):"")+rw("마진 (소득금액)",c=>fmt(c.inc),"sum")+rw("중특 세액감면",c=>c.sj?`<span class="dn-c">−${fmt(c.sj)}</span>`:fmt(0),"inc")+rw("소득세+지방세 (감면 후)",c=>fmt(c.tx))+rw("추계 가산세",c=>c.pen?`<span class="up-c">${fmt(c.pen)}</span>`:fmt(0))+rw("건강·요양",c=>fmt(c.hl))+rw("국민연금",c=>fmt(c.pn))+rw("부담 합계",c=>fmt(c.tot),"sum tot")+
         rw("평소 대비 증가",(c,i)=>i==0&&!noBase?"–":sg(c.tot-base))+
         (ref?rw(refLabel||"반영 전 대비 (추가 경비 효과)",(c,i)=>i==0||!ref[i]?"–":sg(c.tot-ref[i].tot),"inc"):"")+"</tbody>"};
     const verdict=(bk,es)=>!es?"":(bk.tot<=es.tot?`장부가 유리합니다. 추계로 가면 ${fmt(es.tot-bk.tot)} 더 부담합니다.`:`추계가 유리합니다. 장부보다 ${fmt(bk.tot-es.tot)} 적습니다. 다만 세액공제·감면 배제 등 아래 불이익을 함께 봐야 합니다.`);
