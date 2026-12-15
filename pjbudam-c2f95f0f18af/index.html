@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 추가 시 부담 시뮬레이터</h1>
-  <span class="ver">v1.24 · 2026.12.15</span>
+  <span class="ver">v1.25 · 2026.12.15</span>
 </div></header>
 
 <style>
@@ -224,6 +224,12 @@ table.pj td.m{text-align:right;white-space:nowrap;font-weight:600;padding-right:
   <div class="tw"><table class="r" id="tSum2" style="min-width:480px"></table></div>
   <p id="verd2" class="verd"></p>
   <p class="hint" id="sumNote2"></p>
+</section>
+
+<section class="card">
+  <div class="ptitle"><h2 style="margin:0">3. 프로젝트별 반영 (장부, 합산, 연간)</h2><span><label for="pjPick" style="font-size:12px;color:var(--sub)">비교할 프로젝트 </label><select id="pjPick" style="border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 6px"></select></span></div>
+  <div class="tw"><table class="r" id="tSum3" style="min-width:480px"></table></div>
+  <p id="verd3" class="verd"></p>
 </section>
 
 <section class="card">
@@ -476,6 +482,13 @@ function run(){
     draw("tSum2",[["평소<br>장부",P,{buy:bBuy,sga:bSga}],["프로젝트 현상태<br>장부",B2,{buy:bBuy+pBuy,sga:bSga+pSga}],["프로젝트<br>추가 경비 반영",B3,{buy:bBuy+pBuy,sga:bSga+pSga,ex:exp}]],[null,null,B2],expenses.filter(x=>x.on&&x.a),true);
     $("verd2").textContent=exp?`추가 경비 ${fmt(exp*EOK)}을 반영하면 현상태보다 부담이 ${fmt(B2.tot-B3.tot)} 줄어듭니다. 평소 대비 증가는 ${fmt(B3.tot-base)}입니다.`:"3번 추가 경비에 금액을 넣으면 세 번째 칸이 달라집니다. 지금은 추가 경비가 0원이라 현상태와 같습니다.";
     $("verd2").classList.remove("alt");
+    {const sel=$("pjPick"),cur=sel.value;sel.innerHTML=projects.map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join("");
+     if(projects.some(p=>p.id==cur))sel.value=cur;
+     const pk=projects.find(p=>p.id==sel.value);
+     if(pk){const r1=+pk.r||0,b1=+pk.b||0,s1=+pk.s||0,One=scen(bMar+r1-b1-s1,false,bRev+r1);
+       draw("tSum3",[["평소<br>장부",P,{buy:bBuy,sga:bSga}],[`평소 +<br>${esc(pk.n)}`,One,{buy:bBuy+b1,sga:bSga+s1}],["평소 +<br>프로젝트 전체",B2,{buy:bBuy+pBuy,sga:bSga+pSga}]],null,null,true);
+       $("verd3").textContent=`${pk.n}만 하면 평소보다 부담이 ${fmt(One.tot-base)} 늘고, 프로젝트 전체를 하면 ${fmt(B2.tot-base)} 늡니다. 추가 경비 반영 전 기준입니다.`;
+     }else{$("tSum3").innerHTML="";$("verd3").textContent=""}}
     $("sumNote2").textContent=`장부 신고 기준입니다. 추가 경비 합계 ${fmt(exp*EOK)}. 추가 경비를 넣은 뒤의 추계 비교는 아래 "추계 방식별 상세" 표에서 봅니다.`;
   }
   $("bookExp").textContent=`장부상 경비 합계 ${r2(aRev-aMar)}억 (매출 ${r2(aRev)}억 − 마진 ${r2(aMar)}억), 장부 소득률 ${aRev>0?(aMar/aRev*100).toFixed(1):"–"}%`;
@@ -512,6 +525,7 @@ document.addEventListener("input",e=>{
   if(t.id=="nP"){const n=+t.value;shares=Array(n).fill(0).map(()=>Math.round(10000/n)/100);drawShares()}
   if(t.id=="yr")setRates();
   if(t.id=="code")lookup();
+  if(t.dataset.k=="n"){const o=document.querySelector('#pjPick option[value="'+projects[+t.dataset.i].id+'"]');if(o)o.textContent=t.value}
   run();
 });
 document.addEventListener("click",e=>{
