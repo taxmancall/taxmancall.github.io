@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비상장주식 간편평가</title>
+<meta name="claude:search" content="비상장주식 1주당 가액을 상증법 보충적 평가방법으로 간편 계산하는 세무사 사무소 직원용 도구. 손익계산서·재무상태표 엑셀 파일을 올리면 숫자를 읽어 채우고, 순손익가치·순자산가치·가중평균과 저가·고가 양도 검토와 양도소득세 신고 입력 화면에 넣을 값까지 보여 준다. 세무조정은 반영하지 않는 장부 기준 계산기이며 초록 톤 화면이다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{ /* 레이아웃: 왼쪽 입력, 오른쪽 고정 결과 패널. 초록 단일 강조색 */
+  --bg:#f3f6f3; --panel:#ffffff; --ink:#16231c; --muted:#5d6f65; --line:#d6e0d9;
+  --green:#1f7a4d; --green-soft:#e3f1e8; --warn:#a15c00; --warn-soft:#fbefd9; --bad:#a3262b; --bad-soft:#f9e3e3;
+  --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#0f1713; --panel:#17221c; --ink:#e6efe9; --muted:#96a89d; --line:#2a3a31;
+  --green:#5fc48f; --green-soft:#1c3327; --warn:#e3a94f; --warn-soft:#35290f; --bad:#f08a8d; --bad-soft:#3a1c1d;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0f1713; --panel:#17221c; --ink:#e6efe9; --muted:#96a89d; --line:#2a3a31;
+  --green:#5fc48f; --green-soft:#1c3327; --warn:#e3a94f; --warn-soft:#35290f; --bad:#f08a8d; --bad-soft:#3a1c1d;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55}
+h1,h2,h3{text-wrap:balance;margin:0}
+input,select,button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:22px 20px 14px;max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.top h1{font-size:24px;font-weight:750;letter-spacing:-.01em}
+.top p{margin:0;color:var(--muted);font-size:13px}
+.ver{font-size:12px;font-weight:650;color:var(--green);background:var(--green-soft);padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:middle}
+</style>
+<header class="top">
+  <div>
+    <h1>비상장주식 간편평가<span class="ver">v1.3</span></h1>
+    <p>원제우세무사사무소 직원용 · 상증법 보충적 평가 · 장부 기준(세무조정 미반영)</p>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 40px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:18px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.card h2{font-size:16px;font-weight:700;margin-bottom:4px}
+.card .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+label.f{display:grid;gap:4px;font-size:12.5px;color:var(--muted);min-width:0}
+label.f input,label.f select{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font-size:14.5px;color:var(--ink);width:100%;min-width:0}
+input.num{text-align:right;font-variant-numeric:tabular-nums}
+.chk{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--ink)}
+.btn{background:var(--green);color:#fff;border:0;border-radius:7px;padding:9px 16px;font-weight:650;cursor:pointer}
+:root[data-theme="dark"] .btn{color:#0f1713}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0f1713}}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+.drop{border:1.5px dashed var(--line);border-radius:9px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--bg)}
+.drop.over{border-color:var(--green);background:var(--green-soft)}
+.files{font-size:13px;color:var(--muted);flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+.status{font-size:13px;margin:10px 0 0;color:var(--muted);min-height:1.4em}
+.status.err{color:var(--bad)}
+</style>
+<main class="wrap">
+<div class="col">
+
+  <section class="card" id="upCard">
+    <h2>1. 자료 올리기</h2>
+    <p class="sub">위하고·Smart A에서 내려받은 손익계산서, 재무상태표 엑셀을 올리면 당기순손익·자산총계·부채총계·자본금을 찾아 아래 칸을 채웁니다. 두 파일을 한 번에 올려도 됩니다.</p>
+    <div class="drop" id="drop">
+      <input type="file" id="fileIn" accept=".xlsx,.xls,.csv" multiple hidden>
+      <button class="btn" id="pickBtn" type="button">엑셀 파일 선택</button>
+      <div class="files" id="fileList">선택한 파일이 없습니다. 이 영역에 끌어다 놓아도 됩니다.</div>
+    </div>
+    <p class="status" id="readStatus"></p>
+  </section>
+
+  <section class="card">
+    <h2>2. 기본 정보</h2>
+    <p class="sub">평가기준일은 양도일(대금청산일)이나 증여일입니다.</p>
+    <div class="grid">
+      <label class="f">법인명<input id="corp" type="text" placeholder="(선택)"></label>
+      <label class="f">평가기준일<input id="basis" type="date"></label>
+      <label class="f">사업개시일<input id="opened" type="date"></label>
+      <label class="f">1주당 액면가(원)<input id="par" class="num" inputmode="numeric" value="5,000"></label>
+      <label class="f">기준일 발행주식총수<input id="shares" class="num" inputmode="numeric" value="20,000"></label>
+      <label class="f">법인 유형
+        <select id="kind">
+          <option value="normal">일반법인 (순손익 3 : 순자산 2)</option>
+          <option value="realty">부동산과다보유법인 (2 : 3)</option>
+          <option value="nav">순자산가치만 (휴·폐업, 청산, 부동산·주식 80% 이상)</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <label class="chk"><input type="checkbox" id="goodwill" checked> 영업권 평가액을 순자산에 더하기</label>
+      <label class="chk"><input type="checkbox" id="premium"> 최대주주 할증 20% 적용 (중소기업은 제외)</label>
+    </div>
+  </section>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-weight:600;color:var(--muted);font-size:12px;text-align:left;padding:4px 6px}
+.tbl td{padding:4px 6px;vertical-align:middle}
+.tbl input[type=date],.tbl input.num{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 8px;width:100%;min-width:118px;color:var(--ink)}
+.scroll{overflow-x:auto}
+.eg{font-size:12px;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:3px 8px;display:inline-block;margin-bottom:10px}
+</style>
+  <section class="card">
+    <h2>3. 손익 (최근 3개 사업연도)</h2>
+    <p class="sub">손실은 음수로 적습니다. 순손익가치에는 기준일 전에 끝난 사업연도만 반영하고, 가결산 기간은 체크를 풉니다. 1년 미만 사업연도는 자동으로 연환산합니다.</p>
+    <span class="eg" id="egTag">예시 값이 들어 있습니다. 자료를 올리거나 직접 고치세요.</span>
+    <div class="scroll">
+    <table class="tbl" id="plTbl">
+      <thead><tr><th>시작일</th><th>종료일</th><th>당기순손익(원)</th><th>기말 주식수</th><th>반영</th></tr></thead>
+      <tbody>
+        <tr><td><input type="date" id="s0" value="2025-01-01"></td><td><input type="date" id="e0" value="2025-12-31"></td><td><input class="num" id="n0" inputmode="numeric" value="60,000,000"></td><td><input class="num" id="q0" inputmode="numeric" value="20,000"></td><td><input type="checkbox" id="u0" checked aria-label="순손익 반영"></td></tr>
+        <tr><td><input type="date" id="s1" value="2024-01-01"></td><td><input type="date" id="e1" value="2024-12-31"></td><td><input class="num" id="n1" inputmode="numeric" value="45,000,000"></td><td><input class="num" id="q1" inputmode="numeric" value="20,000"></td><td><input type="checkbox" id="u1" checked aria-label="순손익 반영"></td></tr>
+        <tr><td><input type="date" id="s2" value="2023-01-01"></td><td><input type="date" id="e2" value="2023-12-31"></td><td><input class="num" id="n2" inputmode="numeric" value="30,000,000"></td><td><input class="num" id="q2" inputmode="numeric" value="20,000"></td><td><input type="checkbox" id="u2" checked aria-label="순손익 반영"></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. 재무상태 (평가기준일 현재)</h2>
+    <p class="sub">기준일 가결산 재무상태표의 금액을 넣습니다. 지금 들어 있는 값은 가상의 예시입니다.</p>
+    <div class="grid">
+      <label class="f">자산총계(원)<input id="assets" class="num" inputmode="numeric" value="500,000,000"></label>
+      <label class="f">부채총계(원)<input id="liab" class="num" inputmode="numeric" value="200,000,000"></label>
+      <label class="f">장부상 순자산(자동)<input id="navBook" class="num" readonly tabindex="-1"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>5. 거래가액 검토</h2>
+    <p class="sub">실제 거래단가를 넣으면 평가액과 비교해 저가·고가 양도 기준에 걸리는지 봅니다.</p>
+    <div class="grid">
+      <label class="f">거래 주식수<input id="tq" class="num" inputmode="numeric" value="2,000"></label>
+      <label class="f">1주당 거래가액(원)<input id="tp" class="num" inputmode="numeric" value="20,000"></label>
+      <label class="f">양도인·양수인 관계
+        <select id="rel"><option value="y">특수관계인</option><option value="n">특수관계인 아님</option></select>
+      </label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>6. 양도소득세 신고 입력값</h2>
+    <p class="sub">세무프로그램 주식 양도소득세 입력 화면의 칸 순서대로 넣을 값을 정리합니다. 양도인 기준이며, 위 거래 주식수와 거래가액을 그대로 씁니다.</p>
+    <div class="grid">
+      <label class="f">양도일(대금청산일)<input id="sellDate" type="date"></label>
+      <label class="f">취득일<input id="buyDate" type="date" value="2021-03-02"></label>
+      <label class="f">1주당 취득가액(원)<input id="buyPrice" class="num" inputmode="numeric" value="5,000"></label>
+      <label class="f">발행법인
+        <select id="sme"><option value="y">중소기업</option><option value="n">중소기업 외 법인</option></select>
+      </label>
+      <label class="f">양도인 지분율(%, 특수관계인 합산)<input id="holdPct" class="num" inputmode="decimal" value="10"></label>
+      <label class="f">그 밖의 필요경비(원)<input id="otherExp" class="num" inputmode="numeric" value="0"></label>
+      <label class="f">올해 이미 쓴 기본공제(원)<input id="usedDed" class="num" inputmode="numeric" value="0"></label>
+    </div>
+    <dl class="rows" id="fRows" style="margin-top:14px"></dl>
+    <div id="fNotes"></div>
+  </section>
+</div>
+
+<style>
+.side{position:sticky;top:14px;display:grid;gap:18px}
+@media (max-width:900px){.side{position:static}}
+.hero{background:var(--green-soft);border-color:transparent}
+.hero .k{font-size:13px;color:var(--muted)}
+.hero .v{font-size:38px;font-weight:780;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--green);line-height:1.15;margin:2px 0 6px}
+.hero .v small{font-size:17px;font-weight:650;margin-left:3px}
+.pill{display:inline-block;font-size:12px;font-weight:650;padding:3px 9px;border-radius:99px;background:var(--panel);color:var(--green);border:1px solid var(--green)}
+.rows{display:grid;gap:0;margin:0}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.rows div:last-child{border-bottom:0}
+.rows dt{color:var(--muted)}
+.rows dd{margin:0;font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.note{font-size:12.5px;border-radius:7px;padding:8px 10px;margin-top:8px}
+.note.warn{background:var(--warn-soft);color:var(--warn)}
+.note.bad{background:var(--bad-soft);color:var(--bad)}
+.note.ok{background:var(--green-soft);color:var(--green)}
+.lim{font-size:12.5px;color:var(--muted);margin:0;padding-left:18px}
+.lim li{margin-bottom:4px}
+</style>
+<aside class="side">
+  <section class="card hero" aria-live="polite">
+    <div class="k">1주당 평가액</div>
+    <div class="v"><span id="rVal">0</span><small>원</small></div>
+    <span class="pill" id="rMethod">순자산가치만 적용</span>
+    <div id="rNotes"></div>
+  </section>
+
+  <section class="card">
+    <h2>계산 내역</h2>
+    <dl class="rows" id="rRows"></dl>
+    <button class="btn ghost" id="copyBtn" type="button" style="margin-top:12px">계산 내역 복사</button>
+    <span class="status" id="copyStatus" style="margin-left:8px"></span>
+  </section>
+
+  <section class="card">
+    <h2>거래가액 검토 결과</h2>
+    <dl class="rows" id="tRows"></dl>
+    <div id="tNotes"></div>
+  </section>
+
+  <section class="card">
+    <h2>이 계산의 전제</h2>
+    <ul class="lim">
+      <li>순손익액은 장부상 당기순손익을 그대로 씁니다. 각 사업연도 소득 기준 가감(세무조정, 법인세 등)은 반영하지 않습니다.</li>
+      <li>순자산은 장부가액 기준입니다. 부동산 등 자산의 시가 평가, 선급비용·충당금 조정은 하지 않습니다.</li>
+      <li>환원율 10%, 영업권 산식(초과이익 × 3.7908), 연환산 방식은 신고 전에 현행 상증법 시행령·시행규칙 조문으로 확인하세요.</li>
+      <li>사업개시 후 3년 미만이면 순자산가치만 쓰고 영업권은 더하지 않습니다.</li>
+      <li>결과는 검토용입니다. 신고에는 정식 평가조서가 필요합니다.</li>
+    </ul>
+  </section>
+</aside>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var won=function(n){return (isFinite(n)?Math.round(n):0).toLocaleString("ko-KR")};
+function num(id){var v=String($(id).value).replace(/[^0-9.\-]/g,"");var n=parseFloat(v);return isFinite(n)?n:0}
+function setNum(id,n){$(id).value=won(n)}
+function d(id){var v=$(id).value;if(!v)return null;var p=v.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function iso(dt){var m=dt.getMonth()+1,dd=dt.getDate();return dt.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(dd<10?"0":"")+dd}
+function months(s,e){if(!s||!e||e<s)return 12;var days=(e-s)/86400000+1;var m=Math.ceil(days/30.4375-0.05);return Math.max(1,Math.min(12,m))}
+
+// 계산 본체: 입력값 객체 → 결과 객체
+function evaluate(x){
+  var r={warn:[]};
+  var shares=x.shares>0?x.shares:0;
+  r.under3=!!(x.opened&&x.basis&&x.basis<new Date(x.opened.getFullYear()+3,x.opened.getMonth(),x.opened.getDate()));
+  // 순손익: 반영 체크된 사업연도를 종료일 최신순으로, 가중치 3·2·1
+  var yrs=x.periods.filter(function(p){return p.use&&p.end}).sort(function(a,b){return b.end-a.end}).slice(0,3);
+  var w=[3,2,1],sumW=0,sumPS=0,sumTot=0;
+  r.years=yrs.map(function(p,i){
+    var m=months(p.start,p.end);var ann=m<12?p.net*12/m:p.net;
+    var q=p.qty>0?p.qty:shares;var ps=q>0?ann/q:0;
+    sumW+=w[i];sumPS+=ps*w[i];sumTot+=ann*w[i];
+    return {end:p.end,months:m,ann:ann,ps:ps,w:w[i]};
+  });
+  r.avgPS=sumW?Math.max(0,sumPS/sumW):0;
+  r.avgTot=sumW?sumTot/sumW:0;
+  r.rate=x.rate;
+  r.incomeVal=r.rate>0?r.avgPS/(r.rate/100):0;
+  // 순자산
+  r.navBook=x.assets-x.liab;
+  r.goodwill=0;
+  if(x.goodwill&&!r.under3&&x.kind!=="nav"){
+    r.goodwill=Math.max(0,(r.avgTot*0.5-r.navBook*0.10)*3.7908);
+  }
+  r.nav=r.navBook+r.goodwill;
+  r.navPS=shares>0?Math.max(0,r.nav/shares):0;
+  // 평가방법
+  var navOnly=r.under3||x.kind==="nav";
+  if(navOnly){
+    r.method=r.under3?"사업개시 3년 미만 · 순자산가치만 적용":"순자산가치만 적용";
+    r.base=r.navPS;
+  }else{
+    var a=x.kind==="realty"?2:3,b=x.kind==="realty"?3:2;
+    r.weighted=(r.incomeVal*a+r.navPS*b)/5;
+    r.floor=r.navPS*0.8;
+    r.base=Math.max(r.weighted,r.floor);
+    r.method=(x.kind==="realty"?"부동산과다 2 : 3 가중평균":"순손익 3 : 순자산 2 가중평균")+(r.floor>r.weighted?" · 순자산가치 80% 하한 적용":"");
+    if(yrs.length<3)r.warn.push("반영한 사업연도가 "+yrs.length+"개입니다. 3개 사업연도를 채워야 가중평균이 맞습니다.");
+  }
+  r.value=x.premium?r.base*1.2:r.base;
+  if(!shares)r.warn.push("발행주식총수를 입력하세요.");
+  if(r.navBook<0)r.warn.push("장부상 순자산이 음수(자본잠식)입니다. 1주당 순자산가치는 0원으로 계산했습니다.");
+  if(x.basis&&x.periods.some(function(p){return p.use&&p.end&&p.end>=x.basis}))r.warn.push("평가기준일 이후에 끝나는 사업연도가 순손익에 반영되어 있습니다.");
+  return r;
+}
+function tradeCheck(V,P,n,related){
+  var t={};var diff=(V-P)*n;t.D=Math.abs(diff);t.dir=diff>0?"low":diff<0?"high":"none";
+  t.ratio=V>0?t.D/(V*n):(t.D>0?Infinity:0);
+  t.stt=P*n*0.0035;
+  t.unfair=related&&t.dir!=="none"&&(t.D>=3e8||t.ratio>=0.05);
+  if(related){
+    t.giftHit=t.dir!=="none"&&(t.D>=3e8||t.ratio>=0.30);
+    t.gift=t.giftHit?Math.max(0,t.D-Math.min(V*n*0.30,3e8)):0;
+  }else{
+    t.giftHit=t.dir!=="none"&&t.ratio>=0.30&&t.D>3e8;
+    t.gift=t.giftHit?t.D-3e8:0;
+  }
+  return t;
+}
+
+function read(){
+  var ps=[0,1,2].map(function(i){return {start:d("s"+i),end:d("e"+i),net:num("n"+i),qty:num("q"+i),use:$("u"+i).checked}});
+  return {basis:d("basis"),opened:d("opened"),shares:num("shares"),par:num("par"),kind:$("kind").value,
+    goodwill:$("goodwill").checked,premium:$("premium").checked,rate:10,periods:ps,assets:num("assets"),liab:num("liab")};
+}
+function row(dl,k,v){var w=document.createElement("div"),a=document.createElement("dt"),b=document.createElement("dd");a.textContent=k;b.textContent=v;w.appendChild(a);w.appendChild(b);dl.appendChild(w)}
+function note(box,cls,txt){var p=document.createElement("div");p.className="note "+cls;p.textContent=txt;box.appendChild(p)}
+var lastText="";
+function render(){
+  var x=read(),r=evaluate(x);
+  setNum("navBook",r.navBook);
+  $("rVal").textContent=won(r.value);
+  $("rMethod").textContent=r.method;
+  var nb=$("rNotes");nb.textContent="";
+  r.warn.forEach(function(w){note(nb,"warn",w)});
+  var dl=$("rRows");dl.textContent="";var lines=[];
+  function add(k,v){row(dl,k,v);lines.push(k+": "+v)}
+  r.years.forEach(function(y){
+    add(y.end.getFullYear()+"년 1주당 순손익 (가중 "+y.w+(y.months<12?", "+y.months+"개월 연환산":"")+")",won(y.ps)+"원");
+  });
+  add("1주당 순손익 가중평균 (음수는 0)",won(r.avgPS)+"원");
+  add("1주당 순손익가치 (÷ "+r.rate+"%)",won(r.incomeVal)+"원");
+  add("장부상 순자산",won(r.navBook)+"원");
+  add("영업권 평가액",won(r.goodwill)+"원");
+  add("1주당 순자산가치 (음수는 0)",won(r.navPS)+"원");
+  if(r.weighted!==undefined){add("가중평균액",won(r.weighted)+"원");add("순자산가치 80% 하한",won(r.floor)+"원")}
+  if(x.premium)add("최대주주 할증 (20%)",won(r.base*0.2)+"원");
+  add("1주당 평가액",won(r.value)+"원");
+  // 거래 검토
+  var n=num("tq"),P=num("tp"),rel=$("rel").value==="y",t=tradeCheck(r.value,P,n,rel);
+  var tl=$("tRows");tl.textContent="";var tn=$("tNotes");tn.textContent="";
+  function addT(k,v){row(tl,k,v);lines.push(k+": "+v)}
+  addT("평가액 기준 총액",won(r.value*n)+"원");
+  addT("거래 총액",won(P*n)+"원");
+  addT("차액",won(t.D)+"원"+(t.dir==="low"?" (저가)":t.dir==="high"?" (고가)":""));
+  addT("차액 ÷ 평가액",t.ratio===Infinity?"평가액 0원":(t.ratio*100).toFixed(1)+"%");
+  addT("증권거래세 (0.35%)",won(t.stt)+"원");
+  addT("증여재산가액 (상증법 제35조)",won(t.gift)+"원");
+  if(t.dir==="none"){note(tn,"ok","거래가액이 평가액과 같습니다.")}
+  else{
+    var who=t.dir==="low"?"양수인":"양도인";
+    if(rel){
+      note(tn,t.unfair?"bad":"ok","소득세법 부당행위계산(차액 3억원 이상 또는 평가액의 5% 이상): "+(t.unfair?"해당. "+(t.dir==="low"?"양도가액":"양수인 취득가액")+"을 시가로 다시 계산합니다.":"해당 없음"));
+      note(tn,t.giftHit?"bad":"ok","상증법 제35조(차액이 평가액의 30% 이상 또는 3억원 이상): "+(t.giftHit?"해당. "+who+"에게 증여재산가액 "+won(t.gift)+"원":"해당 없음"));
+    }else{
+      note(tn,"ok","특수관계인이 아니면 소득세법 부당행위계산은 적용하지 않습니다.");
+      note(tn,t.giftHit?"bad":"ok","상증법 제35조 제2항(정당한 사유 없이 30% 이상 차이, 차액에서 3억원 차감): "+(t.giftHit?"해당 가능. "+who+"에게 "+won(t.gift)+"원":"해당 없음"));
+    }
+  }
+  // 양도소득세 신고 입력값
+  var fl=$("fRows");fl.textContent="";var fn=$("fNotes");fn.textContent="";
+  lines.push("— 양도소득세 신고 입력값 —");
+  function addF(k,v){row(fl,k,v);lines.push(k+": "+v)}
+  var sd=d("sellDate"),bd=d("buyDate"),bp=num("buyPrice"),sme=$("sme").value==="y";
+  var pct=parseFloat(String($("holdPct").value).replace(/[^0-9.]/g,""))||0,major=pct>=4;
+  var under1=!!(sd&&bd&&sd<new Date(bd.getFullYear()+1,bd.getMonth(),bd.getDate()));
+  var code=sme?(major?"34 중소기업(대주주)":"31 중소기업(소액주주)"):(major?(under1?"33 중소기업외 법인(대주주, 1년 미만 보유)":"35 중소기업외 법인(대주주)"):"32 중소기업외 법인(소액주주)");
+  var marketAdj=rel&&t.dir==="low"&&t.unfair;
+  var saleAmt=marketAdj?r.value*n:P*n,salePS=marketAdj?r.value:P;
+  var buyAmt=bp*n,exp=t.stt+num("otherExp"),gain=saleAmt-buyAmt-exp;
+  var ded=Math.max(0,2500000-num("usedDed")),base=Math.max(0,gain-ded);
+  var c2=code.slice(0,2),tax=c2==="31"?base*0.10:c2==="32"?base*0.20:c2==="33"?base*0.30:(Math.min(base,3e8)*0.20+Math.max(0,base-3e8)*0.25);
+  var rateTxt=c2==="31"?"10%":c2==="32"?"20%":c2==="33"?"30%":"20% (3억원 초과분 25%)";
+  var due=sd?(sd.getMonth()<6?new Date(sd.getFullYear(),7,31):new Date(sd.getFullYear()+1,2,0)):null;
+  addF("주식종류",code);
+  addF("법인종류(양도시)","일반법인");
+  addF("법인종류(취득시)","일반법인");
+  addF("양도일자 · 구분",(sd?iso(sd):"-")+" · 매매");
+  addF("취득일자 · 구분",(bd?iso(bd):"-")+" · 매매(출자 취득이면 해당 유형)");
+  addF("취득 원인","일반취득");
+  addF("양도주식수",won(n));
+  addF("양도시 1주당 가액",won(salePS));
+  addF("취득시 1주당 가액",won(bp));
+  addF("양도가액 (자동 계산 확인)",won(saleAmt));
+  addF("취득가액 (자동 계산 확인)",won(buyAmt));
+  addF("필요경비 (증권거래세 포함)",won(exp));
+  addF("과세특례","해당 없으면 비워 둠");
+  addF("양도소득금액",won(gain)+"원");
+  addF("기본공제 → 과세표준",won(Math.min(ded,Math.max(0,gain)))+"원 → "+won(base)+"원");
+  addF("세율 · 산출세액",rateTxt+" · "+won(tax)+"원");
+  addF("지방소득세 (10%)",won(tax*0.1)+"원");
+  addF("신고·납부기한",due?iso(due)+" (휴일이면 다음 날)":"-");
+  note(fn,"warn","증여받은 주식이면 취득 원인을 증여로 바꾸고 증여자 취득일·증여세 상당액 칸을 확인하세요.");
+  if(marketAdj)note(fn,"bad","부당행위계산 대상이라 양도가액을 평가액(시가)으로 넣었습니다.");
+  if(rel&&t.dir==="high"&&t.giftHit)note(fn,"warn","고가양도로 증여재산가액이 잡히면 양도가액에서 그 금액을 빼는 규정(소득세법 제96조 제3항)을 확인하세요. 여기서는 거래가액 그대로 넣었습니다.");
+  if(gain<=0)note(fn,"ok","양도차익이 없어 세액은 0원이지만 예정신고는 해야 합니다.");
+  note(fn,"warn","대주주는 지분율 4% 이상으로만 판정했습니다. 시가총액 기준과 판정 기준일(직전 사업연도 종료일)은 따로 확인하세요.");
+  note(fn,"ok","첨부: 주식양도양수계약서, 대금 이체내역, 취득가액 증빙(주금납입·주주명부). 증권거래세는 별도 신고서로 같은 기한에 신고합니다.");
+  var head="[비상장주식 간편평가 v1.3] "+($("corp").value||"")+" / 평가기준일 "+($("basis").value||"-")+" / "+r.method;
+  lastText=head+"\n"+lines.join("\n")+"\n※ 장부 기준, 세무조정 미반영";
+}
+
+// 입력 이벤트
+document.addEventListener("input",function(e){if(e.target.id&&e.target.id!=="fileIn"){if(/^(n|q)\d$|^(assets|liab|shares)$/.test(e.target.id))$("egTag").hidden=true;render()}});
+document.addEventListener("change",render);
+document.addEventListener("focusout",function(e){var el=e.target;if(el.classList&&el.classList.contains("num")&&!el.readOnly&&el.value.trim()!==""){el.value=won(num(el.id))}});
+$("copyBtn").addEventListener("click",function(){
+  var s=$("copyStatus");
+  try{navigator.clipboard.writeText(lastText).then(function(){s.textContent="복사했습니다."},function(){s.textContent="복사가 막혀 있습니다."})}
+  catch(err){s.textContent="복사가 막혀 있습니다."}
+});
+
+// 엑셀 읽기: 시트를 행렬로 바꾼 뒤 기수 머리글과 과목명을 찾아 값을 뽑는다
+function pad(v){v=String(v);return v.length<2?"0"+v:v}
+function toNum(v){if(typeof v==="number")return isFinite(v)?v:null;if(typeof v!=="string")return null;var s=v.trim();if(!/^[\(\-]?[\d,]+(\.\d+)?\)?$/.test(s))return null;var neg=/^[\(\-]/.test(s);var n=parseFloat(s.replace(/[(),\-]/g,""));return isFinite(n)?(neg?-n:n):null}
+function findDates(s){var re=/(\d{4})\s*[.\/\-년]\s*(\d{1,2})\s*[.\/\-월]\s*(\d{1,2})/g,out=[],m;while((m=re.exec(s)))out.push(m[1]+"-"+pad(m[2])+"-"+pad(m[3]));return out}
+function parseRows(aoa){
+  var periods=[],seen={},ratio={},r,c,row,v;
+  for(r=0;r<Math.min(aoa.length,25);r++){row=aoa[r]||[];
+    for(c=0;c<row.length;c++){v=row[c];if(typeof v!=="string")continue;
+      if(/비율|%/.test(v))ratio[c]=true;
+      var m=/제\s*(\d+)\s*(?:\(\s*(?:당|전|전전)\s*\))?\s*기/.exec(v);
+      if(m&&!seen[m[1]]){seen[m[1]]=true;var ds=findDates(v);
+        if(!ds.length){var below=(aoa[r+1]||[])[c];if(typeof below==="string")ds=findDates(below)}
+        periods.push({no:+m[1],col:c,start:ds.length>1?ds[0]:null,end:ds.length?ds[ds.length-1]:null});}
+    }}
+  if(!periods.length)return [];
+  periods.sort(function(a,b){return a.col-b.col});
+  function pick(row,i){var from=periods[i].col,to=i+1<periods.length?periods[i+1].col:Infinity,cands=[];
+    for(var k=from;k<row.length&&k<to;k++){if(ratio[k])continue;var n=toNum(row[k]);if(n!==null)cands.push(n)}
+    var ints=cands.filter(function(n){return Math.floor(n)===n});if(ints.length)cands=ints;
+    return cands.length?cands[cands.length-1]:null}
+  var got={};
+  for(r=0;r<aoa.length;r++){row=aoa[r]||[];var label=null;
+    for(c=0;c<row.length&&c<=periods[0].col;c++){if(typeof row[c]==="string"&&row[c].trim()){label=row[c].replace(/\s/g,"");break}}
+    if(!label)continue;var key=null,loss=false;
+    if(/^[^가-힣(]*당기순(이익|손실)/.test(label)){key="net";loss=/손실/.test(label)&&!/이익/.test(label)}
+    else if(/^[^가-힣]*자산총계$/.test(label))key="assets";
+    else if(/^[^가-힣]*부채총계$/.test(label))key="liab";
+    else if(/^[^가-힣]*자본금$/.test(label)&&!got.capital)key="capital";
+    if(!key)continue;
+    var vals=periods.map(function(_,i){var n=pick(row,i);return n===null?null:(loss?-Math.abs(n):n)});
+    if(vals.some(function(n){return n!==null}))got[key]=vals;
+  }
+  return periods.map(function(p,i){var o={no:p.no,start:p.start,end:p.end};["net","assets","liab","capital"].forEach(function(k){o[k]=got[k]?got[k][i]:null});return o});
+}
+function validDate(s){return typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)}
+function mergePeriods(lists){var map={},out=[];
+  lists.forEach(function(list){list.forEach(function(p){var k="no"+p.no,t=map[k];if(!t){t=map[k]={no:p.no};out.push(t)}
+    ["start","end","net","assets","liab","capital"].forEach(function(f){if(p[f]!==null&&p[f]!==undefined&&(t[f]===null||t[f]===undefined))t[f]=p[f]})})});
+  return out.sort(function(a,b){return b.no-a.no})}
+function fill(ps){
+  var basis=$("basis").value,par=num("par")||100,filled=[],cap=null,bs=null;
+  ps.forEach(function(p){if(cap===null&&typeof p.capital==="number")cap=p.capital;if(!bs&&typeof p.assets==="number"&&typeof p.liab==="number")bs=p});
+  var shares=cap!==null&&par>0?Math.round(cap/par):num("shares");
+  for(var i=0;i<3;i++){var p=ps[i];
+    if(!p){$("s"+i).value="";$("e"+i).value="";$("n"+i).value="";$("u"+i).checked=false;continue}
+    if(validDate(p.start))$("s"+i).value=p.start;
+    if(validDate(p.end))$("e"+i).value=p.end;
+    if(typeof p.net==="number"){setNum("n"+i,p.net);filled.push("제"+p.no+"기 손익")}else{$("n"+i).value=""}
+    setNum("q"+i,shares);
+    var e=$("e"+i).value;
+    $("u"+i).checked=typeof p.net==="number"&&/-12-31$/.test(e)&&(!basis||e<basis);
+  }
+  if(cap!==null){setNum("shares",shares);filled.push("자본금(주식수 "+won(shares)+"주)")}
+  if(bs){setNum("assets",bs.assets);setNum("liab",bs.liab);filled.push("제"+bs.no+"기 재무상태")}
+  var first=ps.filter(function(p){return p.no===1&&validDate(p.start)})[0];
+  if(first){$("opened").value=first.start;filled.push("사업개시일(제1기 시작일)")}
+  $("egTag").hidden=true;
+  return {filled:filled,bs:bs};
+}
+function handleFiles(list){
+  var files=Array.prototype.filter.call(list||[],function(f){return /\.(xlsx|xls|csv)$/i.test(f.name)});
+  var st=$("readStatus");st.className="status";
+  if(!files.length){st.className="status err";st.textContent="엑셀(.xlsx, .xls) 또는 CSV 파일을 올려 주세요.";return}
+  if(typeof XLSX==="undefined"){st.className="status err";st.textContent="엑셀 읽기 모듈을 불러오지 못했습니다. 새로 고친 뒤 다시 올려 주세요.";return}
+  $("fileList").textContent=files.map(function(f){return f.name}).join(", ");
+  st.textContent="파일을 읽는 중입니다…";
+  Promise.all(files.map(function(f){return f.arrayBuffer()})).then(function(bufs){
+    var lists=[];
+    bufs.forEach(function(buf){var wb=XLSX.read(buf,{type:"array"});
+      wb.SheetNames.forEach(function(nm){var aoa=XLSX.utils.sheet_to_json(wb.Sheets[nm],{header:1,raw:true,defval:null});var ps=parseRows(aoa);if(ps.length)lists.push(ps)})});
+    var ps=mergePeriods(lists);
+    if(!ps.length)throw new Error("none");
+    var res=fill(ps);render();
+    if(!res.filled.length)throw new Error("none");
+    var msg="채운 항목: "+res.filled.join(", ")+".";
+    if(res.bs&&res.bs!==ps[0])msg+=" 재무상태는 최신 기수가 아닌 제"+res.bs.no+"기 값입니다.";
+    else if(!res.bs)msg+=" 재무상태표가 없어 자산·부채는 그대로 두었습니다.";
+    st.textContent=msg+" 손실 부호와 숫자를 원본과 대조하세요.";
+  }).catch(function(){st.className="status err";st.textContent="과목을 찾지 못했습니다. 기수(제○기) 머리글과 당기순이익·자산총계·부채총계가 있는 원본 엑셀인지 확인하거나 직접 입력하세요."});
+}
+$("pickBtn").addEventListener("click",function(){$("fileIn").click()});
+$("fileIn").addEventListener("change",function(e){handleFiles(e.target.files);e.target.value=""});
+var drop=$("drop");
+["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(e){handleFiles(e.dataTransfer.files)});
+
+// 초기값
+$("basis").value=iso(new Date());$("sellDate").value=iso(new Date());
+$("opened").value="2021-03-02";
+render();
+})();
+</script>
+</body>
+</html>
