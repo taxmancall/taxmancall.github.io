@@ -4,7 +4,7 @@
 <script src="/staff/gate.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>위하고 수출매출 업로드 생성기</title>
+<title>위하고 수출매출 업로드 생성기 v1.1</title>
 <style>
   body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:24px;color:#222;background:#f6f6f6;font-size:14px}
   h1{font-size:20px;margin:0 0 6px}
@@ -33,8 +33,28 @@
   #log{white-space:pre-wrap;font-family:Consolas,monospace;font-size:12px;background:#1e1e1e;color:#ddd;padding:10px;border-radius:6px;max-height:220px;overflow:auto}
   .wrap{overflow-x:auto}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/staff/tmc-ui.css">
+<style id="tmc-unify">/* 직원 도구 공통 디자인 v1.1 적용 (2026-12-15) — 색·글꼴·머리 모양만 바꿈, 계산은 그대로 */
+body{font-family:var(--tmc-font);color:var(--tmc-text);background:var(--tmc-bg)}
+.tmc-strip{margin:-24px -24px 18px}
+body>h1{background:var(--tmc-g);color:#fff;padding:14px 18px;border-radius:var(--tmc-r);font-size:21px;font-weight:700;margin:0 0 10px}
+.note{color:var(--tmc-text2)}
+.card{border-color:var(--tmc-line);border-radius:var(--tmc-r)}
+.drop{border-color:var(--tmc-g-line)}
+.drop.on{background:var(--tmc-g-tint);border-color:var(--tmc-g)}
+.drop.done{border-color:var(--tmc-g);background:var(--tmc-g-soft)}
+.drop.done .fn,.ok{color:var(--tmc-g-text)}
+.fn{color:var(--tmc-text2)}
+.bad{color:var(--tmc-bad)}
+th{background:var(--tmc-g-soft)}
+th,td{border-color:var(--tmc-line)}
+button{font-family:var(--tmc-font);background:#fff;color:var(--tmc-g-text);border:1px solid var(--tmc-g-line);border-radius:8px}
+button:not(:disabled):hover{background:var(--tmc-g-tint)}
+</style>
 </head>
 <body>
+<div class="tmc-strip"><div class="tmc-in"><a class="tmc-home" href="/staff/">직원 대시보드</a><span class="tmc-office">원제우세무사사무소 · 직원용</span></div></div>
 <h1>위하고 수출매출 업로드 생성기</h1>
 <div class="note">
   모든 처리는 이 PC의 브라우저 안에서만 이루어지며 파일은 외부로 전송되지 않습니다.

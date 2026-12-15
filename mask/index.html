@@ -137,8 +137,20 @@ th{position:sticky;top:0;background:var(--panel);font-weight:700;color:var(--mut
 footer{font-size:12px;color:var(--muted);text-align:center;margin-top:4px}
 @media (max-width:480px){.opts{gap:8px 14px} td,th{padding:4px 7px}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/staff/tmc-ui.css">
+<style id="tmc-unify">/* 직원 도구 공통 디자인 v1.1 적용 (2026-12-15) — 색·글꼴·머리 모양만 바꿈, 계산은 그대로 */
+@media not all and (prefers-color-scheme:dark){:root{--bg:var(--tmc-bg);--panel:#fff;--fg:var(--tmc-text);--muted:var(--tmc-text2);--line:var(--tmc-line);--accent:var(--tmc-g);--accent-soft:var(--tmc-g-soft);--danger:var(--tmc-bad)}}
+:root{--font:var(--tmc-font)}
+.tmc-strip{margin:-20px -16px 18px}
+.wrap>header{background:var(--tmc-g);color:#fff;border-radius:var(--tmc-r);padding:16px 18px;margin-bottom:16px}
+.wrap>header h1{color:#fff}
+.wrap>header .sub{color:#fff}
+.wrap>header .privacy{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.6)}
+</style>
 </head>
 <body>
+<div class="tmc-strip"><div class="tmc-in"><a class="tmc-home" href="/staff/">직원 대시보드</a><span class="tmc-office">원제우세무사사무소 · 직원용</span></div></div>
 <div class="wrap">
 <header>
   <h1>식별정보 마스킹 도구</h1>
@@ -259,7 +271,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin-top:4px}
   <p class="err" id="pdfErr" role="alert" hidden></p>
 </section>
 
-<footer>원제우세무사사무소 내부용 v4.8 · 마스킹 후에도 업로드 전 한 번 더 확인하세요</footer>
+<footer>원제우세무사사무소 내부용 v4.9 · 마스킹 후에도 업로드 전 한 번 더 확인하세요</footer>
 </div>
 
 <script>

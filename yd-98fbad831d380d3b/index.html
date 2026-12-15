@@ -23,8 +23,16 @@ h2{font-size:20px;font-weight:700}
 :focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/staff/tmc-ui.css">
+<style id="tmc-unify">/* 직원 도구 공통 디자인 v1.1 적용 (2026-12-15) — 색·글꼴·머리 모양만 바꿈, 계산은 그대로 */
+:root{--bg:var(--tmc-bg);--ink:var(--tmc-text);--line:var(--tmc-line);--card:#fff;--mute:var(--tmc-text2);--brand:var(--tmc-g);--soft:var(--tmc-g-soft);--warn:var(--tmc-warn);--f:var(--tmc-font)}
+html body .head{background:var(--tmc-g);color:#fff;padding:20px 0 18px}
+html body .head h1{font-size:24px}
+</style>
 </head>
 <body>
+<div class="tmc-strip"><div class="tmc-in"><a class="tmc-home" href="/staff/">직원 대시보드</a><span class="tmc-office">원제우세무사사무소 · 직원용</span></div></div>
 
 <style>
 .head{background:var(--brand);color:var(--card);padding:26px 0 22px}
@@ -37,7 +45,7 @@ h2{font-size:20px;font-weight:700}
 <p class="office">원제우세무사사무소</p>
 <h1>양도 시점 판정표</h1>
 <p>주택을 2027년부터 2032년 사이 어느 해에 팔 때 세금이 가장 적고 손에 남는 돈이 가장 많은지 비교합니다. 2026. 12. 2. 국회 본회의 의결 내용을 기준으로 하며, 공포문과 시행령이 나오면 다시 맞춥니다.</p>
-<span class="ver">v1.4 · 2026. 12. 8. 기준</span>
+<span class="ver">v1.5 · 2026. 12. 8. 기준</span>
 </div></header>
 
 <style>

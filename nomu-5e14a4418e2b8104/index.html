@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>노무 통합 대시보드 v2.47</title>
+<title>노무 통합 대시보드 v2.48</title>
 <style>
 :root{--g:#1f6b4a;--g2:#2f8a63;--gl:#e8f4ee;--gb:#cfe6da;--ink:#1c2a24;--mute:#5d6f66;--line:#d8e3dc;--warn:#b26a00;--warnbg:#fff4e0;--err:#b3261e;--errbg:#fdeceb;--bg:#f6f9f7;--card:#fff}
 *{box-sizing:border-box}
@@ -88,10 +88,18 @@ nav .grp{flex:0 0 auto;align-self:center;font-size:11px;font-weight:800;color:#f
 .larrow{text-align:center;color:#888;font-size:12px;margin:-2px 0}
 .oxg td.o{background:#e3f4ea;color:#1b6b3f;font-weight:700}.oxg td.x{background:#f1f1f1;color:#999}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/staff/tmc-ui.css">
+<style id="tmc-unify">/* 직원 도구 공통 디자인 v1.1 적용 (2026-12-15) — 색·글꼴·머리 모양만 바꿈, 계산은 그대로 */
+:root{--bg:var(--tmc-bg);--ink:var(--tmc-text);--line:var(--tmc-line);--g:var(--tmc-g);--g2:var(--tmc-g-mid);--gl:var(--tmc-g-soft);--gb:var(--tmc-g-line);--mute:var(--tmc-text2);--warn:var(--tmc-warn);--warnbg:var(--tmc-warn-soft);--err:var(--tmc-bad);--errbg:var(--tmc-bad-soft)}
+body{font-family:var(--tmc-font)}
+body>header h1{font-size:21px;font-weight:700}
+</style>
 </head>
 <body>
+<div class="tmc-strip"><div class="tmc-in"><a class="tmc-home" href="/staff/">직원 대시보드</a><span class="tmc-office">원제우세무사사무소 · 직원용</span></div></div>
 <header>
-  <h1>원제우세무사사무소 · 노무 통합 대시보드 <span style="font-weight:600;font-size:13px;opacity:.85">v2.47</span></h1>
+  <h1>원제우세무사사무소 · 노무 통합 대시보드 <span style="font-weight:600;font-size:13px;opacity:.85">v2.48</span></h1>
   <div class="sub">입사 → 근무 → 퇴사 · 임금/4대보험 · 근로계약서 · 연차 · 실업급여 · 퇴직금 · 상시근로자 · 서류/EDI | 법령 조회 기준일 2026.11.12. (국가법령정보센터)</div>
 </header>
 <nav id="tabs"></nav>

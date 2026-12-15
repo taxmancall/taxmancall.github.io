@@ -21,8 +21,14 @@ button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--green2);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="/staff/tmc-ui.css">
+<style id="tmc-unify">/* 직원 도구 공통 디자인 v1.1 적용 (2026-12-15) — 색·글꼴·머리 모양만 바꿈, 계산은 그대로 */
+:root{--bg:var(--tmc-bg);--ink:var(--tmc-text);--line:var(--tmc-line);--card:#fff;--sub:var(--tmc-text2);--green:var(--tmc-g);--green2:var(--tmc-g-mid);--soft:var(--tmc-g-soft);--warn:var(--tmc-warn);--warnbg:var(--tmc-warn-soft);--bad:var(--tmc-bad);--badbg:var(--tmc-bad-soft);--ok:var(--tmc-g-text);--okbg:var(--tmc-g-soft);--disp:var(--tmc-font);--body:var(--tmc-font)}
+html body .top h1{font-size:24px;font-weight:700}
+</style>
 </head>
 <body>
+<div class="tmc-strip"><div class="tmc-in"><a class="tmc-home" href="/staff/">직원 대시보드</a><span class="tmc-office">원제우세무사사무소 · 직원용</span></div></div>
 
 <style>
 .top{background:var(--green);color:#fff;padding:18px 20px 0}
@@ -478,7 +484,7 @@ footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-
 
 </main>
 <footer>
-  법령 기준(국가법령정보센터 2026.12.9. 조회): 상속세 및 증여세법 [시행 2026.1.2.], 같은 법 시행령 [시행 2026.10.1.], 같은 법 시행규칙 §17, 소득세법 [시행 2026.7.1.] §104, 소득세법 시행령 §167, 증권거래세법 §8·§10, 민법 §5·§909·§920·§921, 상증령 §2의2, 지방세법 §7⑤·§15②, 같은 법 시행령 §11 [시행 2026.7.1.], 지방세기본법 §46. 증여세율표(§26), 소득세법 §105, 증권거래세 과세표준(§7), 주식 양도·명의개서 절차(상법 §335·§337), 간주취득세 신고기한(지방세법 §20)과 과세표준(§10의6④), 차명주식(명의신탁) 관련 규정, 성년 형제자매·부모가 대표인 법인과의 거래에 관한 판례는 이번에 조문 원문을 조회하지 못했으니 신고 전에 현행 조문을 다시 확인하세요. 이 페이지는 일반 안내이며 개별 사안은 세무사 검토가 필요합니다. v1.7
+  법령 기준(국가법령정보센터 2026.12.9. 조회): 상속세 및 증여세법 [시행 2026.1.2.], 같은 법 시행령 [시행 2026.10.1.], 같은 법 시행규칙 §17, 소득세법 [시행 2026.7.1.] §104, 소득세법 시행령 §167, 증권거래세법 §8·§10, 민법 §5·§909·§920·§921, 상증령 §2의2, 지방세법 §7⑤·§15②, 같은 법 시행령 §11 [시행 2026.7.1.], 지방세기본법 §46. 증여세율표(§26), 소득세법 §105, 증권거래세 과세표준(§7), 주식 양도·명의개서 절차(상법 §335·§337), 간주취득세 신고기한(지방세법 §20)과 과세표준(§10의6④), 차명주식(명의신탁) 관련 규정, 성년 형제자매·부모가 대표인 법인과의 거래에 관한 판례는 이번에 조문 원문을 조회하지 못했으니 신고 전에 현행 조문을 다시 확인하세요. 이 페이지는 일반 안내이며 개별 사안은 세무사 검토가 필요합니다. v1.8
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -685,7 +691,7 @@ $('savePdf').addEventListener('click',async()=>{
 });
 
 /* 안내서 PDF */
-const VER='v1.7';
+const VER='v1.8';
 $('guidePdf').addEventListener('click',async()=>{
   const btn=$('guidePdf'),m=$('guideMsg'),root=document.documentElement,prev=root.getAttribute('data-theme');
   btn.disabled=true;m.textContent='안내서를 만드는 중입니다…';

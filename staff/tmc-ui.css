@@ -1,4 +1,5 @@
-/* 원제우세무사사무소 직원 도구 공통 디자인 v1.0 (2026-12-15)
+/* 원제우세무사사무소 직원 도구 공통 디자인 v1.1 (2026-12-15)
+   - v1.1: 기존 앱 맨 위 얇은 공통 띠(.tmc-strip) 추가
    - 모든 직원용 앱이 이 파일 하나를 씁니다: <link rel="stylesheet" href="/staff/tmc-ui.css">
    - 색을 바꾸려면 여기 :root 값만 고치면 대시보드와 앱이 함께 바뀝니다.
    - 연한 그린: 머리띠 #2e7d50 위 흰 글씨 5.0:1, 본문 글자 12.4:1, 보조 글자 5.3:1 (WCAG AA 이상) */
@@ -33,3 +34,13 @@
 .tmc-head .tmc-desc{flex-basis:100%;margin:0;font-size:13px;color:#fff;opacity:.95}
 .tmc-head :focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media print{.tmc-head{display:none!important}}
+
+/* 기존 앱 맨 위 얇은 공통 띠: 직원 대시보드로 돌아가기 */
+.tmc-strip{background:var(--tmc-g-h);color:#fff;font:500 13px/1.4 var(--tmc-font)}
+.tmc-strip .tmc-in{max-width:1180px;margin:0 auto;padding:7px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tmc-strip .tmc-home{display:inline-flex;align-items:center;gap:4px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:2px 11px}
+.tmc-strip .tmc-home::before{content:"\2190"}
+.tmc-strip .tmc-home:hover{background:#fff;color:var(--tmc-g-text)}
+.tmc-strip .tmc-office{margin-left:auto;opacity:.95}
+.tmc-strip :focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media print{.tmc-strip{display:none!important}}

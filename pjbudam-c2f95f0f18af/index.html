@@ -27,8 +27,14 @@ input,select,button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--green);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/staff/tmc-ui.css">
+<style id="tmc-unify">/* 직원 도구 공통 디자인 v1.1 적용 (2026-12-15) — 색·글꼴·머리 모양만 바꿈, 계산은 그대로 */
+:root{--bg:var(--tmc-bg);--ink:var(--tmc-text);--line:var(--tmc-line);--card:#fff;--sub:var(--tmc-text2);--green:var(--tmc-g);--green-d:var(--tmc-g-text);--green-l:var(--tmc-g-soft);--tax:var(--tmc-g);--keep:var(--tmc-g-line);--font:var(--tmc-font)}
+</style>
 </head>
 <body>
+<div class="tmc-strip"><div class="tmc-in"><a class="tmc-home" href="/staff/">직원 대시보드</a><span class="tmc-office">원제우세무사사무소 · 직원용</span></div></div>
 
 <style>
 .top{background:var(--green);color:#fff;padding:18px 20px}
@@ -45,7 +51,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 추가 시 부담 시뮬레이터</h1>
-  <span class="ver">v1.49 · 2026.12.15</span>
+  <span class="ver">v1.50 · 2026.12.15</span>
 </div></header>
 
 <style>

@@ -89,8 +89,15 @@ button:focus-visible{outline:3px solid var(--sprout)}
  .hero h1{font-size:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="/staff/tmc-ui.css">
+<style id="tmc-unify">/* 직원 도구 공통 디자인 v1.1 적용 (2026-12-15) — 색·글꼴·머리 모양만 바꿈, 계산은 그대로 */
+:root{--forest:var(--tmc-g-text);--leaf:var(--tmc-g);--mint:var(--tmc-g-soft);--paper:var(--tmc-bg);--ink:var(--tmc-text);--mute:var(--tmc-text2);--line:var(--tmc-line);--display:var(--tmc-font);--body:var(--tmc-font)}
+html body .hero{background:var(--tmc-g);padding:28px 20px 40px}
+html body .hero h1{font:700 26px/1.35 var(--tmc-font)}
+</style>
 </head>
 <body>
+<div class="tmc-strip"><div class="tmc-in"><a class="tmc-home" href="/staff/">직원 대시보드</a><span class="tmc-office">원제우세무사사무소 · 직원용</span></div></div>
 <header class="hero"><div class="wrap">
   <span class="tag">직원용 · 내부 자료 · 조세특례제한법 제10조</span>
   <h1>R&amp;D 세액공제, 위하고로 신고서 작성하기</h1>
@@ -264,7 +271,7 @@ button:focus-visible{outline:3px solid var(--sprout)}
   <button type="button" data-reset>이 섹션 초기화</button>
 </section>
 
-<p class="foot">근거: 조세특례제한법 제10조·제132조, 같은 법 시행령 제9조·제1조의2·별표 6, 시행규칙 제7조·별지 제1호·제3호서식, 국세청 사전심사 가이드라인(2025), KOITA 업무편람(2026)<br>원제우세무사사무소 · 직원용 매뉴얼 v1.4</p>
+<p class="foot">근거: 조세특례제한법 제10조·제132조, 같은 법 시행령 제9조·제1조의2·별표 6, 시행규칙 제7조·별지 제1호·제3호서식, 국세청 사전심사 가이드라인(2025), KOITA 업무편람(2026)<br>원제우세무사사무소 · 직원용 매뉴얼 v1.5</p>
 </div></main>
 <script>
 (function(){

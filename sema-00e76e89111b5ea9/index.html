@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>세무 통합 대시보드 v2.6 · 원제우세무사사무소</title>
+<title>세무 통합 대시보드 v2.7 · 원제우세무사사무소</title>
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--sub:#5b6676;--line:#dfe3ea;--pri:#1f4e8c;--pri-bg:#e8f0fb;--ok:#13795b;--ok-bg:#e3f5ee;--chk:#9a5b00;--chk-bg:#fff2d9}
 @media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e8ecf2;--sub:#9aa5b5;--line:#2c3542;--pri:#7fb0f0;--pri-bg:#1e2c40;--ok:#58d3a8;--ok-bg:#15332b;--chk:#f0b45a;--chk-bg:#3a2d14}}
@@ -80,10 +80,21 @@ a.open{display:inline-block;margin-top:2px;color:var(--pri);font-size:14px;text-
 #sh-doc .sign{margin-top:18px;font-size:13px;line-height:1.9;text-align:right}
 @media print{body *{visibility:hidden}#sh-doc,#sh-doc *{visibility:visible}#sh-doc{position:absolute;left:0;top:0;width:100%;border:0;min-width:0}@page{size:A4;margin:15mm}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/staff/tmc-ui.css">
+<style id="tmc-unify">/* 직원 도구 공통 디자인 v1.1 적용 (2026-12-15) — 색·글꼴·머리 모양만 바꿈, 계산은 그대로 */
+@media not all and (prefers-color-scheme:dark){:root{--bg:var(--tmc-bg);--ink:var(--tmc-text);--line:var(--tmc-line);--sub:var(--tmc-text2);--pri:var(--tmc-g);--pri-bg:var(--tmc-g-soft);--ok:var(--tmc-g-text);--ok-bg:var(--tmc-g-soft)}}
+body{font-family:var(--tmc-font)}
+body>header{background:var(--tmc-g);color:#fff;max-width:none;padding:16px max(16px,calc(50% - 534px)) 12px}
+body>header .meta{color:#fff}
+body>header .ver{background:rgba(255,255,255,.22);color:#fff}
+@media print{body>header{background:none;color:inherit}body>header .meta{color:inherit}}
+</style>
 </head>
 <body>
+<div class="tmc-strip"><div class="tmc-in"><a class="tmc-home" href="/staff/">직원 대시보드</a><span class="tmc-office">원제우세무사사무소 · 직원용</span></div></div>
 <header>
-  <h1>세무 통합 대시보드<span class="ver">v2.6</span></h1>
+  <h1>세무 통합 대시보드<span class="ver">v2.7</span></h1>
   <div class="meta">원제우세무사사무소 · 직원용 내부 도구 · 법령 조회 기준일 <b>2026.11.13</b> (국가법령정보센터 조회) · 개업/설립 → 사업 중 신고 → 폐업/청산</div>
 </header>
 <nav><div class="in" id="nav"></div></nav>

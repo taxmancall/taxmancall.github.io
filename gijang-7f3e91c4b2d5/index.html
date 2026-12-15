@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>기장 수수료 계산기 v4.17 · 원제우세무사사무소</title>
+<title>기장 수수료 계산기 v4.18 · 원제우세무사사무소</title>
 <style>
 /* v4.17 (2026-12-14) — 깃허브 배포판: 직원 로그인 잠금, 그린 톤, 아티팩트 밖에서도 PDF·HTML·팸플릿 파일 저장 */
 :root{--bg:#f4f8f2;--card:#fff;--ink:#1c2a20;--mute:#66756b;--line:#dfe8dc;--pri:#1f6b3a;--pri-soft:#e6f3ea;--warn:#a65a00;--warn-bg:#fff6e5;--ok:#17663a;--ok-bg:#e9f7ee}
@@ -66,10 +66,20 @@ textarea{width:100%;height:150px;font:inherit;padding:8px;border:1px solid var(-
 .feepage .foot{margin-top:18px;text-align:center;font-size:13px;color:#555;border-top:1px solid var(--line);padding-top:10px}
 @media print{body>.wrap{display:none!important}.feeov:not(.on){display:none!important}.feeov.on{position:static!important;display:block!important;overflow:visible}.feeov .bar{display:none!important}.feepage{padding:0}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/staff/tmc-ui.css">
+<style id="tmc-unify">/* 직원 도구 공통 디자인 v1.1 적용 (2026-12-15) — 색·글꼴·머리 모양만 바꿈, 계산은 그대로 */
+:root{--bg:var(--tmc-bg);--ink:var(--tmc-text);--line:var(--tmc-line);--mute:var(--tmc-text2);--pri:var(--tmc-g);--pri-soft:var(--tmc-g-soft);--warn:var(--tmc-warn);--warn-bg:var(--tmc-warn-soft);--ok:var(--tmc-g-text);--ok-bg:var(--tmc-g-soft)}
+body{font-family:var(--tmc-font)}
+.wrap>h1:first-child{background:var(--tmc-g);color:#fff;margin:16px 0 0;padding:14px 18px 6px;border-radius:var(--tmc-r) var(--tmc-r) 0 0;font-size:21px;line-height:1.6}
+.wrap>h1:first-child+.sub{background:var(--tmc-g);color:#fff;margin-top:0;padding:0 18px 14px;border-radius:0 0 var(--tmc-r) var(--tmc-r)}
+.wrap>h1:first-child .btn{background:#fff;color:var(--tmc-g-text);border-color:#fff}
+</style>
 </head>
 <body>
+<div class="tmc-strip"><div class="tmc-in"><a class="tmc-home" href="/staff/">직원 대시보드</a><span class="tmc-office">원제우세무사사무소 · 직원용</span></div></div>
 <div class="wrap">
-<h1>기장 수수료 계산기 <span style="font-size:13px;font-weight:700;color:#fff;background:#2e7d32;border-radius:10px;padding:2px 9px;vertical-align:middle">v4.17</span> <span style="font-size:12px;color:var(--mute);font-weight:400">업데이트 2026-12-14</span> <button class="btn small ghost" id="openFee" style="margin-left:8px;vertical-align:middle">보수표 보기</button> <button class="btn small ghost" id="openCmp" style="vertical-align:middle">내부 비교표</button> <button class="btn small ghost" id="dlPamphlet" style="vertical-align:middle">팸플릿 PDF 다운로드</button></h1>
+<h1>기장 수수료 계산기 <span style="font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.22);border-radius:10px;padding:2px 9px;vertical-align:middle">v4.18</span> <span style="font-size:12px;color:#fff;font-weight:400">업데이트 2026-12-15</span> <button class="btn small ghost" id="openFee" style="margin-left:8px;vertical-align:middle">보수표 보기</button> <button class="btn small ghost" id="openCmp" style="vertical-align:middle">내부 비교표</button> <button class="btn small ghost" id="dlPamphlet" style="vertical-align:middle">팸플릿 PDF 다운로드</button></h1>
 <div class="sub">원제우세무사사무소 · 금액은 부가세 별도 기준 · 본인·가족(배우자 등) 사업체 여러 개를 한 번에 견적</div>
 
 <div class="card">
@@ -778,6 +788,6 @@ $('dlPamphlet').addEventListener('click', async ()=>{
 $('cname').addEventListener('input', calc);
 renderRows(); calc();
 </script>
-<div style="text-align:center;font-size:12px;color:var(--mute);padding:18px 0 28px">원제우세무사사무소 기장 수수료 계산기 · v4.17 · 2026-12-14 · 팸플릿 PDF v3.6 연동</div>
+<div style="text-align:center;font-size:12px;color:var(--mute);padding:18px 0 28px">원제우세무사사무소 기장 수수료 계산기 · v4.18 · 2026-12-15 · 팸플릿 PDF v3.6 연동</div>
 </body>
 </html>

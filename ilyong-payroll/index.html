@@ -116,8 +116,17 @@
   a, a:visited{ color:var(--accent); }
   [hidden]{ display:none !important; }
 </style>
+<link rel="stylesheet" href="/staff/tmc-ui.css">
+<style id="tmc-unify">/* 직원 도구 공통 디자인 v1.1 적용 (2026-12-15) — 색·글꼴·머리 모양만 바꿈, 계산은 그대로 */
+:root{--ink:var(--tmc-text);--paper:var(--tmc-bg);--panel:#fff;--line:var(--tmc-line);--muted:var(--tmc-text2);--accent:var(--tmc-g);--accent-ink:#fff;--good:var(--tmc-g-text);--warn:var(--tmc-warn);--bad:var(--tmc-bad);--tab-num:var(--tmc-font)}
+body{font-family:var(--tmc-font)}
+.tmc-strip{margin-left:calc(-1 * max(16px, env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px, env(safe-area-inset-right,0px)))}
+.wrap>h1:first-child{background:var(--tmc-g);color:#fff;margin:16px 0 0;padding:14px 18px 4px;border-radius:var(--tmc-r) var(--tmc-r) 0 0;font-size:21px;font-weight:700}
+.wrap>h1:first-child+.sub{background:var(--tmc-g);color:#fff;margin-top:0;padding:0 18px 14px;border-radius:0 0 var(--tmc-r) var(--tmc-r)}
+</style>
 </head>
 <body>
+<div class="tmc-strip"><div class="tmc-in"><a class="tmc-home" href="/staff/">직원 대시보드</a><span class="tmc-office">원제우세무사사무소 · 직원용</span></div></div>
 
 <div class="wrap">
   <h1>일용직 급여 업로드 변환기</h1>
@@ -168,7 +177,7 @@
     <div class="tablewrap"><table><thead><tr><th>시트</th><th>번호</th><th>성명</th><th>사유</th></tr></thead><tbody id="flaggedBody"></tbody></table></div>
   </div>
 
-  <footer class="v">일용직 급여 업로드 변환기 v1.8 · 원제우세무사사무소 내부용</footer>
+  <footer class="v">일용직 급여 업로드 변환기 v1.9 · 원제우세무사사무소 내부용</footer>
 </div>
 
 <div class="bar">
