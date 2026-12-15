@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 부담 시뮬레이터</h1>
-  <span class="ver">v1.8 · 2026.12.15</span>
+  <span class="ver">v1.9 · 2026.12.15</span>
 </div></header>
 
 <div class="wrap">
@@ -186,9 +186,17 @@ table.pj td.m{text-align:right;white-space:nowrap;font-weight:600;padding-right:
 </div>
 
 <section class="card">
-  <h2>한눈에 보기 (합산, 연간)</h2>
-  <div class="tw"><table class="r" id="tSum" style="min-width:680px"></table></div>
-  <p class="hint" id="sumNote"></p>
+  <h2>1. 현재 (합산, 연간)</h2>
+  <div class="tw"><table class="r" id="tSum1" style="min-width:480px"></table></div>
+  <p id="verd1" style="margin:10px 0 0;font-weight:600;color:var(--green-d)"></p>
+  <p class="hint" id="sumNote1"></p>
+</section>
+
+<section class="card">
+  <h2>2. 추가 경비 반영 가정 (합산, 연간)</h2>
+  <div class="tw"><table class="r" id="tSum2" style="min-width:480px"></table></div>
+  <p id="verd2" style="margin:10px 0 0;font-weight:600;color:var(--green-d)"></p>
+  <p class="hint" id="sumNote2"></p>
 </section>
 
 <section class="card">
@@ -226,7 +234,7 @@ table.r th.best,table.r td.best{background:var(--green-l)}
   <p class="hint">위에서부터 순서대로 더한 기준이고, 각 줄은 그 프로젝트 때문에 늘어나는 금액입니다. 누진세율 때문에 같은 마진이라도 뒤에 더한 프로젝트의 세금이 더 큽니다.</p>
 </section>
 <section class="card">
-  <h2>신고 방식 비교 (프로젝트 포함·추가 경비 반영 후, 합산)</h2>
+  <h2>추계 방식별 상세 (추가 경비 반영 후, 합산)</h2>
   <div id="cmpEmpty" class="hint" style="margin:0">왼쪽 5번에 단순경비율과 기준경비율을 넣으면 장부·기준경비율·단순경비율 세 가지를 비교합니다.</div>
   <div class="tw"><table class="r" id="tCmp" style="min-width:560px"></table></div>
   <div id="cmpNote" class="hint"></div>
@@ -279,7 +287,7 @@ let projects=[{id:1,n:"프로젝트 A",r:10,c:8},{id:2,n:"프로젝트 B",r:10,c
 let shares=[50,50];
 let expenses=["인건비","매입","세금과공과","기부금","기타"].map(n=>({n,a:0,on:true,p:0,mj:n=="인건비"||n=="매입"}));
 function drawExp(){
-  $("exBody").innerHTML=expenses.map((x,i)=>`<tr><td style="width:36px;text-align:center"><input id="eo${i}" type="checkbox" aria-label="반영" ${x.on?"checked":""} data-e="${i}" data-ek="on" style="width:auto"></td><td style="width:22%"><select id="ep${i}" aria-label="프로젝트" data-e="${i}" data-ek="p" style="border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 4px;width:100%"><option value="0">공통</option>${projects.map(p=>`<option value="${p.id}" ${x.p==p.id?"selected":""}>${esc(p.n)}</option>`).join("")}</select></td><td style="width:22%"><input id="en${i}" aria-label="경비 항목" value="${esc(x.n)}" data-e="${i}" data-ek="n"></td><td><input id="ea${i}" aria-label="금액(원)" type="text" inputmode="numeric" style="text-align:right" value="${Math.round(x.a*1e8).toLocaleString()}" data-e="${i}" data-ek="w"></td><td style="width:30px;text-align:center"><input id="em${i}" type="checkbox" aria-label="주요경비" ${x.mj?"checked":""} data-e="${i}" data-ek="mj" style="width:auto"></td><td><button class="btn x" type="button" data-dele="${i}" aria-label="삭제">×</button></td></tr>`).join("");
+  $("exBody").innerHTML=expenses.map((x,i)=>`<tr><td style="width:36px;text-align:center"><input id="eo${i}" type="checkbox" aria-label="반영" ${x.on?"checked":""} data-e="${i}" data-ek="on" style="width:auto"></td><td style="width:22%"><select id="ep${i}" aria-label="프로젝트" data-e="${i}" data-ek="p" style="border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 4px;width:100%"><option value="0">공통</option>${projects.map(p=>`<option value="${p.id}" ${x.p==p.id?"selected":""}>${esc(p.n)}</option>`).join("")}</select></td><td style="width:22%"><input id="en${i}" aria-label="경비 항목" value="${esc(x.n)}" data-e="${i}" data-ek="n"></td><td><input id="ea${i}" aria-label="금액(원)" type="text" inputmode="numeric" style="text-align:right" placeholder="0" value="${x.a?Math.round(x.a*1e8).toLocaleString():""}" data-e="${i}" data-ek="w"></td><td style="width:30px;text-align:center"><input id="em${i}" type="checkbox" aria-label="주요경비" ${x.mj?"checked":""} data-e="${i}" data-ek="mj" style="width:auto"></td><td><button class="btn x" type="button" data-dele="${i}" aria-label="삭제">×</button></td></tr>`).join("");
 }
 
 function tax(b){b=Math.max(0,b);let lo=0;for(const [hi,rt,base] of BR){if(b<=hi)return base+(b-lo)*rt;lo=hi}return 0}
@@ -378,13 +386,24 @@ function run(){
       return{rev:rev*EOK,inc:inc*EOK,tx:t.tax+t.loc,pen,hl:t.hl+t.ltc,pn:t.pen,tot:t.tot+pen}};
     const estI=(rev,m)=>{const g=Math.max(0,rev-m-rev*gE/100),s2=rev*(1-rS/100)*mult;return g<=s2?[g,"기준경비율"]:[s2,"단순경비율×"+mult+"배"]};
     const e2=okR?estI(aRev,mainBase):null,e3=okR?estI(aRev,main):null;
-    const C=[["1. 평소<br>장부",scen(bMar,false,bRev)],["2. 프로젝트<br>장부",scen(aMar0,false,aRev)],["2. 프로젝트<br>경비율",e2&&scen(e2[0],true,aRev)],["3. 추가 경비<br>장부",scen(aMar,false,aRev)],["3. 추가 경비<br>경비율",e3&&scen(e3[0],true,aRev)]];
-    const base=C[0][1].tot;
-    const rw=(nm,f,cls)=>`<tr class="${cls||""}"><td>${nm}</td>`+C.map(c=>`<td class="num">${c[1]?f(c[1]):"–"}</td>`).join("")+"</tr>";
-    $("tSum").innerHTML="<thead><tr><th></th>"+C.map(c=>`<th>${c[0]}</th>`).join("")+"</tr></thead><tbody>"+
-      rw("매출",c=>fmt(c.rev),"inc")+rw("소득금액",c=>fmt(c.inc),"inc")+rw("소득세+지방세",c=>fmt(c.tx))+rw("추계 가산세",c=>fmt(c.pen))+rw("건강·요양",c=>fmt(c.hl))+rw("국민연금",c=>fmt(c.pn))+rw("부담 합계",c=>fmt(c.tot),"sum")+
-      rw("평소 대비 증가",c=>c.tot==base&&c===C[0][1]?"–":(c.tot-base>0?"+":"")+fmt(c.tot-base))+"</tbody>";
-    $("sumNote").textContent=okR?`경비율 칸은 기준경비율과 단순경비율×배율 중 소득금액이 적은 쪽이고 가산세를 포함합니다. 2번은 ${e2[1]}, 3번은 ${e3[1]} 적용. 추가 경비 합계 ${fmt(exp*EOK)}(그중 주요경비 ${fmt(majorExp*EOK)}).`:"경비율 칸은 5번에 단순·기준 경비율을 넣으면 채워집니다.";
+    const P=scen(bMar,false,bRev), base=P.tot;
+    const draw=(tid,cols,ref)=>{
+      const rw=(nm,f,cls)=>`<tr class="${cls||""}"><td>${nm}</td>`+cols.map((c,i)=>`<td class="num">${c[1]?f(c[1],i):"–"}</td>`).join("")+"</tr>";
+      $(tid).innerHTML="<thead><tr><th></th>"+cols.map(c=>`<th>${c[0]}</th>`).join("")+"</tr></thead><tbody>"+
+        rw("매출",c=>fmt(c.rev),"inc")+rw("소득금액",c=>fmt(c.inc),"inc")+rw("소득세+지방세",c=>fmt(c.tx))+rw("추계 가산세",c=>fmt(c.pen))+rw("건강·요양",c=>fmt(c.hl))+rw("국민연금",c=>fmt(c.pn))+rw("부담 합계",c=>fmt(c.tot),"sum")+
+        rw("평소 대비 증가",(c,i)=>i==0?"–":(c.tot-base>0?"+":"")+fmt(c.tot-base))+
+        (ref?rw("1번 대비 (추가 경비 효과)",(c,i)=>i==0||!ref[i]?"–":(c.tot-ref[i].tot>0?"+":"")+fmt(c.tot-ref[i].tot),"inc"):"")+"</tbody>"};
+    const verdict=(bk,es)=>!es?"":(bk.tot<=es.tot?`장부가 유리합니다. 추계로 가면 ${fmt(es.tot-bk.tot)} 더 부담합니다.`:`추계가 유리합니다. 장부보다 ${fmt(bk.tot-es.tot)} 적습니다. 다만 세액공제·감면 배제 등 아래 불이익을 함께 봐야 합니다.`);
+    const detail=(m,e,sub)=>{if(!okR)return "추계 칸은 기본 요건에 단순·기준 경비율을 넣으면 채워집니다.";
+      const g=Math.max(0,aRev-m-aRev*gE/100),s2=aRev*(1-rS/100)*mult;
+      return `추계 소득금액 계산: 매출 ${r2(aRev)}억 − 주요경비 ${r2(m)}억(${sub}) − 매출 × 기준경비율 ${r2(gE)}%(${fmt(aRev*gE/100*EOK)}) = ${fmt(g*EOK)}. 단순경비율 비교: ${r2(aRev)}억 × (1 − ${rS}%) × ${mult}배 = ${fmt(s2*EOK)}. 둘 중 적은 ${e[1]} 적용${$("penOn").checked?", 가산세 포함":""}.`};
+    const B2=scen(aMar0,false,aRev),E2=e2&&scen(e2[0],true,aRev),B3=scen(aMar,false,aRev),E3=e3&&scen(e3[0],true,aRev);
+    draw("tSum1",[["평소<br>장부",P],["프로젝트 반영<br>장부",B2],["프로젝트 반영<br>추계",E2]]);
+    $("verd1").textContent=verdict(B2,E2);
+    $("sumNote1").textContent=detail(mainBase,e2,`매입 ${r2(num("mBuy"))}억 + 임차료 ${r2(num("mRent"))}억 + 인건비 ${r2(num("mLab"))}억`);
+    draw("tSum2",[["평소<br>장부",P],["추가 경비 반영<br>장부",B3],["추가 경비 반영<br>추계",E3]],[null,B2,E2]);
+    $("verd2").textContent=exp?verdict(B3,E3):"3번 추가 경비에 금액을 넣으면 1번과 달라집니다. 지금은 추가 경비가 0원이라 1번과 같습니다.";
+    $("sumNote2").textContent=`추가 경비 합계 ${fmt(exp*EOK)}, 그중 주요경비 ${fmt(majorExp*EOK)}. 장부는 전액을 빼고, 추계는 주요경비로 체크한 금액만 뺍니다. `+(okR&&exp?detail(main,e3,`기본 ${r2(mainBase)}억 + 추가 ${fmt(majorExp*EOK)}`):"");
   }
   $("bookExp").textContent=`장부상 경비 합계 ${r2(aRev-aMar)}억 (매출 ${r2(aRev)}억 − 마진 ${r2(aMar)}억), 장부 소득률 ${aRev>0?(aMar/aRev*100).toFixed(1):"–"}%`;
   const ok=isFinite(rS)&&isFinite(rG)&&aRev>0;
@@ -414,7 +433,7 @@ function run(){
 document.addEventListener("input",e=>{
   const t=e.target;
   if(t.dataset.k){const p=projects[+t.dataset.i];p[t.dataset.k]=t.dataset.k=="n"?t.value:parseFloat(t.value)||0}
-  if(t.dataset.ek){const x=expenses[+t.dataset.e],k=t.dataset.ek;if(k=="w"){const n=parseInt(t.value.replace(/[^0-9]/g,""))||0;x.a=n/1e8;t.value=n.toLocaleString()}else x[k]=(k=="on"||k=="mj")?t.checked:k=="n"?t.value:k=="p"?+t.value:parseFloat(t.value)||0}
+  if(t.dataset.ek){const x=expenses[+t.dataset.e],k=t.dataset.ek;if(k=="w"){const n=parseInt(t.value.replace(/[^0-9]/g,""))||0;x.a=n/1e8;t.value=n?n.toLocaleString():""}else x[k]=(k=="on"||k=="mj")?t.checked:k=="n"?t.value:k=="p"?+t.value:parseFloat(t.value)||0}
   if(t.dataset.k=="n"){projects.forEach(p=>document.querySelectorAll('#exBody option[value="'+p.id+'"]').forEach(o=>o.textContent=p.n))}
   if(t.dataset.sh!==undefined)shares[+t.dataset.sh]=parseFloat(t.value)||0;
   if(t.id=="nP"){const n=+t.value;shares=Array(n).fill(0).map(()=>Math.round(10000/n)/100);drawShares()}
@@ -429,6 +448,7 @@ document.addEventListener("click",e=>{
   if(de!==undefined){expenses.splice(+de,1);drawExp();run()}
 });
 $("fillMain").addEventListener("click",()=>{let pR=0,pM=0;projects.forEach(p=>{pR+=+p.r||0;pM+=(+p.r||0)-(+p.c||0)});const e=expenses.reduce((s,x)=>s+(x.on?(+x.a||0):0),0);$("mBuy").value=Math.round((num("baseRev")-num("baseMar")+pR-pM+e)*100)/100;run()});
+document.addEventListener("focusin",e=>{if(e.target.dataset&&e.target.dataset.ek=="w")e.target.select()});
 $("addEx").addEventListener("click",()=>{expenses.push({n:"경비 "+(expenses.length+1),a:0,on:true,p:0,mj:false});drawExp();run()});
 $("addPj").addEventListener("click",()=>{projects.push({id:++pid,n:"프로젝트 "+String.fromCharCode(65+projects.length%26),r:0,c:0});drawProjects();drawExp();run()});
 $("copy").addEventListener("click",async()=>{const b=$("copy");try{await navigator.clipboard.writeText(lastText);b.textContent="복사됨"}catch(_){b.textContent="복사 실패"}setTimeout(()=>b.textContent="결과 복사",1500)});
