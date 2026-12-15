@@ -45,7 +45,7 @@ input,select,button{font:inherit;color:inherit}
 <header class="top"><div class="in">
   <span class="brand">원제우세무사</span>
   <h1>프로젝트 추가 시 부담 시뮬레이터</h1>
-  <span class="ver">v1.44 · 2026.12.15</span>
+  <span class="ver">v1.45 · 2026.12.15</span>
 </div></header>
 
 <style>
@@ -341,7 +341,7 @@ table.r{min-width:0!important}
     <li class="int">업종코드를 넣으면 업종명, 감면 업종, 성실신고 기준이 자동으로 맞춰집니다(2026년 귀속 업종코드-표준산업분류 연계표 1,614개 코드). 감면 업종은 도소매, 병·의원, 제조, 건설만 자동이고 다른 업종은 직접 고릅니다. 부동산매매업은 성실신고 기준을 15억으로 직접 바꿔야 합니다. 소기업·중기업 구분도 직접 고릅니다.</li>
     <li>추계 신고는 가산세 외에도 성실신고확인서 미제출 가산세, 세액공제·감면 배제, 결손금 이월공제 제한이 따를 수 있습니다. 표에는 넣지 않았으니 따로 검토합니다.</li>
     <li class="int">공동사업자의 수입금액 기준 가산세는 지분율로 나눠 계산했습니다(가정).</li>
-    <li>성실신고확인은 공동사업장 전체의 해당 연도 수입금액으로 판단합니다(소득세법 시행령 제133조).</li>
+    <li>성실신고확인은 공동사업장 전체의 해당 연도 수입금액으로 판단합니다(소득세법 시행령 제133조). 대상이 되더라도 성실신고확인비용 세액공제는 반영하지 않았습니다.</li>
   </ul>
 </section>
 <p class="foot">원제우세무사사무소 · 032-321-4521 · 추정치이며 실제 신고 세액과 다를 수 있습니다.</p>
@@ -641,7 +641,8 @@ if(/taxmancall\.com$|github\.io$/.test(location.hostname)||location.protocol=="f
        let tR=bR,tB=bB,tS=bS;projects.forEach(p=>{tR+=+p.r||0;tB+=+p.b||0;tS+=+p.s||0});
        $("clientPre").innerHTML=`<h2>검토 전제 (연간, 추가 경비 반영 전)</h2><table class="r"><thead><tr><th>구분</th><th>매출</th><th>상품매입</th><th>판관비</th><th>마진</th><th>마진율</th></tr></thead><tbody>${row("평소",bR,bB,bS)}${projects.map(p=>row(p.n,+p.r||0,+p.b||0,+p.s||0)).join("")}${row("합계",tR,tB,tS,"sum tot")}</tbody></table>
          <div style="margin-top:8px;padding:8px 10px;border-left:4px solid var(--health);background:color-mix(in srgb,var(--health) 12%,transparent);border-radius:6px;font-size:12px;line-height:1.55">
-         <b>건강보험·국민연금 안내</b> — 대표자 두 분은 직원이 없어 <b>지역가입자</b>입니다. 지역가입자 보험료는 소득 외에 재산과 공단의 부과 시점에 따라 달라져 미리 정확히 알 수 없으므로, 아래 표의 건강보험·국민연금은 소득금액에 요율만 곱한 <b>추정치</b>입니다. 종합소득세·지방소득세는 신고 기준으로 계산했습니다.</div>`;}
+         <b>건강보험·국민연금 안내</b> — 대표자 두 분은 직원이 없어 <b>지역가입자</b>입니다. 지역가입자 보험료는 소득 외에 재산과 공단의 부과 시점에 따라 달라져 미리 정확히 알 수 없으므로, 아래 표의 건강보험·국민연금은 소득금액에 요율만 곱한 <b>추정치</b>입니다. 종합소득세·지방소득세는 신고 기준으로 계산했습니다.</div>
+         ${tR>=+$("ind").value?`<div style="margin-top:6px;padding:8px 10px;border-left:4px solid var(--pension);background:color-mix(in srgb,var(--pension) 12%,transparent);border-radius:6px;font-size:12px;line-height:1.55"><b>성실신고확인 안내</b> — 프로젝트를 포함한 공동사업장 매출이 ${r2(tR)}억으로 ${esc($("ind").selectedOptions[0].text.split(" · ")[0])} 기준 ${$("ind").value}억 이상이어서 <b>성실신고확인 대상</b>입니다. 성실신고확인비용 세액공제는 <b>반영하지 않았습니다</b>.</div>`:""}`;}
       renum(true);
       document.body.classList.add("pc");document.title=fname("").replace("프로젝트부담_","원제우세무사_예상세금 검토_");
     }else document.title=fname("").replace("프로젝트부담_","프로젝트 부담 시뮬레이션_내부용_");
