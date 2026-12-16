@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script src="/staff/gate.js"></script>
+<!-- v1.4 2026-12-16 직원 잠금 추가: 직원 대시보드(/staff/)에서 로그인한 브라우저만 열림, 계산 로직 변경 없음 -->
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>R&amp;D 세액공제 점검표 v1.3 · 원제우세무사사무소</title>
+<title>R&amp;D 세액공제 점검표 v1.4 · 원제우세무사사무소</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -60,7 +62,7 @@ textarea{width:100%;min-height:80px;padding:9px 10px;border:1px solid var(--line
 <body>
 <header><div class="hw">
  <h1>R&amp;D 세액공제 점검표 <span id="hco"></span></h1>
- <p>조세특례제한법 제10조 · 법인세 신고 전 점검 · 직원용 v1.3</p>
+ <p>조세특례제한법 제10조 · 법인세 신고 전 점검 · 직원용 v1.4</p>
  <div class="pb"><i id="bar"></i></div><div id="pt"></div>
 </div></header>
 <main>
@@ -86,7 +88,7 @@ textarea{width:100%;min-height:80px;padding:9px 10px;border:1px solid var(--line
  <h2>종합 의견</h2>
  <label for="f-op" class="cnt" style="float:none;display:block;margin-bottom:4px">추가 요청 자료, 판단 보류 사항 등</label>
  <textarea id="f-op"></textarea>
- <div class="pr">원제우세무사사무소 · R&amp;D 세액공제 점검표 v1.3 · 출력일 <span id="pd"></span></div>
+ <div class="pr">원제우세무사사무소 · R&amp;D 세액공제 점검표 v1.4 · 출력일 <span id="pd"></span></div>
 </section>
 </main>
 <script>

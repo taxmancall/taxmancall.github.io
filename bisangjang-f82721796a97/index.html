@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script src="/staff/gate.js"></script>
+<!-- v1.6 2026-12-16 직원 잠금 추가: 직원 대시보드(/staff/)에서 로그인한 브라우저만 열림, 계산 로직 변경 없음 -->
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,7 +33,7 @@ input,select,button{font:inherit;color:inherit}
 <body>
 <header class="top">
   <div>
-    <h1>비상장주식 간편평가<span class="ver">v1.5</span></h1>
+    <h1>비상장주식 간편평가<span class="ver">v1.6</span></h1>
     <p>원제우세무사사무소 직원용 · 간편평가 → 양도·증여 결정 → 신고 · 장부 기준(세무조정 미반영)</p>
   </div>
 </header>
@@ -575,7 +577,7 @@ function render(){
   var gift=$("modeGift").checked;
   $("p3sale").hidden=gift;$("p3gift").hidden=!gift;$("guideWrap").hidden=gift;
   $("sbVal").textContent=won(r.value);$("sbMethod").textContent=r.method;$("sbMode").textContent=gift?"증여":"양도";
-  var head="[비상장주식 간편평가 v1.5] "+($("corp").value||"")+" / 평가기준일 "+($("basis").value||"-")+" / "+r.method;
+  var head="[비상장주식 간편평가 v1.6] "+($("corp").value||"")+" / 평가기준일 "+($("basis").value||"-")+" / "+r.method;
   lastText=head+"\n"+lines.join("\n")+"\n※ 장부 기준, 세무조정 미반영";
 }
 
