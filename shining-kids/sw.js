@@ -1,6 +1,6 @@
 /* 샤이닝키즈 암송 — 오프라인 캐시 */
-const CACHE = "shining-kids-v12";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
+const CACHE = "shining-kids-v13";
+const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./snd-r7k2qv/xmas-ssam-1.mp3"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
