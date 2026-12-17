@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>사업장별 연간 예상 손익·종합소득세 보고서 v1.1 | 원제우세무사</title>
+<title>사업장별 연간 예상 손익·종합소득세 보고서 v1.2 | 원제우세무사</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -752,6 +752,32 @@ input.money-input.pdf-filled,input.money-input.pdf-match{background:#E3F0FB !imp
 .dash-table td small{color:#5C7A68;font-size:10.5px;}
 .dash-bar{position:absolute;left:0;bottom:0;height:3px;background:#A9D8B8;border-radius:0 2px 2px 0;}
 @media print{ #siteDashCard{display:none;} }
+/* 사업장 정보 카드 (v1.2) */
+.site-cards-tbl{width:100%;border-collapse:separate;border-spacing:0;}
+.site-cards-tbl td.sc-cell{padding:0 0 10px;border:none;background:none;}
+.site-card{display:grid;grid-template-columns:210px 1fr;border:1px solid #CFE3D5;border-left:5px solid #A9D8B8;border-radius:10px;background:#fff;overflow:hidden;}
+.site-card.main{border-left-color:#3E8A63;}
+.sc-id{background:#F3F8F4;padding:10px 12px;display:flex;flex-direction:column;gap:4px;border-right:1px solid #E1EEE5;}
+.sc-badge{align-self:flex-start;font-size:11.5px;font-weight:700;color:#2E6B4F;background:#E7F2EC;border:1px solid #CFE3D5;border-radius:10px;padding:1px 10px;}
+.sc-badge.main{background:#3E8A63;color:#fff;border-color:#3E8A63;}
+.sc-name{font-size:14px;font-weight:700;color:#1F4D36;line-height:1.35;word-break:keep-all;}
+.sc-name-in{font-size:13.5px!important;font-weight:700;padding:5px 8px!important;width:100%;box-sizing:border-box;}
+.sc-hint{font-size:10.5px;color:#7A9384;}
+.sc-num{font-size:11.5px;color:#5C7A68;}
+.sc-num b{color:#1F4D36;font-size:12.5px;margin-left:2px;}
+.sc-x{align-self:flex-start;margin-top:2px;border:1px solid #E3C2BD;background:#fff;color:#7A2E27;border-radius:6px;font-size:11px;padding:2px 8px;cursor:pointer;font-family:inherit;}
+.sc-grid{display:grid;grid-template-columns:repeat(6,minmax(100px,1fr));gap:8px 12px;padding:10px 12px;align-content:start;}
+.scf{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.scf.s2{grid-column:span 2;} .scf.s3{grid-column:span 3;}
+.scf-l{font-size:11px;font-weight:700;color:#2E6B4F;}
+.sc-grid select,.sc-grid input{width:100%!important;min-width:0!important;box-sizing:border-box;font-size:12.5px;padding:6px 8px;margin:0!important;}
+.sc-grid span[data-slot]{display:block;}
+.sc-past{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#F6F7F4;border-top:1px dashed #CFD8CF;padding:7px 12px;}
+.sc-past-l{font-size:11px;font-weight:700;color:#6B6B5E;background:#ECEDE6;border-radius:8px;padding:2px 9px;white-space:nowrap;}
+.sc-past .sp-wrap{font-size:12px;}
+.sc-past input{width:130px!important;padding:4px 6px;font-size:12px;}
+.sc-tot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#F3F8F4;border:1px solid #CFE3D5;border-radius:10px;padding:8px 12px;font-size:12.5px;}
+@media (max-width:820px){ .site-card{grid-template-columns:1fr;} .sc-id{border-right:none;border-bottom:1px solid #E1EEE5;} .sc-grid{grid-template-columns:repeat(2,minmax(130px,1fr));} .scf.s2,.scf.s3{grid-column:span 2;} }
 </style>
 </head>
 <body>
@@ -760,7 +786,7 @@ input.money-input.pdf-filled,input.money-input.pdf-match{background:#E3F0FB !imp
   <div class="topbar">
     <div class="stamp">稅務</div>
     <div>
-      <div class="ttl">개인사업자 연간 예상 손익·종합소득세 보고서 생성기 · 사업장별 탭 <span class="ver-tag">v1.1</span></div>
+      <div class="ttl">개인사업자 연간 예상 손익·종합소득세 보고서 생성기 · 사업장별 탭 <span class="ver-tag">v1.2</span></div>
       <div class="sub">사업장 탭마다 위하고 마감 손익계산서 업로드 → 연환산 방법 선택 → 🔒 사업장 마감 → 마감 확인 표 → 합산 연간 추정(①·②·③안) → 인쇄용 보고서</div>
     </div>
     <div class="topbar-actions no-print">
@@ -6052,6 +6078,41 @@ function renderSiteDash(){
   card.innerHTML = h;
 }
 { const orig = renderSiteUI; renderSiteUI = function(){ orig(); try { renderSiteDash(); } catch(e){ console.error(e); } }; }
+/* ---------- 사업장 정보 (메인·서브) 입력칸: 사업장마다 카드 한 장 (v1.2) ----------
+   좁은 표 칸에서 글자가 잘리던 것을 카드(왼쪽 사업장 · 가운데 입력칸 2줄 · 아래 과거 신고 띠)로 바꿈. 계산·저장 방식은 그대로 */
+renderSiteTable = function(){
+  const tbl = document.getElementById('siteTable'); if (!tbl) return;
+  siteTableInit();
+  tbl.className = 'site-cards-tbl';
+  const wrapHead = tbl.closest('.site-wrap') && tbl.closest('.site-wrap').firstElementChild;
+  if (wrapHead && !wrapHead.dataset.v12){ wrapHead.dataset.v12 = '1'; const s = wrapHead.querySelector('span'); if (s) s.textContent = '시·도를 고르면 수도권 여부가 자동으로 정해집니다 · 사업장마다 카드 한 장, 매출·경비는 위 STEP 2 사업장 탭에서 손익을 올리면 자동으로 채워집니다'; }
+  const mc = (b,f)=> subChecked(b,f) ? '' : ` class="must-check" onblur="if(event.isTrusted) markSubChecked('${b.id}','${f}')"`;
+  const dilSel = b=> `<select${mc(b,'dilCat')} onchange="updateExtraBiz('${b.id}','dilCat',Number(this.value))"><option value="1500000000" ${b.dilCat===1500000000?'selected':''}>1호 · 15억원</option><option value="750000000" ${b.dilCat===750000000?'selected':''}>2호 · 7.5억원</option><option value="500000000" ${b.dilCat===500000000?'selected':''}>3호 · 5억원</option></select>`;
+  const sel = (b, field, opts)=> `<select${field==='bizType' ? mc(b,'bizType') : ''} title="${escAttr(b[field]||'')}" onchange="this.title=this.value; updateExtraBiz('${b.id}','${field}',this.value)">${opts.map(o=> `<option ${o===b[field]?'selected':''}>${o}</option>`).join('')}</select>`;
+  const F = (label, inner, span)=> `<div class="scf${span?' s'+span:''}"><span class="scf-l">${label}</span>${inner}</div>`;
+  const past = b=>{ const m = sitePastRow(b).match(/<div class="sp-wrap">[\s\S]*<\/div>/); return `<div class="sc-past"><span class="sc-past-l">과거 신고 · 참고</span>${m ? m[0] : ''}</div>`; };
+  const card = (isMain, b, i)=>{
+    const id = isMain ? 'm' : b.id;
+    const left = `<div class="sc-id"><span class="sc-badge${isMain?' main':''}">${isMain ? '메인' : '서브' + (i+1)}</span>
+      ${isMain ? `<div class="sc-name" id="siteMainName">${esc(document.getElementById('bizName').value||'-')}</div><div class="sc-hint">상호는 STEP 1에서 입력</div>`
+               : `<input type="text" class="sc-name-in" value="${escAttr(b.name||'')}" placeholder="상호 입력" onchange="updateExtraBiz('${b.id}','name',this.value); renderExtraBizList();">`}
+      <div class="sc-num">매출(연간 추정) <b id="siteSales_${id}"></b></div><div class="sc-num">중특 감면율 <b id="siteRate_${id}"></b></div>
+      ${isMain ? '' : `<button type="button" class="sc-x" onclick="removeExtraBiz('${b.id}')">이 사업장 삭제</button>`}</div>`;
+    const grid = isMain
+      ? F('시·도', '<span data-slot="mainSido"></span>') + F('시·군·구', '<span data-slot="mainSigungu"></span>') + F('수도권 여부', '<span data-slot="bizRegion"></span>', 2) + F('업종 (명·코드)', '<span data-slot="mainIndustry"></span>', 2)
+        + F('감면 업종구분', '<span data-slot="bizType"></span>', 3) + F('성실신고 업종', '<span data-slot="diligentBizCategory"></span>', 3)
+      : F('시·도', `<select onchange="updateExtraBiz('${b.id}','sido',this.value,true); if(this.value) updateExtraBiz('${b.id}','bizRegion',regionFromSido(this.value),true); renderExtraBizList(); renderAll();">${sidoOptions(b.sido||'')}</select>`)
+        + F('시·군·구', `<input type="text" value="${escAttr(b.sigungu||'')}" placeholder="예: 부천시" onchange="updateExtraBiz('${b.id}','sigungu',this.value)">`)
+        + F('수도권 여부', sel(b,'bizRegion',['수도권(서울/인천/경기)','수도권 외']), 2)
+        + F('업종 (명·코드)', `<input type="text" value="${escAttr(b.industry||'')}" placeholder="예: 산모도우미 · 851201" onchange="updateExtraBiz('${b.id}','industry',this.value)">`, 2)
+        + F('감면 업종구분', sel(b,'bizType',BIZ_TYPE_OPTIONS), 3) + F('성실신고 업종', dilSel(b), 3);
+    return `<tr><td class="sc-cell"><div class="site-card${isMain?' main':''}">${left}<div class="sc-grid">${grid}</div>${past(isMain?null:b)}</div></td></tr>`;
+  };
+  tbl.innerHTML = `<tbody>${card(true)}${state.extraBiz.map((b,i)=> card(false, b, i)).join('')}
+    <tr><td class="sc-cell"><div class="sc-tot"><span class="sc-past-l">과거 신고 합계</span><div id="sitePastTot"></div></div></td></tr></tbody>`;
+  tbl.querySelectorAll('[data-slot]').forEach(sp=>{ const el = siteMainCells[sp.dataset.slot]; if (el){ sp.appendChild(el); if (el.tagName==='SELECT'){ el.title = el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : ''; if (!el.dataset.v12t){ el.dataset.v12t='1'; el.addEventListener('change', ()=>{ el.title = el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : ''; }); } } } });
+  updateSiteNums(); updateSitePast();
+};
 
 </script>
 <button type="button" id="toTopBtn" aria-label="맨 위로" title="맨 위로">▲</button>
