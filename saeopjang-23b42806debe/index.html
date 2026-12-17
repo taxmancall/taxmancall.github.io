@@ -6113,6 +6113,7 @@ renderSiteTable = function(){
   tbl.querySelectorAll('[data-slot]').forEach(sp=>{ const el = siteMainCells[sp.dataset.slot]; if (el){ sp.appendChild(el); if (el.tagName==='SELECT'){ el.title = el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : ''; if (!el.dataset.v12t){ el.dataset.v12t='1'; el.addEventListener('change', ()=>{ el.title = el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : ''; }); } } } });
   updateSiteNums(); updateSitePast();
 };
+try { renderSiteTable(); } catch(e){ console.error(e); }
 
 </script>
 <button type="button" id="toTopBtn" aria-label="맨 위로" title="맨 위로">▲</button>
