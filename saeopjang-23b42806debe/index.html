@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>사업장별 연간 예상 손익·종합소득세 보고서 v1.2 | 원제우세무사</title>
+<title>사업장별 연간 예상 손익·종합소득세 보고서 v1.3 | 원제우세무사</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -786,7 +786,7 @@ input.money-input.pdf-filled,input.money-input.pdf-match{background:#E3F0FB !imp
   <div class="topbar">
     <div class="stamp">稅務</div>
     <div>
-      <div class="ttl">개인사업자 연간 예상 손익·종합소득세 보고서 생성기 · 사업장별 탭 <span class="ver-tag">v1.2</span></div>
+      <div class="ttl">개인사업자 연간 예상 손익·종합소득세 보고서 생성기 · 사업장별 탭 <span class="ver-tag">v1.3</span></div>
       <div class="sub">사업장 탭마다 위하고 마감 손익계산서 업로드 → 연환산 방법 선택 → 🔒 사업장 마감 → 마감 확인 표 → 합산 연간 추정(①·②·③안) → 인쇄용 보고서</div>
     </div>
     <div class="topbar-actions no-print">
@@ -5745,6 +5745,7 @@ function siteSummary(id){
     const s = adjSummary(N);
     return { id, has:true, months, method: meta.annMethod || 'auto', conf: state.confirmed[N] || null,
       actSales: s.actual.sales, actPretax: s.actual.pretax, sales: s.final.sales, pretax: s.final.pretax, expense: s.final.sales - s.final.pretax,
+      actExpense: s.actual.sales - s.actual.pretax, temp: siteTempItems(N),
       years: Object.keys(state.years||{}).filter(y=> Object.keys(state.years[y]||{}).length).sort() };
   });
 }
@@ -5951,6 +5952,7 @@ function renderSiteUI(){
       <button type="button" class="small-btn site-next" onclick="nextSiteTab()">${rows.every(r=> r.closed) ? '📋 마감 확인으로 →' : '다음 사업장 →'}</button></div>
     <div style="flex-basis:100%;font-size:11.5px;color:var(--sub);">연환산 방법: ${esc(SITE_METHOD_HELP[sm.method]||'')}${sm.has && sm.months!==(rows[0].sm.months) && act!=='main' ? ` · <b style="color:#B3541E;">메인 기준월수(${rows[0].sm.months}월)와 다릅니다 — 파일 기간을 확인하세요</b>` : ''}</div>
   </div>`;
+  h += siteDataWarnHtml(sm);
   if (act!=='main') h += `<div class="site-note">지금은 <b>${esc(cur.label)}</b> 탭입니다. 아래 업로드·워크시트·마감은 이 사업장에만 적용됩니다. 증빙 집계(2-1)·세무조정(STEP 4)·과거 신고 비교는 메인 사업장 기준입니다.</div>`;
   const tw = document.getElementById('siteTabsWrap'); if (tw) tw.innerHTML = h;
   // 2-1 안내
@@ -5970,7 +5972,7 @@ function renderSiteUI(){
       const confAt = sm.has ? sm.conf : (r.manual && r.manual.conf);
       const confCell = r.closed ? `<span class="st-ok">🔒 마감</span><br><small>${new Date(confAt.at).toLocaleString('ko-KR')}</small>${!sm.has?`<br><button type="button" class="small-btn ghost" style="padding:1px 8px;font-size:11px;" onclick="manualCloseSite('${r.id}',false)">해제</button>`:''}`
         : (sm.has ? `<span class="st-no">✎ 미마감</span>` : (r.id!=='main' && r.manual && (r.manual.sales||r.manual.expense) ? `<button type="button" class="small-btn ghost" style="padding:2px 8px;font-size:11px;" onclick="manualCloseSite('${r.id}',true)">직접 입력값으로 마감</button>` : '<span class="st-no">○</span>'));
-      t += `<tr class="${r.closed?'':'warn'}"><td><a href="javascript:void(0)" onclick="switchSiteTab('${r.id}')">${esc(r.label)}</a></td><td>${src}</td><td>${mon}</td><td>${mth}</td><td class="n">${act}</td><td class="n">${won0(sales)}</td><td class="n">${won0(exp)}</td><td class="n">${won0(inc)}</td><td class="n">${sales>0?(inc/sales*100).toFixed(1)+'%':'-'}</td><td>${confCell}</td></tr>`;
+      t += `<tr class="${r.closed?'':'warn'}"><td><a href="javascript:void(0)" onclick="switchSiteTab('${r.id}')">${esc(r.label)}</a></td><td>${src}</td><td>${mon}</td><td>${mth}</td><td class="n">${act}${sm.has && siteZeroSales(sm) ? '<br><small class="st-no">⚠ 매출 0원</small>' : ''}${sm.has && sm.temp && sm.temp.total ? '<br><small class="st-no">⚠ 임시 '+won0(sm.temp.total)+'</small>' : ''}</td><td class="n">${won0(sales)}</td><td class="n">${won0(exp)}</td><td class="n">${won0(inc)}</td><td class="n">${sales>0?(inc/sales*100).toFixed(1)+'%':'-'}</td><td>${confCell}</td></tr>`;
     });
     t += `<tr class="tot"><td colspan="5">합계 (${rows.length}개 사업장)</td><td class="n">${won0(tS)}</td><td class="n">${won0(tE)}</td><td class="n">${won0(tI)}</td><td class="n">${tS>0?(tI/tS*100).toFixed(1)+'%':'-'}</td><td>${rows.filter(r=> r.closed).length}/${rows.length}</td></tr></table>`;
     t += `<div style="font-size:11.5px;color:var(--sub);margin:-4px 0 10px;">소득금액 = 연간 추정 매출 − (매출원가 + 판관비 − 영업외수익 + 영업외비용). 메인 사업장의 세무조정(STEP 4)·②③안 경비 조정은 STEP 5에서 더해집니다. 사업장 이름을 누르면 그 탭으로 갑니다.</div>`;
@@ -6114,6 +6116,65 @@ renderSiteTable = function(){
   updateSiteNums(); updateSitePast();
 };
 try { renderSiteTable(); } catch(e){ console.error(e); }
+
+/* ---------- v1.3: 실제 위하고 파일 점검 반영 ----------
+   1) 위하고는 손실일 때 대과목 이름을 '영업손실·소득세 차감전 손실·당기순손실'로 바꾸고 금액을 양수로 찍는다
+      (같은 행의 음수 = 이익). 그대로 읽으면 손실이 이익으로 잡히고 매출이 역산돼 부풀려지므로 부호를 바꿔 읽는다. */
+(function(){
+  try {
+    SECTION_NAME_KEYS[2].push('매출총손실');
+    SECTION_NAME_KEYS[4].push('영업손실');
+    SECTION_NAME_KEYS[7].push('법인세차감전손실','소득세차감전손실','법인세비용차감전순손실','소득세비용차감전순손실','법인세차감전순손실','소득세차감전순손실','세전손실');
+    SECTION_NAME_KEYS[9].push('당기순손실');
+  } catch(e){}
+  const orig = extractFromRows;
+  extractFromRows = function(rows){
+    const fixed = (rows||[]).map(r=>{
+      if (!Array.isArray(r) || sectionIndex(r[0]) < 0) return r;
+      const n = normLabel(r[0]);
+      if (!/손실/.test(n) || /손익/.test(n)) return r;
+      return r.map((c,i)=>{
+        if (i===0) return String(r[0]).replace('손실','이익');
+        const v = cellNum(c); return v===null ? c : -v;
+      });
+    });
+    return orig(fixed);
+  };
+})();
+/* 2) 위하고 '임시' 계정 등 미정리 계정(기준일 실적) */
+function siteTempItems(N){
+  const out = { total:0, items:[] };
+  const d = (state.rawDetail||{})[N] || {};
+  Object.keys(d).forEach(sec=> (d[sec]||[]).forEach(it=>{
+    const n = normLabel(it.name);
+    if (/^(임시|임시계정|가지급금?|미결산|미결산계정)$/.test(n) && it.cur){ out.total += it.cur; out.items.push(it.name); }
+  }));
+  return out;
+}
+/* 3) 경비는 있는데 매출이 0원 — 위하고에 매출이 아직 안 들어간 경우가 많다 */
+function siteZeroSales(sm){ return !!(sm && sm.has && !(sm.actSales>0) && !(sm.sales>0) && (sm.actExpense||0) > 0); }
+function siteDataWarnHtml(sm){
+  if (!sm || !sm.has) return '';
+  let h = '';
+  if (siteZeroSales(sm)) h += `<div class="site-note bad">⚠ 이 사업장은 1~${sm.months}월 <b>매출이 0원</b>인데 경비는 ${won(Math.round(sm.actExpense))}원입니다. 위하고에 매출이 아직 안 들어갔을 수 있습니다. 매출을 반영해 다시 내려받거나, 아래 워크시트 매출 줄 <b>예상액</b> 칸에 연간 예상 매출을 입력한 뒤 마감하세요.</div>`;
+  if (sm.temp && sm.temp.total) h += `<div class="site-note">⚠ 미정리 계정 <b>${esc(sm.temp.items.join('·'))} ${won(Math.round(sm.temp.total))}원</b>이 경비에 들어 있습니다. 위하고에서 계정 정리 후 다시 올리거나, 워크시트에서 조정한 뒤 마감하세요.</div>`;
+  return h;
+}
+/* 4) 매출 0원·미정리 계정이 남은 채 마감하면 한 번 확인 */
+(function(){
+  const orig = confirmYearEnd;
+  confirmYearEnd = function(){
+    try {
+      const sm = siteSummary(state.activeSite || 'main');
+      const msgs = [];
+      if (siteZeroSales(sm)) msgs.push('매출이 0원입니다(예상 매출 미입력).');
+      if (sm.temp && sm.temp.total) msgs.push('미정리 계정(' + sm.temp.items.join('·') + ') ' + won(Math.round(sm.temp.total)) + '원이 경비에 들어 있습니다.');
+      if (msgs.length && !confirm(msgs.join('\n') + '\n\n그래도 이 사업장을 마감할까요?')) return;
+    } catch(e){}
+    return orig.apply(this, arguments);
+  };
+})();
+try { renderSiteUI(); } catch(e){}
 
 </script>
 <button type="button" id="toTopBtn" aria-label="맨 위로" title="맨 위로">▲</button>
