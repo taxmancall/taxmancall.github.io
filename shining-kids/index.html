@@ -206,6 +206,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ver{opacity:.6}
 footer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted)}
 footer b{font-family:var(--font-display);color:var(--accent)}
+
+/* 가로 화면(폰을 눕혔을 때): 넓게 쓰고 위아래 여백 줄이기 */
+@media (orientation: landscape){
+  .wrap{max-width:860px}
+  .weeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media (orientation: landscape) and (max-height:520px){
+  header{padding-block:10px 6px}
+  .logo{font-size:24px}
+  .theme-verse{margin-top:8px;padding:8px 14px}
+  .progress{margin-top:10px;padding:10px 16px}
+  .sec-label{margin-top:14px}
+  #practice{gap:10px;padding-block:8px 0}
+  .modes-sticky{padding-block:4px 4px}
+  .modes button{padding:6px 4px}
+  .p-actions button{padding:10px 10px}
+}
 </style>
 </head>
 <body>
@@ -237,7 +254,7 @@ footer b{font-family:var(--font-display);color:var(--accent)}
   <div class="sec-label">기본암송</div>
   <div class="weeks" id="basic-list"></div>
 
-  <footer>암송은 <b>즐겁게!</b> 선포는 <b>힘차게!</b><br>부천 온누리교회 차세대 · 2026-2 Shining Kids <span class="ver">v14</span></footer>
+  <footer>암송은 <b>즐겁게!</b> 선포는 <b>힘차게!</b><br>부천 온누리교회 차세대 · 2026-2 Shining Kids <span class="ver">v15</span></footer>
 </div>
 
 <div id="practice" hidden>
