@@ -254,7 +254,7 @@ footer b{font-family:var(--font-display);color:var(--accent)}
   <div class="sec-label">기본암송</div>
   <div class="weeks" id="basic-list"></div>
 
-  <footer>암송은 <b>즐겁게!</b> 선포는 <b>힘차게!</b><br>부천 온누리교회 차세대 · 2026-2 Shining Kids <span class="ver">v15</span></footer>
+  <footer>암송은 <b>즐겁게!</b> 선포는 <b>힘차게!</b><br>부천 온누리교회 차세대 · 2026-2 Shining Kids <span class="ver">v16</span></footer>
 </div>
 
 <div id="practice" hidden>
@@ -855,6 +855,16 @@ btnDone.addEventListener("click",()=>{
 });
 
 renderHome();
+
+/* ---- 가로 화면 허용: 예전에 세로 고정으로 설치된 홈 화면 앱도 돌아가게 풀어 줌 ---- */
+function allowRotate(){
+  try{
+    const so=screen.orientation;
+    if(so&&so.lock){so.lock("any").catch(()=>{});}
+  }catch(e){}
+}
+allowRotate();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)allowRotate()});
 
 /* ---- PWA: 서비스워커 등록 ---- */
 if("serviceWorker" in navigator){
