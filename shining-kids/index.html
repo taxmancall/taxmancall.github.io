@@ -564,7 +564,7 @@ function speakSeq(segments,btn,activeLabel){
   function next(){
     if(myToken!==seqToken)return;           // 중간에 멈췄으면 종료
     if(i>=segments.length){
-      if(loopOn&&btn&&btn.id==="btn-listen"){i=0;seqTimer=setTimeout(next,1500);return}
+      if(loopOn&&btn){i=0;seqTimer=setTimeout(next,btn.id==="btn-listen"?1500:1200);return}
       stopSpeak();return
     }
     const seg=segments[i++];
