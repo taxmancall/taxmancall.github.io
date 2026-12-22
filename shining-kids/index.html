@@ -187,8 +187,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .speed input{width:140px;accent-color:var(--accent)}
 .modes-row{display:flex;gap:8px;align-items:stretch}
 .modes-row .modes{flex:1;min-width:0}
-.loop-top{flex:none;width:48px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;font-size:19px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.07)}
-.loop-top.on{background:var(--accent);border-color:var(--accent)}
+.loop-top{flex:none;min-width:52px;border:1.5px solid var(--line);background:var(--card);color:var(--muted);border-radius:14px;font-size:15px;font-family:var(--font-display);cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.07);padding:0 8px}
+.loop-top.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .vstat{flex:none;width:28px;height:28px;border-radius:99px;border:1.5px dashed var(--line);background:transparent;font-size:13px;line-height:1;cursor:pointer;color:var(--muted);padding:0;margin-top:2px}
 .vstat[data-s="o"]{border-style:solid;border-color:var(--green);background:var(--green-soft)}
 .vstat[data-s="t"]{border-style:solid;border-color:#e0a63f;background:var(--accent-soft)}
@@ -242,7 +242,7 @@ footer b{font-family:var(--font-display);color:var(--accent)}
   <header>
     <div class="logo"><span class="s">Shining</span> <span class="k">Kids</span></div>
     <div class="sub">2026 가을학기 · 부모님과 함께하는 성경암송학교</div>
-    <div class="ver">v21 · 2026.12.22 업데이트</div>
+    <div class="ver">v22 · 2026.12.22 업데이트</div>
     <div class="theme-verse">
       <b>주제말씀</b>
       참 빛 곧 세상에 와서 각 사람에게 비추는 빛이 있었나니
@@ -530,16 +530,25 @@ if(synth){pickVoice();synth.onvoiceschanged=pickVoice;}
 function getRate(){return parseFloat(document.getElementById("tts-rate").value)||0.9}
 
 /* 자동 연속 재생(반복): 켜 두면 전체 듣기가 끝난 뒤 처음부터 다시 */
-let loopOn=false;
-try{loopOn=localStorage.getItem("sk-loop")==="1"}catch(e){}
+/* 연속 재생 횟수: 1·2·3회 또는 ∞(0). 누를 때마다 순환 */
+let repMode=1;
+try{
+  const v=localStorage.getItem("sk-rep");
+  if(v!==null)repMode=parseInt(v)||0;
+  else if(localStorage.getItem("sk-loop")==="1")repMode=0;
+}catch(e){}
+const REPS=[1,2,3,0];
+function repLabel(){return repMode===0?"∞":repMode+"회"}
+function repGoAgain(done){return repMode===0||done<repMode}
 const loopBtn=document.getElementById("btn-loop");
 const loopTop=document.getElementById("btn-loop-top");
 function paintLoop(){
-  loopBtn.classList.toggle("on",loopOn);loopBtn.textContent=loopOn?"🔁 반복 켬":"🔁 반복";
-  loopTop.classList.toggle("on",loopOn);
-  loopTop.setAttribute("aria-label",loopOn?"무한 반복 켜짐":"무한 반복");
+  const on=repMode!==1;
+  loopBtn.classList.toggle("on",on);loopBtn.textContent="🔁 연속 "+repLabel();
+  loopTop.classList.toggle("on",on);loopTop.textContent=repLabel();
+  loopTop.setAttribute("aria-label","연속 재생 "+repLabel());
 }
-function toggleLoop(){loopOn=!loopOn;paintLoop();try{localStorage.setItem("sk-loop",loopOn?"1":"0")}catch(e){}}
+function toggleLoop(){repMode=REPS[(REPS.indexOf(repMode)+1)%REPS.length];paintLoop();try{localStorage.setItem("sk-rep",String(repMode))}catch(e){}}
 loopBtn.addEventListener("click",toggleLoop);
 loopTop.addEventListener("click",toggleLoop);
 paintLoop();
@@ -555,7 +564,7 @@ function stopSpeak(){
   if(seqTimer){clearTimeout(seqTimer);seqTimer=null}
   if(synth)synth.cancel();
   if(auRaf){cancelAnimationFrame(auRaf);auRaf=0}
-  if(au&&!au.paused)au.pause();
+  if(au){au.ontimeupdate=null;if(!au.paused)au.pause()}
   clearKara();
   if(playingBtn){playingBtn.classList.remove("playing");
     if(playingBtn.id==="btn-listen")playingBtn.textContent=listenLabel();
@@ -586,11 +595,12 @@ function speakSeq(segments,btn,activeLabel){
   playingBtn=btn; btn.classList.add("playing"); btn.textContent=activeLabel;
   keepAwake();
   const myToken=seqToken;
-  let i=0;
+  let i=0, repsDone=0;
   function next(){
     if(myToken!==seqToken)return;           // 중간에 멈췄으면 종료
     if(i>=segments.length){
-      if(loopOn&&btn){i=0;seqTimer=setTimeout(next,btn.id==="btn-listen"?1500:1200);return}
+      repsDone++;
+      if(btn&&repGoAgain(repsDone)){i=0;seqTimer=setTimeout(next,btn.id==="btn-listen"?1500:1200);return}
       stopSpeak();return
     }
     const seg=segments[i++];
@@ -641,7 +651,7 @@ function playVoice(btn,from,to,label,isAll){
     if(el)els.push({el,s,e,card:el.closest(".vcard")});
   }
   const ref=document.getElementById("p-ref");
-  let seeked=false, lastCard=null;
+  let seeked=false, lastCard=null, repsDone=0;
   if(au.readyState>=1){try{au.currentTime=from;seeked=true}catch(e){}}
   const pr=au.play();
   if(pr&&pr.catch)pr.catch(()=>{if(myToken===seqToken){stopSpeak();hint.textContent="소리를 틀 수 없어요. 한 번 더 눌러 주세요 🙏"}});
@@ -652,6 +662,18 @@ function playVoice(btn,from,to,label,isAll){
     const p=au.play(); if(p&&p.catch)p.catch(()=>{if(myToken===seqToken)stopSpeak()});
     auRaf=requestAnimationFrame(tick);
   }
+  /* 절 끝 확인 — rAF는 화면이 꺼지면 멈추므로 timeupdate에서도 같이 확인 */
+  function checkEnd(){
+    if(myToken!==seqToken)return true;
+    if(!seeked)return false;
+    if(au.currentTime>=to||au.ended){
+      repsDone++;
+      if(repGoAgain(repsDone)){au.pause();if(auRaf){cancelAnimationFrame(auRaf);auRaf=0}seqTimer=setTimeout(again,isAll?1500:1200);return true}
+      stopSpeak();return true;
+    }
+    return false;
+  }
+  au.ontimeupdate=()=>{checkEnd()};
   function tick(){
     if(myToken!==seqToken)return;
     if(!seeked){
@@ -659,10 +681,7 @@ function playVoice(btn,from,to,label,isAll){
       auRaf=requestAnimationFrame(tick);return;
     }
     const t=au.currentTime;
-    if(t>=to||au.ended){
-      if(loopOn){au.pause();auRaf=0;seqTimer=setTimeout(again,isAll?1500:1200);return}
-      stopSpeak();return;
-    }
+    if(checkEnd())return;
     ref.classList.toggle("now",isAll&&t>=v.intro[0]&&t<v.intro[1]);
     let curCard=null;
     for(const it of els){
