@@ -184,6 +184,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .btn-listen.playing{background:var(--accent);color:#fff}
 .speed{display:flex;align-items:center;gap:8px;justify-content:center;font-size:13px;color:var(--muted)}
 .speed input{width:140px;accent-color:var(--accent)}
+.modes-row{display:flex;gap:8px;align-items:stretch}
+.modes-row .modes{flex:1;min-width:0}
+.loop-top{flex:none;width:48px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;font-size:19px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.07)}
+.loop-top.on{background:var(--accent);border-color:var(--accent)}
+.vstat{flex:none;width:28px;height:28px;border-radius:99px;border:1.5px dashed var(--line);background:transparent;font-size:13px;line-height:1;cursor:pointer;color:var(--muted);padding:0;margin-top:2px}
+.vstat[data-s="o"]{border-style:solid;border-color:var(--green);background:var(--green-soft)}
+.vstat[data-s="t"]{border-style:solid;border-color:#e0a63f;background:var(--accent-soft)}
+.vstat[data-s="x"]{border-style:solid;border-color:#d66d6d;background:var(--pink)}
 .loop-btn{border:1.5px solid var(--line);background:var(--card);color:var(--muted);border-radius:99px;padding:4px 12px;font-family:var(--font-display);font-size:13px;cursor:pointer}
 .loop-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
 
@@ -276,14 +284,18 @@ footer b{font-family:var(--font-display);color:var(--accent)}
   </div>
 
   <div class="modes-sticky">
-    <div class="modes" id="modes">
-      <button data-mode="full" class="on">전체 보기</button>
-      <button data-mode="pic">그림</button>
-      <button data-mode="first">첫 글자만</button>
-      <button data-mode="hide">가리기</button>
+    <div class="modes-row">
+      <div class="modes" id="modes">
+        <button data-mode="full" class="on">전체 보기</button>
+        <button data-mode="pic">그림</button>
+        <button data-mode="first">첫 글자만</button>
+        <button data-mode="hide">가리기</button>
+      </div>
+      <button id="btn-loop-top" class="loop-top" aria-label="무한 반복">🔁</button>
     </div>
   </div>
   <div class="hint" id="p-hint">말씀을 소리내어 읽어 보세요</div>
+  <div class="hint">절 앞 동그라미를 누르면 ⭕외웠어요 → 🔺조금 → ❌아직 표시</div>
   <div class="voice-note" id="voice-note" hidden></div>
 
   <div class="verses" id="verse-box"></div>
@@ -423,6 +435,11 @@ function loadDone(){try{return JSON.parse(localStorage.getItem("sk-done")||"{}")
 function saveDone(d){try{localStorage.setItem("sk-done",JSON.stringify(d))}catch(e){}}
 let done=loadDone();
 
+/* 절별 암송 체크: ⭕외웠어요 / 🔺조금 / ❌아직 */
+function loadVstat(){try{return JSON.parse(localStorage.getItem("sk-vstat")||"{}")}catch(e){return{}}}
+function saveVstat(){try{localStorage.setItem("sk-vstat",JSON.stringify(vstat))}catch(e){}}
+let vstat=loadVstat();
+
 /* ---- home render ---- */
 const todayISO=new Date().toISOString().slice(0,10);
 /* 암송이 표 날짜보다 1주 늦게 진행 → 각 주차 유효기간을 7일 뒤로 밀어서 계산 */
@@ -514,8 +531,15 @@ function getRate(){return parseFloat(document.getElementById("tts-rate").value)|
 let loopOn=false;
 try{loopOn=localStorage.getItem("sk-loop")==="1"}catch(e){}
 const loopBtn=document.getElementById("btn-loop");
-function paintLoop(){loopBtn.classList.toggle("on",loopOn);loopBtn.textContent=loopOn?"🔁 반복 켬":"🔁 반복"}
-loopBtn.addEventListener("click",()=>{loopOn=!loopOn;paintLoop();try{localStorage.setItem("sk-loop",loopOn?"1":"0")}catch(e){}});
+const loopTop=document.getElementById("btn-loop-top");
+function paintLoop(){
+  loopBtn.classList.toggle("on",loopOn);loopBtn.textContent=loopOn?"🔁 반복 켬":"🔁 반복";
+  loopTop.classList.toggle("on",loopOn);
+  loopTop.setAttribute("aria-label",loopOn?"무한 반복 켜짐":"무한 반복");
+}
+function toggleLoop(){loopOn=!loopOn;paintLoop();try{localStorage.setItem("sk-loop",loopOn?"1":"0")}catch(e){}}
+loopBtn.addEventListener("click",toggleLoop);
+loopTop.addEventListener("click",toggleLoop);
 paintLoop();
 
 /* 읽기 규칙:
@@ -785,6 +809,17 @@ function renderVerses(){
   cur.verses.forEach(([n,text])=>{
     const card=document.createElement("div");card.className="vcard";card.dataset.v=n;
     const num=document.createElement("div");num.className="vnum";num.textContent=n;
+    const stBtn=document.createElement("button");stBtn.className="vstat";
+    (function(key){
+      function paintSt(){const v=vstat[key]||"";stBtn.dataset.s=v;stBtn.textContent=v==="o"?"⭕":v==="t"?"🔺":v==="x"?"❌":"·";}
+      stBtn.addEventListener("click",()=>{
+        const order=["","o","t","x"],cu=vstat[key]||"";
+        const nx=order[(order.indexOf(cu)+1)%4];
+        if(nx)vstat[key]=nx; else delete vstat[key];
+        saveVstat();paintSt();
+      });
+      paintSt();
+    })(cur.id+":"+n);
     const t=document.createElement("div");t.className="vtext";
     const words=text.split(" ");
     words.forEach((w,i)=>{
@@ -816,10 +851,10 @@ function renderVerses(){
       card.classList.add("withpic");
       const pv=document.createElement("div");pv.className="vpic";pv.innerHTML=picset[n];
       const row=document.createElement("div");row.className="vrow";
-      row.appendChild(num);row.appendChild(t);row.appendChild(sp);
+      row.appendChild(stBtn);row.appendChild(num);row.appendChild(t);row.appendChild(sp);
       card.appendChild(pv);card.appendChild(row);
     }else{
-      card.appendChild(num);card.appendChild(t);card.appendChild(sp);
+      card.appendChild(stBtn);card.appendChild(num);card.appendChild(t);card.appendChild(sp);
     }
     vbox.appendChild(card);
   });
