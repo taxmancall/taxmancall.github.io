@@ -1,5 +1,5 @@
 /* 샤이닝키즈 암송 — 오프라인 캐시 */
-const CACHE = "shining-kids-v22";
+const CACHE = "shining-kids-v23";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./snd-r7k2qv/xmas-ssam-2.mp3"];
 
 self.addEventListener("install", e => {
