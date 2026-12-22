@@ -243,7 +243,7 @@ footer b{font-family:var(--font-display);color:var(--accent)}
   <header>
     <div class="logo"><span class="s">Shining</span> <span class="k">Kids</span></div>
     <div class="sub">2026 가을학기 · 부모님과 함께하는 성경암송학교</div>
-    <div class="ver">v24 · 2026.12.22 업데이트</div>
+    <div class="ver">v25 · 2026.12.22 업데이트</div>
     <div class="theme-verse">
       <b>주제말씀</b>
       참 빛 곧 세상에 와서 각 사람에게 비추는 빛이 있었나니
@@ -658,18 +658,22 @@ function playVoice(btn,from,to,label,isAll){
   if(pr&&pr.catch)pr.catch(()=>{if(myToken===seqToken){stopSpeak();hint.textContent="소리를 틀 수 없어요. 한 번 더 눌러 주세요 🙏"}});
   function again(){
     if(myToken!==seqToken)return;
+    waiting=false;
     clearKara(); lastCard=null;
     try{au.currentTime=from}catch(e){}
     const p=au.play(); if(p&&p.catch)p.catch(()=>{if(myToken===seqToken)stopSpeak()});
     auRaf=requestAnimationFrame(tick);
   }
-  /* 절 끝 확인 — rAF는 화면이 꺼지면 멈추므로 timeupdate에서도 같이 확인 */
+  /* 절 끝 확인 — rAF는 화면이 꺼지면 멈추므로 timeupdate에서도 같이 확인.
+     waiting 플래그로 두 경로가 같은 끝을 두 번 세지 않게 함 */
+  let waiting=false;
   function checkEnd(){
     if(myToken!==seqToken)return true;
+    if(waiting)return true;
     if(!seeked)return false;
     if(au.currentTime>=to||au.ended){
       repsDone++;
-      if(repGoAgain(repsDone)){au.pause();if(auRaf){cancelAnimationFrame(auRaf);auRaf=0}seqTimer=setTimeout(again,isAll?1500:1200);return true}
+      if(repGoAgain(repsDone)){waiting=true;au.pause();if(auRaf){cancelAnimationFrame(auRaf);auRaf=0}seqTimer=setTimeout(again,isAll?1500:1200);return true}
       stopSpeak();return true;
     }
     return false;
