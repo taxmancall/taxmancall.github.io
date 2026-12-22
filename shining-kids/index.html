@@ -18,8 +18,9 @@
 :root{
   --bg:#FFFDF5;
   --card:#FFFFFF;
-  --fg:#4A3B2A;
-  --muted:#9C8A72;
+  --fg:#35281A;
+  --muted:#7E6A4E;
+  --read:#B06A00;
   --line:#F0E6D2;
   --accent:#F59E2D;       /* shining orange */
   --accent-soft:#FFF3DF;
@@ -36,14 +37,14 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#241E16; --card:#2F2820; --fg:#F2E8D8; --muted:#A79579;
+    --bg:#241E16; --card:#2F2820; --fg:#F2E8D8; --muted:#A79579; --read:#F5B964;
     --line:#423828; --accent:#F5A94A; --accent-soft:#3D3122;
     --green:#7CC286; --green-soft:#2C3A2E; --sky:#2A3642; --pink:#423036; --done:#7CC286;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#241E16; --card:#2F2820; --fg:#F2E8D8; --muted:#A79579;
+  --bg:#241E16; --card:#2F2820; --fg:#F2E8D8; --muted:#A79579; --read:#F5B964;
   --line:#423828; --accent:#F5A94A; --accent-soft:#3D3122;
   --green:#7CC286; --green-soft:#2C3A2E; --sky:#2A3642; --pink:#423036; --done:#7CC286;
   color-scheme: dark;
@@ -208,8 +209,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .voice-note{font-size:12.5px;text-align:center;color:var(--fg);background:var(--accent-soft);border-radius:12px;padding:7px 10px}
 .vcard{transition:border-color .2s,box-shadow .2s}
 .vcard.vnow{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.kara .w.said{color:var(--accent)}
-.kara .w.now{background-image:linear-gradient(90deg,var(--accent) var(--p,0%),var(--fg) var(--p,0%));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.kara .w.said{color:var(--read)}
+.kara .w.now{background-image:linear-gradient(90deg,var(--read) var(--p,0%),var(--fg) var(--p,0%));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .verses:not(.kara) .w.now{box-shadow:inset 0 -3px 0 var(--accent)}
 #p-ref.now{color:var(--accent);transition:color .2s}
 .ver{opacity:.6}
@@ -242,7 +243,7 @@ footer b{font-family:var(--font-display);color:var(--accent)}
   <header>
     <div class="logo"><span class="s">Shining</span> <span class="k">Kids</span></div>
     <div class="sub">2026 가을학기 · 부모님과 함께하는 성경암송학교</div>
-    <div class="ver">v22 · 2026.12.22 업데이트</div>
+    <div class="ver">v24 · 2026.12.22 업데이트</div>
     <div class="theme-verse">
       <b>주제말씀</b>
       참 빛 곧 세상에 와서 각 사람에게 비추는 빛이 있었나니
