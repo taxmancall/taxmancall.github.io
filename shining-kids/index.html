@@ -143,6 +143,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 .hint{font-size:12.5px;color:var(--muted);text-align:center}
 
+/* 🎬 그림 암송 영상 */
+.btn-video{width:100%;border:0;border-radius:14px;padding:13px 10px;font-family:var(--font-display);font-size:15.5px;cursor:pointer;background:var(--pink);color:#B44A66}
+#vid-ov{position:fixed;inset:0;z-index:100;background:rgba(10,8,5,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px}
+#vid-ov[hidden]{display:none!important}
+#vid-ov video{max-width:100%;max-height:82vh;border-radius:14px;background:#000}
+#vid-close{border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:99px;padding:8px 22px;font-family:var(--font-display);font-size:15px;cursor:pointer}
+
 /* 말씀 이야기(스토리텔링) 카드 */
 .story{background:var(--green-soft);border:1.5px dashed var(--green);border-radius:16px;padding:12px 14px;font-size:14.5px;display:flex;gap:10px;align-items:flex-start;line-height:1.7}
 .story .s-main{flex:1;min-width:0}
@@ -243,7 +250,7 @@ footer b{font-family:var(--font-display);color:var(--accent)}
   <header>
     <div class="logo"><span class="s">Shining</span> <span class="k">Kids</span></div>
     <div class="sub">2026 가을학기 · 부모님과 함께하는 성경암송학교</div>
-    <div class="ver">v25 · 2026.12.22 업데이트</div>
+    <div class="ver">v27 · 2026.12.22 업데이트</div>
     <div class="theme-verse">
       <b>주제말씀</b>
       참 빛 곧 세상에 와서 각 사람에게 비추는 빛이 있었나니
@@ -286,6 +293,8 @@ footer b{font-family:var(--font-display);color:var(--accent)}
     <button class="vspeak" id="btn-story" aria-label="이야기 읽어주기">🔊</button>
   </div>
 
+  <button class="btn-video" id="btn-video" hidden>🎬 그림 암송 영상 보기</button>
+
   <div class="modes-sticky">
     <div class="modes-row">
       <div class="modes" id="modes">
@@ -318,6 +327,11 @@ footer b{font-family:var(--font-display);color:var(--accent)}
   </div>
 </div>
 
+</div>
+
+<div id="vid-ov" hidden>
+  <video id="vid-el" controls playsinline preload="metadata"></video>
+  <button id="vid-close">✕ 닫기</button>
 </div>
 
 <script>
@@ -433,6 +447,9 @@ const VOICE={xmas:{src:"snd-r7k2qv/xmas-ssam-2.mp3",start:1.2,end:183.6,intro:[1
 
 const ALL={}; WEEKS.concat(BASICS).forEach(x=>ALL[x.id]=x); ALL[XMAS.id]=XMAS;
 
+/* 🎬 그림 암송 영상 */
+const VIDEO={xmas:"snd-r7k2qv/xmas-video-1.mp4"};
+
 /* ---- progress (localStorage, best-effort) ---- */
 function loadDone(){try{return JSON.parse(localStorage.getItem("sk-done")||"{}")}catch(e){return{}}}
 function saveDone(d){try{localStorage.setItem("sk-done",JSON.stringify(d))}catch(e){}}
@@ -497,6 +514,7 @@ function openPractice(id){
   document.getElementById("story-title").textContent=cur.st||"";
   document.getElementById("story-text").textContent=cur.story||"";
   document.getElementById("story-card").hidden=!cur.story;
+  document.getElementById("btn-video").hidden=!VIDEO[cur.id];
   document.getElementById("voice-note").hidden=!VOICE[id];
   if(VOICE[id]){preloadVoice(id);const lastN=cur.verses[cur.verses.length-1][0];document.getElementById("voice-note").textContent=VOICE[id].upTo>=lastN?"🎧 1~"+lastN+"절 전체를 쌤 목소리로 들을 수 있어요. 읽는 곳의 글자 색이 바뀌어요.":"🎧 지금은 1~"+VOICE[id].upTo+"절까지 쌤 목소리로 들을 수 있어요. "+(VOICE[id].upTo+1)+"절부터는 기계 목소리로 읽어 줘요."}
   document.getElementById("btn-listen").textContent=listenLabel();
@@ -926,6 +944,17 @@ function allowRotate(){
 }
 allowRotate();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)allowRotate()});
+
+/* 🎬 영상 열기/닫기 */
+const vidOv=document.getElementById("vid-ov"),vidEl=document.getElementById("vid-el");
+document.getElementById("btn-video").addEventListener("click",()=>{
+  if(!cur||!VIDEO[cur.id])return;
+  stopSpeak();
+  if(vidEl.dataset.src!==VIDEO[cur.id]){vidEl.src=VIDEO[cur.id];vidEl.dataset.src=VIDEO[cur.id]}
+  vidOv.hidden=false;
+  const pr=vidEl.play(); if(pr&&pr.catch)pr.catch(()=>{});
+});
+document.getElementById("vid-close").addEventListener("click",()=>{vidEl.pause();vidOv.hidden=true});
 
 /* ---- PWA: 서비스워커 등록 ---- */
 if("serviceWorker" in navigator){
