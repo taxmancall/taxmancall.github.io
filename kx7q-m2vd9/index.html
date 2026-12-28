@@ -76,22 +76,29 @@ header .lead{margin-top:14px;font-size:18px}
 .ex h3{font-size:16px;font-weight:700;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .bar{display:flex;height:46px;border-radius:8px;overflow:hidden;margin-top:6px;font-size:15px;font-weight:700}
 .bar span{display:grid;place-items:center;background:var(--g);color:#fff}
-.bar .cut{background:var(--bg);color:var(--sub);border:2px dashed var(--line);border-radius:0 8px 8px 0}
 .save{margin-top:22px;font-size:22px;font-weight:800;color:var(--gt);line-height:1.4}
-.gain{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.pm{list-style:none;padding:0;margin-top:16px;display:grid;gap:10px}
+.pm b{color:var(--gt)}
 </style>
 <section class="soft">
-  <h2>올해 이익이 많다면, 손실 난 주식을 점검해 보세요</h2>
-  <p>손실 난 주식을 올해 안에 처분하시면 그 손실만큼 법인 이익이 줄어 법인세를 줄이는 데 도움이 됩니다. 보유만 하시면 주가가 떨어져도 세금에는 반영되지 않습니다.</p>
+  <h2>팔면 올해 법인 이익에 합산됩니다</h2>
+  <p>법인은 주식을 팔아도 양도소득세를 따로 내지 않습니다. 주식에서 난 이익과 손실을 사업 이익과 합쳐 법인세율로 계산합니다.</p>
+  <ul class="pm">
+    <li><strong>이익 난 주식을 팔면</strong> 법인 이익이 늘어 <b>세금이 늘어납니다.</b></li>
+    <li><strong>손실 난 주식을 팔면</strong> 법인 이익이 줄어 <b>세금이 줄어듭니다.</b></li>
+    <li><strong>팔지 않고 보유하면</strong> 주가가 오르거나 내려도 세금에 반영되지 않습니다.</li>
+  </ul>
   <div class="ex">
+    <p><strong>예시: 사업 이익이 3억원인 법인</strong></p>
+    <div><h3><span>이익 1억원 난 주식을 판 경우</span><span>세금 약 6,600만원</span></h3>
+      <div class="bar"><span style="width:100%">4억원에 과세</span></div></div>
     <div><h3><span>팔지 않은 경우</span><span>세금 약 4,400만원</span></h3>
-      <div class="bar"><span style="width:100%">사업 이익 3억원에 과세</span></div></div>
-    <div><h3><span>손실 1억원을 확정한 경우</span><span>세금 약 2,200만원</span></h3>
-      <div class="bar"><span style="width:66.67%">2억원에 과세</span><span class="cut" style="width:33.33%">손실 1억원</span></div></div>
+      <div class="bar"><span style="width:75%;border-radius:0 8px 8px 0">3억원에 과세</span></div></div>
+    <div><h3><span>손실 1억원 난 주식을 판 경우</span><span>세금 약 2,200만원</span></h3>
+      <div class="bar"><span style="width:50%;border-radius:0 8px 8px 0">2억원에 과세</span></div></div>
   </div>
-  <p class="save">이 예시에서는 세금이 약 2,200만원 줄어듭니다.</p>
-  <p class="note">2026년 일반 법인 세율 기준, 지방소득세 포함, 공제·감면 반영 전 금액입니다. 부동산임대업이 주업이거나 이자·배당·임대소득 비중이 큰 소규모 법인은 세율이 달라 세액이 다를 수 있습니다.</p>
-  <p class="gain"><strong>이익 난 주식을 파시면</strong> 반대로 올해 세금이 늘어날 수 있습니다.</p>
+  <p class="save">올해 이익이 많다면, 손실 난 주식을 올해 안에 정리하는 것이 세금을 줄이는 데 도움이 됩니다.</p>
+  <p class="note">2026년 일반 법인 세율 기준, 지방소득세 포함, 공제·감면 반영 전 금액입니다. 부동산임대업이 주업이거나 이자·배당·임대소득 비중이 큰 소규모 법인은 세율이 달라 세액이 다를 수 있습니다. 국내주식을 팔 때 붙는 증권거래세는 별도입니다.</p>
 </section>
 
 <style>
@@ -107,7 +114,6 @@ header .lead{margin-top:14px;font-size:18px}
       <li>판 종목을 바로 다시 사실 계획이 있는 경우. 손실이 인정되지 않을 수 있습니다.</li>
       <li>대표님·가족 등 특수관계인과 거래하시는 경우</li>
       <li>비상장주식을 파시는 경우. 마감 기준이 다릅니다.</li>
-      <li>이익 난 주식을 파시는 경우</li>
     </ul>
   </div>
   <div>
@@ -131,7 +137,7 @@ footer a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 footer small{display:block;font-size:14px;line-height:1.6}
 </style>
 <footer>
-  <h2>매도 전 세금이 궁금하시면</h2>
+  <h2>궁금하신 점이 있으시면</h2>
   <p>원제우세무사사무소로 전화 주세요.</p>
   <a href="tel:032-321-4521">032-321-4521</a>
   <small>12월 결산 법인의 법인 계좌 기준이며, 개인 계좌는 기준이 다릅니다. 매도 여부는 투자 상황을 함께 고려해 대표님께서 결정해 주세요. 2026년 12월 28일 기준 안내입니다.</small>
