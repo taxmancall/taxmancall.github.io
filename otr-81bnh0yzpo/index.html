@@ -82,6 +82,8 @@ td.now{color:var(--green);font-weight:800}
 .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:7px;width:32px;height:32px;border-radius:50%;background:var(--mid);color:#17301f;font-weight:800;line-height:32px;text-align:center}
 .rows{border-top:2px solid var(--mid)}
 .rows li{padding:14px 0;border-bottom:1px solid var(--line)}
+.save{margin-top:18px}
+.save a{display:flex;align-items:center;justify-content:center;max-width:340px;min-height:52px;border:2px solid var(--green);border-radius:14px;background:var(--bg);color:var(--green);font-weight:800;font-size:18px;text-decoration:none}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
 footer a{color:var(--green);font-weight:800;display:inline-block;padding:8px 4px;font-size:19px}
 a:focus-visible{outline:3px solid var(--mid);outline-offset:3px}
@@ -96,7 +98,7 @@ thead th{font-size:14px}
 .case li{grid-template-columns:minmax(0,1fr)}
 .case .r{max-width:190px}
 }
-@media print{.band{padding:10px 0}.calc{display:none}li,.wrong,tr{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.band{padding:10px 0}.calc,.save{display:none}li,.wrong,tr{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -106,6 +108,7 @@ thead th{font-size:14px}
 <div class="first"><strong>5월 1일 노동절은 직원이 1명이어도 수당을 줍니다</strong>
 <p>5인 이상은 일한 시간의 1.5배, 5인 미만은 1배를 월급에 더합니다.</p></div>
 <p class="lead">노동절이 아닌 공휴일과 대체공휴일은 <b>직원 5인 이상 병원</b>만 1.5배를 더합니다. 5인 미만 병원은 평소 근무와 같습니다.</p>
+<p class="save"><a href="%EC%9B%90%EC%A0%9C%EC%9A%B0%EC%84%B8%EB%AC%B4%EC%82%AC_%EB%B3%91%EC%9B%90_%EA%B3%B5%ED%9C%B4%EC%9D%BC_%EC%A7%84%EB%A3%8C_%EC%88%98%EB%8B%B9.pdf" download="원제우세무사_병원_공휴일_진료_수당.pdf" type="application/pdf">PDF 내려받기</a></p>
 </div></header>
 <main>
 <section class="band calc"><div class="wrap">
