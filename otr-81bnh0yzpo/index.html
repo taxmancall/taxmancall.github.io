@@ -79,6 +79,7 @@ td.now{color:var(--green);font-weight:800}
 .days .cmp th:first-child{width:32%}
 .combo .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.combo .pair .tip{margin:0}
 @media(max-width:640px){.combo .pair{grid-template-columns:minmax(0,1fr)}}
+.q{font-size:20px;margin:22px 0 0}
 .combo .cmp{margin-top:20px;background:var(--bg)}
 .combo .cmp th:first-child{width:11%;text-align:center;padding-left:2px;padding-right:2px}
 .combo .s,.combo .w,.combo .r{display:block;white-space:nowrap}
@@ -127,7 +128,7 @@ thead th{font-size:14px}
 <tr><th scope="row">8/16(월)</th><td>광복절 대체공휴일</td><td class="now">144,000원</td><td>없음</td></tr>
 </tbody>
 </table>
-<p class="under"><b>월급 받는 직원이 원래 일하는 날에 나온 경우입니다.</b> 다른 공휴일도 제헌절과 똑같이 계산합니다. 원래 쉬는 날에 나왔으면 맨 아래 16가지 예시를 봐 주세요.</p>
+<p class="under"><b>월급 받는 직원이 원래 일하는 날에 나온 경우입니다.</b> 다른 공휴일도 제헌절과 똑같이 계산합니다. 원래 쉬는 날에 나왔으면 아래쪽 경우별 예시를 봐 주세요.</p>
 <div class="tip"><b>토요일도 월요일도 공휴일이면, 나온 날마다 줍니다.</b><p>월요일에 쉬었어도 토요일에 일한 돈은 줘야 합니다.</p></div>
 <div class="tip"><b>공휴일에 쉰 직원은 월급 그대로입니다.</b><p>5명 미만 병원은 노동절만 해당합니다.</p></div>
 </div></section>
@@ -194,9 +195,9 @@ thead th{font-size:14px}
 </ul>
 </div></section>
 <section class="band pale combo"><div class="wrap">
-<h2>경우별 예시 16가지</h2>
+<h2>토요일이 공휴일인 경우</h2>
 <p class="cap"><span class="ex">예시</span> 월급 약 250만원(시급 12,000원)인 직원, 토요일 5시간, 월요일 7시간</p>
-<p>7월 17일(토)은 제헌절, 7월 19일(월)은 대체공휴일입니다. 월급과 따로 더 줄 돈입니다.</p>
+<p>7/17(토) 제헌절과 7/19(월) 대체공휴일로 본 16가지입니다. 월급과 따로 더 줄 돈입니다.</p>
 <div class="pair">
 <div class="tip"><b>5명 이상: 나온 날마다 1.5배</b><p>토요일 60,000 × 1.5 = 90,000원<br>월요일 84,000 × 1.5 = 126,000원</p></div>
 <div class="tip"><b>5명 미만: 원래 쉬는 날에 나온 날만 1배</b><p>토요일 60,000원, 월요일 84,000원<br>공휴일 수당이 아니라 더 일한 값입니다.</p></div>
@@ -224,6 +225,27 @@ thead th{font-size:14px}
 </table>
 <p class="under">근무일과 쉬는 날은 원래 근무표 기준이고, 일주일에 40시간 일하는 직원입니다. 5명 이상 병원에서 이틀 다 나온 직원은 그달에 월급 약 250만원에 216,000원을 더해 약 272만원을 받습니다.</p>
 <p class="under"><b>"없음"은 월급을 깎아도 된다는 뜻이 아닙니다.</b> 5명 이상 병원은 근무일에 쉬었어도 월급을 그대로 줍니다. 5명 미만 병원은 계약서에 따라 다릅니다.</p>
+<p class="under">10/9(토)와 10/11(월), 12/25(토)와 12/27(월)도 똑같습니다. 5/1(토)과 5/3(월)은 하나만 다릅니다. 5/1 노동절에는 5명 미만도 나온 직원 모두에게 1배를 더 줍니다.</p>
+</div></section>
+<section class="band combo sun"><div class="wrap">
+<h2>일요일이 공휴일인 경우</h2>
+<p class="cap"><span class="ex">예시</span> 월급 약 250만원(시급 12,000원)인 직원, 월요일 7시간</p>
+<p>8/15(일) 광복절과 8/16(월) 대체공휴일로 본 4가지입니다. 일요일에는 쉬는 병원입니다.</p>
+<table class="cmp">
+<thead><tr><th scope="col">번호</th><th scope="col">8/15(일)</th><th scope="col">8/16(월)</th><th scope="col">5명 이상</th><th scope="col">5명 미만</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><span class="s">쉬는 날</span> <span class="r">쉬었음</span></td><td><span class="s">쉬는 날</span> <span class="r">쉬었음</span></td><td>없음</td><td>없음</td></tr>
+<tr><th scope="row">2</th><td><span class="s">쉬는 날</span> <span class="r">쉬었음</span></td><td><span class="s">쉬는 날</span> <span class="w">일했음</span></td><td class="now">126,000원</td><td class="now">84,000원</td></tr>
+<tr><th scope="row">3</th><td><span class="s">쉬는 날</span> <span class="r">쉬었음</span></td><td><span class="s">근무일</span> <span class="w">일했음</span></td><td class="now">126,000원</td><td>없음</td></tr>
+<tr><th scope="row">4</th><td><span class="s">쉬는 날</span> <span class="r">쉬었음</span></td><td><span class="s">근무일</span> <span class="r">쉬었음</span></td><td>없음</td><td>없음</td></tr>
+</tbody>
+</table>
+<h3 class="q">월요일에 쉴까요, 진료할까요?</h3>
+<div class="pair">
+<div class="tip"><b>5명 이상</b><p>쉬면 월급 그대로입니다. 진료하면 나온 직원에게 1.5배를 더 줍니다. 직원 대표와 미리 서면으로 합의하면 돈 대신 다른 근무일에 쉬게 할 수 있습니다.</p></div>
+<div class="tip"><b>5명 미만</b><p>원래 근무일이면 진료해도 더 줄 돈이 없습니다. 병원이 정해서 쉬었다면 월급은 그대로 주는 것이 안전합니다. 계약서에 대체공휴일도 쉰다고 적었으면 약속대로 합니다.</p></div>
+</div>
+<p class="under">10/3(일)과 10/4(월)도 똑같습니다. 설 연휴는 2/7이 일요일이라 2/9(화)가 대체공휴일입니다. 일요일에도 진료하는 병원은 위 토요일 표와 같은 방법으로 계산합니다.</p>
 </div></section>
 </main>
 <footer class="band tint"><div class="wrap">
