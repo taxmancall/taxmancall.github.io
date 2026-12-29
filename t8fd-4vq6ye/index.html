@@ -31,18 +31,21 @@ h1{font-size:46px;line-height:1.18;font-weight:800;letter-spacing:-.02em;margin:
 .lead{max-width:36em}
 nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 nav a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:23px;background:var(--bg);border:1.5px solid var(--mid);color:var(--green);font-weight:700;text-decoration:none}
+nav a[aria-current=true]{background:var(--mid);color:#17301f}
+:root[data-view=corp] [data-for=ind],:root[data-view=ind] [data-for=corp]{display:none}
+.ask{flex-basis:100%;font-size:16px}
 a:focus-visible{outline:3px solid var(--mid);outline-offset:3px}
 .cal{flex:none;width:230px;background:var(--bg);border-radius:18px;overflow:hidden;text-align:center;box-shadow:0 10px 0 -3px var(--mid)}
 .cal i{display:block;background:var(--mid);color:#17301f;font-style:normal;font-weight:700;padding:10px}
 .cal strong{display:block;font-size:112px;line-height:1.15;font-weight:800;letter-spacing:-.04em;color:var(--green)}
 .cal span{display:block;font-weight:700;padding-bottom:18px}
 h2{font-size:30px;line-height:1.25;font-weight:800;color:var(--green);margin-bottom:12px}
-#ind{background:var(--field2)}
+#s-ind{background:var(--field2)}
 ol{list-style:none;border-top:2px solid var(--mid)}
 li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr) minmax(0,8fr);gap:0 30px;padding:20px 0;border-bottom:1px solid var(--line)}
 h3{display:flex;gap:12px;font-size:19px;line-height:1.4;font-weight:700}
 h3 b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--field);color:var(--green);font-size:16px;line-height:30px;text-align:center}
-#ind h3 b{background:var(--bg)}
+#s-ind h3 b{background:var(--bg)}
 h3 small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
 h4{font-size:15px;line-height:1.6;font-weight:700;color:var(--green)}
 .care h4{color:var(--warn)}
@@ -55,20 +58,19 @@ li p{font-size:16px}
 .lim dd{font-size:22px}
 .lim em{font-style:normal;color:var(--soft)}
 .lim b{font-size:28px;font-weight:800;color:var(--green)}
-.stk{padding-bottom:12px}.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.soon{color:var(--warn);font-weight:700;font-size:21px;margin-bottom:6px}
+.stk{padding-bottom:12px}.stk p{max-width:46em}.stk .ind{margin-top:14px;font-size:16px;color:var(--soft)}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .go a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:23px;border:1.5px solid var(--mid);color:var(--green);font-weight:700;text-decoration:none}
-.soon{color:var(--warn);font-size:22px;font-weight:800;margin-bottom:6px}
 .car a{color:var(--green);font-weight:700}
-.again{display:inline-block;background:var(--warn);color:var(--bg);font-weight:700;padding:5px 14px;border-radius:16px;margin-bottom:12px}
-.chk{margin-top:16px;color:var(--warn);font-weight:500}
-.law{font-size:15px;color:var(--soft)}
-.law h2{font-size:21px}
-.law dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 40px;margin-bottom:18px}
-.law dt{font-weight:700;color:var(--ink)}
+
+
+
+
 footer{background:var(--field)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;font-size:19px}
 footer a{color:var(--green);font-weight:800;display:inline-block;padding:8px 4px}
-.ver{font-size:14px;color:var(--soft)}
+
 @media(max-width:760px){
 .band{padding:28px 18px}
 .top{gap:16px;align-items:flex-start;flex-direction:column-reverse}
@@ -80,7 +82,7 @@ h1{font-size:37px}
 h2{font-size:26px}
 li{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 0}
 .do,.care{padding-left:42px}
-.law dl{grid-template-columns:minmax(0,1fr)}
+
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @page{size:A4;margin:9mm 12mm}
@@ -100,8 +102,8 @@ nav{display:none}
 h1{font-size:22pt;margin:2px 0 6px}
 h1 br{display:none}
 h2{font-size:14pt;margin-bottom:6px;break-after:avoid}
-#ind{break-before:page}
-li{grid-template-columns:minmax(0,12fr) minmax(0,16fr) minmax(0,19fr);gap:0 14px;padding:3px 0;break-inside:avoid}
+:root:not([data-view=ind]) #s-ind{break-before:page}
+li{grid-template-columns:minmax(0,12fr) minmax(0,17fr) minmax(0,19fr);gap:0 14px;padding:4px 0;break-inside:avoid}
 .do,.care{padding-left:0}
 h3{font-size:10pt;gap:7px}
 h3 b{width:20px;height:20px;line-height:20px;font-size:9pt}
@@ -109,13 +111,13 @@ h3 small{font-size:9pt}
 h4{font-size:9pt}
 li:not(:first-child) h4{display:none}
 li p{font-size:9pt;line-height:1.45}
-.car,.law,footer{break-inside:avoid}
+.car,
 .car{margin-top:8px}.car p{max-width:none;font-size:9pt}
 .lim{margin-top:6px}.lim dd{font-size:11pt}.lim b{font-size:13pt}
-.stk.band{padding:8px 0 0}.stk p{font-size:9pt}.stk .lim{gap:4px 40px}.stk .lim div{display:flex;gap:10px;align-items:baseline}.go{display:none}
-.soon{font-size:12pt;margin-bottom:2px}.car .again{display:inline-block;padding:1px 10px;margin-bottom:4px}.car .chk{margin-top:4px}.law.band{padding:6px 0}.car .lim div{display:flex;gap:10px;align-items:baseline}.law{font-size:7.5pt;line-height:1.35}.law h2{font-size:11pt}
-.law dl{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px 12px;margin-bottom:6px}
-footer .wrap{font-size:11pt}.ver{font-size:8.5pt}
+.stk.band{padding:8px 0 0}.stk p,.stk .ind{font-size:9pt;max-width:none;margin-top:4px}.stk .lim{gap:4px 40px}.stk .lim div{display:flex;gap:10px;align-items:baseline;white-space:nowrap}.go{display:none}.soon{font-size:11pt;margin:0}
+
+
+footer .wrap{font-size:11pt}.ask{font-size:9pt}
 footer a{padding:0}
 }
 </style>
@@ -128,7 +130,7 @@ footer a{padding:0}
 <h1>12월 31일 전에 <br>챙길 일</h1>
 <p class="soon">이제 며칠 남지 않았습니다</p>
 <p class="lead">안녕하세요, 원제우세무사입니다. 12월 31일(목)까지 마쳐야 올해 세금에 반영되는 일만 모았습니다. 이체와 납입은 되도록 <b>30일(수)까지</b> 마쳐 주세요. 해당되는 것만 보시고, 궁금한 항목은 번호로 알려 주세요.</p>
-<nav aria-label="바로 가기"><a href="#corp">법인 10가지</a><a href="#ind">개인사업자 9가지</a></nav>
+<nav aria-label="해당되는 쪽만 보기"><a href="#corp" data-go="corp">법인만 보기</a><a href="#ind" data-go="ind">개인사업자만 보기</a><a href="#all" data-go="all">모두 보기</a></nav>
 </div>
 <div class="cal" aria-hidden="true"><i>2026년 12월</i><strong>31</strong><span>목요일까지</span></div>
 </div>
@@ -136,14 +138,15 @@ footer a{padding:0}
 <main>
 <section class="band stk"><div class="wrap">
 <h2>주식은 31일이 아니라 30일까지입니다</h2>
-<p>해외주식 이익과 손실은 합산됩니다. 손해 난 주식도 팔아야 올해 이익에서 빠집니다. 아래 시각까지 체결되어야 합니다.</p>
+<p>아래 시각까지 체결되어야 올해분에 들어갑니다. 해외주식은 이익과 손실이 합산되니, 손해 난 주식도 팔아야 올해 이익에서 빠집니다.</p>
 <dl class="lim">
-<div><dt>미국 주식</dt><dd><b>30일(수) 새벽 6시</b></dd></div>
-<div><dt>국내 상장주식</dt><dd><b>30일(수) 오후 3시 30분</b></dd></div>
+<div><dt>미국 주식 (법인, 개인)</dt><dd><b>30일(수) 새벽 6시</b></dd></div>
+<div data-for="corp"><dt>국내 상장주식 (법인만)</dt><dd><b>30일(수) 오후 3시 30분</b></dd></div>
 </dl>
-<p class="go"><a href="https://taxmancall.com/p3wz-8hn6rt/">개인 해외주식 안내 보기</a><a href="https://taxmancall.com/kx7q-m2vd9/">법인 주식 안내 보기</a></p>
+<p class="ind" data-for="ind">개인은 국내 상장주식을 증권시장에서 팔면 대부분 양도소득세가 없습니다. 대주주(한 종목 50억원 이상 등)는 대금을 받는 날이 기준이라 28일(월)에 파신 것까지만 올해분입니다. 올해 파셨거나 파실 계획이면 먼저 연락 주세요.</p>
+<p class="go"><a data-for="ind" href="https://taxmancall.com/p3wz-8hn6rt/">개인 해외주식 안내 보기</a><a data-for="corp" href="https://taxmancall.com/kx7q-m2vd9/">법인 주식 안내 보기</a></p>
 </div></section>
-<section class="band" id="corp"><div class="wrap">
+<section class="band" id="s-corp" data-for="corp"><div class="wrap">
 <h2>법인</h2>
 <ol>
 <li>
@@ -198,7 +201,7 @@ footer a{padding:0}
 </li>
 </ol>
 </div></section>
-<section class="band" id="ind"><div class="wrap">
+<section class="band" id="s-ind" data-for="ind"><div class="wrap">
 <h2>개인사업자</h2>
 <ol>
 <li>
@@ -252,26 +255,26 @@ footer a{padding:0}
 <h2>2027년에 달라지는 세금은 전에 안내드렸습니다</h2>
 <p>다시 보실 분은 <a href="https://taxmancall.com/gaejeong-eafdd88146/?v=3">2027 달라지는 세금 안내</a>를 확인해 주세요.</p>
 </div></section>
-<section class="band law"><div class="wrap">
-<h2>근거 조문</h2>
-<dl>
-<div><dt>가지급금, 가수금</dt><dd>법인세법 제28조, 제52조, 같은 법 시행령 제11조, 제53조, 제89조, 제106조, 같은 법 시행규칙 제43조</dd></div>
-<div><dt>상품권</dt><dd>법인세법 제25조, 같은 법 시행령 제41조, 소득세법 제35조, 같은 법 시행령 제38조</dd></div>
-<div><dt>퇴직연금</dt><dd>법인세법 시행령 제44조의2, 소득세법 시행령 제55조</dd></div>
-<div><dt>급여, 상여</dt><dd>소득세법 제135조, 법인세법 시행령 제43조</dd></div>
-<div><dt>승용차</dt><dd>법인세법 제27조의2, 같은 법 시행령 제50조의2, 소득세법 제33조의2, 같은 법 시행령 제78조의3</dd></div>
-<div><dt>기부금</dt><dd>법인세법 시행령 제36조, 소득세법 제34조, 조세특례제한법 제58조, 제76조</dd></div>
-<div><dt>재고, 외상대금</dt><dd>법인세법 시행령 제19조의2, 제78조, 소득세법 시행령 제55조</dd></div>
-<div><dt>설비 투자</dt><dd>조세특례제한법 제24조, 같은 법 시행령 제21조</dd></div>
-<div><dt>주식</dt><dd>법인세법 시행령 제68조, 소득세법 제94조, 제102조, 제103조</dd></div>
-<div><dt>연금, 노란우산</dt><dd>소득세법 제59조의3, 조세특례제한법 제86조의3</dd></div>
-</dl>
-<p>2026년 12월 28일 국가법령정보센터 조문 기준이며, 12월에 결산하는 법인을 전제로 했습니다. 업체마다 적용이 다를 수 있으니 큰 금액은 처리하기 전에 먼저 문의해 주세요.</p>
-</div></section>
 </main>
 <footer class="band"><div class="wrap">
+<p class="ask">업체마다 적용이 다를 수 있으니 큰 금액은 처리하기 전에 먼저 문의해 주세요.</p>
 <p><b>원제우세무사사무소</b> <a href="tel:0323214521">032-321-4521</a></p>
-<p class="ver">2026년 12월 28일 · v1.4</p>
 </div></footer>
+<script>
+(function(){
+var links=document.querySelectorAll("[data-go]");
+function show(v){
+if(v!=="corp"&&v!=="ind")v="all";
+document.documentElement.setAttribute("data-view",v);
+links.forEach(function(a){a.setAttribute("aria-current",a.getAttribute("data-go")===v?"true":"false")});
+}
+links.forEach(function(a){a.addEventListener("click",function(e){
+e.preventDefault();var v=a.getAttribute("data-go");show(v);
+try{history.replaceState(null,"",v==="all"?location.pathname+location.search:"#"+v)}catch(_){}
+})});
+addEventListener("hashchange",function(){show(location.hash.slice(1))});
+show(location.hash.slice(1));
+})();
+</script>
 </body>
 </html>
