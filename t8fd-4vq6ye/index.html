@@ -72,9 +72,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 footer a{color:var(--green);font-weight:800;display:inline-block;padding:8px 4px}
 
 .stk+.band{padding-top:30px}:root[data-view=ind] .stk{padding-bottom:24px}
+.due dl{margin:0;border-top:2px solid var(--mid)}
+.due dl>div{display:grid;grid-template-columns:200px 1fr;gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.due dt{font-weight:800;font-size:19px}
+.due dd{margin:0}.due dd strong{display:block;font-size:20px;font-weight:800;color:var(--green)}.due dd p{margin:4px 0 0}
 .save{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .save a{display:flex;align-items:center;justify-content:center;flex:1 1 260px;max-width:340px;min-height:52px;padding:0 16px;border:2px solid var(--green);border-radius:14px;background:var(--bg);color:var(--green);font-weight:800;font-size:18px;text-decoration:none}
 @media(max-width:760px){
+.due dl>div{grid-template-columns:1fr}
 .band{padding:28px 18px}
 .top{gap:16px;align-items:flex-start;flex-direction:column-reverse}
 .cal{width:100%;display:flex;align-items:center;border-radius:14px;box-shadow:none}
@@ -132,14 +137,22 @@ footer a{padding:0}
 <p class="who">원제우세무사</p>
 <h1>12월 31일 전에 <br>챙길 일</h1>
 <p class="soon">2026년 이제 며칠 남지 않았습니다</p>
-<p class="lead">안녕하세요, 원제우세무사입니다. 12월 31일(목)까지 마쳐야 올해 세금에 반영되는 일만 모았습니다. 이체와 납입은 되도록 <b>30일(수)까지</b> 마쳐 주세요. 해당되는 것만 보시고, 궁금한 항목은 카톡으로 번호만 남겨 주세요.</p>
+<p class="lead">안녕하세요, 원제우세무사입니다. 12월 31일(목)까지 마쳐야 올해 세금에 반영되는 일만 모았습니다. 해당되는 것만 보시고, 궁금한 항목은 카톡으로 번호만 남겨 주세요.</p>
 <nav aria-label="해당되는 쪽만 보기"><a href="#corp" data-go="corp">법인만 보기</a><a href="#ind" data-go="ind">개인사업자만 보기</a><a href="#all" data-go="all">모두 보기</a></nav>
-<p class="save"><a data-for="corp" href="%EC%9B%90%EC%A0%9C%EC%9A%B0%EC%84%B8%EB%AC%B4%EC%82%AC_12%EC%9B%9431%EC%9D%BC%EC%A0%84_%EC%B1%99%EA%B8%B8%EC%9D%BC_%EB%B2%95%EC%9D%B8.pdf?v=2.0" download="원제우세무사_12월31일전_챙길일_법인.pdf" type="application/pdf">법인 PDF 내려받기</a><a data-for="ind" href="%EC%9B%90%EC%A0%9C%EC%9A%B0%EC%84%B8%EB%AC%B4%EC%82%AC_12%EC%9B%9431%EC%9D%BC%EC%A0%84_%EC%B1%99%EA%B8%B8%EC%9D%BC_%EA%B0%9C%EC%9D%B8%EC%82%AC%EC%97%85%EC%9E%90.pdf?v=2.0" download="원제우세무사_12월31일전_챙길일_개인사업자.pdf" type="application/pdf">개인사업자 PDF 내려받기</a></p>
+<p class="save"><a data-for="corp" href="%EC%9B%90%EC%A0%9C%EC%9A%B0%EC%84%B8%EB%AC%B4%EC%82%AC_12%EC%9B%9431%EC%9D%BC%EC%A0%84_%EC%B1%99%EA%B8%B8%EC%9D%BC_%EB%B2%95%EC%9D%B8.pdf?v=2.1" download="원제우세무사_12월31일전_챙길일_법인.pdf" type="application/pdf">법인 PDF 내려받기</a><a data-for="ind" href="%EC%9B%90%EC%A0%9C%EC%9A%B0%EC%84%B8%EB%AC%B4%EC%82%AC_12%EC%9B%9431%EC%9D%BC%EC%A0%84_%EC%B1%99%EA%B8%B8%EC%9D%BC_%EA%B0%9C%EC%9D%B8%EC%82%AC%EC%97%85%EC%9E%90.pdf?v=2.1" download="원제우세무사_12월31일전_챙길일_개인사업자.pdf" type="application/pdf">개인사업자 PDF 내려받기</a></p>
 </div>
 <div class="cal" aria-hidden="true"><i>2026년 12월</i><strong>31</strong><span>목요일까지</span></div>
 </div>
 </header>
 <main>
+<section class="band due" aria-label="마감일"><div class="wrap">
+<h2>마감일부터 확인해 주세요</h2>
+<dl>
+<div><dt>돈 보내기</dt><dd><strong>2026년 12월 31일(목)까지</strong><p>이체와 납입 모두 31일이 마감입니다. 은행 마감 시간이 있으니 <b>30일(수)</b>에 하시는 것이 안전합니다.</p></dd></div>
+<div><dt>카드 결제</dt><dd><strong>2026년 12월 31일(목)까지</strong><p>카드로 결제한 날이 기준입니다. 카드값이 빠져나가는 날이 아닙니다.</p></dd></div>
+<div><dt>세금계산서 받기</dt><dd><strong>2027년 1월 11일(월)까지</strong><p>2026년 12월에 거래한 것만 해당하고, 작성일자도 2026년 12월이어야 합니다. 11월까지 거래한 것 중 못 받은 세금계산서가 있으면 바로 알려 주세요.</p></dd></div>
+</dl>
+</div></section>
 <section class="band stk" aria-label="주식 안내"><div class="wrap">
 <p class="go"><a data-for="corp" href="https://taxmancall.com/kx7q-m2vd9/">법인 주식 안내 보기</a><a data-for="ind" href="https://taxmancall.com/p3wz-8hn6rt/">개인 해외주식 안내 보기</a></p>
 </div></section>
@@ -194,7 +207,7 @@ footer a{padding:0}
 <li>
 <h3><b>10</b><span>대표님 개인 연금, 노란우산</span></h3>
 <div class="do"><h4>할 일</h4><p>연금저축, IRP, 노란우산은 12월 31일까지 넣은 금액만 올해 공제됩니다.</p></div>
-<div class="care"><h4>조심할 점</h4><p>연금저축은 연 600만원, IRP까지 합쳐 연 900만원까지입니다. 넣은 금액의 12%(지방소득세 포함 13.2%)를 세금에서 빼 주고, 급여만 있는 대표님은 총급여가 5,500만원 이하면 15%(16.5%)입니다. 노란우산은 2016년 이후 가입하셨다면 총급여 8,000만원 이하일 때만 공제됩니다.</p></div>
+<div class="care"><h4>조심할 점</h4><p>IRP만으로도 연 900만원까지 공제됩니다. 연금저축은 연 600만원까지이고, 둘을 합쳐 연 900만원이 한도입니다. 넣은 금액의 12%(지방소득세 포함 13.2%)를 세금에서 빼 주고, 급여만 있는 대표님은 총급여가 5,500만원 이하면 15%(16.5%)입니다. 노란우산은 2016년 이후 가입하셨다면 총급여 8,000만원 이하일 때만 공제됩니다.</p></div>
 </li>
 </ol>
 </div></section>
@@ -214,7 +227,7 @@ footer a{padding:0}
 <li>
 <h3><b>3</b><span>연금저축, IRP</span></h3>
 <div class="do"><h4>할 일</h4><p>올해 공제받을 금액까지 납입해 주세요.</p></div>
-<div class="care"><h4>조심할 점</h4><p>연금저축은 연 600만원, IRP까지 합쳐 연 900만원까지입니다. 넣은 금액의 12%(지방소득세 포함 13.2%)를 세금에서 빼 주고, 종합소득금액이 4,500만원 이하면 15%(16.5%)입니다.</p></div>
+<div class="care"><h4>조심할 점</h4><p>IRP만으로도 연 900만원까지 공제됩니다. 연금저축은 연 600만원까지이고, 둘을 합쳐 연 900만원이 한도입니다. 넣은 금액의 12%(지방소득세 포함 13.2%)를 세금에서 빼 주고, 종합소득금액이 4,500만원 이하면 15%(16.5%)입니다.</p></div>
 </li>
 <li>
 <h3><b>4</b><span>직원 퇴직연금</span></h3>
