@@ -59,8 +59,8 @@ li p{font-size:16px}
 .lim em{font-style:normal;color:var(--soft)}
 .lim b{font-size:28px;font-weight:800;color:var(--green)}
 .soon{color:var(--warn);font-weight:700;font-size:21px;margin-bottom:6px}
-.stk{padding-bottom:12px}.stk p{max-width:46em}.stk .ind{margin-top:14px;font-size:16px;color:var(--soft)}
-.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.stk{padding-top:24px;padding-bottom:0}.stk p{max-width:46em}.stk .ind{margin-top:14px;font-size:16px;color:var(--soft)}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:0}
 .go a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:23px;border:1.5px solid var(--mid);color:var(--green);font-weight:700;text-decoration:none}
 .car a{color:var(--green);font-weight:700}
 
@@ -71,6 +71,7 @@ footer{background:var(--field)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;font-size:19px}
 footer a{color:var(--green);font-weight:800;display:inline-block;padding:8px 4px}
 
+.stk+.band{padding-top:30px}:root[data-view=ind] .stk{padding-bottom:24px}
 @media(max-width:760px){
 .band{padding:28px 18px}
 .top{gap:16px;align-items:flex-start;flex-direction:column-reverse}
@@ -136,8 +137,7 @@ footer a{padding:0}
 </div>
 </header>
 <main>
-<section class="band stk"><div class="wrap">
-<h2>주식은 전에 안내드렸습니다</h2>
+<section class="band stk" aria-label="주식 안내"><div class="wrap">
 <p class="go"><a data-for="corp" href="https://taxmancall.com/kx7q-m2vd9/">법인 주식 안내 보기</a><a data-for="ind" href="https://taxmancall.com/p3wz-8hn6rt/">개인 해외주식 안내 보기</a></p>
 </div></section>
 <section class="band" id="s-corp" data-for="corp"><div class="wrap">
