@@ -79,6 +79,9 @@ td.now{color:var(--green);font-weight:800}
 .days .cmp th:first-child{width:32%}
 .combo .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.combo .pair .tip{margin:0}
 @media(max-width:640px){.combo .pair{grid-template-columns:minmax(0,1fr)}}
+.jump{margin-bottom:22px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.jump b{width:100%}
+.jump a{border:1.5px solid var(--green);border-radius:999px;padding:7px 15px;color:var(--green);font-weight:700;font-size:16px;text-decoration:none}
 .q{font-size:20px;margin:22px 0 0}
 .combo .cmp{margin-top:20px;background:var(--bg)}
 .combo .cmp th:first-child{width:11%;text-align:center;padding-left:2px;padding-right:2px}
@@ -140,7 +143,7 @@ thead th{font-size:14px}
 <tr><th scope="row">신정</th><td>1/1(금)</td><td></td></tr>
 <tr><th scope="row">설 연휴</th><td>2/6(토)~2/8(월)</td><td class=now>2/9(화)</td></tr>
 <tr><th scope="row">삼일절</th><td>3/1(월)</td><td></td></tr>
-<tr><th scope="row">노동절</th><td>5/1(토)</td><td class=now>5/3(월)</td></tr>
+<tr><th scope="row">근로자의 날</th><td>5/1(토)</td><td class=now>5/3(월)</td></tr>
 <tr><th scope="row">어린이날</th><td>5/5(수)</td><td></td></tr>
 <tr><th scope="row">부처님오신날</th><td>5/13(목)</td><td></td></tr>
 <tr><th scope="row">현충일</th><td>6/6(일)</td><td>없음</td></tr>
@@ -194,7 +197,40 @@ thead th{font-size:14px}
 <li><h3>직원이 5명 안팎이다</h3><p>원장님은 빼고 아르바이트는 넣어 한 달 평균으로 셉니다.</p></li>
 </ul>
 </div></section>
-<section class="band pale combo"><div class="wrap">
+<section class="band pale combo" id="may"><div class="wrap">
+<p class="jump"><b>경우별 예시</b> <a href="#may">근로자의 날</a> <a href="#sat">토요일 공휴일</a> <a href="#sun">일요일 공휴일</a></p>
+<h2>근로자의 날(노동절)</h2>
+<p class="cap"><span class="ex">예시</span> 월급 약 250만원(시급 12,000원)인 직원, 토요일 5시간, 월요일 7시간</p>
+<p>5/1(토) 근로자의 날과 5/3(월) 대체공휴일로 본 16가지입니다. 월급과 따로 더 줄 돈입니다.</p>
+<div class="pair">
+<div class="tip"><b>5명 이상: 나온 날마다 1.5배</b><p>5/1은 60,000 × 1.5 = 90,000원<br>5/3은 84,000 × 1.5 = 126,000원</p></div>
+<div class="tip"><b>5명 미만: 5/1에 나온 직원 모두 1배</b><p>5/1은 60,000원<br>5/3은 원래 쉬는 날에 나온 경우만 84,000원</p></div>
+</div>
+<table class="cmp">
+<thead><tr><th scope="col">번호</th><th scope="col">5/1(토)</th><th scope="col">5/3(월)</th><th scope="col">5명 이상</th><th scope="col">5명 미만</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><span class="s">쉬는 날</span> <span class="r">쉬었음</span></td><td><span class="s">쉬는 날</span> <span class="r">쉬었음</span></td><td>없음</td><td>없음</td></tr>
+<tr><th scope="row">2</th><td><span class="s">쉬는 날</span> <span class="w">일했음</span></td><td><span class="s">쉬는 날</span> <span class="w">일했음</span></td><td class="now">216,000원</td><td class="now">144,000원</td></tr>
+<tr><th scope="row">3</th><td><span class="s">근무일</span> <span class="w">일했음</span></td><td><span class="s">근무일</span> <span class="w">일했음</span></td><td class="now">216,000원</td><td class="now">60,000원</td></tr>
+<tr><th scope="row">4</th><td><span class="s">근무일</span> <span class="w">일했음</span></td><td><span class="s">쉬는 날</span> <span class="w">일했음</span></td><td class="now">216,000원</td><td class="now">144,000원</td></tr>
+<tr><th scope="row">5</th><td><span class="s">쉬는 날</span> <span class="w">일했음</span></td><td><span class="s">쉬는 날</span> <span class="r">쉬었음</span></td><td class="now">90,000원</td><td class="now">60,000원</td></tr>
+<tr><th scope="row">6</th><td><span class="s">쉬는 날</span> <span class="r">쉬었음</span></td><td><span class="s">쉬는 날</span> <span class="w">일했음</span></td><td class="now">126,000원</td><td class="now">84,000원</td></tr>
+<tr><th scope="row">7</th><td><span class="s">근무일</span> <span class="w">일했음</span></td><td><span class="s">근무일</span> <span class="r">쉬었음</span></td><td class="now">90,000원</td><td class="now">60,000원</td></tr>
+<tr><th scope="row">8</th><td><span class="s">근무일</span> <span class="r">쉬었음</span></td><td><span class="s">근무일</span> <span class="w">일했음</span></td><td class="now">126,000원</td><td>없음</td></tr>
+<tr><th scope="row">9</th><td><span class="s">근무일</span> <span class="r">쉬었음</span></td><td><span class="s">근무일</span> <span class="r">쉬었음</span></td><td>없음</td><td>없음</td></tr>
+<tr><th scope="row">10</th><td><span class="s">근무일</span> <span class="w">일했음</span></td><td><span class="s">쉬는 날</span> <span class="r">쉬었음</span></td><td class="now">90,000원</td><td class="now">60,000원</td></tr>
+<tr><th scope="row">11</th><td><span class="s">근무일</span> <span class="r">쉬었음</span></td><td><span class="s">쉬는 날</span> <span class="w">일했음</span></td><td class="now">126,000원</td><td class="now">84,000원</td></tr>
+<tr><th scope="row">12</th><td><span class="s">근무일</span> <span class="r">쉬었음</span></td><td><span class="s">쉬는 날</span> <span class="r">쉬었음</span></td><td>없음</td><td>없음</td></tr>
+<tr><th scope="row">13</th><td><span class="s">쉬는 날</span> <span class="w">일했음</span></td><td><span class="s">근무일</span> <span class="w">일했음</span></td><td class="now">216,000원</td><td class="now">60,000원</td></tr>
+<tr><th scope="row">14</th><td><span class="s">쉬는 날</span> <span class="w">일했음</span></td><td><span class="s">근무일</span> <span class="r">쉬었음</span></td><td class="now">90,000원</td><td class="now">60,000원</td></tr>
+<tr><th scope="row">15</th><td><span class="s">쉬는 날</span> <span class="r">쉬었음</span></td><td><span class="s">근무일</span> <span class="w">일했음</span></td><td class="now">126,000원</td><td>없음</td></tr>
+<tr><th scope="row">16</th><td><span class="s">쉬는 날</span> <span class="r">쉬었음</span></td><td><span class="s">근무일</span> <span class="r">쉬었음</span></td><td>없음</td><td>없음</td></tr>
+</tbody>
+</table>
+<p class="under">근무일과 쉬는 날은 원래 근무표 기준이고, 일주일에 40시간 일하는 직원입니다.</p>
+<p class="under"><b>5/1에 쉰 직원은 5명 미만 병원도 월급 그대로입니다.</b> 5/3에 쉰 직원은 5명 이상이면 월급 그대로이고, 5명 미만은 계약서에 따라 다릅니다.</p>
+</div></section>
+<section class="band combo" id="sat"><div class="wrap">
 <h2>토요일이 공휴일인 경우</h2>
 <p class="cap"><span class="ex">예시</span> 월급 약 250만원(시급 12,000원)인 직원, 토요일 5시간, 월요일 7시간</p>
 <p>7/17(토) 제헌절과 7/19(월) 대체공휴일로 본 16가지입니다. 월급과 따로 더 줄 돈입니다.</p>
@@ -225,9 +261,9 @@ thead th{font-size:14px}
 </table>
 <p class="under">근무일과 쉬는 날은 원래 근무표 기준이고, 일주일에 40시간 일하는 직원입니다. 5명 이상 병원에서 이틀 다 나온 직원은 그달에 월급 약 250만원에 216,000원을 더해 약 272만원을 받습니다.</p>
 <p class="under"><b>"없음"은 월급을 깎아도 된다는 뜻이 아닙니다.</b> 5명 이상 병원은 근무일에 쉬었어도 월급을 그대로 줍니다. 5명 미만 병원은 계약서에 따라 다릅니다.</p>
-<p class="under">10/9(토)와 10/11(월), 12/25(토)와 12/27(월)도 똑같습니다. 5/1(토)과 5/3(월)은 하나만 다릅니다. 5/1 노동절에는 5명 미만도 나온 직원 모두에게 1배를 더 줍니다.</p>
+<p class="under">10/9(토)와 10/11(월), 12/25(토)와 12/27(월)도 똑같습니다. 5/1(토)과 5/3(월)은 위 근로자의 날 표를 봐 주세요.</p>
 </div></section>
-<section class="band combo sun"><div class="wrap">
+<section class="band pale combo sun" id="sun"><div class="wrap">
 <h2>일요일이 공휴일인 경우</h2>
 <p class="cap"><span class="ex">예시</span> 월급 약 250만원(시급 12,000원)인 직원, 월요일 7시간</p>
 <p>8/15(일) 광복절과 8/16(월) 대체공휴일로 본 4가지입니다. 일요일에는 쉬는 병원입니다.</p>
