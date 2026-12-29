@@ -84,6 +84,14 @@ td.now{color:var(--green);font-weight:800}
 .rows li{padding:14px 0;border-bottom:1px solid var(--line)}
 .save{margin-top:18px}
 .save a{display:flex;align-items:center;justify-content:center;max-width:340px;min-height:52px;border:2px solid var(--green);border-radius:14px;background:var(--bg);color:var(--green);font-weight:800;font-size:18px;text-decoration:none}
+.cmp{margin-top:10px;table-layout:fixed}
+.cmp th,.cmp td{border:1px solid var(--line);padding:10px 8px;text-align:left;white-space:normal;line-height:1.4;vertical-align:middle}
+.cmp thead th{background:var(--field);color:var(--ink);border-bottom:2px solid var(--mid);vertical-align:middle}
+.cmp th:first-child{width:21%;padding-left:8px}
+.cmp td small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+.dots{margin-top:14px;font-size:16px;color:var(--soft)}
+.dots li{position:relative;padding:4px 0 4px 18px}
+.dots li::before{content:"";position:absolute;left:4px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--mid)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
 footer a{color:var(--green);font-weight:800;display:inline-block;padding:8px 4px;font-size:19px}
 a:focus-visible{outline:3px solid var(--mid);outline-offset:3px}
@@ -95,6 +103,7 @@ h2{font-size:24px}
 .out b{font-size:36px}
 th,td{padding:12px 4px;font-size:16px}
 thead th{font-size:14px}
+.cmp th,.cmp td{padding:9px 6px;font-size:15px}
 .case li{grid-template-columns:minmax(0,1fr)}
 .case .r{max-width:190px}
 }
@@ -204,6 +213,26 @@ thead th{font-size:14px}
 <h3 class="sub">설·추석 연휴에도 진료하면 똑같이 계산합니다</h3>
 <ul class="cal quiet"><li><b>2/6</b>토 · 설 연휴</li><li><b>2/7</b>일 · 설날</li><li><b>2/8</b>월 · 설 연휴</li><li><b>2/9</b>화 · 대체공휴일</li><li><b>9/14</b>화 · 추석 연휴</li><li><b>9/15</b>수 · 추석</li><li><b>9/16</b>목 · 추석 연휴</li></ul>
 <p class="note">정부가 임시공휴일을 새로 정하면 그날도 같습니다.</p>
+</div></section>
+<section class="band compare"><div class="wrap">
+<h2>5인 이상과 5인 미만을 날짜별로 비교해 보세요</h2>
+<h3>시급 12,000원, 8시간 일했을 때 더 줄 금액</h3>
+<table class="cmp">
+<thead><tr><th scope="col">날짜</th><th scope="col">구분</th><th scope="col">5인 이상</th><th scope="col">5인 미만</th></tr></thead>
+<tbody>
+<tr><th scope="row">5/1(토)</th><td>노동절</td><td class="now">144,000원<small>(1.5배)</small></td><td class="now">96,000원<small>(1배)</small></td></tr>
+<tr><th scope="row">5/3(월)</th><td>노동절 대체공휴일</td><td class="now">144,000원<small>(1.5배)</small></td><td>없음</td></tr>
+<tr><th scope="row">7/17(토)</th><td>제헌절</td><td class="now">144,000원<small>(1.5배)</small></td><td>없음</td></tr>
+<tr><th scope="row">7/19(월)</th><td>제헌절 대체공휴일</td><td class="now">144,000원<small>(1.5배)</small></td><td>없음</td></tr>
+<tr><th scope="row">8/15(일)</th><td>광복절</td><td class="now">144,000원<small>(1.5배)</small></td><td>없음</td></tr>
+<tr><th scope="row">8/16(월)</th><td>광복절 대체공휴일</td><td class="now">144,000원<small>(1.5배)</small></td><td>없음</td></tr>
+</tbody>
+</table>
+<ul class="dots">
+<li>쉬었다면 더 줄 돈은 없습니다. 5인 이상 병원의 공휴일과 모든 병원의 노동절은 쉬어도 월급을 깎지 않습니다.</li>
+<li>5인 미만의 “없음”은 원래 일하는 날이고, 공휴일에 유급으로 쉬기로 약속하지 않은 경우입니다. 매주 일요일에 유급으로 쉬는 직원이 8월 15일에 나오면 5인 미만도 1배(96,000원)를 더 줍니다.</li>
+<li>5인 이상 병원에서 토요일이 원래 쉬는 날인 직원을 7월 17일에 부른 경우는 위의 “원래 쉬는 날에 불러서 나왔을 때”를 봐 주세요.</li>
+</ul>
 </div></section>
 <section class="band pale"><div class="wrap">
 <h2>이런 직원은 먼저 문의해 주세요</h2>
